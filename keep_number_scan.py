@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Keep-number eSIM lead watcher. Stdlib only.
 
-Scans public Telegram channels (t.me/s/ pages, no login needed) for new
-cheap foreign-number eSIM leads, plus FxTwitter timelines of deal posters
-(best-effort: FxTwitter may block datacenter IPs; failures are recorded,
-never fatal).
+Scans public Telegram channels (t.me/s/ pages, no login needed), LINUX DO
+latest topics (Discourse public API) and Suda's Blog homepage for new
+cheap foreign-number eSIM leads. FxTwitter timelines are blocked from
+datacenter IPs, so X leads reach Muse via Wang sharing them directly.
 
 Wang's filters (from 2026-11-24/25, standing watch):
   - check-in-style FREE number, OR annual keep cost <= ~100 RMB with
@@ -46,6 +46,15 @@ LEADS_FILE = os.path.join(BASE, "KEEP_NUMBER_LEADS.md")
 # OouoO removed 2026-11-28: it is a contact/bot, not a public channel
 # (t.me/s/OouoO redirects to a "Contact @OouoO" page with no posts).
 TG_CHANNELS = ["simcardshop01", "CarterCarlChannel"]
+
+# LINUX DO latest topics (Discourse public API, no login) + Suda's Blog
+# homepage. Added 2026-11-30: the Croatia A1 lead (2026-11-30) came via
+# an X post Wang shared, not via Telegram -- Telegram-only scanning
+# missed it. X/FxTwitter timelines are still blocked from datacenter
+# IPs, so LINUX DO (where the same leads get reposted within days) and
+# Suda's Blog (9-country SMS test author) are the extra nets.
+LINUXDO_LATEST = "https://linux.do/latest.json"
+SUDA_BLOG = "https://blog.sudashui.online/"
 
 # FxTwitter removed 2026-11-28: api.fxtwitter.com returns Cloudflare 403
 # from datacenter IPs and the user-timeline JSON shape is unverified.
@@ -174,6 +183,51 @@ def scan_telegram(channel):
     return "ok", posts
 
 
+def scan_linuxdo():
+    """Return (status, posts) from LINUX DO latest topics."""
+    ok, body = fetch(LINUXDO_LATEST)
+    if not ok:
+        return "unreachable", []
+    try:
+        data = json.loads(body)
+    except Exception:  # noqa: BLE001
+        return "bad_json", []
+    posts = []
+    for t in data.get("topic_list", {}).get("topics", [])[:60]:
+        title = t.get("title", "")
+        if len(title) < 10:
+            continue
+        posts.append({"id": "linuxdo/%s" % t.get("id"),
+                      "date": (t.get("created_at") or "")[:10],
+                      "text": title,
+                      "url": "https://linux.do/t/topic/%s" % t.get("id")})
+    if not posts:
+        return "no_posts_parsed", []
+    return "ok", posts
+
+
+def scan_suda():
+    """Return (status, posts) from Suda's Blog homepage article links."""
+    ok, body = fetch(SUDA_BLOG)
+    if not ok:
+        return "unreachable", []
+    posts = []
+    seen_urls = set()
+    for m in re.finditer(
+            r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', body, re.S):
+        url, raw = m.group(1), clean_text(m.group(2))
+        if not url.startswith("http"):
+            url = "https://blog.sudashui.online" + url
+        if url in seen_urls or len(raw) < 10:
+            continue
+        seen_urls.add(url)
+        posts.append({"id": "suda/%s" % re.sub(r"\W+", "_", url),
+                      "date": "", "text": raw, "url": url})
+    if not posts:
+        return "no_posts_parsed", []
+    return "ok", posts
+
+
 def load_state():
     if os.path.exists(STATE_FILE):
         try:
@@ -232,6 +286,20 @@ def main():
             ok, reason = is_candidate(p["text"])
             if ok:
                 lead = dict(p, reason=reason, source="telegram")
+                leads.append(lead)
+                new_leads.append(lead)
+
+    for name, fn in (("linuxdo", scan_linuxdo), ("suda", scan_suda)):
+        status, posts = fn()
+        sources[name] = {"status": status, "checked_utc": now_iso(),
+                         "posts_seen": len(posts)}
+        for p in posts:
+            if p["id"] in seen:
+                continue
+            seen.add(p["id"])
+            ok, reason = is_candidate(p["text"])
+            if ok:
+                lead = dict(p, reason=reason, source=name)
                 leads.append(lead)
                 new_leads.append(lead)
 
