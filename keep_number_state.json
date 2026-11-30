@@ -28,12 +28,12 @@
   "sources": {
     "tg:simcardshop01": {
       "status": "ok",
-      "checked_utc": "2026-11-30T01:08:34Z",
+      "checked_utc": "2026-11-30T07:31:54Z",
       "posts_seen": 18
     },
     "tg:CarterCarlChannel": {
       "status": "ok",
-      "checked_utc": "2026-11-30T01:08:35Z",
+      "checked_utc": "2026-11-30T07:31:55Z",
       "posts_seen": 6
     }
   },
@@ -47,6 +47,6 @@
       "source": "telegram"
     }
   ],
-  "last_checked_utc": "2026-11-30T01:08:35Z",
+  "last_checked_utc": "2026-11-30T07:31:55Z",
   "new_leads_this_run": 0
 }
