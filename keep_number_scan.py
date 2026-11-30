@@ -32,6 +32,7 @@ import json
 import os
 import re
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
@@ -228,6 +229,96 @@ def scan_suda():
     return "ok", posts
 
 
+# X discovery, added 2026-11-30 (Wang: X must be scanned, most posts are
+# there). There is NO X/Twitter connector in Muse (checked 2026-11-30)
+# and no X API key; x.com itself blocks datacenter IPs. The working
+# route is two public steps, both verified from the VM 2026-11-30:
+#   1. DuckDuckGo HTML search (no key) for site:x.com + keep-number
+#      keywords -> X status/article URLs + titles.
+#   2. FxTwitter mirror (api.fxtwitter.com/<user>/status/<id>, 200 from
+#      the VM) -> full tweet text + created_at. X Articles return an
+#      empty text via the mirror, so the DDG title is used as the text.
+# Only posts created in the last 30 days count, so the first run does
+# not re-report months-old leads. DDG rate-limits occasionally: a
+# failed query is recorded, never fatal.
+DDG_QUERIES = ["site:x.com 保号 eSIM", "site:x.com 白嫖 保号",
+               "site:x.com 免费 保号 电话卡", "site:x.com eSIM 0月租"]
+DDG_URL = "https://html.duckduckgo.com/html/?q=%s"
+X_LINK_RE = re.compile(
+    r"https?://x\.com/([A-Za-z0-9_]+)/(?:status|article)/(\d+)")
+RECENCY_DAYS = 30
+
+
+def fetch_fxtweet(user, tid):
+    """Return (text, date) for an X post via the FxTwitter mirror."""
+    ok, body = fetch("https://api.fxtwitter.com/%s/status/%s"
+                     % (user, tid))
+    if not ok:
+        return "", ""
+    try:
+        d = json.loads(body)
+    except Exception:  # noqa: BLE001
+        return "", ""
+    tw = d.get("tweet") or {}
+    raw = (tw.get("raw_text") or {}).get("text") or tw.get("text") or ""
+    created = tw.get("created_at") or ""
+    # FxTwitter created_at looks like "Sat Nov 28 13:39:06 +0000 2026".
+    date = ""
+    try:
+        dt = datetime.strptime(created, "%a %b %d %H:%M:%S %z %Y")
+        date = dt.strftime("%Y-%m-%d")
+    except Exception:  # noqa: BLE001
+        pass
+    return raw, date
+
+
+def scan_x():
+    """Return (status, posts) from X via DDG search + FxTwitter reads."""
+    found = {}  # tid -> {"user":, "title":}
+    queries_ok = 0
+    for q in DDG_QUERIES:
+        ok, body = fetch(DDG_URL % urllib.parse.quote(q))
+        if not ok:
+            continue
+        queries_ok += 1
+        for m in re.finditer(
+                r'result__a[^>]*href="([^"]+)"[^>]*>(.*?)</a>',
+                body, re.S):
+            href = htmlmod.unescape(m.group(1))
+            title = clean_text(m.group(2))
+            # DDG wraps links: /l/?uddg=<urlencoded target>.
+            mm = re.search(r"uddg=([^&]+)", href)
+            if mm:
+                href = urllib.parse.unquote(mm.group(1))
+            xm = X_LINK_RE.search(href)
+            if not xm or len(title) < 10:
+                continue
+            tid = xm.group(2)
+            if tid not in found:
+                found[tid] = {"user": xm.group(1), "title": title}
+    if queries_ok == 0:
+        return "unreachable", []
+    if not found:
+        return "no_posts_parsed", []
+    cutoff = datetime.now(timezone.utc).date().toordinal() - RECENCY_DAYS
+    posts = []
+    for tid, info in list(found.items())[:40]:
+        text, date = fetch_fxtweet(info["user"], tid)
+        if not text.strip():
+            text = info["title"]  # X Article: mirror has no body.
+        if date:
+            try:
+                y, mo, da = (int(x) for x in date.split("-"))
+                if datetime(y, mo, da).date().toordinal() < cutoff:
+                    continue
+            except Exception:  # noqa: BLE001
+                pass
+        posts.append({"id": "x/%s" % tid, "date": date, "text": text,
+                      "url": "https://x.com/%s/status/%s"
+                      % (info["user"], tid)})
+    return "ok", posts
+
+
 def load_state():
     if os.path.exists(STATE_FILE):
         try:
@@ -289,7 +380,8 @@ def main():
                 leads.append(lead)
                 new_leads.append(lead)
 
-    for name, fn in (("linuxdo", scan_linuxdo), ("suda", scan_suda)):
+    for name, fn in (("linuxdo", scan_linuxdo), ("suda", scan_suda),
+                    ("x", scan_x)):
         status, posts = fn()
         sources[name] = {"status": status, "checked_utc": now_iso(),
                          "posts_seen": len(posts)}
