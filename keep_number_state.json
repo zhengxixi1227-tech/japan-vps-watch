@@ -23,18 +23,38 @@
     "simcardshop01/395",
     "simcardshop01/397",
     "simcardshop01/401",
-    "simcardshop01/402"
+    "simcardshop01/402",
+    "suda/https_blog_sudashui_online_",
+    "suda/https_blog_sudashui_online_2026_11_14_welcome_",
+    "suda/https_blog_sudashui_online_2026_11_15_E6_B5_B7_E5_A4_96_E6_89_8B_E6_9C_BA_E5_8F_B7_E6_94_B6_E7_A0_81_E4_B8_8E_E9_95_BF_E6_9C_9FESIM_E4_BF_9D_E5_8F_B7_E5_AE_9E_E6_B5_8B_E6_96_B9_E6_A1_88_E8_AE_B0_E5_BD_95_",
+    "suda/https_blog_sudashui_online_2026_11_16_Github_E9_A1_B9_E7_9B_AE_E6_94_B6_E8_97_8F_",
+    "suda/https_blog_sudashui_online_archives_2026_"
   ],
   "sources": {
     "tg:simcardshop01": {
       "status": "ok",
-      "checked_utc": "2026-11-30T13:12:08Z",
+      "checked_utc": "2026-11-30T19:04:12Z",
       "posts_seen": 18
     },
     "tg:CarterCarlChannel": {
       "status": "ok",
-      "checked_utc": "2026-11-30T13:12:09Z",
+      "checked_utc": "2026-11-30T19:04:12Z",
       "posts_seen": 6
+    },
+    "linuxdo": {
+      "status": "unreachable",
+      "checked_utc": "2026-11-30T19:04:13Z",
+      "posts_seen": 0
+    },
+    "suda": {
+      "status": "ok",
+      "checked_utc": "2026-11-30T19:04:13Z",
+      "posts_seen": 5
+    },
+    "x": {
+      "status": "no_posts_parsed",
+      "checked_utc": "2026-11-30T19:04:14Z",
+      "posts_seen": 0
     }
   },
   "leads": [
@@ -47,6 +67,6 @@
       "source": "telegram"
     }
   ],
-  "last_checked_utc": "2026-11-30T13:12:09Z",
+  "last_checked_utc": "2026-11-30T19:04:14Z",
   "new_leads_this_run": 0
 }
