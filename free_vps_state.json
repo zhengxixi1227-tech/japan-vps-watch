@@ -1,22 +1,27 @@
 {
   "pages": {
     "vpsfree": {
-      "state": "available(54)",
-      "checked_utc": "2026-12-01T08:53:52Z",
+      "state": "available(53)",
+      "checked_utc": "2026-12-01T11:57:49Z",
       "url": "https://vpsfree.io",
-      "slots": 54
+      "slots": 53
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-01T08:53:54Z",
-      "error": "HTTP Error 530: <none>"
+      "checked_utc": "2026-12-01T11:57:50Z",
+      "url": "http://skeet.cc.cd"
     }
   },
   "seen_ids": [
+    "gh/0x4007_oracle_free_arch_vps",
+    "gh/AnaaySampat_jarvis",
     "gh/ArizNodesOP_ArizNodes_Vps_Deployer_Bot",
+    "gh/ByKite_datatoll_mcp",
     "gh/HengXin666_HX_CF_Drive",
+    "gh/Huythai311_vps_android",
     "gh/VPSLabCloud_VPSLab_Free_Proxy_List",
     "gh/XiaoLunTech_Awesome_VPS_CN",
+    "gh/abhinav002_byte_Ping_Later_Whatsapp_and_SMS_message_scheduler",
     "gh/azoway_NetServiceRec",
     "gh/caozuohua_free_resources",
     "gh/chituqaq2_dotcom_free_vps_playbook",
@@ -28,9 +33,12 @@
     "gh/ffroliva_gflow_cli",
     "gh/harryin09_labs_oracle_a1_always_free_provisioner",
     "gh/hproxy_com_free_proxy_list",
+    "gh/islandboymv_devtop",
+    "gh/jutsuhq_jutsu_studio",
     "gh/lucasforster1108_boop_freebox",
     "gh/markjizhi_claude_anti_ban_stable_use",
     "gh/meghajainn0011_droid_smartcomp",
+    "gh/mnasikin_nascp",
     "gh/mrachny_oracle_machine",
     "gh/music_assistant_server",
     "gh/netcupcoupons_netcup_coupons",
@@ -39,15 +47,20 @@
     "gh/realdarkbytex_hub_hermes_vps_setup",
     "gh/snakem982_proxypool",
     "gh/soloblog_soloblog",
+    "gh/tiepsomot_blip_vps_android",
+    "gh/trkiendz2011_max_vps_android",
     "gh/uy2010cctv_apify_cn_data_mcp",
+    "gh/wodeai956_ops_awesome_free_ai_resources",
     "gh/wodeai956_ops_free_ai_resources",
     "gh/xtdimt569_evoxt_vps_plans",
     "gh/zaimzamzuri_project_own",
     "gh/zie300_amazon_lightsail_vps_selection",
     "let/https_lowendtalk_com_discussion_176305_let_yabs_thread",
+    "let/https_lowendtalk_com_discussion_197419_kimsufi_soyoustart_ovh_rise_new_price",
     "let/https_lowendtalk_com_discussion_200698_host_c_chat_updates_stuff",
     "let/https_lowendtalk_com_discussion_207271_summer_sale_vps_9_99_yr_24_99_yr_3vcpu_6gb_100gb_nvme_xeon_gold",
     "let/https_lowendtalk_com_discussion_211344_visualweb_ssd_shared_vps_reseller_hosting_lifetime_offers_75_off_cloudlinux",
+    "let/https_lowendtalk_com_discussion_212538_aapanel_blackfriday_98_year_399_lifetime_get_200_extra_1_year_sub_accounts_last_24_hours",
     "let/https_lowendtalk_com_discussion_212624_winter_sale_15_year_7950x3d_vps",
     "let/https_lowendtalk_com_discussion_213583_linveo_com_intel_kvm_vps_with_4gb_ram_and_nvme_disk_from_2_85_month_ohio_texas_arizona",
     "let/https_lowendtalk_com_discussion_218976_1gservers_com_2026_summer_bandwidth_blitz_unmetered_dedicated_server_deals_us_west",
@@ -55,6 +68,7 @@
     "let/https_lowendtalk_com_discussion_221564_new_amd_epyc_in_singapore_vault_storage_plans_a_100_cpu_option_and_our_popular_plans_are_back",
     "let/https_lowendtalk_com_discussion_221675_dmca_ignore_vps",
     "let/https_lowendtalk_com_discussion_221872_giveaway_by_adminbolt_racknerd_100x_free_vps_for_a_year_20x_lifetime_licenses_lets_talk",
+    "let/https_lowendtalk_com_discussion_222164_early_black_friday_sale_vps_dedicated_server_deals_starting_at_just_18_year",
     "let/https_lowendtalk_com_discussion_222474_caliber_node_halloween_sale_7_days_of_cloud_apps_vps_byoh_deals_200_giveaway",
     "let/https_lowendtalk_com_discussion_222735_giveaway_mailbig_hostdzire_special_25x_mail_10x_vps_lax_sfo_sg_black_friday_page_live",
     "let/https_lowendtalk_com_discussion_222738_frankfurt_vps_at_12_year_50_giveaway_another_servitro_let_deal",
@@ -67,6 +81,7 @@
     "let/https_lowendtalk_com_discussion_223148_11_11_sale_11_11_vps_11_x_11_11_giveaway_smokyhosts_vps_exclusive_sale",
     "let/https_lowendtalk_com_discussion_223243_prepaid_host_pre_bf_frankfurt_epyc_kvm_8gb_58_80_yr_16gb_7_99_mo",
     "let/https_lowendtalk_com_discussion_223259_the_future_arrives_early_the_4k_write_sensation_the_dedirock_high_ram_vps",
+    "let/https_lowendtalk_com_discussion_223266_vps_providers_that_let_you_byoip_byoasn",
     "let/https_lowendtalk_com_discussion_223285_i_built_mini_panel_a_lightweight_go_control_panel_for_vpss_with_1_gb_of_ram",
     "let/https_lowendtalk_com_discussion_223445_d4_networks_kvm_vps_deals_from_69_yr_nvme_ipv4_64_new_york_dallas_amsterdam",
     "let/https_lowendtalk_com_discussion_223487_looking_for_low_cost_cn_optimized_nat_vps",
@@ -141,6 +156,12 @@
     "let/https_lowendtalk_com_discussion_224303_good_vps_deal",
     "let/https_lowendtalk_com_discussion_224304_black_friday_istanbul_turkey_1gb_ram_1_core_30gb_ssd_19_99_year_25_off_other_servers",
     "let/https_lowendtalk_com_discussion_224305_transfer_colocrossing_1270v3_32g_1t_ssd_dedicated_server",
+    "let/https_lowendtalk_com_discussion_224306_wanted_offering_40_to_buy_a_hostdzire_vps_the_7_plan",
+    "let/https_lowendtalk_com_discussion_224310_looking_for_a_vps_4_vcpu_4gb_ram_80gb_storage_under_50_year",
+    "let/https_lowendtalk_com_discussion_224311_what_tools_or_source_code_solutions_are_best_for_setting_up_an_email_service",
+    "let/https_lowendtalk_com_discussion_224312_leaseweb_price_increase",
+    "let/https_lowendtalk_com_discussion_224313_looking_for_cheap_los_angeles_vps_native_us_ip_arelion_ntt_transit",
+    "let/https_lowendtalk_com_discussion_224320_new_virginia_location_us_east_50_off_general_purpose_vps_all_december",
     "stock/vpsfree"
   ],
   "leads": [
@@ -189,40 +210,68 @@
       "url": "https://lowendtalk.com/discussion/223815/hostnamaste-black-friday-cyber-monday-2026-kvm-vps-from-14-99-year-free-1gb-ram-free-vps",
       "reason": "paper match but no homepage URL in post",
       "text": "HostNamaste Black Friday & Cyber Monday 2026 – KVM VPS from $14.99/YEAR + FREE 1GB RAM + FREE VPS"
+    },
+    {
+      "id": "gh/Huythai311_vps_android",
+      "date": "2026-11-12",
+      "url": "https://github.com/Huythai311/vps-android",
+      "reason": "paper match but no homepage URL in post",
+      "text": "Huythai311/vps-android Free VPS via GitHub Actions (android mode)"
+    },
+    {
+      "id": "gh/trkiendz2011_max_vps_android",
+      "date": "2026-11-12",
+      "url": "https://github.com/trkiendz2011-max/vps-android",
+      "reason": "paper match but no homepage URL in post",
+      "text": "trkiendz2011-max/vps-android Free VPS via GitHub Actions (android mode)"
+    },
+    {
+      "id": "gh/wodeai956_ops_awesome_free_ai_resources",
+      "date": "2026-12-01",
+      "url": "https://github.com/wodeai956-ops/awesome-free-ai-resources",
+      "reason": "paper match but no homepage URL in post",
+      "text": "wodeai956-ops/awesome-free-ai-resources 免费服务器 / 免费 GPU / 免费 AI API / eSIM 号卡清单 — 逐条核实并标注核实日期，由 AI指南站 taofai.com 自动同步"
+    },
+    {
+      "id": "gh/tiepsomot_blip_vps_android",
+      "date": "2026-11-12",
+      "url": "https://github.com/tiepsomot-blip/vps-android",
+      "reason": "paper match but no homepage URL in post",
+      "text": "tiepsomot-blip/vps-android Free VPS via GitHub Actions (android mode)"
     }
   ],
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-01T08:53:47Z",
+      "checked_utc": "2026-12-01T11:57:46Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-01T08:53:50Z",
-      "posts_seen": 40
+      "checked_utc": "2026-12-01T11:57:47Z",
+      "posts_seen": 37
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-01T08:53:51Z",
+      "checked_utc": "2026-12-01T11:57:48Z",
       "posts_seen": 97
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-01T08:53:51Z",
+      "checked_utc": "2026-12-01T11:57:48Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-01T08:53:52Z",
+      "checked_utc": "2026-12-01T11:57:48Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-01T08:53:54Z",
+      "checked_utc": "2026-12-01T11:57:50Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-01T08:53:54Z",
-  "new_leads_this_run": 1
+  "last_checked_utc": "2026-12-01T11:57:50Z",
+  "new_leads_this_run": 0
 }
