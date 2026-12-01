@@ -1,0 +1,25 @@
+# Free VPS / node-host leads（免费搭节点线索）
+
+只记录**预检通过**的候选：官网能打开、确实有免费套餐、
+首页没发现要绑卡 / 要手机号验证 / 要实名护照 / 要绑 Discord /
+要学生认证这些硬门槛。地区、配置、续期以官网写明的为准。
+候选通过预检不等于手机实测能用 —— 仍以 Wang 手机实测为准。
+只有出现新候选时本文件才会更新；文件变化 = 有新线索。
+
+暂无新候选。
+
+## 已知线索（已报过，不再重复提醒）
+
+- **VPSFree.io** — https://vpsfree.io — 荷兰阿姆斯特丹，1 核 / 192MB，邮箱注册、无 KYC，10 天一续（看广告）。2026-12-01 正在注册。
+- **vyce.cloud** — https://vyce.cloud — 2GB 内存、有亚洲区，GitHub 登录（账号需满 30 天）；长期满额无空位，等开放。
+- **Nodaroo** — https://free.nodaroo.com — 评论证实能跑节点，但要 Discord 登录、无 root、只有 1 个端口、机器随机删。
+- **natbox.io** — https://natbox.io/free-vps-trial — 1 个月试用，256MB、root，官方把个人 WireGuard VPN 列为试用用途；名额靠 Telegram 频道掉落，1–2 分钟抢光。
+- **Leaf's VPS** — https://free.vps.ly-y.cn — 香港 4H4G，但 2 天就删机，邀请码 + 人工审核。
+- **UlziX** — https://idc-new.ulzix.com — 账号已登入并验证；香港免费 NAT 当前无名额，等开放窗口。
+- **Hax.co.id** — https://hax.co.id — 账号已注册激活；登录只能填 Telegram 绑定手机号，无二维码，暂登不进。
+- **Altare** — https://console.altare.gg — 注册限流，明早再试；开机要绑 Discord，Wang 没有。
+- **Tamago** — https://t.me/tamagonetwork — 群里不定期活动送免费机，目前无活动。
+- **Alwaysdata** — 已搭过，手机测 YouTube 太慢，不能用。
+- **skeet.cc.cd** — 免费 VPN 注册站，2026-12-01 仍挂着（Cloudflare 1033），等恢复。
+
+更新时间（UTC）：2026-12-01T08:22:00Z
