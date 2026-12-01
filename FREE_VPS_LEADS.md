@@ -6,15 +6,7 @@
 候选通过预检不等于手机实测能用 —— 仍以 Wang 手机实测为准。
 只有出现新候选时本文件才会更新；文件变化 = 有新线索。
 
-## 2026-12-01 — stock/vpsfree
-
-- 来源：https://vpsfree.io
-- 官网：https://vpsfree.io
-- 预检：stock transition unknown -> 54 slots
-- 地区：non-Asia/unknown
-- 配置：1 vCPU / 192MB
-- 续期：10 days per run
-- 摘要：VPSFree.io free tier now shows 54 slots available (was: unknown).
+暂无新候选。
 
 ## 已知线索（已报过，不再重复提醒）
 
@@ -30,5 +22,4 @@
 - **Alwaysdata** — 已搭过，手机测 YouTube 太慢，不能用。
 - **skeet.cc.cd** — 免费 VPN 注册站，2026-12-01 仍挂着（Cloudflare 1033），等恢复。
 
-
-更新时间（UTC）：2026-12-01T08:53:54Z
+更新时间（UTC）：2026-12-01T09:00:00Z
