@@ -1,14 +1,14 @@
 {
   "pages": {
     "vpsfree": {
-      "state": "available(53)",
-      "checked_utc": "2026-12-01T11:57:49Z",
+      "state": "available(54)",
+      "checked_utc": "2026-12-01T13:54:35Z",
       "url": "https://vpsfree.io",
-      "slots": 53
+      "slots": 54
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-01T11:57:50Z",
+      "checked_utc": "2026-12-01T13:54:35Z",
       "url": "http://skeet.cc.cd"
     }
   },
@@ -16,12 +16,15 @@
     "gh/0x4007_oracle_free_arch_vps",
     "gh/AnaaySampat_jarvis",
     "gh/ArizNodesOP_ArizNodes_Vps_Deployer_Bot",
+    "gh/BloxSolana_vps_android",
     "gh/ByKite_datatoll_mcp",
+    "gh/DoCaoThuan_vps_novnc",
     "gh/HengXin666_HX_CF_Drive",
     "gh/Huythai311_vps_android",
     "gh/VPSLabCloud_VPSLab_Free_Proxy_List",
     "gh/XiaoLunTech_Awesome_VPS_CN",
     "gh/abhinav002_byte_Ping_Later_Whatsapp_and_SMS_message_scheduler",
+    "gh/aemrekadioglu_vps_bootstrap",
     "gh/azoway_NetServiceRec",
     "gh/caozuohua_free_resources",
     "gh/chituqaq2_dotcom_free_vps_playbook",
@@ -31,8 +34,10 @@
     "gh/dragonkin_aiworkhard_free_servers",
     "gh/ebxybee_directadmin_vps_licensing",
     "gh/ffroliva_gflow_cli",
+    "gh/freefiredongdoiem710_lang_vps_novnc",
     "gh/harryin09_labs_oracle_a1_always_free_provisioner",
     "gh/hproxy_com_free_proxy_list",
+    "gh/htuananh1_vps_novnc",
     "gh/islandboymv_devtop",
     "gh/jutsuhq_jutsu_studio",
     "gh/lucasforster1108_boop_freebox",
@@ -48,6 +53,7 @@
     "gh/snakem982_proxypool",
     "gh/soloblog_soloblog",
     "gh/tiepsomot_blip_vps_android",
+    "gh/tiepsomot_blip_vps_novnc",
     "gh/trkiendz2011_max_vps_android",
     "gh/uy2010cctv_apify_cn_data_mcp",
     "gh/wodeai956_ops_awesome_free_ai_resources",
@@ -132,6 +138,7 @@
     "let/https_lowendtalk_com_discussion_224209_gateway_sentry_refuses_6_unused_prepaid_credit_refund_cites_tos_sec_06_closes_ticket_is_this",
     "let/https_lowendtalk_com_discussion_224211_ravnix_black_friday_and_cyber_monday_deals_starting_at_49_yr_for_high_performance_vps_and_vds",
     "let/https_lowendtalk_com_discussion_224213_looking_2x9950x_server_with_vlan_in_usa_or_eu",
+    "let/https_lowendtalk_com_discussion_224216_scaleway_announces_another_price_increase",
     "let/https_lowendtalk_com_discussion_224219_i_would_like_a_singapore_based_server_for_25_usd_per_year",
     "let/https_lowendtalk_com_discussion_224244_my_horrible_experience_with_avahosting",
     "let/https_lowendtalk_com_discussion_224255_looking_for_dirt_cheap_vps_deals_5_15_year",
@@ -162,7 +169,21 @@
     "let/https_lowendtalk_com_discussion_224312_leaseweb_price_increase",
     "let/https_lowendtalk_com_discussion_224313_looking_for_cheap_los_angeles_vps_native_us_ip_arelion_ntt_transit",
     "let/https_lowendtalk_com_discussion_224320_new_virginia_location_us_east_50_off_general_purpose_vps_all_december",
-    "stock/vpsfree"
+    "let/https_lowendtalk_com_discussion_224323_usb2shell_root_on_linux_from_a_usb_plug_in",
+    "let/https_lowendtalk_com_discussion_224324_looking_for_a_vds_with_9950_and_4_cores",
+    "let/https_lowendtalk_com_discussion_224326_transfer_solidvps_bf2026_flash_sale_epyc_kvm_mega_4_deal_4c4g40g_4tb_10gbps",
+    "let/https_lowendtalk_com_discussion_224327_transfer_greencloud_4tb_raid10_storage_vps_13th_anniversary_sale_singapore_dc2_10gbps",
+    "let/https_lowendtalk_com_discussion_224328_wtb_ovh_ks_le_6_or_ks_le_5_any_location_except_canada",
+    "stock/vpsfree",
+    "x/2125625627449704898",
+    "x/2125999793877209207",
+    "x/2126221052934316324",
+    "x/2126267477202174173",
+    "x/2126383372922732844",
+    "x/2126736456232387030",
+    "x/2126941161302462807",
+    "x/2127406150068981975",
+    "x/2127697418527621234"
   ],
   "leads": [
     {
@@ -238,40 +259,99 @@
       "url": "https://github.com/tiepsomot-blip/vps-android",
       "reason": "paper match but no homepage URL in post",
       "text": "tiepsomot-blip/vps-android Free VPS via GitHub Actions (android mode)"
+    },
+    {
+      "id": "x/2126383372922732844",
+      "date": "2026-11-27",
+      "url": "https://x.com/W3chicha/status/2126383372922732844",
+      "homepage": "https://t.co/Uc4Z435iIi",
+      "reason": "pre-check failed: no free tier found on homepage",
+      "text": "Free Linux VPS\nno card needed\n\nWhat you get:\n•1 vCPU /2GB RAM/6GB disk\n•Public IPv6\n•Root SSH+browser terminal\n•20 ports for your apps\n\nHow to claim:\nGo to https://t.co/Uc4Z435iIi\nSign in with GitHub "
+    },
+    {
+      "id": "x/2127406150068981975",
+      "date": "2026-11-30",
+      "url": "https://x.com/FSkifor/status/2127406150068981975",
+      "homepage": "https://t.co/bHCNeYSdIG",
+      "reason": "pre-check failed: no free tier found on homepage",
+      "text": "Free VPS for a year from @ishostingcom until December 4 \n\nI've mentioned more than once that I genuinely think they offer some of the best servers out there. Honestly, after trying so many hosting pro"
+    },
+    {
+      "id": "x/2126941161302462807",
+      "date": "2026-11-29",
+      "url": "https://x.com/777iiikk/status/2126941161302462807",
+      "homepage": "https://t.co/JMjxvFnnC2",
+      "reason": "pre-check failed: no free tier found on homepage",
+      "text": "卧槽！居然真有不用绑卡的永久免费 VPS 了🤯\n\n白嫖一台 Linux 服务器，平时拿来跑小脚本、挂轻量 Bot 或者搭测试环境，完全够造 🚀\n\n先看免费档（Vps-Mini）给的配置，诚意拉满：\n1 核 CPU + 2G 内存 + 6G 硬盘，给公网 IPv6、完整 Root SSH 权限和 20 个端口，还自带浏览器网页终端，两分钟就能开机上线。\n\n白嫖路径和避坑红线直接划重点：\n\n1️⃣ 门"
+    },
+    {
+      "id": "gh/BloxSolana_vps_android",
+      "date": "2026-11-12",
+      "url": "https://github.com/BloxSolana/vps-android",
+      "reason": "paper match but no homepage URL in post",
+      "text": "BloxSolana/vps-android Free VPS via GitHub Actions (android mode)"
+    },
+    {
+      "id": "gh/freefiredongdoiem710_lang_vps_novnc",
+      "date": "2026-11-12",
+      "url": "https://github.com/freefiredongdoiem710-lang/vps-novnc",
+      "reason": "paper match but no homepage URL in post",
+      "text": "freefiredongdoiem710-lang/vps-novnc Free VPS via GitHub Actions (vnc mode)"
+    },
+    {
+      "id": "gh/DoCaoThuan_vps_novnc",
+      "date": "2026-11-26",
+      "url": "https://github.com/DoCaoThuan/vps-novnc",
+      "reason": "paper match but no homepage URL in post",
+      "text": "DoCaoThuan/vps-novnc Free VPS via GitHub Actions (vnc mode)"
+    },
+    {
+      "id": "gh/tiepsomot_blip_vps_novnc",
+      "date": "2026-11-12",
+      "url": "https://github.com/tiepsomot-blip/vps-novnc",
+      "reason": "paper match but no homepage URL in post",
+      "text": "tiepsomot-blip/vps-novnc Free VPS via GitHub Actions (vnc mode)"
+    },
+    {
+      "id": "gh/htuananh1_vps_novnc",
+      "date": "2026-11-05",
+      "url": "https://github.com/htuananh1/vps-novnc",
+      "reason": "paper match but no homepage URL in post",
+      "text": "htuananh1/vps-novnc Free VPS via GitHub Actions (vnc mode)"
     }
   ],
   "sources": {
     "x": {
-      "status": "no_posts_parsed",
-      "checked_utc": "2026-12-01T11:57:46Z",
-      "posts_seen": 0
+      "status": "ok",
+      "checked_utc": "2026-12-01T13:54:30Z",
+      "posts_seen": 9
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-01T11:57:47Z",
-      "posts_seen": 37
+      "checked_utc": "2026-12-01T13:54:33Z",
+      "posts_seen": 28
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-01T11:57:48Z",
+      "checked_utc": "2026-12-01T13:54:33Z",
       "posts_seen": 97
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-01T11:57:48Z",
+      "checked_utc": "2026-12-01T13:54:34Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-01T11:57:48Z",
+      "checked_utc": "2026-12-01T13:54:34Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-01T11:57:50Z",
+      "checked_utc": "2026-12-01T13:54:35Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-01T11:57:50Z",
+  "last_checked_utc": "2026-12-01T13:54:35Z",
   "new_leads_this_run": 0
 }
