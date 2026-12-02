@@ -1,14 +1,14 @@
 {
   "pages": {
     "vpsfree": {
-      "state": "available(54)",
-      "checked_utc": "2026-12-02T21:47:30Z",
+      "state": "available(51)",
+      "checked_utc": "2026-12-02T23:43:54Z",
       "url": "https://vpsfree.io",
-      "slots": 54
+      "slots": 51
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-02T21:47:30Z",
+      "checked_utc": "2026-12-02T23:43:55Z",
       "url": "http://skeet.cc.cd"
     }
   },
@@ -52,10 +52,14 @@
     "gh/Red_Blink_dune_awakening_selfhost_docker",
     "gh/SingletonYe_cloudcost_radar",
     "gh/Synapsr_sondine",
+    "gh/TeacherPinpoint_LocalSend",
     "gh/Tomas_Platero_PiCode",
     "gh/UnsortedStudent_relaytools_hub",
     "gh/VPSLabCloud_VPSLab_Free_Proxy_List",
     "gh/Viprasol_Tech_claude_ai_trading_agent_skills",
+    "gh/VoidedKN0X_ChatCtrl",
+    "gh/VoidedKN0X_MemoCtrl",
+    "gh/VoidedKN0X_SynapseCtrl",
     "gh/VoidedKN0X_TrueCtrl",
     "gh/WPPlugins_cowboy_mcp",
     "gh/XiaoLunTech_Awesome_VPS_CN",
@@ -129,6 +133,8 @@
     "gh/shewutrade_catalystdesk_mcp_server",
     "gh/snakem982_proxypool",
     "gh/soloblog_soloblog",
+    "gh/spotpote_museture",
+    "gh/stefanpejcic_Golub",
     "gh/swayvil_freebox_mcp_stack",
     "gh/tidybytetools_rsps_daily_rankings",
     "gh/tiepsomot_blip_vps_android",
@@ -378,6 +384,9 @@
     "let/https_lowendtalk_com_discussion_224424_xgpu_store_gpu_rental_deals_promo_codes_feedback",
     "let/https_lowendtalk_com_discussion_224426_looking_for_vps_or_dedicated_server_minimum_1tb_in_asia",
     "let/https_lowendtalk_com_discussion_224427_server_new_jersey_ny4",
+    "let/https_lowendtalk_com_discussion_224428_20_years_of_reliablesite_1_year_of_metal_free_dedicated_servers_in_6_locations",
+    "let/https_lowendtalk_com_discussion_224429_advent_calendar_deals_1_24_december2026",
+    "let/https_lowendtalk_com_discussion_224430_looking_for_uk_storage_server",
     "stock/vpsfree",
     "x/2125625627449704898",
     "x/2125999793877209207",
@@ -604,35 +613,35 @@
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-02T21:47:25Z",
+      "checked_utc": "2026-12-02T23:43:51Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-02T21:47:28Z",
+      "checked_utc": "2026-12-02T23:43:53Z",
       "posts_seen": 40
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-02T21:47:28Z",
-      "posts_seen": 97
+      "checked_utc": "2026-12-02T23:43:53Z",
+      "posts_seen": 98
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-02T21:47:29Z",
+      "checked_utc": "2026-12-02T23:43:53Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-02T21:47:29Z",
+      "checked_utc": "2026-12-02T23:43:53Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-02T21:47:30Z",
+      "checked_utc": "2026-12-02T23:43:55Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-02T21:47:30Z",
+  "last_checked_utc": "2026-12-02T23:43:55Z",
   "new_leads_this_run": 0
 }
