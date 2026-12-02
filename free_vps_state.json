@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(19)",
-      "checked_utc": "2026-12-02T01:28:01Z",
+      "checked_utc": "2026-12-02T04:02:51Z",
       "url": "https://vpsfree.io",
       "slots": 19
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-02T01:28:03Z",
+      "checked_utc": "2026-12-02T04:02:51Z",
       "url": "http://skeet.cc.cd"
     }
   },
@@ -21,18 +21,23 @@
     "gh/ArizNodesOP_ArizNodes_Vps_Deployer_Bot",
     "gh/AsoBeast_asobeast",
     "gh/Badmunda05_ShizuMusic",
+    "gh/BadrWaqas_cherry",
     "gh/BloxSolana_vps_android",
     "gh/ByKite_datatoll_mcp",
     "gh/Carton_epic_auto_claim",
     "gh/DamienDrash_404me",
     "gh/DoCaoThuan_vps_novnc",
+    "gh/GeminiGeorge22_agent_arena",
     "gh/HengXin666_HX_CF_Drive",
     "gh/Huythai311_vps_android",
+    "gh/ITerydh_gemini_free_vps",
     "gh/John_J_ai_crosstool_guide",
     "gh/Milsimlabs_Mumble_Side_car_for_OpenMesh_Tak",
     "gh/NotAisu_allyward",
     "gh/OSULZER_osulzer_mailbrain",
+    "gh/Pogo_2_rust_http_server",
     "gh/Red_Blink_dune_awakening_selfhost_docker",
+    "gh/SingletonYe_cloudcost_radar",
     "gh/Tomas_Platero_PiCode",
     "gh/UnsortedStudent_relaytools_hub",
     "gh/VPSLabCloud_VPSLab_Free_Proxy_List",
@@ -41,12 +46,15 @@
     "gh/Zikmadol_trapline_ioc",
     "gh/abhinav002_byte_Ping_Later_Whatsapp_and_SMS_message_scheduler",
     "gh/aemrekadioglu_vps_bootstrap",
+    "gh/anujkem_letsencrypt_ssl_iis_windows_server",
     "gh/armyv7v_vps_keepalive",
     "gh/azoway_NetServiceRec",
     "gh/caozuohua_free_resources",
     "gh/chituqaq2_dotcom_free_vps_playbook",
     "gh/chris4aker_OfflineDAoC_LivingServer",
     "gh/coolbress_owlfolio",
+    "gh/crossxx_labs_free_proxy",
+    "gh/dc_holdings_spa_arena_tunnel",
     "gh/dhaulagani_awesome_free_developer_infra",
     "gh/dqxi42_buyvm_anycast_ip",
     "gh/dragonkin_aiworkhard_free_servers",
@@ -75,12 +83,15 @@
     "gh/mnasikin_nascp",
     "gh/mrachny_oracle_machine",
     "gh/music_assistant_server",
+    "gh/nazirxz_freevps_test",
     "gh/netcupcoupons_netcup_coupons",
     "gh/netcupfree_netcup_free",
     "gh/offx366_parseshelf_mcp",
     "gh/oij718_vps_snapshot_policies",
+    "gh/rafaelperez_spec_despertador_oracle_vps",
     "gh/realdarkbytex_hub_hermes_vps_setup",
     "gh/rektor_jg_stray_macos_app",
+    "gh/saikatnjm_chobi",
     "gh/snakem982_proxypool",
     "gh/soloblog_soloblog",
     "gh/tiepsomot_blip_vps_android",
@@ -92,6 +103,7 @@
     "gh/wodeai956_ops_free_ai_resources",
     "gh/xtdimt569_evoxt_vps_plans",
     "gh/zaimzamzuri_project_own",
+    "gh/zhoushu44_r2hub",
     "gh/zie300_amazon_lightsail_vps_selection",
     "gh/zjp2198_zjp2198_github_io",
     "gh/zzhpilot_wall_prediction_neural_ode_server",
@@ -421,40 +433,47 @@
       "url": "https://github.com/zjp2198/zjp2198.github.io",
       "reason": "paper match but no homepage URL in post",
       "text": "zjp2198/zjp2198.github.io Alex Lin 的技术博客：免费 VPS、代理节点与免费云资源"
+    },
+    {
+      "id": "gh/nazirxz_freevps_test",
+      "date": "2026-12-02",
+      "url": "https://github.com/nazirxz/freevps-test",
+      "reason": "paper match but no homepage URL in post",
+      "text": "nazirxz/freevps-test Free VPS test via Codespaces"
     }
   ],
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-02T01:27:58Z",
+      "checked_utc": "2026-12-02T04:02:49Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-02T01:28:00Z",
-      "posts_seen": 36
+      "checked_utc": "2026-12-02T04:02:50Z",
+      "posts_seen": 40
     },
     "let-rss": {
-      "status": "ok",
-      "checked_utc": "2026-12-02T01:28:00Z",
-      "posts_seen": 98
+      "status": "unreachable",
+      "checked_utc": "2026-12-02T04:02:50Z",
+      "posts_seen": 0
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-02T01:28:01Z",
+      "checked_utc": "2026-12-02T04:02:50Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-02T01:28:01Z",
+      "checked_utc": "2026-12-02T04:02:51Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-02T01:28:03Z",
+      "checked_utc": "2026-12-02T04:02:51Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-02T01:28:03Z",
+  "last_checked_utc": "2026-12-02T04:02:51Z",
   "new_leads_this_run": 0
 }
