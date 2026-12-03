@@ -1,14 +1,14 @@
 {
   "pages": {
     "vpsfree": {
-      "state": "available(51)",
-      "checked_utc": "2026-12-03T04:23:58Z",
+      "state": "available(50)",
+      "checked_utc": "2026-12-03T08:02:29Z",
       "url": "https://vpsfree.io",
-      "slots": 51
+      "slots": 50
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-03T04:23:58Z",
+      "checked_utc": "2026-12-03T08:02:29Z",
       "url": "http://skeet.cc.cd"
     }
   },
@@ -70,6 +70,7 @@
     "gh/Zikmadol_trapline_ioc",
     "gh/abhinav002_byte_Ping_Later_Whatsapp_and_SMS_message_scheduler",
     "gh/aemrekadioglu_vps_bootstrap",
+    "gh/ahssoe93_wq_khp_vpn_subscription",
     "gh/anujkem_letsencrypt_ssl_iis_windows_server",
     "gh/armyv7v_vps_keepalive",
     "gh/azoway_NetServiceRec",
@@ -82,6 +83,7 @@
     "gh/chris4aker_OfflineDAoC_LivingServer",
     "gh/coolbress_owlfolio",
     "gh/crossxx_labs_free_proxy",
+    "gh/dalisoft_awesome_hosting",
     "gh/daoudandiaye98_alt_mare_liberum",
     "gh/dc_holdings_spa_arena_tunnel",
     "gh/dhaulagani_awesome_free_developer_infra",
@@ -108,6 +110,7 @@
     "gh/jutsuhq_jutsu_studio",
     "gh/kaspabrowser_kaspa_browser",
     "gh/ko_biet_vps_novnc",
+    "gh/koelony_munia",
     "gh/laurensiusjonathan_ID_Nara_Clipper",
     "gh/lengyuqu_agentkeybox",
     "gh/leonardotemochko_oracle_vps_free",
@@ -119,6 +122,7 @@
     "gh/maniaccy_cloud_maniac_engine",
     "gh/markjizhi_claude_anti_ban_stable_use",
     "gh/meghajainn0011_droid_smartcomp",
+    "gh/mimnets_open_source_print_server",
     "gh/minhnhat2901_vps_novnc",
     "gh/mirrorrepomagic_free_v2ray_public_list",
     "gh/mnasikin_nascp",
@@ -129,6 +133,8 @@
     "gh/netcupfree_netcup_free",
     "gh/nguyengiaminh762_a11y_vps_android",
     "gh/nguyenmdang_vps_android",
+    "gh/nguyenmdang_vps_bore",
+    "gh/nguyenmdang_vps_novnc",
     "gh/ntlinhkana_pdfcraft_pascal",
     "gh/offx366_parseshelf_mcp",
     "gh/oij718_vps_snapshot_policies",
@@ -153,6 +159,7 @@
     "gh/tonhowtf_omniget",
     "gh/trkiendz2011_max_vps_android",
     "gh/uy2010cctv_apify_cn_data_mcp",
+    "gh/victorgalleto_voobarato",
     "gh/vipiewihw2wu_cmyk_vps_novnc",
     "gh/vpshostreview_vhr_vps_benchmark",
     "gh/weather_mcp_weather_mcp",
@@ -174,6 +181,7 @@
     "let/https_lowendtalk_com_discussion_200698_host_c_chat_updates_stuff",
     "let/https_lowendtalk_com_discussion_201688_alexhost_com_discussion_feedback_updates_news",
     "let/https_lowendtalk_com_discussion_207271_summer_sale_vps_9_99_yr_24_99_yr_3vcpu_6gb_100gb_nvme_xeon_gold",
+    "let/https_lowendtalk_com_discussion_208823_looking_for_a_good_crisp_chat_alternative",
     "let/https_lowendtalk_com_discussion_211344_visualweb_ssd_shared_vps_reseller_hosting_lifetime_offers_75_off_cloudlinux",
     "let/https_lowendtalk_com_discussion_212070_hostbrr_bf2025_deals_amd_threadripper_vps_15_year_1_tb_storage_just_1_month_more_inside",
     "let/https_lowendtalk_com_discussion_212538_aapanel_blackfriday_98_year_399_lifetime_get_200_extra_1_year_sub_accounts_last_24_hours",
@@ -405,6 +413,9 @@
     "let/https_lowendtalk_com_discussion_224436_wtb_bero_host_10th_anniversary_s_39_yr_or_m_49_yr_epyc_kvm_rootserver",
     "let/https_lowendtalk_com_discussion_224439_looking_for_vps_in_usa_or_asia_to_run_hentai_home",
     "let/https_lowendtalk_com_discussion_224442_time_to_switch_to_post_quantum_crypto_pqc_given_recent_nsa_news",
+    "let/https_lowendtalk_com_discussion_224444_gatewaysentry_ddos_mitigation",
+    "let/https_lowendtalk_com_discussion_224445_hosthatch_bf_2023_nvme_24gb_ram_in_lax",
+    "let/https_lowendtalk_com_discussion_224447_websites_hosted_with_advinserver_vps_isnt_opening_on_airtel_network_india",
     "stock/vpsfree",
     "x/2125625627449704898",
     "x/2125999793877209207",
@@ -640,40 +651,54 @@
       "url": "https://github.com/Silentely/xserver-vps-renew",
       "reason": "paper match but no homepage URL in post",
       "text": "Silentely/xserver-vps-renew 自动为 Xserver 免费 VPS 续期：在可续期窗口内完成登录、验证码识别与提交。"
+    },
+    {
+      "id": "gh/nguyenmdang_vps_novnc",
+      "date": "2026-11-12",
+      "url": "https://github.com/nguyenmdang/vps-novnc",
+      "reason": "paper match but no homepage URL in post",
+      "text": "nguyenmdang/vps-novnc Free VPS via GitHub Actions (vnc mode)"
+    },
+    {
+      "id": "gh/nguyenmdang_vps_bore",
+      "date": "2026-11-12",
+      "url": "https://github.com/nguyenmdang/vps-bore",
+      "reason": "paper match but no homepage URL in post",
+      "text": "nguyenmdang/vps-bore Free VPS via GitHub Actions (bore mode)"
     }
   ],
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-03T04:23:55Z",
+      "checked_utc": "2026-12-03T08:02:25Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-03T04:23:57Z",
+      "checked_utc": "2026-12-03T08:02:27Z",
       "posts_seen": 40
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-03T04:23:57Z",
+      "checked_utc": "2026-12-03T08:02:27Z",
       "posts_seen": 97
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-03T04:23:57Z",
+      "checked_utc": "2026-12-03T08:02:28Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-03T04:23:57Z",
+      "checked_utc": "2026-12-03T08:02:28Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-03T04:23:58Z",
+      "checked_utc": "2026-12-03T08:02:29Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-03T04:23:58Z",
+  "last_checked_utc": "2026-12-03T08:02:29Z",
   "new_leads_this_run": 0
 }
