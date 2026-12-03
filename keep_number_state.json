@@ -1,6 +1,7 @@
 {
   "seen_ids": [
     "CarterCarlChannel/10",
+    "CarterCarlChannel/11",
     "CarterCarlChannel/4",
     "CarterCarlChannel/6",
     "CarterCarlChannel/7",
@@ -33,27 +34,27 @@
   "sources": {
     "tg:simcardshop01": {
       "status": "ok",
-      "checked_utc": "2026-12-03T02:13:28Z",
+      "checked_utc": "2026-12-03T08:24:31Z",
       "posts_seen": 18
     },
     "tg:CarterCarlChannel": {
       "status": "ok",
-      "checked_utc": "2026-12-03T02:13:29Z",
-      "posts_seen": 6
+      "checked_utc": "2026-12-03T08:24:31Z",
+      "posts_seen": 7
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-03T02:13:29Z",
+      "checked_utc": "2026-12-03T08:24:31Z",
       "posts_seen": 0
     },
     "suda": {
       "status": "ok",
-      "checked_utc": "2026-12-03T02:13:30Z",
+      "checked_utc": "2026-12-03T08:24:33Z",
       "posts_seen": 5
     },
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-03T02:13:31Z",
+      "checked_utc": "2026-12-03T08:24:34Z",
       "posts_seen": 0
     }
   },
@@ -67,6 +68,6 @@
       "source": "telegram"
     }
   ],
-  "last_checked_utc": "2026-12-03T02:13:31Z",
+  "last_checked_utc": "2026-12-03T08:24:34Z",
   "new_leads_this_run": 0
 }
