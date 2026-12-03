@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(50)",
-      "checked_utc": "2026-12-03T21:42:44Z",
+      "checked_utc": "2026-12-03T23:31:31Z",
       "url": "https://vpsfree.io",
       "slots": 50
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-03T21:42:44Z",
+      "checked_utc": "2026-12-03T23:31:31Z",
       "url": "http://skeet.cc.cd"
     }
   },
@@ -120,11 +120,13 @@
     "gh/incubacloud_incubacloud",
     "gh/islandboymv_devtop",
     "gh/itsHabib_free_to_learn",
+    "gh/jammaru_sakutto",
     "gh/janhesters_remixcn",
     "gh/jutsuhq_jutsu_studio",
     "gh/kaspabrowser_kaspa_browser",
     "gh/ko_biet_vps_novnc",
     "gh/koelony_munia",
+    "gh/kusanagi_ventures_taoswap_sdk",
     "gh/laurensiusjonathan_ID_Nara_Clipper",
     "gh/lengyuqu_agentkeybox",
     "gh/leonardotemochko_oracle_vps_free",
@@ -187,6 +189,7 @@
     "gh/wodeai956_ops_awesome_free_ai_resources",
     "gh/wodeai956_ops_free_ai_resources",
     "gh/wpmcp_wordpress_mcp",
+    "gh/wrg32786_aigent_talking_head",
     "gh/xmsu7m_art_sheep_ledger",
     "gh/xtdimt569_evoxt_vps_plans",
     "gh/ykarapazar_fontes",
@@ -732,35 +735,35 @@
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-03T21:42:40Z",
+      "checked_utc": "2026-12-03T23:31:28Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-03T21:42:42Z",
-      "posts_seen": 36
+      "checked_utc": "2026-12-03T23:31:30Z",
+      "posts_seen": 35
     },
     "let-rss": {
-      "status": "ok",
-      "checked_utc": "2026-12-03T21:42:42Z",
-      "posts_seen": 97
+      "status": "unreachable",
+      "checked_utc": "2026-12-03T23:31:30Z",
+      "posts_seen": 0
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-03T21:42:43Z",
+      "checked_utc": "2026-12-03T23:31:31Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-03T21:42:43Z",
+      "checked_utc": "2026-12-03T23:31:31Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-03T21:42:44Z",
+      "checked_utc": "2026-12-03T23:31:31Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-03T21:42:44Z",
+  "last_checked_utc": "2026-12-03T23:31:31Z",
   "new_leads_this_run": 0
 }
