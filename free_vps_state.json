@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(50)",
-      "checked_utc": "2026-12-04T04:58:32Z",
+      "checked_utc": "2026-12-04T06:55:34Z",
       "url": "https://vpsfree.io",
       "slots": 50
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-04T04:58:32Z",
+      "checked_utc": "2026-12-04T06:55:35Z",
       "url": "http://skeet.cc.cd"
     }
   },
@@ -52,6 +52,7 @@
     "gh/Link2theWorld_melorb_app",
     "gh/Milsimlabs_Mumble_Side_car_for_OpenMesh_Tak",
     "gh/MlkBlk_IT_MlkBlk_IT",
+    "gh/NhatBunnn_oracle_vps_bot",
     "gh/NiksSolutions_FreeLoop",
     "gh/NotAisu_allyward",
     "gh/OSULZER_osulzer_mailbrain",
@@ -62,6 +63,8 @@
     "gh/RanaGzzz_NetGate",
     "gh/React_Consulting_SARL_AU_pupitre",
     "gh/Red_Blink_dune_awakening_selfhost_docker",
+    "gh/RescuerHypnotize_filezilla_offline_installer",
+    "gh/Samyrrrrrr990_openleads",
     "gh/Silentely_xserver_vps_renew",
     "gh/SingletonYe_cloudcost_radar",
     "gh/Synapsr_sondine",
@@ -71,6 +74,7 @@
     "gh/UnsortedStudent_relaytools_hub",
     "gh/VPNROTATOR_vpnrotator_release",
     "gh/VPSLabCloud_VPSLab_Free_Proxy_List",
+    "gh/Vektor_Memory_Vorwatch",
     "gh/Viprasol_Tech_claude_ai_trading_agent_skills",
     "gh/VoidedKN0X_ChatCtrl",
     "gh/VoidedKN0X_MemoCtrl",
@@ -136,6 +140,7 @@
     "gh/ko_biet_vps_novnc",
     "gh/koda_ai_studio_agent_bom",
     "gh/koelony_munia",
+    "gh/kumar_miskin_tools",
     "gh/kusanagi_ventures_taoswap_sdk",
     "gh/laurensiusjonathan_ID_Nara_Clipper",
     "gh/left_official_1_ServerCloner",
@@ -150,6 +155,7 @@
     "gh/m4stanuj_MAST",
     "gh/maniaccy_cloud_maniac_engine",
     "gh/markjizhi_claude_anti_ban_stable_use",
+    "gh/matthewdonsemail_lab_log",
     "gh/mauricegift_free_proxies",
     "gh/mcodersir_dicodePing",
     "gh/meghajainn0011_droid_smartcomp",
@@ -175,6 +181,7 @@
     "gh/realdarkbytex_hub_hermes_vps_setup",
     "gh/realmag777_shopify_bulk_editor",
     "gh/rektor_jg_stray_macos_app",
+    "gh/reyanshxd_dev_papermc_server",
     "gh/rushabh05_SpaceSaver",
     "gh/saikatnjm_chobi",
     "gh/saraesamwork_maker_lessonpilot",
@@ -182,6 +189,7 @@
     "gh/shamim0183_janala",
     "gh/shewutrade_catalystdesk_mcp_server",
     "gh/skka3134_Free_servers",
+    "gh/smallcornerlabs_ServerCloner",
     "gh/snakem982_proxypool",
     "gh/soloblog_soloblog",
     "gh/spotpote_museture",
@@ -512,6 +520,7 @@
     "let/https_lowendtalk_com_discussion_224509_what_happen_to_let",
     "let/https_lowendtalk_com_discussion_224511_transfer_hosthatch_amsterdam_4tb_storage_40tb_bw_paid_until_nov_2028",
     "let/https_lowendtalk_com_discussion_224512_after_the_lowendtalk_community_updated_its_ui_it_feels_really_nice_and_comfortable",
+    "let/https_lowendtalk_com_discussion_224523_which_lowendtalk_theme_do_you_like_best",
     "stock/vpsfree",
     "x/2125625627449704898",
     "x/2125999793877209207",
@@ -776,40 +785,47 @@
       "url": "https://github.com/zhuoyue2019/dev-freebies-dashboard",
       "reason": "paper match but no homepage URL in post",
       "text": "zhuoyue2019/dev-freebies-dashboard 开发者薅羊毛仪表盘：免费 VPS / LLM API / 公共 API / 停服避坑，2026.12 实测校准"
+    },
+    {
+      "id": "gh/Vektor_Memory_Vorwatch",
+      "date": "2026-11-25",
+      "url": "https://github.com/Vektor-Memory/Vorwatch",
+      "reason": "paper match but no homepage URL in post",
+      "text": "Vektor-Memory/Vorwatch Vörwatch - Built by Vektor Memory - A lightweight, dependency-free VPS anomaly detection in a single bash script"
     }
   ],
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-04T04:58:29Z",
+      "checked_utc": "2026-12-04T06:55:30Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-04T04:58:30Z",
+      "checked_utc": "2026-12-04T06:55:32Z",
       "posts_seen": 40
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-04T04:58:31Z",
+      "checked_utc": "2026-12-04T06:55:32Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-04T04:58:31Z",
+      "checked_utc": "2026-12-04T06:55:33Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-04T04:58:31Z",
+      "checked_utc": "2026-12-04T06:55:33Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-04T04:58:32Z",
+      "checked_utc": "2026-12-04T06:55:35Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-04T04:58:32Z",
+  "last_checked_utc": "2026-12-04T06:55:35Z",
   "new_leads_this_run": 0
 }
