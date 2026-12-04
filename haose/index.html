@@ -226,7 +226,7 @@ function playerView(id){
     '<h1>'+esc(v.t)+'</h1><p class="meta">'+esc(v.d||"")+' · '+fmtViews(v.v)+'次观看 · '+esc(v.dt||"")+'</p>'+
     '<div class="vwrap"><video id="pv" src="'+esc(v.m)+'" preload="metadata" poster="'+esc(v.th)+'" crossorigin="anonymous" playsinline></video><div id="spd">2倍速</div>'+
     '<div class="controls"><div class="pbar" id="pbar"><div class="track"></div><div class="buf" id="pbuf"></div><div class="played" id="pplayed"></div><div class="handle" id="phandle"></div></div>'+
-    '<div class="crow"><button class="cbtn" id="pplay">▶ 播放</button><span class="ctime"><b id="pcur">00:00</b> / <span id="ptot">'+esc(v.d||"")+'</span></span><button class="cbtn" id="pspd">2倍速</button><button class="cbtn" id="pfs">全屏</button></div></div></div>'+
+    '<div class="crow"><button class="cbtn" id="pback">◀ 10秒</button><button class="cbtn" id="pplay">▶ 播放</button><span class="ctime"><b id="pcur">00:00</b> / <span id="ptot">'+esc(v.d||"")+'</span></span><button class="cbtn" id="pfwd">10秒 ▶</button><button class="cbtn" id="pspd">2倍速</button><button class="cbtn" id="pfs">全屏</button></div></div></div>'+
     (v.a?'<p class="byline">作者：<a class="author" href="#/q/user_'+encodeURIComponent(v.a)+'">'+esc(v.a)+'（看他别的视频 →）</a></p>':"")+
     '<div class="linesel"><button class="ls-toggle" id="lsToggle" type="button">线路：VIP高速1 ▾</button>'+
     '<div class="ls-opts" id="lsOpts" style="display:none">'+
@@ -288,6 +288,9 @@ function initPlayer(v){
   video.addEventListener('play',function(){playBtn.textContent='❚❚ 暂停';});
   video.addEventListener('pause',function(){playBtn.textContent='▶ 播放';});
   playBtn.addEventListener('click',function(){if(video.paused)video.play().catch(function(){});else video.pause();});
+  var backBtn=document.getElementById('pback'), fwdBtn=document.getElementById('pfwd');
+  if(backBtn) backBtn.addEventListener('click',function(){video.currentTime=Math.max(0,video.currentTime-10);});
+  if(fwdBtn) fwdBtn.addEventListener('click',function(){if(isFinite(video.duration))video.currentTime=Math.min(video.duration,video.currentTime+10);});
   video.addEventListener('click',function(){if(video.paused)video.play().catch(function(){});else video.pause();});
   spdBtn.addEventListener('click',function(){
     if(video.playbackRate===2){video.playbackRate=1;spdBtn.classList.remove('on');spd.style.display='none';}
