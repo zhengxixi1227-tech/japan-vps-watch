@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(50)",
-      "checked_utc": "2026-12-04T20:39:23Z",
+      "checked_utc": "2026-12-04T22:44:06Z",
       "url": "https://vpsfree.io",
       "slots": 50
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-04T20:39:23Z",
+      "checked_utc": "2026-12-04T22:44:07Z",
       "url": "http://skeet.cc.cd"
     }
   },
@@ -24,6 +24,7 @@
     "gh/Ahmadaj2000_elaf_access_studio_lite",
     "gh/AnaaySampat_jarvis",
     "gh/AndrewAvery7_promptspend",
+    "gh/AndrewGBest_Bilby",
     "gh/Aqalaton_kaspa_browser",
     "gh/Aqalaton_kasweave_browser",
     "gh/ArchAngelAries_tesl_forge",
@@ -67,6 +68,7 @@
     "gh/PhongGuy_dbento",
     "gh/Pogo_2_rust_http_server",
     "gh/RanaGzzz_NetGate",
+    "gh/ReARCLabs_clawifi_mcp",
     "gh/React_Consulting_SARL_AU_pupitre",
     "gh/Red_Blink_dune_awakening_selfhost_docker",
     "gh/RescuerHypnotize_filezilla_offline_installer",
@@ -99,9 +101,11 @@
     "gh/ahssoe93_wq_khp_vpn_subscription",
     "gh/alaahesham1989_dev_oracle_arm_bot",
     "gh/albertleooonardi_L_E_O",
+    "gh/anabrous1_blockchainiq_mcp",
     "gh/ankaboot_source_email_open_data",
     "gh/anujkem_letsencrypt_ssl_iis_windows_server",
     "gh/armyv7v_vps_keepalive",
+    "gh/atakanelik34_clawifi_mcp",
     "gh/azoway_NetServiceRec",
     "gh/b08988368_maker_openwire",
     "gh/baofengweilan_webtools",
@@ -110,6 +114,7 @@
     "gh/bhavishya967_bhavishya_host",
     "gh/bomeroianhchi_debug_vps_novnc",
     "gh/browser_grpc_grpc_over_datachannels",
+    "gh/bwd47276_glitch_Game_boost",
     "gh/candyqueenjr_TrueStretch",
     "gh/caozuohua_free_resources",
     "gh/chituqaq2_dotcom_free_vps_playbook",
@@ -158,6 +163,7 @@
     "gh/itsHabib_free_to_learn",
     "gh/jammaru_sakutto",
     "gh/janhesters_remixcn",
+    "gh/josecruzchavez_gdw_vault",
     "gh/jqoxli_sunservers_coupon_vps_pricing",
     "gh/jutsuhq_jutsu_studio",
     "gh/kaspabrowser_kaspa_browser",
@@ -216,6 +222,7 @@
     "gh/reyanshxd_dev_papermc_server",
     "gh/rushabh05_SpaceSaver",
     "gh/saikatnjm_chobi",
+    "gh/samli666_node_file_upload_endpoint",
     "gh/saraesamwork_maker_lessonpilot",
     "gh/sayemvlogs131_afk_MIDNIGHT_HUB",
     "gh/selim163_reel_lens_mcp",
@@ -580,6 +587,7 @@
     "let/https_lowendtalk_com_discussion_224541_business_idea_deadpool_insurance",
     "let/https_lowendtalk_com_discussion_224544_request_kvm_vps_4_8gb_ram_100gb_nvme_us_west_or_tokyo_5_month",
     "let/https_lowendtalk_com_discussion_224550_caliber_node_big_racks_cheap_thrills_1gb_docker_apps_5_year_byoh_15_lifetime",
+    "let/https_lowendtalk_com_discussion_224556_newsletter_startup_avice",
     "stock/vpsfree",
     "x/2125625627449704898",
     "x/2125999793877209207",
@@ -877,35 +885,35 @@
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-04T20:39:19Z",
+      "checked_utc": "2026-12-04T22:44:02Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-04T20:39:21Z",
-      "posts_seen": 40
+      "checked_utc": "2026-12-04T22:44:04Z",
+      "posts_seen": 38
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-04T20:39:21Z",
+      "checked_utc": "2026-12-04T22:44:05Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-04T20:39:22Z",
+      "checked_utc": "2026-12-04T22:44:05Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-04T20:39:22Z",
+      "checked_utc": "2026-12-04T22:44:05Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-04T20:39:23Z",
+      "checked_utc": "2026-12-04T22:44:07Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-04T20:39:23Z",
+  "last_checked_utc": "2026-12-04T22:44:07Z",
   "new_leads_this_run": 0
 }
