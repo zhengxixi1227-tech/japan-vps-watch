@@ -40,8 +40,16 @@ UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) "
       "Mobile/15E148 Safari/604.1")
 LIST_PAGES = 5          # pages per sort (hot + new), 24 videos each
 AUTHOR_MAX_PAGES = 8    # search pages per author (24 videos each)
-MAX_VIDEO_FETCHES = 3000
+MAX_VIDEO_FETCHES = 6500
 WORKERS = 10
+
+# Authors the user complained about: their FULL catalog is fetched first,
+# before the round-robin share-out below. Add more names here (comma
+# separated) if the user complains about another author. Overridable:
+# HAOSE_PRIORITY_AUTHORS="一日便知,其他作者"
+PRIORITY_AUTHORS = [a for a in
+                    os.environ.get("HAOSE_PRIORITY_AUTHORS", "一日便知")
+                    .split(",") if a]
 
 # Test mode (local only, never on the runner): small subset, fast.
 TEST = os.environ.get("HAOSE_TEST") == "1"
@@ -315,8 +323,13 @@ def main():
 
     author_ids = {}   # author -> [ids in source order]
     empty_authors = []
-    for author in authors:
-        items = fetch_author_pages(author)
+
+    def _expand(author):
+        return author, fetch_author_pages(author)
+
+    with ThreadPoolExecutor(max_workers=WORKERS) as ex:
+        expanded = list(ex.map(_expand, authors))
+    for author, items in expanded:
         if not items:
             empty_authors.append(author)
         fresh = []
@@ -335,15 +348,28 @@ def main():
         print("phase3: %d authors returned 0 items: %s"
               % (len(empty_authors), ",".join(empty_authors)[:300]))
 
-    # Phase 4: video pages for the new author-catalog ids, biggest
-    # catalogs first, until the fetch budget is used up.
+    # Phase 4: video pages for the new author-catalog ids.
+    # Priority authors get their FULL catalog first; the rest share
+    # the remaining budget round-robin (1st video of each author, then
+    # 2nd, ...) so every author gets a fair share and small catalogs
+    # complete fully, instead of a few giants starving everyone else.
+    prio_ids = []
+    for a in PRIORITY_AUTHORS:
+        if a in author_ids:
+            prio_ids.extend(author_ids.pop(a))
+    rest = sorted(author_ids, key=lambda a: -len(author_ids[a]))
     ordered = []
-    for author in sorted(author_ids, key=lambda a: -len(author_ids[a])):
-        ordered.extend(author_ids[author])
+    maxlen = max((len(author_ids[a]) for a in rest), default=0)
+    for i in range(maxlen):
+        for a in rest:
+            ids = author_ids[a]
+            if i < len(ids):
+                ordered.append(ids[i])
     budget = MAX_VIDEO_FETCHES - len(videos)
-    todo = ordered[:max(0, budget)]
-    print("phase4: fetching %d author-catalog videos (budget %d)"
-          % (len(todo), budget))
+    todo = (prio_ids + ordered)[:max(0, budget)]
+    print("phase4: fetching %d author-catalog videos "
+          "(priority %d + round-robin, budget %d)"
+          % (len(todo), len(prio_ids), budget))
     with ThreadPoolExecutor(max_workers=WORKERS) as ex:
         for vid, meta in zip(todo, ex.map(fetch_video, todo)):
             if not meta or is_bad_author(meta["a"]):
