@@ -8,15 +8,22 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: hstv-data
+  cancel-in-progress: false
+
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Fetch official lists + video pages
+        env:
+          PORN91_COOKIES: ${{ secrets.PORN91_SESSION }}
         run: python3 hstv/fetch.py
       - name: Commit data if changed
         run: |
