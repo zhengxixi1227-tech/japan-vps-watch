@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(50)",
-      "checked_utc": "2026-12-04T06:55:34Z",
+      "checked_utc": "2026-12-04T08:56:27Z",
       "url": "https://vpsfree.io",
       "slots": 50
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-04T06:55:35Z",
+      "checked_utc": "2026-12-04T08:56:28Z",
       "url": "http://skeet.cc.cd"
     }
   },
@@ -95,18 +95,21 @@
     "gh/baofengweilan_webtools",
     "gh/benjuntilla_freebsd_config",
     "gh/bhavishya967_bhavishya_host",
+    "gh/bomeroianhchi_debug_vps_novnc",
     "gh/browser_grpc_grpc_over_datachannels",
     "gh/caozuohua_free_resources",
     "gh/chituqaq2_dotcom_free_vps_playbook",
     "gh/chopmob_cloud_algovoi_agent_trust_bench",
     "gh/chris4aker_OfflineDAoC_LivingServer",
     "gh/comelo625_freetier_atlas",
+    "gh/connormatthewdouglas_agent_work_stack_deals",
     "gh/coolbress_owlfolio",
     "gh/crossxx_labs_free_proxy",
     "gh/dalisoft_awesome_hosting",
     "gh/daoudandiaye98_alt_mare_liberum",
     "gh/dc_holdings_spa_arena_tunnel",
     "gh/dhaulagani_awesome_free_developer_infra",
+    "gh/dingductri_vps_novnc",
     "gh/dqxi42_buyvm_anycast_ip",
     "gh/dragonkin_aiworkhard_free_resources",
     "gh/dragonkin_aiworkhard_free_servers",
@@ -122,6 +125,8 @@
     "gh/freefiredongdoiem710_lang_vps_novnc",
     "gh/geolibrerian_gismap",
     "gh/getlemuri_lemuri",
+    "gh/gfpcom_free_proxy_list",
+    "gh/greenythebeany_triptych",
     "gh/hapis1703_wowcloud",
     "gh/harryin09_labs_oracle_a1_always_free_provisioner",
     "gh/hi_godot_godot_ai",
@@ -147,6 +152,7 @@
     "gh/lengyuqu_agentkeybox",
     "gh/leonardotemochko_oracle_vps_free",
     "gh/lhausermann_checkmypqc",
+    "gh/lonelyasdjwasd_vps_novnc",
     "gh/luanmacea_MultiAlt",
     "gh/lucasforster1108_boop_freebox",
     "gh/lxh888668_vpscloud_test",
@@ -176,6 +182,7 @@
     "gh/offx366_parseshelf_mcp",
     "gh/oij718_vps_snapshot_policies",
     "gh/oposs_cmk_oposs_freeradius",
+    "gh/org_helix_almaex",
     "gh/pranav256_news_api",
     "gh/rafaelperez_spec_despertador_oracle_vps",
     "gh/realdarkbytex_hub_hermes_vps_setup",
@@ -521,6 +528,8 @@
     "let/https_lowendtalk_com_discussion_224511_transfer_hosthatch_amsterdam_4tb_storage_40tb_bw_paid_until_nov_2028",
     "let/https_lowendtalk_com_discussion_224512_after_the_lowendtalk_community_updated_its_ui_it_feels_really_nice_and_comfortable",
     "let/https_lowendtalk_com_discussion_224523_which_lowendtalk_theme_do_you_like_best",
+    "let/https_lowendtalk_com_discussion_224525_looking_for_anther_dedi_with_high_storage",
+    "let/https_lowendtalk_com_discussion_224526_looking_for_1x_singapore_real_residential_isp_ip",
     "stock/vpsfree",
     "x/2125625627449704898",
     "x/2125999793877209207",
@@ -792,40 +801,61 @@
       "url": "https://github.com/Vektor-Memory/Vorwatch",
       "reason": "paper match but no homepage URL in post",
       "text": "Vektor-Memory/Vorwatch Vörwatch - Built by Vektor Memory - A lightweight, dependency-free VPS anomaly detection in a single bash script"
+    },
+    {
+      "id": "gh/lonelyasdjwasd_vps_novnc",
+      "date": "2026-11-19",
+      "url": "https://github.com/lonelyasdjwasd/vps-novnc",
+      "reason": "paper match but no homepage URL in post",
+      "text": "lonelyasdjwasd/vps-novnc Free VPS via GitHub Actions (vnc mode)"
+    },
+    {
+      "id": "gh/bomeroianhchi_debug_vps_novnc",
+      "date": "2026-11-12",
+      "url": "https://github.com/bomeroianhchi-debug/vps-novnc",
+      "reason": "paper match but no homepage URL in post",
+      "text": "bomeroianhchi-debug/vps-novnc Free VPS via GitHub Actions (vnc mode)"
+    },
+    {
+      "id": "gh/dingductri_vps_novnc",
+      "date": "2026-11-12",
+      "url": "https://github.com/dingductri/vps-novnc",
+      "reason": "paper match but no homepage URL in post",
+      "text": "dingductri/vps-novnc Free VPS via GitHub Actions (vnc mode)"
     }
   ],
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-04T06:55:30Z",
+      "checked_utc": "2026-12-04T08:56:23Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-04T06:55:32Z",
-      "posts_seen": 40
+      "checked_utc": "2026-12-04T08:56:26Z",
+      "posts_seen": 39
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-04T06:55:32Z",
+      "checked_utc": "2026-12-04T08:56:26Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-04T06:55:33Z",
+      "checked_utc": "2026-12-04T08:56:26Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-04T06:55:33Z",
+      "checked_utc": "2026-12-04T08:56:27Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-04T06:55:35Z",
+      "checked_utc": "2026-12-04T08:56:28Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-04T06:55:35Z",
+  "last_checked_utc": "2026-12-04T08:56:28Z",
   "new_leads_this_run": 0
 }
