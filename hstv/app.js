@@ -1,5 +1,6 @@
 /* hstv official mirror — static frontend for 91porn.com data.
-   Data: data/videos.json (fetched by GitHub Actions every 30 min).
+   Data: data/videos.json (full crawl by GitHub Actions every 6h,
+   mp4 URLs refreshed hourly by the URL-refresh job).
    No login, no ads, no VIP UI. One direct mp4 line per video (the
    official site's guest stream). Author names are hidden from guests
    on the official site, so rows show title + duration + views +
@@ -45,6 +46,7 @@
     if (v.views) meta.push("<b>" + fmtViews(v.views) + "次观看</b>");
     if (v.favs) meta.push("<b>" + fmtNum(v.favs) + "收藏</b>");
     if (v.date) meta.push(esc(v.date));
+    if (v.author) meta.push('<span class="author">' + esc(v.author) + "</span>");
     var badge = v.playable ? "" : '<span class="badge">新视频·暂无播放</span>';
     var thumb = v.thumb
       ? '<a class="thumb" href="' + link("v=" + encodeURIComponent(v.id)) + '"><img src="' + esc(v.thumb) + '" loading="lazy" alt="" onerror="this.parentNode.style.display=\'none\'"><span class="dur">' + esc(v.dur || "") + "</span></a>"
@@ -73,7 +75,8 @@
       var keys = q.toLowerCase().split(/\s+/).filter(Boolean);
       list = Object.values(DATA.videos).filter(function (v) {
         var t = (v.title || "").toLowerCase();
-        return keys.every(function (k) { return t.indexOf(k) >= 0; });
+        var a = (v.author || "").toLowerCase();
+        return keys.every(function (k) { return t.indexOf(k) >= 0 || a.indexOf(k) >= 0; });
       });
       // search results: newest first
       list.sort(function (a, b) { return (b.date || "").localeCompare(a.date || ""); });
@@ -131,12 +134,13 @@
     if (v.favs) meta.push(fmtNum(v.favs) + "收藏");
     if (v.comments) meta.push(fmtNum(v.comments) + "评论");
     if (v.date) meta.push("发布：" + esc(v.date));
+    if (v.author) meta.push("作者：" + esc(v.author));
     var head = '<p><a class="back" href="javascript:history.back()">← 返回</a></p>' +
       "<h1>" + esc(v.title) + "</h1>" +
       '<p class="meta">' + meta.join(" · ") + "</p>";
     if (!v.playable || !v.mp4) {
       main.innerHTML = head +
-        '<p class="warn">该视频是7天内的新视频，官方仅限登录用户观看，当前没有播放地址。等它满7天后会自动可以播放（数据每30分钟更新一次）。</p>' +
+        '<p class="warn">这个视频暂时没有播放地址，可能是刚发布或已下架，稍后再看（数据每6小时更新一次，播放地址每小时刷新）。</p>' +
         (v.thumb ? '<p><img src="' + esc(v.thumb) + '" style="width:100%;border-radius:8px" alt=""></p>' : "") +
         relatedHtml(v);
       document.title = v.title + " - 91资源全集";
@@ -361,7 +365,7 @@
     });
     var foot = document.createElement("p");
     foot.className = "foot";
-    foot.textContent = "数据更新于 " + (DATA.updated || "") + " · 来源 91porn.com 官方 · 每30分钟更新 · 无登录 无广告";
+    foot.textContent = "数据更新于 " + (DATA.updated || "") + " · 来源 91porn.com 官方 · 每6小时更新，播放地址每小时刷新 · 无登录 无广告";
     main.appendChild(foot);
   }
 
@@ -399,6 +403,6 @@
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (d) { DATA = d; render(); })
     .catch(function () {
-      main.innerHTML = '<p class="err">视频数据还没生成，请稍后再刷新。数据每30分钟自动更新一次。</p>';
+      main.innerHTML = '<p class="err">视频数据还没生成，请稍后再刷新。数据每6小时自动更新一次。</p>';
     });
 })();
