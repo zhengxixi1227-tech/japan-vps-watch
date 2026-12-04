@@ -35,6 +35,11 @@ a{color:#eee;text-decoration:none}
 .card p{color:#999;font-size:12px;margin:0}
 .card p .author{color:#e16659}
 .hint{color:#aaa;font-size:13px;line-height:1.6}
+.pager{display:flex;align-items:center;gap:8px;justify-content:center;margin:18px 0 6px;flex-wrap:wrap}
+.pager a,.pager button{padding:8px 14px;border-radius:20px;background:#222;color:#eee;font-size:14px;border:0;text-decoration:none}
+.pager a.off{opacity:.4;pointer-events:none}
+.pager .pginfo{color:#ccc;font-size:14px}
+.pager input{width:64px;padding:8px 6px;border-radius:6px;border:0;background:#1c222c;color:#eee;font-size:14px;text-align:center}
 .err{color:#ff8a80;font-size:14px}
 .back{display:inline-block;margin:6px 0 10px;color:#e16659}
 .player h1{font-size:18px;line-height:1.4;margin:8px 0}
@@ -70,12 +75,11 @@ video.portrait{height:78vh;width:auto;max-width:100%;margin:0 auto;object-fit:co
 </style>
 </head>
 <body>
-<header><div class="bar"><a class="brand" href="#/"><b>91</b>资源全集</a><form id="sf"><input id="sq" placeholder="搜索标题、作者、标签…"><button type="submit">搜索</button></form></div></header>
+<header><div class="bar"><a class="brand" href="#/"><b>91</b>资源全集</a><form id="sf"><input id="sq" placeholder="搜索标题、作者…"><button type="submit">搜索</button></form></div></header>
 <nav><div class="row"><a href="#/" data-nav="home">首页</a><a href="#/hot" data-nav="hot">91全部视频</a></div></nav>
 <main id="main"><p class="hint">正在加载…</p></main>
 <script>
 var DATA=null, DATA_AT=0;
-var savedScroll=0; // list scroll position to restore when coming back from a video
 var TAGS=['熟女','少妇','人妻','学生','绿帽','内射','巨乳','露脸','高颜值','自慰','阿姨','偷情','高潮','换妻','丝袜','口爆','体育生','单男'];
 var TM_HOSTS=["tm.losers.app","tm.helloye.com","tm.family4k.com","tm.365novel.com","tm.pppsuccess.com","tm.fuck.domains"];
 var LAT_LOW=200, LAT_HIGH=500;
@@ -97,7 +101,36 @@ function tabsHTML(on){
 function tagsHTML(q){
   return '<div class="tags">'+TAGS.map(function(t){return '<a class="'+(q===t?'on':'')+'" href="#/q/'+encodeURIComponent(t)+'">'+t+'</a>';}).join('')+'</div>';
 }
-function listView(sort,q){
+var PAGE_SIZE=24;
+function pageHref(sort,q,page){
+  if(q) return '#/q/'+encodeURIComponent(q)+'/p'+page;
+  return '#/'+sort+'/p'+page;
+}
+function pagerHTML(sort,q,page,total){
+  var pages=Math.max(1,Math.ceil(total/PAGE_SIZE));
+  page=Math.max(1,Math.min(pages,page));
+  var h='<div class="pager">';
+  h+='<a class="'+(page<=1?'off':'')+'" href="'+pageHref(sort,q,1)+'">首页</a>';
+  h+='<a class="'+(page<=1?'off':'')+'" href="'+pageHref(sort,q,page-1)+'">上一页</a>';
+  h+='<span class="pginfo">第 '+page+' 页 / 共 '+pages+' 页</span>';
+  h+='<a class="'+(page>=pages?'off':'')+'" href="'+pageHref(sort,q,page+1)+'">下一页</a>';
+  h+='<a class="'+(page>=pages?'off':'')+'" href="'+pageHref(sort,q,pages)+'">尾页</a>';
+  h+='<input id="jumpPg" type="number" min="1" max="'+pages+'" placeholder="页码"><button type="button" id="jumpBtn">跳页</button>';
+  h+='</div>';
+  return h;
+}
+function bindPager(sort,q,pages){
+  var b=document.getElementById('jumpBtn'), inp=document.getElementById('jumpPg');
+  if(!b||!inp)return;
+  function go(){
+    var p=parseInt(inp.value,10);
+    if(!p||p<1)p=1; if(p>pages)p=pages;
+    location.hash=pageHref(sort,q,p);
+  }
+  b.addEventListener('click',go);
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+}
+function listView(sort,q,page){
   loadData(function(d){
     var ids, title;
     if(q){
@@ -107,7 +140,7 @@ function listView(sort,q){
       ids=Object.keys(d.videos).filter(function(id){
         var v=d.videos[id];
         if(byUser) return (v.a||'')===kw;
-        var hay=(v.t||'')+' '+(v.a||'')+' '+((v.tg||[]).join(' '));
+        var hay=(v.t||'')+' '+(v.a||'');
         return keys.every(function(k){return hay.indexOf(k)>=0;});
       });
       title=byUser?('作者：'+kw):('搜索：'+kw);
@@ -117,19 +150,24 @@ function listView(sort,q){
     }
     // client-side domestic filter (backstop)
     ids=ids.filter(function(id){var v=d.videos[id];return v&&!isJP(v.t)&&!isWest(v.t)&&!(v.a&&(/欧美/.test(v.a)||/[\u3040-\u309F\u30A0-\u30FF]/.test(v.a)));});
-    var cards=ids.map(function(id){var v=d.videos[id];v.id=id;return cardHTML(v);}).join('');
+    var total=ids.length;
+    var pages=Math.max(1,Math.ceil(total/PAGE_SIZE));
+    page=Math.max(1,Math.min(pages,page||1));
+    var pageIds=ids.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
+    var cards=pageIds.map(function(id){var v=d.videos[id];v.id=id;return cardHTML(v);}).join('');
     var hotToday='';
-    if(!q&&sort==='hot'){
+    if(!q&&sort==='hot'&&page===1){
       var top=(d.lists.hot||[]).slice(0,6).filter(function(id){return d.videos[id];});
       hotToday='<div class="sec">今日热门</div><div class="grid">'+top.map(function(id){var v=d.videos[id];v.id=id;return cardHTML(v);}).join('')+'</div><div class="sec">全部视频 · 共 '+ids.length+' 条（最近更新 '+esc(d.generated_at||'')+'）</div>';
     }
     document.getElementById('main').innerHTML=
       (q?'':tabsHTML(sort))+(q?'':tagsHTML(''))+hotToday+
       '<div class="grid">'+(cards||'<p class="err">没有找到视频，换个词试试。</p>')+'</div>'+
-      '<p class="hint">只显示国产视频。共收录 '+(d.count||ids.length)+' 个视频，含作者全集；搜索查标题、作者、标签。数据每半小时更新一次。</p>';
+      pagerHTML(sort,q,page,total)+
+      '<p class="hint">只显示国产视频。搜索只查最近收录的视频，不是全站。数据每 10 分钟更新一次。</p>';
+    bindPager(sort,q,pages);
     setNav(q?'home':(sort==='hot'?'hot':'home'));
-    if(savedScroll>0){var y=savedScroll;savedScroll=0;requestAnimationFrame(function(){window.scrollTo(0,y);});setTimeout(function(){window.scrollTo(0,y);},150);}
-    else window.scrollTo(0,0);
+    window.scrollTo(0,0);
   });
 }
 function setNav(n){
@@ -143,7 +181,6 @@ function fmtTime(s){
   return String(m).padStart(2,"0")+":"+String(ss).padStart(2,"0");
 }
 function playerView(id){
-  savedScroll=window.scrollY||window.pageYOffset||0; // remember list position
   loadData(function(d){
     var v=d.videos[id];
     if(!v){document.getElementById('main').innerHTML='<p class="err">这个视频找不到了，可能已被删除。</p><a class="back" href="#/">← 回首页</a>';return;}
@@ -183,17 +220,15 @@ function initPlayer(v){
   function latClass(ms){if(ms==null)return '';if(ms<LAT_LOW)return 'lat-low';if(ms<LAT_HIGH)return 'lat-mid';return 'lat-high';}
   function updateBar(){
     var dur=video.duration||0;
-    if(!dur){played.style.width='0';handle.style.left='0';buf.style.width='0';return;}
+    if(!dur){played.style.width='0';handle.style.left='0';return;}
     var pct=video.currentTime/dur*100;
     played.style.width=pct+'%';handle.style.left=pct+'%';
     cur.textContent=fmtTime(video.currentTime);
     tot.textContent=fmtTime(dur);
-    var bw=0;
     try{
       var b=video.buffered;
-      if(b.length){bw=Math.min(100,b.end(b.length-1)/dur*100);}
+      if(b.length){var end=b.end(b.length-1);buf.style.width=Math.min(100,end/dur*100)+'%';}
     }catch(e){}
-    buf.style.width=bw+'%';
   }
   function seekFromEvent(e){
     var r=bar.getBoundingClientRect();
@@ -211,12 +246,6 @@ function initPlayer(v){
   video.addEventListener('timeupdate',updateBar);
   video.addEventListener('progress',updateBar);
   video.addEventListener('loadedmetadata',updateBar);
-  // fallback timer: keep the bar moving even if media events stall
-  // (native HLS on iOS); stops itself once this view is gone.
-  var barTimer=setInterval(function(){
-    if(!document.body.contains(video)){clearInterval(barTimer);return;}
-    updateBar();
-  },500);
   video.addEventListener('play',function(){playBtn.textContent='❚❚ 暂停';});
   video.addEventListener('pause',function(){playBtn.textContent='▶ 播放';});
   playBtn.addEventListener('click',function(){if(video.paused)video.play().catch(function(){});else video.pause();});
@@ -228,6 +257,12 @@ function initPlayer(v){
   fsBtn.addEventListener('click',function(){
     if(video.requestFullscreen)video.requestFullscreen().catch(function(){});
     else if(video.webkitEnterFullscreen){try{video.webkitEnterFullscreen();}catch(e){}}
+  });
+  var fsDone=false;
+  video.addEventListener('play',function(){
+    if(fsDone)return;fsDone=true;
+    if(document.fullscreenElement||document.webkitFullscreenElement)return;
+    if(video.webkitEnterFullscreen){try{video.webkitEnterFullscreen();}catch(e){}}
   });
   // long-press 2x
   var lpTimer=null, lpOn=false;
@@ -367,13 +402,20 @@ function route(){
   var h=(location.hash||'#/').replace(/^#\/?/,'');
   var parts=h.split('/');
   if(parts[0]==='v'&&parts[1]){playerView(decodeURIComponent(parts[1]));return;}
-  if(parts[0]==='q'){listView('hot',decodeURIComponent(parts.slice(1).join('/')));return;}
+  if(parts[0]==='q'){
+    var qparts=parts.slice(1);
+    var qpage=1;
+    if(qparts.length&&/^p\d+$/.test(qparts[qparts.length-1])){qpage=parseInt(qparts.pop().slice(1),10)||1;}
+    listView('hot',decodeURIComponent(qparts.join('/')),qpage);return;
+  }
   var sort=['hot','new','month','fav'].indexOf(parts[0])>=0?parts[0]:'hot';
+  var lpage=1;
+  if(parts[1]&&/^p\d+$/.test(parts[1])){lpage=parseInt(parts[1].slice(1),10)||1;}
   try{
     if(!parts[0]&&!location.hash){var last=localStorage.getItem('haose_last');if(last&&last!==location.href){location.replace(last);return;}}
     else if(parts[0]||h){localStorage.setItem('haose_last',location.href);}
   }catch(e){}
-  listView(sort,'');
+  listView(sort,'',lpage);
 }
 document.getElementById('sf').addEventListener('submit',function(e){
   e.preventDefault();
