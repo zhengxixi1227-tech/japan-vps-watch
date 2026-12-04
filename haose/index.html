@@ -70,11 +70,12 @@ video.portrait{height:78vh;width:auto;max-width:100%;margin:0 auto;object-fit:co
 </style>
 </head>
 <body>
-<header><div class="bar"><a class="brand" href="#/"><b>91</b>资源全集</a><form id="sf"><input id="sq" placeholder="搜索标题、作者…"><button type="submit">搜索</button></form></div></header>
+<header><div class="bar"><a class="brand" href="#/"><b>91</b>资源全集</a><form id="sf"><input id="sq" placeholder="搜索标题、作者、标签…"><button type="submit">搜索</button></form></div></header>
 <nav><div class="row"><a href="#/" data-nav="home">首页</a><a href="#/hot" data-nav="hot">91全部视频</a></div></nav>
 <main id="main"><p class="hint">正在加载…</p></main>
 <script>
 var DATA=null, DATA_AT=0;
+var savedScroll=0; // list scroll position to restore when coming back from a video
 var TAGS=['熟女','少妇','人妻','学生','绿帽','内射','巨乳','露脸','高颜值','自慰','阿姨','偷情','高潮','换妻','丝袜','口爆','体育生','单男'];
 var TM_HOSTS=["tm.losers.app","tm.helloye.com","tm.family4k.com","tm.365novel.com","tm.pppsuccess.com","tm.fuck.domains"];
 var LAT_LOW=200, LAT_HIGH=500;
@@ -106,7 +107,7 @@ function listView(sort,q){
       ids=Object.keys(d.videos).filter(function(id){
         var v=d.videos[id];
         if(byUser) return (v.a||'')===kw;
-        var hay=(v.t||'')+' '+(v.a||'');
+        var hay=(v.t||'')+' '+(v.a||'')+' '+((v.tg||[]).join(' '));
         return keys.every(function(k){return hay.indexOf(k)>=0;});
       });
       title=byUser?('作者：'+kw):('搜索：'+kw);
@@ -125,9 +126,10 @@ function listView(sort,q){
     document.getElementById('main').innerHTML=
       (q?'':tabsHTML(sort))+(q?'':tagsHTML(''))+hotToday+
       '<div class="grid">'+(cards||'<p class="err">没有找到视频，换个词试试。</p>')+'</div>'+
-      '<p class="hint">只显示国产视频。搜索只查最近收录的视频，不是全站。数据每半小时更新一次。</p>';
+      '<p class="hint">只显示国产视频。共收录 '+(d.count||ids.length)+' 个视频，含作者全集；搜索查标题、作者、标签。数据每半小时更新一次。</p>';
     setNav(q?'home':(sort==='hot'?'hot':'home'));
-    window.scrollTo(0,0);
+    if(savedScroll>0){var y=savedScroll;savedScroll=0;requestAnimationFrame(function(){window.scrollTo(0,y);});setTimeout(function(){window.scrollTo(0,y);},150);}
+    else window.scrollTo(0,0);
   });
 }
 function setNav(n){
@@ -141,6 +143,7 @@ function fmtTime(s){
   return String(m).padStart(2,"0")+":"+String(ss).padStart(2,"0");
 }
 function playerView(id){
+  savedScroll=window.scrollY||window.pageYOffset||0; // remember list position
   loadData(function(d){
     var v=d.videos[id];
     if(!v){document.getElementById('main').innerHTML='<p class="err">这个视频找不到了，可能已被删除。</p><a class="back" href="#/">← 回首页</a>';return;}
@@ -180,15 +183,17 @@ function initPlayer(v){
   function latClass(ms){if(ms==null)return '';if(ms<LAT_LOW)return 'lat-low';if(ms<LAT_HIGH)return 'lat-mid';return 'lat-high';}
   function updateBar(){
     var dur=video.duration||0;
-    if(!dur){played.style.width='0';handle.style.left='0';return;}
+    if(!dur){played.style.width='0';handle.style.left='0';buf.style.width='0';return;}
     var pct=video.currentTime/dur*100;
     played.style.width=pct+'%';handle.style.left=pct+'%';
     cur.textContent=fmtTime(video.currentTime);
     tot.textContent=fmtTime(dur);
+    var bw=0;
     try{
       var b=video.buffered;
-      if(b.length){var end=b.end(b.length-1);buf.style.width=Math.min(100,end/dur*100)+'%';}
+      if(b.length){bw=Math.min(100,b.end(b.length-1)/dur*100);}
     }catch(e){}
+    buf.style.width=bw+'%';
   }
   function seekFromEvent(e){
     var r=bar.getBoundingClientRect();
@@ -206,6 +211,12 @@ function initPlayer(v){
   video.addEventListener('timeupdate',updateBar);
   video.addEventListener('progress',updateBar);
   video.addEventListener('loadedmetadata',updateBar);
+  // fallback timer: keep the bar moving even if media events stall
+  // (native HLS on iOS); stops itself once this view is gone.
+  var barTimer=setInterval(function(){
+    if(!document.body.contains(video)){clearInterval(barTimer);return;}
+    updateBar();
+  },500);
   video.addEventListener('play',function(){playBtn.textContent='❚❚ 暂停';});
   video.addEventListener('pause',function(){playBtn.textContent='▶ 播放';});
   playBtn.addEventListener('click',function(){if(video.paused)video.play().catch(function(){});else video.pause();});
@@ -217,12 +228,6 @@ function initPlayer(v){
   fsBtn.addEventListener('click',function(){
     if(video.requestFullscreen)video.requestFullscreen().catch(function(){});
     else if(video.webkitEnterFullscreen){try{video.webkitEnterFullscreen();}catch(e){}}
-  });
-  var fsDone=false;
-  video.addEventListener('play',function(){
-    if(fsDone)return;fsDone=true;
-    if(document.fullscreenElement||document.webkitFullscreenElement)return;
-    if(video.webkitEnterFullscreen){try{video.webkitEnterFullscreen();}catch(e){}}
   });
   // long-press 2x
   var lpTimer=null, lpOn=false;
