@@ -221,6 +221,7 @@ function playerView(id){
     (d.lists.hot||[]).forEach(function(k){if(k!==id&&rel.indexOf(k)<0)rel.push(k);});
     rel=rel.slice(0,8);
     var relHTML=rel.map(function(k){var x=d.videos[k];x.id=k;return cardHTML(x);}).join('');
+    if(!v.m){document.getElementById('main').innerHTML='<div class="player"><a class="back" href="#/">← 回首页</a><h1>'+esc(v.t)+'</h1><p class="meta">'+esc(v.dt||"")+'</p><p class="err">播放地址正在抓取，稍后再来试试。</p>'+(relHTML?'<div class="rel"><h2>相关推荐</h2><div class="grid">'+relHTML+'</div></div>':'')+'</div>';setNav('hot');window.scrollTo(0,0);return;}
     document.getElementById('main').innerHTML=
     '<div class="player"><a class="back" href="#/">← 回首页</a>'+
     '<h1>'+esc(v.t)+'</h1><p class="meta">'+esc(v.d||"")+' · '+fmtViews(v.v)+'次观看 · '+esc(v.dt||"")+'</p>'+
