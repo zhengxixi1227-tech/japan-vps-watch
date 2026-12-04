@@ -2,11 +2,12 @@
 """haose mirror scraper: 91porn.plus -> static JSON for GitHub Pages.
 
 Phases (ACCUMULATING across runs; the index is kept, not rebuilt):
-  1. Lists: hot + new, LIST_PAGES each, from a rotating cursor stored
-     in data.json (advances each run, wraps to page 1 at the end of a
-     list). List pages give id/title/thumb/date with NO video-page
-     fetch, so the search index grows fast. New ids are stored at once
-     as index-only entries (no m3u8 yet) so search covers them.
+  1. Lists: hot + new, LIST_PAGES each (TOP pages only; deep /videos
+     pages are OFFSET-slow and timed out run #5). List pages give
+     id/title/thumb/date with NO video-page fetch, so the search index
+     grows fast. New ids are stored at once as index-only entries
+     (no m3u8 yet) so search covers them. Depth comes from author
+     expansion (per-author search pages have small offsets).
   2. Video pages for fresh ids (newest first) -> m3u8 (hd1/VIP line),
      author, duration, views, tags. Bounded by MAX_VIDEO_FETCHES.
   3. Author expansion: new authors from this run + a rotating subset
@@ -45,13 +46,18 @@ SITE = "https://91porn.plus"
 UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) "
       "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 "
       "Mobile/15E148 Safari/604.1")
-LIST_PAGES = 1000       # list pages per sort per run (rotating window)
+LIST_PAGES = 20        # list pages per sort per run (TOP pages only:
+                        # deep /videos pages are OFFSET-slow on the source
+                        # and a 1000-page crawl timed out run #5; depth
+                        # comes from author expansion instead)
 AUTHOR_MAX_PAGES = 30   # search pages per author (24 videos each)
 MAX_VIDEO_FETCHES = 4000  # video-page fetches per run (m3u8 + author)
 WORKERS = 20
 STALE_MINUTES = 90      # refresh m3u8 older than this (they expire ~2h)
 MAX_VIDEOS = 150000     # index cap: keeps data.json pushable + phone-loadable
-AUTHORS_PER_RUN = 15    # author catalogs expanded per run (rotation)
+AUTHORS_PER_RUN = 40    # author catalogs expanded per run (rotation)
+TIME_BUDGET = 540       # seconds: stop starting new fetch batches after
+                        # this so the run always finishes + writes
 
 # Authors the user complained about: their FULL catalog is fetched first,
 # before the round-robin share-out below. Add more names here (comma
@@ -280,6 +286,10 @@ def main():
     now = datetime.now(timezone.utc)
     now_ts = int(now.timestamp())
     t0 = time.time()
+    try:
+        sys.stdout.reconfigure(line_buffering=True)
+    except Exception:
+        pass
 
     # --- Accumulation: keep the previous index. Each entry carries "ts"
     # (epoch of its last video-page fetch); ts=0 means index-only (no
@@ -289,27 +299,23 @@ def main():
         v = dict(v)
         v.setdefault("ts", 0)
         videos[vid] = v
-    cursor = dict(old.get("cursor", {}))
     authors_done = set(old.get("authors_done", []))
-    print("loaded old index: %d videos, cursor=%s, authors_done=%d"
-          % (len(videos), cursor, len(authors_done)))
+    print("loaded old index: %d videos, authors_done=%d"
+          % (len(videos), len(authors_done)))
 
-    # --- Phase 1: lists (hot + new), rotating window from the cursor.
-    # List pages are cheap (id/title/thumb/date, no video-page fetch).
-    # A page returning <24 items ends that list; the cursor wraps to 1.
+    # --- Phase 1: lists (hot + new), TOP pages only, always from page 1.
+    # (Deep /videos pages are OFFSET-slow on the source; a 1000-page
+    # crawl timed out run #5. Depth comes from author expansion.)
     # A failed page is skipped (3 consecutive failures stop the sort).
     seen = {}
     for vid, v in videos.items():
         seen[vid] = {"id": vid, "title": v.get("t", ""),
                      "thumb": v.get("th", ""), "date": v.get("dt", "")}
     hot_ids, new_ids = [], []
-    new_cursor = {}
     for sort in ("hot", "new"):
-        start = int(cursor.get(sort, 1) or 1)
         bucket = hot_ids if sort == "hot" else new_ids
-        end_reached = False
         fails = 0
-        for page in range(start, start + LIST_PAGES):
+        for page in range(1, LIST_PAGES + 1):
             try:
                 html = fetch(SITE + "/videos?page=%d&type=%s" % (page, sort))
             except Exception as e:
@@ -322,7 +328,6 @@ def main():
             fails = 0
             items = parse_list(html)
             if not items:
-                end_reached = True
                 break
             for v in items:
                 if is_japanese(v["title"]) or is_western(v["title"]):
@@ -331,13 +336,10 @@ def main():
                     seen[v["id"]] = v
                 bucket.append(v["id"])
             if len(items) < 24:
-                end_reached = True
                 break
-        new_cursor[sort] = 1 if end_reached else start + LIST_PAGES
     list_ids = list(dict.fromkeys(hot_ids + new_ids))
-    print("lists: hot=%d new=%d unique=%d cursor=%s (%.0fs)"
-          % (len(hot_ids), len(new_ids), len(list_ids), new_cursor,
-             time.time() - t0))
+    print("lists: hot=%d new=%d unique=%d (%.0fs)"
+          % (len(hot_ids), len(new_ids), len(list_ids), time.time() - t0))
 
     # Index-only entries: every newly discovered id is stored at once
     # (title/thumb/date, no m3u8) so search covers it immediately; the
@@ -387,13 +389,22 @@ def main():
         fetched[0] += 1
 
     def fetch_many(todo, limit):
+        # Chunked (500/batch) with a time budget: stop starting new
+        # batches once TIME_BUDGET has elapsed, so the run always
+        # finishes in time to write the index.
         todo = todo[:max(0, limit)]
         if not todo:
             return 0
         before = fetched[0]
-        with ThreadPoolExecutor(max_workers=WORKERS) as ex:
-            for vid, meta in zip(todo, ex.map(fetch_video, todo)):
-                put_video(vid, meta)
+        for i in range(0, len(todo), 500):
+            if time.time() - t0 > TIME_BUDGET:
+                print("fetch_many: time budget hit (%.0fs), stopping"
+                      % (time.time() - t0))
+                break
+            chunk = todo[i:i + 500]
+            with ThreadPoolExecutor(max_workers=WORKERS) as ex:
+                for vid, meta in zip(chunk, ex.map(fetch_video, chunk)):
+                    put_video(vid, meta)
         return fetched[0] - before
 
     budget = MAX_VIDEO_FETCHES
@@ -422,6 +433,10 @@ def main():
     if LIMIT_AUTHORS:
         authors = authors[:LIMIT_AUTHORS]
     todo_authors = authors[:AUTHORS_PER_RUN]
+    if time.time() - t0 > TIME_BUDGET:
+        print("time budget hit before phase 3 (%.0fs), skipping author "
+              "expansion" % (time.time() - t0))
+        todo_authors = []
     print("authors to expand: %d of %d (done: %d)"
           % (len(todo_authors), len(authors), len(authors_done)))
 
@@ -540,7 +555,6 @@ def main():
         # 收藏最多: the source publishes no favorites count, so this list
         # is ranked by views (the closest popularity signal it exposes).
         "fav_ranked_by": "views",
-        "cursor": new_cursor,
         "authors_done": sorted(authors_done),
     }
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
