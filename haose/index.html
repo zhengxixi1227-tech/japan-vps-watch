@@ -103,33 +103,49 @@ function tagsHTML(q){
   return '<div class="tags">'+TAGS.map(function(t){return '<a class="'+(q===t?'on':'')+'" href="#/q/'+encodeURIComponent(t)+'">'+t+'</a>';}).join('')+'</div>';
 }
 var PAGE_SIZE=24;
-function pageHref(sort,q,page){
-  if(q) return '#/q/'+encodeURIComponent(q)+'/p'+page;
-  return '#/'+sort+'/p'+page;
-}
-function pagerHTML(sort,q,page,total){
-  var pages=Math.max(1,Math.ceil(total/PAGE_SIZE));
-  page=Math.max(1,Math.min(pages,page));
-  var h='<div class="pager">';
-  h+='<a class="'+(page<=1?'off':'')+'" href="'+pageHref(sort,q,1)+'">首页</a>';
-  h+='<a class="'+(page<=1?'off':'')+'" href="'+pageHref(sort,q,page-1)+'">上一页</a>';
-  h+='<span class="pginfo">第 '+page+' 页 / 共 '+pages+' 页</span>';
-  h+='<a class="'+(page>=pages?'off':'')+'" href="'+pageHref(sort,q,page+1)+'">下一页</a>';
-  h+='<a class="'+(page>=pages?'off':'')+'" href="'+pageHref(sort,q,pages)+'">尾页</a>';
-  h+='<input id="jumpPg" type="number" min="1" max="'+pages+'" placeholder="页码"><button type="button" id="jumpBtn">跳页</button>';
-  h+='</div>';
-  return h;
-}
-function bindPager(sort,q,pages){
-  var b=document.getElementById('jumpBtn'), inp=document.getElementById('jumpPg');
-  if(!b||!inp)return;
-  function go(){
-    var p=parseInt(inp.value,10);
-    if(!p||p<1)p=1; if(p>pages)p=pages;
-    location.hash=pageHref(sort,q,p);
+var LIST_STATE={ids:[],shown:0};
+function renderMore(){
+  var st=LIST_STATE;
+  var grid=document.getElementById('vgrid');
+  if(!grid||!st.ids.length||st.shown>=st.ids.length) return;
+  var next=Math.min(st.ids.length,st.shown+PAGE_SIZE);
+  var html='';
+  for(var i=st.shown;i<next;i++){
+    var v=DATA.videos[st.ids[i]];
+    if(!v) continue;
+    v.id=st.ids[i];
+    html+=cardHTML(v);
   }
-  b.addEventListener('click',go);
-  inp.addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  grid.insertAdjacentHTML('beforeend',html);
+  st.shown=next;
+  var info=document.getElementById('pginfo');
+  if(info) info.textContent='已显示 '+st.shown+' 条 / 共 '+st.ids.length+' 条';
+}
+function jumpToPage(p){
+  var st=LIST_STATE;
+  var pages=Math.max(1,Math.ceil(st.ids.length/PAGE_SIZE));
+  p=Math.max(1,Math.min(pages,p||1));
+  while(st.shown<Math.min(st.ids.length,p*PAGE_SIZE)) renderMore();
+  var grid=document.getElementById('vgrid');
+  var target=grid&&grid.children[(p-1)*PAGE_SIZE];
+  if(target) window.scrollTo(0,target.getBoundingClientRect().top+window.scrollY-8);
+}
+function onListScroll(){
+  var grid=document.getElementById('vgrid');
+  if(!grid) return;
+  var st=LIST_STATE;
+  if(!st.ids.length||st.shown>=st.ids.length) return;
+  if(window.innerHeight+window.scrollY>document.body.scrollHeight-800) renderMore();
+}
+function bindListFoot(){
+  var b=document.getElementById('jumpBtn'), inp=document.getElementById('jumpPg');
+  if(b&&inp){
+    var go=function(){var p=parseInt(inp.value,10);if(!p||p<1)p=1;jumpToPage(p);};
+    b.addEventListener('click',go);
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  }
+  window.removeEventListener('scroll',onListScroll);
+  window.addEventListener('scroll',onListScroll);
 }
 function listView(sort,q,page){
   loadData(function(d){
@@ -146,29 +162,41 @@ function listView(sort,q,page){
       });
       title=byUser?('作者：'+kw):('搜索：'+kw);
     }else{
-      ids=(d.lists[sort]||d.lists.hot||[]).slice();
+      // tabs sort the FULL pool (all collected videos), not small subsets
+      if(sort==='new'){
+        ids=Object.keys(d.videos).sort(function(a,b){return (d.videos[b].dt||'').localeCompare(d.videos[a].dt||'');});
+      }else if(sort==='month'){
+        var mp=(d.generated_at||'').slice(0,7);
+        ids=Object.keys(d.videos).filter(function(id){return (d.videos[id].dt||'').indexOf(mp)===0;}).sort(function(a,b){return (d.videos[b].v||0)-(d.videos[a].v||0);});
+      }else{
+        ids=(d.lists.fav||Object.keys(d.videos)).slice(); // hot + fav: full pool by views
+      }
       title={hot:'当前最热',new:'最新',month:'本月最热',fav:'收藏最多'}[sort]||'当前最热';
     }
     // client-side domestic filter (backstop)
     ids=ids.filter(function(id){var v=d.videos[id];return v&&!isJP(v.t)&&!isWest(v.t)&&!(v.a&&(/欧美/.test(v.a)||/[\u3040-\u309F\u30A0-\u30FF]/.test(v.a)));});
-    var total=ids.length;
-    var pages=Math.max(1,Math.ceil(total/PAGE_SIZE));
-    page=Math.max(1,Math.min(pages,page||1));
-    var pageIds=ids.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
-    var cards=pageIds.map(function(id){var v=d.videos[id];v.id=id;return cardHTML(v);}).join('');
+    LIST_STATE={ids:ids,shown:0};
     var hotToday='';
-    if(!q&&sort==='hot'&&page===1){
+    if(!q&&sort==='hot'){
       var top=(d.lists.hot||[]).slice(0,6).filter(function(id){return d.videos[id];});
       hotToday='<div class="sec">今日热门</div><div class="grid">'+top.map(function(id){var v=d.videos[id];v.id=id;return cardHTML(v);}).join('')+'</div><div class="sec">全部视频 · 共 '+ids.length+' 条（最近更新 '+esc(d.generated_at||'')+'）</div>';
     }
     document.getElementById('main').innerHTML=
       (q?'':tabsHTML(sort))+(q?'':tagsHTML(''))+hotToday+
-      '<div class="grid">'+(cards||'<p class="err">没有找到视频，换个词试试。</p>')+'</div>'+
-      pagerHTML(sort,q,page,total)+
-      '<p class="hint">只显示国产视频。共收录 '+(d.count||total)+' 个视频，含作者全集；搜索查标题、作者、标签。数据每半小时更新一次。</p>';
-    bindPager(sort,q,pages);
+      '<div class="grid" id="vgrid"></div>'+
+      '<div class="pager"><span class="pginfo" id="pginfo"></span><input id="jumpPg" type="number" min="1" placeholder="页码"><button type="button" id="jumpBtn">跳页</button></div>'+
+      '<p class="hint">只显示国产视频。共收录 '+(d.count||ids.length)+' 个视频；搜索查标题、作者、标签。数据每 10 分钟更新一次。</p>';
+    bindListFoot();
+    renderMore();
+    if(page&&page>1) jumpToPage(page);
     setNav(q?'home':(sort==='hot'?'hot':'home'));
-    if(savedScroll>0){var y=savedScroll;savedScroll=0;requestAnimationFrame(function(){window.scrollTo(0,y);});setTimeout(function(){window.scrollTo(0,y);},150);}
+    if(savedScroll>0){
+      var y=savedScroll;savedScroll=0;
+      var guard=0;
+      while(LIST_STATE.shown<LIST_STATE.ids.length&&document.body.scrollHeight<y+window.innerHeight&&guard++<200) renderMore();
+      requestAnimationFrame(function(){window.scrollTo(0,y);});
+      setTimeout(function(){window.scrollTo(0,y);},150);
+    }
     else window.scrollTo(0,0);
   });
 }
