@@ -8,13 +8,18 @@ direct mp4s from the official CDN).
 
 ## How it works
 
-- `fetch.py` (stdlib-only Python) runs in GitHub Actions every 30 min
-  (`.github/workflows/hstv-refresh.yml`), fetches the official lists
-  (`v.php?category=hot|top|mf|md|ori…`, plus `index.php` for 今日热门）,
-  then each video's page (using the `c=` token from the list link —
-  without it the video page is Cloudflare-403), and writes
-  `data/videos.json` (title, duration, views, favorites, date, poster,
-  direct mp4 URL).
+- `fetch.py` (stdlib-only Python) runs in GitHub Actions on two rhythms
+  (`.github/workflows/hstv-refresh.yml` every 6h for the full crawl,
+  `hstv-url-refresh.yml` hourly for mp4-URL refresh only), fetches the
+  official lists (`v.php?category=hot|top|mf|md|ori…`, plus `index.php`
+  for 今日热门）, then each video's page (using the `c=` token from the
+  list link — without it the video page is Cloudflare-403), and writes
+  `data/videos.json` (title, author, duration, views, favorites, date,
+  poster, direct mp4 URL). The fetcher logs in as a free account
+  (cookie in the `PORN91_SESSION` repo secret) so it sees author names
+  and videos <7 days old, which guests cannot. The archive accumulates
+  across runs (mf = most favorited = whole archive sorted by favorites,
+  151,553 videos total; the mirror indexes the top ~2000-5000).
 - The mp4 URL is recovered from the video page's `strencode2("...")`
   call (it is just `unescape()` of a `<source src="...mp4?...">` tag).
   Signed URLs expire ~2h, so entries younger than 90 min are reused.
