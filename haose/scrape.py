@@ -1,11 +1,28 @@
 #!/usr/bin/env python3
 """haose mirror scraper: 91porn.plus -> static JSON for GitHub Pages.
 
-Fetches list pages (hot + new, first 2 pages each) and each video's page
-(?server=hd1 = VIP line m3u8), filters to domestic-only, writes
-haose/data.json next to the repo root (run from repo root).
+Phases:
+  1. Lists: hot + new, LIST_PAGES each (24 videos/page).
+  2. Video pages for the list ids -> m3u8 (hd1/VIP line), author,
+     duration, views, tags (from <meta name="keywords">).
+  3. Author expansion: every distinct author found gets their full
+     catalog via /search?keywords=user_<author> (all pages, until a
+     page returns <24 items). New ids are fetched the same way.
+  4. Domestic-only filter throughout (kana / AV codes / keywords /
+     actress list / western names, same as before).
+
+Video pages are ~1.1MB of SSR HTML; the runner fetches ~12 pages/s
+(measured 2026-12-05: the 91-video run took 8s on GitHub Actions),
+so a few thousand fetches fit easily in the 15-min workflow timeout.
+The VM is ~10x slower - local test runs should use the HAOSE_TEST=1
+mode (small subset) and let the workflow build the full index.
+
+Output: haose/data.json next to this script (HAOSE_OUT overrides).
+Safety: if a previous data.json exists and the new index is <50% of
+its size, refuse to write (a bad run must not wipe the index).
 Stdlib only. Retry once after 0.8s on failure.
 """
+import gzip
 import json
 import os
 import re
@@ -13,6 +30,7 @@ import sys
 import time
 import urllib.request
 import urllib.error
+import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
@@ -20,9 +38,23 @@ SITE = "https://91porn.plus"
 UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) "
       "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 "
       "Mobile/15E148 Safari/604.1")
-LIST_PAGES = 2          # pages per sort (hot + new), 24 videos each
-MAX_VIDEOS = 160
+LIST_PAGES = 5          # pages per sort (hot + new), 24 videos each
+AUTHOR_MAX_PAGES = 8    # search pages per author (24 videos each)
+MAX_VIDEO_FETCHES = 3000
 WORKERS = 10
+
+# Test mode (local only, never on the runner): small subset, fast.
+TEST = os.environ.get("HAOSE_TEST") == "1"
+if TEST:
+    LIST_PAGES = 2
+    AUTHOR_MAX_PAGES = 2
+    MAX_VIDEO_FETCHES = 120
+FORCE_AUTHORS = [a for a in
+                 os.environ.get("HAOSE_FORCE_AUTHORS", "").split(",")
+                 if a]
+LIMIT_AUTHORS = int(os.environ.get("HAOSE_LIMIT_AUTHORS", "0") or 0)
+
+TAG_STOP_EXACT = {"国产自拍", "成人内容", "91porn官方", "91视频"}
 
 JP_ACTRESSES = (
     "青木玲|大槻响|篠田ゆう|三上悠亜|深田咏美|河北彩花|明日花绮罗|波多野结衣|"
@@ -87,12 +119,16 @@ def fetch(url, timeout=30):
     for attempt in range(2):
         try:
             req = urllib.request.Request(
-                url, headers={"User-Agent": UA, "Accept": "text/html"})
+                url, headers={"User-Agent": UA, "Accept": "text/html",
+                              "Accept-Encoding": "gzip"})
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 if r.status != 200:
                     raise urllib.error.HTTPError(
                         url, r.status, "HTTP %d" % r.status, None, None)
-                return r.read().decode("utf-8", "ignore")
+                raw = r.read()
+                if r.headers.get("Content-Encoding") == "gzip":
+                    return gzip.decompress(raw).decode("utf-8", "ignore")
+                return raw.decode("utf-8", "ignore")
         except Exception as e:
             last = e
             if attempt == 0:
@@ -113,6 +149,7 @@ def fmt_dur(iso):
 
 
 def parse_list(html):
+    """JSON-LD ItemList on a list/search page -> [{id,title,thumb,date}]."""
     m = re.search(
         r'<script type="application/ld\+json" id="json-ld-(?:video|search)-list">'
         r"([\s\S]*?)</script>", html)
@@ -141,6 +178,24 @@ def parse_list(html):
     return out
 
 
+def parse_tags(html):
+    """Tags live in <meta name="keywords">: '肥熟,真解瘾,成人内容,91porn, …'.
+    Drop the site-brand junk tokens, keep the real tags (max 8)."""
+    m = re.search(r'<meta name="keywords" content="([^"]*)"', html, re.I)
+    if not m:
+        return []
+    tags = []
+    for tok in m.group(1).split(","):
+        t = tok.strip()
+        if not t or len(t) > 12:
+            continue
+        if "91" in t or t in TAG_STOP_EXACT:
+            continue
+        if t not in tags:
+            tags.append(t)
+    return tags[:8]
+
+
 def fetch_video(vid):
     """One video page (?server=hd1 = VIP line). Returns dict or None."""
     try:
@@ -162,13 +217,45 @@ def fetch_video(vid):
         "a": author,
         "d": fmt_dur(dm.group(1)) if dm else "",
         "v": int(vm.group(1)) if vm else 0,
+        "tg": parse_tags(html),
     }
 
 
+def fetch_author_pages(author):
+    """All search pages for one author (user_<author>). Returns
+    [{id,title,thumb,date}] in source order (newest first)."""
+    out = []
+    q = urllib.parse.quote("user_" + author, safe="")
+    for page in range(1, AUTHOR_MAX_PAGES + 1):
+        try:
+            html = fetch(SITE + "/search?keywords=%s&page=%d" % (q, page))
+        except Exception as e:
+            print("  author %s p%d failed: %s" % (author, page, e),
+                  file=sys.stderr)
+            break
+        items = parse_list(html)
+        if not items:
+            break
+        out.extend(items)
+        if len(items) < 24:
+            break
+    return out
+
+
 def main():
-    out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                            "data.json")
+    out_path = os.environ.get(
+        "HAOSE_OUT",
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.json"))
+    old_count = 0
+    try:
+        with open(out_path, encoding="utf-8") as f:
+            old_count = len(json.load(f).get("videos", {}))
+    except Exception:
+        pass
     now = datetime.now(timezone.utc)
+    t0 = time.time()
+
+    # Phase 1: lists (hot + new).
     hot_ids, new_ids = [], []
     seen = {}
     for sort, bucket in (("hot", hot_ids), ("new", new_ids)):
@@ -185,18 +272,19 @@ def main():
                 if v["id"] not in seen:
                     seen[v["id"]] = v
                 bucket.append(v["id"])
-    ids = list(dict.fromkeys(hot_ids + new_ids))[:MAX_VIDEOS]
-    print("lists: hot=%d new=%d unique=%d" % (len(hot_ids), len(new_ids),
-                                              len(ids)))
+    list_ids = list(dict.fromkeys(hot_ids + new_ids))
+    print("lists: hot=%d new=%d unique=%d (%.0fs)"
+          % (len(hot_ids), len(new_ids), len(list_ids), time.time() - t0))
+
+    # Phase 2: video pages for the list ids -> authors + tags + streams.
     videos = {}
-    with ThreadPoolExecutor(max_workers=WORKERS) as ex:
-        results = list(ex.map(fetch_video, ids))
-    for vid, meta in zip(ids, results):
-        if not meta:
-            continue
-        if is_bad_author(meta["a"]):
-            continue
-        base = seen[vid]
+
+    def add_video(vid, meta):
+        if not meta or is_bad_author(meta["a"]):
+            return
+        base = seen.get(vid)
+        if not base:
+            return
         videos[vid] = {
             "t": base["title"],
             "a": meta["a"],
@@ -205,11 +293,85 @@ def main():
             "th": base["thumb"],
             "dt": base["date"],
             "m": meta["m"],
+            "tg": meta.get("tg", []),
         }
-    print("videos with stream: %d / %d" % (len(videos), len(ids)))
+
+    with ThreadPoolExecutor(max_workers=WORKERS) as ex:
+        for vid, meta in zip(list_ids, ex.map(fetch_video, list_ids)):
+            add_video(vid, meta)
+    print("phase2: %d videos with stream (%.0fs)"
+          % (len(videos), time.time() - t0))
+
+    # Phase 3: author expansion - full catalog per distinct author.
+    from collections import Counter
+    acount = Counter(v["a"] for v in videos.values() if v["a"])
+    authors = [a for a, _ in acount.most_common()]
+    for a in FORCE_AUTHORS:
+        if a and a not in authors:
+            authors.append(a)
+    if LIMIT_AUTHORS:
+        authors = authors[:LIMIT_AUTHORS]
+    print("authors to expand: %d" % len(authors))
+
+    author_ids = {}   # author -> [ids in source order]
+    empty_authors = []
+    for author in authors:
+        items = fetch_author_pages(author)
+        if not items:
+            empty_authors.append(author)
+        fresh = []
+        for v in items:
+            if is_japanese(v["title"]) or is_western(v["title"]):
+                continue
+            if v["id"] not in seen:
+                seen[v["id"]] = v
+                fresh.append(v["id"])
+            elif v["id"] not in videos:
+                fresh.append(v["id"])
+        author_ids[author] = fresh
+    print("phase3: %d new ids from author catalogs (%.0fs)"
+          % (sum(len(x) for x in author_ids.values()), time.time() - t0))
+    if empty_authors:
+        print("phase3: %d authors returned 0 items: %s"
+              % (len(empty_authors), ",".join(empty_authors)[:300]))
+
+    # Phase 4: video pages for the new author-catalog ids, biggest
+    # catalogs first, until the fetch budget is used up.
+    ordered = []
+    for author in sorted(author_ids, key=lambda a: -len(author_ids[a])):
+        ordered.extend(author_ids[author])
+    budget = MAX_VIDEO_FETCHES - len(videos)
+    todo = ordered[:max(0, budget)]
+    print("phase4: fetching %d author-catalog videos (budget %d)"
+          % (len(todo), budget))
+    with ThreadPoolExecutor(max_workers=WORKERS) as ex:
+        for vid, meta in zip(todo, ex.map(fetch_video, todo)):
+            if not meta or is_bad_author(meta["a"]):
+                continue
+            base = seen.get(vid)
+            if not base:
+                continue
+            videos[vid] = {
+                "t": base["title"],
+                "a": meta["a"],
+                "d": meta["d"],
+                "v": meta["v"],
+                "th": base["thumb"],
+                "dt": base["date"],
+                "m": meta["m"],
+                "tg": meta.get("tg", []),
+            }
+    print("total videos with stream: %d / %d ids (%.0fs)"
+          % (len(videos), len(seen), time.time() - t0))
+
     if len(videos) < 10:
         print("ERROR: too few videos, refusing to write", file=sys.stderr)
         return 1
+    if old_count and len(videos) < old_count // 2:
+        print("ERROR: new index %d < half of old %d, refusing to write"
+              % (len(videos), old_count), file=sys.stderr)
+        return 1
+
     hot = [i for i in hot_ids if i in videos]
     new = [i for i in new_ids if i in videos]
     month_prefix = now.strftime("%Y-%m")
@@ -231,8 +393,9 @@ def main():
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
     os.replace(tmp, out_path)
-    print("wrote %s (%d bytes, %d videos)"
-          % (out_path, os.path.getsize(out_path), len(videos)))
+    print("wrote %s (%d bytes, %d videos, %.0fs total)"
+          % (out_path, os.path.getsize(out_path), len(videos),
+             time.time() - t0))
     return 0
 
 
