@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(50)",
-      "checked_utc": "2026-12-04T01:51:27Z",
+      "checked_utc": "2026-12-04T03:32:10Z",
       "url": "https://vpsfree.io",
       "slots": 50
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-04T01:51:28Z",
+      "checked_utc": "2026-12-04T03:32:11Z",
       "url": "http://skeet.cc.cd"
     }
   },
@@ -132,6 +132,7 @@
     "gh/koelony_munia",
     "gh/kusanagi_ventures_taoswap_sdk",
     "gh/laurensiusjonathan_ID_Nara_Clipper",
+    "gh/left_official_1_ServerCloner",
     "gh/lengyuqu_agentkeybox",
     "gh/leonardotemochko_oracle_vps_free",
     "gh/lhausermann_checkmypqc",
@@ -201,6 +202,7 @@
     "gh/yusei4540123_glitch_VPS",
     "gh/zaimzamzuri_project_own",
     "gh/zhoushu44_r2hub",
+    "gh/zhuoyue2019_dev_freebies_dashboard",
     "gh/zie300_amazon_lightsail_vps_selection",
     "gh/zjp2198_zjp2198_github_io",
     "gh/zzhpilot_wall_prediction_neural_ode_server",
@@ -499,6 +501,8 @@
     "let/https_lowendtalk_com_discussion_224501_datascale_seoul_south_korea_amd_epyc_kvm_from_4_mo_2_vcpu_2_gb_1_tb_for_6_mo_byo_asn",
     "let/https_lowendtalk_com_discussion_224505_cheap_vps_for_udp_relay",
     "let/https_lowendtalk_com_discussion_224508_looking_for_a_reliable_vps_6_8gb_ram_4_vcpu",
+    "let/https_lowendtalk_com_discussion_224508_request_reliable_kvm_vps_6_8gb_ram_4_vcpu_100gb_ssd_nvme",
+    "let/https_lowendtalk_com_discussion_224509_what_happen_to_let",
     "stock/vpsfree",
     "x/2125625627449704898",
     "x/2125999793877209207",
@@ -756,40 +760,47 @@
       "homepage": "https://www.aiworkhard.com",
       "reason": "pre-check failed: no free tier found on homepage",
       "text": "dragonkin/aiworkhard-free-resources AI很忙 · 全免费 AI / 服务器 / API 资源精选清单（每天核实的免费 AI · 免费服务器 · 免费 API · 免费算力）"
+    },
+    {
+      "id": "gh/zhuoyue2019_dev_freebies_dashboard",
+      "date": "2026-12-04",
+      "url": "https://github.com/zhuoyue2019/dev-freebies-dashboard",
+      "reason": "paper match but no homepage URL in post",
+      "text": "zhuoyue2019/dev-freebies-dashboard 开发者薅羊毛仪表盘：免费 VPS / LLM API / 公共 API / 停服避坑，2026.12 实测校准"
     }
   ],
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-04T01:51:23Z",
+      "checked_utc": "2026-12-04T03:32:08Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-04T01:51:25Z",
-      "posts_seen": 37
+      "checked_utc": "2026-12-04T03:32:09Z",
+      "posts_seen": 18
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-04T01:51:26Z",
+      "checked_utc": "2026-12-04T03:32:09Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-04T01:51:27Z",
+      "checked_utc": "2026-12-04T03:32:09Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-04T01:51:27Z",
+      "checked_utc": "2026-12-04T03:32:09Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-04T01:51:28Z",
+      "checked_utc": "2026-12-04T03:32:11Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-04T01:51:28Z",
+  "last_checked_utc": "2026-12-04T03:32:11Z",
   "new_leads_this_run": 0
 }
