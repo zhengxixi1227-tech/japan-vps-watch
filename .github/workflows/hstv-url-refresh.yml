@@ -1,0 +1,34 @@
+name: hstv URL refresh (hourly, mp4 only)
+
+on:
+  schedule:
+    - cron: "20 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hstv-data
+  cancel-in-progress: false
+
+jobs:
+  refresh-urls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Refresh expiring mp4 URLs only
+        env:
+          PORN91_COOKIES: ${{ secrets.PORN91_SESSION }}
+        run: python3 hstv/fetch.py --refresh-urls
+      - name: Commit data if changed
+        run: |
+          git config user.name "hstv-refresh-bot"
+          git config user.email "hstv-refresh-bot@users.noreply.github.com"
+          git add hstv/data/videos.json
+          git diff --cached --quiet || git commit -m "hstv urls $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push
