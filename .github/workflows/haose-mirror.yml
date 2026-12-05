@@ -1,19 +1,15 @@
 # haose mirror: refresh 91porn.plus lists + fresh m3u8 every 30 min.
 # Only touches haose/data.json. Never touches hstv/ or hstv-test/.
 name: haose mirror refresh
-
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
-
 permissions:
   contents: write
-
 concurrency:
   group: haose-mirror
   cancel-in-progress: true
-
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -34,7 +30,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "no changes"
           else
-            git pull --rebase origin main || true
             git commit -m "haose: refresh $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            git push origin main
+            git pull --rebase origin main || true
+            for i in 1 2 3; do git push origin main && break || { sleep 15; git pull --rebase origin main || true; }; done
           fi
