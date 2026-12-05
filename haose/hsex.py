@@ -39,7 +39,9 @@ all domestic self-shot, not proven for the whole site).
 
 Proxy: hsex blocks datacenter IPs -- the Actions runner's video-page
 fetches got HTTP 403 (list pages were fine). ALL fetches go through a
-URnetwork residential proxy. The proxy URL comes from env, never
+URnetwork residential proxy, via curl subprocess (urllib cannot do
+TLS-to-proxy: it sends a plain CONNECT to a TLS port and the proxy
+closes the connection). The proxy URL comes from env, never
 hardcoded: HSEX_PROXY (single URL) or URN_PROXY_URLS (newline-separated
 list) + HSEX_PROXY_INDEX (which entry this worker uses; the 50-road
 matrix workflow sets it to the road number so roads spread across the
@@ -69,7 +71,6 @@ Modes:
       order, commit. Idempotent; safe to re-run.
 Stdlib only. Runs on the Actions runner (the VM cannot reach the site).
 """
-import gzip
 import json
 import os
 import random
@@ -77,9 +78,6 @@ import re
 import subprocess
 import sys
 import time
-import urllib.request
-import urllib.error
-import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
@@ -129,26 +127,33 @@ def _proxy_url():
 
 
 _PROXY_URL = _proxy_url()
-_OPENER = (urllib.request.build_opener(urllib.request.ProxyHandler(
-    {"http": _PROXY_URL, "https": _PROXY_URL})) if _PROXY_URL else
-    urllib.request.build_opener())
 
 
 def fetch(url, timeout=30):
+    """Fetch via curl subprocess. urllib cannot do TLS-to-proxy (it
+    sends a plain CONNECT to a TLS port and the proxy closes the
+    connection); curl handles https:// proxies natively. Retries 3x.
+    curl's stderr is dropped -- it may name the proxy host -- only the
+    exit code and HTTP status are ever reported."""
+    cmd = ["curl", "-sS", "--compressed",
+           "--max-time", str(timeout), "--connect-timeout", "10",
+           "-A", UA, "-H", "Accept: text/html",
+           "-w", "\n%{http_code}"]
+    if _PROXY_URL:
+        cmd += ["-x", _PROXY_URL]
+    cmd.append(url)
     last = None
     for attempt in range(3):
         try:
-            req = urllib.request.Request(
-                url, headers={"User-Agent": UA, "Accept": "text/html",
-                              "Accept-Encoding": "gzip"})
-            with _OPENER.open(req, timeout=timeout) as r:
-                if r.status != 200:
-                    raise urllib.error.HTTPError(
-                        url, r.status, "HTTP %d" % r.status, None, None)
-                raw = r.read()
-                if r.headers.get("Content-Encoding") == "gzip":
-                    return gzip.decompress(raw).decode("utf-8", "ignore")
-                return raw.decode("utf-8", "ignore")
+            r = subprocess.run(cmd, capture_output=True,
+                               timeout=timeout + 15)
+            out = r.stdout.decode("utf-8", "ignore")
+            body, _, code = out.rpartition("\n")
+            code = code.strip()
+            if r.returncode == 0 and code == "200":
+                return body
+            raise RuntimeError("curl exit %d http %s"
+                               % (r.returncode, code or "?"))
         except Exception as e:
             last = e
             if attempt < 2:
