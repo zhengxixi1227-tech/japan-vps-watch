@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(50)",
-      "checked_utc": "2026-12-05T00:53:07Z",
+      "checked_utc": "2026-12-05T02:49:45Z",
       "url": "https://vpsfree.io",
       "slots": 50
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-05T00:53:08Z",
+      "checked_utc": "2026-12-05T02:49:46Z",
       "url": "http://skeet.cc.cd"
     }
   },
@@ -17,6 +17,7 @@
     "gh/0Tal_sitr",
     "gh/0x4007_oracle_free_arch_vps",
     "gh/0xAAcodeislaw_vps_tools",
+    "gh/21xthSerenade_lumiaclip",
     "gh/AIcivilization_dsh_model",
     "gh/Aaron_Lzb_vps_proxy_toolkit",
     "gh/Absinthe_007_DK_Research_Bot",
@@ -39,6 +40,7 @@
     "gh/DamienDrash_404me",
     "gh/DoCaoThuan_vps_novnc",
     "gh/Doan00_vps_novnc",
+    "gh/Dominic_Shirazi_Whisper_Unchained_Server",
     "gh/Egoistx61_ZeroLine",
     "gh/Ex8_ca_hermes_crazycool",
     "gh/GTAI_1_vids_mcp",
@@ -111,6 +113,7 @@
     "gh/azoway_NetServiceRec",
     "gh/b08988368_maker_openwire",
     "gh/baofengweilan_webtools",
+    "gh/bardo_ttrpg_bardo_cli",
     "gh/benjuntilla_freebsd_config",
     "gh/benmaster82_Pithos",
     "gh/bhavishya967_bhavishya_host",
@@ -594,6 +597,7 @@
     "let/https_lowendtalk_com_discussion_224556_newsletter_startup_avice",
     "let/https_lowendtalk_com_discussion_224559_qwen_4_35b_a3b",
     "let/https_lowendtalk_com_discussion_224560_wtb_hostdzire_32tb_48tb_storage_dedicated_server_canada",
+    "let/https_lowendtalk_com_discussion_224561_vps_required_specs_below",
     "stock/vpsfree",
     "x/2125625627449704898",
     "x/2125999793877209207",
@@ -891,35 +895,35 @@
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-05T00:53:04Z",
+      "checked_utc": "2026-12-05T02:49:43Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-05T00:53:06Z",
-      "posts_seen": 38
+      "checked_utc": "2026-12-05T02:49:44Z",
+      "posts_seen": 40
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-05T00:53:06Z",
+      "checked_utc": "2026-12-05T02:49:44Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-05T00:53:06Z",
+      "checked_utc": "2026-12-05T02:49:45Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-05T00:53:07Z",
+      "checked_utc": "2026-12-05T02:49:45Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-05T00:53:08Z",
+      "checked_utc": "2026-12-05T02:49:46Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-05T00:53:08Z",
+  "last_checked_utc": "2026-12-05T02:49:46Z",
   "new_leads_this_run": 0
 }
