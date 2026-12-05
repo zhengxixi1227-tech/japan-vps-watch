@@ -687,6 +687,12 @@ def run_road(road):
 def run_derive():
     """Merge all road staging files into haose-idx-hsex/ (dedup by
     video id). Idempotent; safe to re-run."""
+    # The derive job checks out the dispatch-time ref, but fetch jobs push
+    # staging AFTER dispatch, so the pinned tree has no road files (run
+    # 47528229494 merged 0). Sync to latest main first.
+    import subprocess as _sp
+    _sp.run(["git", "fetch", "origin", "main"], check=False)
+    _sp.run(["git", "checkout", "-B", "main", "origin/main"], check=False)
     idx = Index(IDX_DIR)
     print("derive: index loaded: %d entries" % len(idx.meta))
     counts = {"new": 0, "updated": 0, "skip": 0}
