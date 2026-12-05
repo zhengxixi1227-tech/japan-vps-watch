@@ -51,6 +51,10 @@ a{color:#eee;text-decoration:none}
 video{width:100%;background:#000;border-radius:8px;-webkit-touch-callout:none}
 video.portrait{height:78vh;width:auto;max-width:100%;display:block;margin:0 auto;object-fit:cover}
 #spd{display:none;position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;font-size:15px;font-weight:700;padding:6px 14px;border-radius:20px;z-index:5;pointer-events:none}
+/* truncated-video tip: only shown when the source playlist is actually
+   shorter than the stated duration — healthy videos never see it */
+.trunc{margin:10px 0;padding:10px 12px;background:#2b2118;border:1px solid #8a6d3b;color:#ffd9a0;font-size:14px;line-height:1.5;border-radius:8px}
+.trunc button{float:right;background:none;border:0;color:#ffd9a0;font-size:16px;cursor:pointer;padding:0 0 0 12px}
 .linesel{margin:12px 0 4px}
 .ls-toggle{padding:8px 16px;border-radius:20px;border:0;background:#222;color:#eee;font-size:14px}
 .ls-opts{display:flex;gap:8px;align-items:center;margin:8px 0 4px;flex-wrap:wrap}
@@ -216,6 +220,7 @@ function playerView(id){
     '<div class="player"><a class="back" href="#/">← 回首页</a>'+
     '<h1>'+esc(v.t)+'</h1><p class="meta">'+esc(v.d||"")+' · '+fmtViews(v.v)+'次观看 · '+esc(v.dt||"")+'</p>'+
     '<div class="vwrap"><video id="pv" src="'+esc(PROXY+v.m)+'" controls preload="auto" playsinline webkit-playsinline oncontextmenu="return false"></video><div id="spd">2倍速</div></div>'+
+    '<div id="truncTip" class="trunc" style="display:none"><span id="truncTxt"></span><button id="truncX" type="button" aria-label="关闭">✕</button></div>'+
     (v.a?'<p class="byline">作者：<a class="author" href="#/q/user_'+encodeURIComponent(v.a)+'">'+esc(v.a)+'（看他别的视频 →）</a></p>':"")+
     '<div class="linesel"><button class="ls-toggle" id="lsToggle" type="button">线路：VIP高速1 ▾</button>'+
     '<div class="ls-opts" id="lsOpts" style="display:none">'+
@@ -234,6 +239,45 @@ function initPlayer(v){
   var curDirect=DIRECT_M3U8; // current DIRECT m3u8 (video.src is the proxied one)
   var curHost='tm.losers.app';
   try{curHost=new URL(DIRECT_M3U8).hostname;}catch(e){}
+  // truncated-video prompt: fetch the playlist once, sum its #EXTINF
+  // durations, compare with the stated duration. Prompt ONLY when the real
+  // total is under 85% of the stated one (same rule the vetting used) —
+  // healthy videos never see a prompt. The prompt is informational only:
+  // playback is never blocked, it shows once per video load (this runs once
+  // in initPlayer, never on seeks), and the user can tap ✕ to close it.
+  (function(){
+    function parseDur(s){
+      if(!s) return 0;
+      var p=String(s).split(':').map(function(x){return parseInt(x,10)||0;});
+      if(p.length===2) return p[0]*60+p[1];
+      if(p.length===3) return p[0]*3600+p[1]*60+p[2];
+      return 0;
+    }
+    function fmtCN(s){
+      s=Math.max(0,Math.round(s));
+      var h=Math.floor(s/3600), m=Math.floor(s%3600/60), ss=s%60;
+      if(h) return h+'小时'+m+'分'+ss+'秒';
+      if(m) return m+'分'+ss+'秒';
+      return ss+'秒';
+    }
+    var stated=parseDur(v.d);
+    if(!stated) return;
+    fetch(PROXY+DIRECT_M3U8).then(function(r){return r.text();}).then(function(t){
+      var sum=0,n=0;
+      t.split('\n').forEach(function(line){
+        var m2=line.match(/#EXTINF:([\d.]+)/);
+        if(m2){sum+=parseFloat(m2[1]);n++;}
+      });
+      if(!n) return; // no segments parsed — say nothing, never prompt on error
+      if(sum>=stated*0.85) return; // healthy — no prompt, ever
+      var tip=document.getElementById('truncTip'), txt=document.getElementById('truncTxt');
+      if(!tip||!txt) return;
+      txt.textContent='提示：这个视频现在只有'+fmtCN(sum)+'，源站就是坏的，后面没有了。';
+      tip.style.display='block';
+      var x=document.getElementById('truncX');
+      if(x) x.addEventListener('click',function(){tip.style.display='none';});
+    }).catch(function(){});
+  })();
   function latClass(ms){if(ms==null)return '';if(ms<LAT_LOW)return 'lat-low';if(ms<LAT_HIGH)return 'lat-mid';return 'lat-high';}
   // auto-fullscreen ONLY on the very first play of the session (after playback
   // actually starts, so the fullscreen transition cannot interrupt the initial
