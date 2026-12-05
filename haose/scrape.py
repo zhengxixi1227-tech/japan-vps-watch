@@ -61,6 +61,17 @@ AUTHORS_PER_RUN = 80    # author catalogs expanded per run (rotation;
 TIME_BUDGET = 180       # seconds: stop starting new fetch batches after
                         # this so the run always finishes + writes
 
+# Fast catch-up: crawl the date-ordered "new" list back to CATCHUP_SINCE
+# (default 2026-12-04) so the recent backlog lands in the index first;
+# new videos then sync slowly via the normal hourly runs. Gated by a
+# "catchup" marker in data.json: runs until the date boundary is
+# reached, resuming from next_page across runs. Env overrides for
+# one-off tuning (the workflow runs plain `python3 haose/scrape.py`).
+CATCHUP_SINCE = os.environ.get("HAOSE_CATCHUP_SINCE", "2026-12-04")
+CATCHUP_MAX_PAGES = int(os.environ.get("HAOSE_CATCHUP_MAX_PAGES", "400") or 0)
+CATCHUP_TIME = int(os.environ.get("HAOSE_CATCHUP_TIME", "240") or 0)
+CATCHUP_BATCH = 5  # list pages fetched concurrently per batch
+
 # Authors the user complained about: their FULL catalog is fetched first,
 # before the round-robin share-out below. Add more names here (comma
 # separated) if the user complains about another author. Overridable:
@@ -247,6 +258,66 @@ def fetch_video(vid):
     }
 
 
+def _fetch_catchup_page(page):
+    try:
+        return fetch(SITE + "/videos?page=%d&type=new" % page)
+    except Exception as e:
+        print("catchup p%d failed: %s" % (page, e), file=sys.stderr)
+        return None
+
+
+def crawl_catchup(seen, since, start_page, deadline):
+    """Deep-crawl /videos?type=new from start_page until a whole page is
+    older than `since`. Pages are fetched in small concurrent batches
+    (deep pages are OFFSET-slow on the source, so sequential would take
+    too long); a failed page is retried on the next run, never skipped.
+    Returns (ids, next_page, done, pages_fetched). ids are newest-first,
+    domestic-filtered; dedup is the caller's job."""
+    ids = []
+    page = start_page
+    pages = 0
+    while page <= CATCHUP_MAX_PAGES:
+        if time.time() > deadline:
+            return ids, page, False, pages
+        batch = list(range(page, min(page + CATCHUP_BATCH,
+                                     CATCHUP_MAX_PAGES + 1)))
+        with ThreadPoolExecutor(max_workers=CATCHUP_BATCH) as ex:
+            htmls = list(ex.map(_fetch_catchup_page, batch))
+        failed = [p for p, h in zip(batch, htmls) if h is None]
+        done = False
+        for p, html in zip(batch, htmls):
+            if html is None:
+                continue
+            pages += 1
+            items = parse_list(html)
+            if not items:
+                done = True
+                page = p + 1
+                break
+            older = 0
+            for v in items:
+                d = v.get("date", "") or ""
+                if d and d < since:
+                    older += 1
+                    continue
+                if is_japanese(v["title"]) or is_western(v["title"]):
+                    continue
+                if v["id"] not in seen:
+                    seen[v["id"]] = v
+                ids.append(v["id"])
+            page = p + 1
+            if older == len(items):
+                done = True
+                break
+        if failed:
+            # Never mark done past a failed page: its contents are
+            # unknown, so the next run resumes from the first failure.
+            return ids, min(failed), False, pages
+        if done:
+            return ids, page, True, pages
+    return ids, page, False, pages
+
+
 def fetch_author_pages(author):
     """All search pages for one author (user_<author>). Returns
     (items, complete): items = [{id,title,thumb,date}] in source order
@@ -342,6 +413,32 @@ def main():
     list_ids = list(dict.fromkeys(hot_ids + new_ids))
     print("lists: hot=%d new=%d unique=%d (%.0fs)"
           % (len(hot_ids), len(new_ids), len(list_ids), time.time() - t0))
+
+    # --- Catch-up: recent backlog first (CATCHUP_SINCE onwards).
+    # The normal 20-page lists only cover ~1 day, so a burst day or a
+    # few failed runs can leave recent videos out of the index. This
+    # crawl goes back to CATCHUP_SINCE once, then never again; after
+    # it is done the hourly mirror keeps new videos syncing slowly.
+    # Gated by the "catchup" marker in data.json (resumes from
+    # next_page across runs).
+    catchup_marker = old.get("catchup", {}) or {}
+    catchup_done = bool(catchup_marker.get("done"))
+    catchup_found = int(catchup_marker.get("found", 0) or 0)
+    catchup_next = int(catchup_marker.get("next_page", 1) or 1)
+    catchup_ids = []
+    if not catchup_done and not TEST:
+        global TIME_BUDGET
+        TIME_BUDGET = 540  # catch-up runs need room for the fetch rounds
+        cu_start = catchup_next
+        catchup_ids, catchup_next, catchup_done, cu_pages = crawl_catchup(
+            seen, CATCHUP_SINCE, cu_start, t0 + CATCHUP_TIME)
+        catchup_found += len(set(catchup_ids))
+        print("catch-up: +%d ids (pages %d..%d, %d fetched, done=%s, %.0fs)"
+              % (len(set(catchup_ids)), cu_start, catchup_next - 1,
+                 cu_pages, catchup_done, time.time() - t0))
+        list_ids = list(dict.fromkeys(list_ids + catchup_ids))
+    else:
+        print("catch-up: already done (marker), skipping")
 
     # Index-only entries: every newly discovered id is stored at once
     # (title/thumb/date, no m3u8) so search covers it immediately; the
@@ -558,6 +655,9 @@ def main():
         # is ranked by views (the closest popularity signal it exposes).
         "fav_ranked_by": "views",
         "authors_done": sorted(authors_done),
+        "catchup": {"since": CATCHUP_SINCE, "next_page": catchup_next,
+                    "done": catchup_done, "found": catchup_found,
+                    "at": now.strftime("%Y-%m-%dT%H:%M:%SZ")},
     }
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     tmp = out_path + ".tmp"
