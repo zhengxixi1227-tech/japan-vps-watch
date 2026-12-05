@@ -72,6 +72,7 @@ var DATA=null, DATA_AT=0;
 var savedScroll=0; // list scroll position to restore when coming back from a video
 var TAGS=['熟女','少妇','人妻','学生','绿帽','内射','巨乳','露脸','高颜值','自慰','阿姨','偷情','高潮','换妻','丝袜','口爆','体育生','单男'];
 var TM_HOSTS=["tm.losers.app","tm.helloye.com","tm.family4k.com","tm.365novel.com","tm.pppsuccess.com","tm.fuck.domains"];
+var PROXY='https://haose-proxy.pages.dev/'; // stream proxy: fixes Content-Type (m3u8/mp2t) so mobile decodes it
 var LAT_LOW=200, LAT_HIGH=500;
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function fmtViews(n){n=parseInt(n||"0",10);if(!n)return "";if(n>=10000)return (n/10000).toFixed(1)+"万";if(n>=1000)return (n/1000).toFixed(1)+"k";return String(n);}
@@ -214,7 +215,7 @@ function playerView(id){
     document.getElementById('main').innerHTML=
     '<div class="player"><a class="back" href="#/">← 回首页</a>'+
     '<h1>'+esc(v.t)+'</h1><p class="meta">'+esc(v.d||"")+' · '+fmtViews(v.v)+'次观看 · '+esc(v.dt||"")+'</p>'+
-    '<div class="vwrap"><video id="pv" src="'+esc(v.m)+'" controls preload="metadata" poster="'+esc(v.th)+'" oncontextmenu="return false"></video><div id="spd">2倍速</div></div>'+
+    '<div class="vwrap"><video id="pv" src="'+esc(PROXY+v.m)+'" controls preload="metadata" poster="'+esc(v.th)+'" oncontextmenu="return false"></video><div id="spd">2倍速</div></div>'+
     (v.a?'<p class="byline">作者：<a class="author" href="#/q/user_'+encodeURIComponent(v.a)+'">'+esc(v.a)+'（看他别的视频 →）</a></p>':"")+
     '<div class="linesel"><button class="ls-toggle" id="lsToggle" type="button">线路：VIP高速1 ▾</button>'+
     '<div class="ls-opts" id="lsOpts" style="display:none">'+
@@ -230,6 +231,7 @@ function initPlayer(v){
   var video=document.getElementById('pv');
   var spd=document.getElementById('spd');
   var DIRECT_M3U8=v.m, VID=v.id;
+  var curDirect=DIRECT_M3U8; // current DIRECT m3u8 (video.src is the proxied one)
   var curHost='tm.losers.app';
   try{curHost=new URL(DIRECT_M3U8).hostname;}catch(e){}
   function latClass(ms){if(ms==null)return '';if(ms<LAT_LOW)return 'lat-low';if(ms<LAT_HIGH)return 'lat-mid';return 'lat-high';}
@@ -256,7 +258,7 @@ function initPlayer(v){
   video.addEventListener('mouseleave',lpEnd);
   video.addEventListener('contextmenu',function(e){e.preventDefault();});
   // line switching: swap m3u8 hostname, resume from current position
-  function setSrc(url){video.src=url;video.load();}
+  function setSrc(url){curDirect=url;video.src=PROXY+url;video.load();}
   function switchTo(url){
     var t=video.currentTime||0;
     setSrc(url);
@@ -267,7 +269,7 @@ function initPlayer(v){
     video.play().catch(function(){});
   }
   function hostUrl(host){
-    try{var u=new URL(video.currentSrc||video.src||DIRECT_M3U8);u.hostname=host;return u.toString();}catch(e){return DIRECT_M3U8;}
+    try{var u=new URL(curDirect);u.hostname=host;return u.toString();}catch(e){return DIRECT_M3U8;}
   }
   function markHost(h){
     document.querySelectorAll('.df').forEach(function(y){y.classList.toggle('on',y.getAttribute('data-host')===h);});
@@ -314,8 +316,7 @@ function initPlayer(v){
   var tmTried=[],tmSwapCount=0;
   function tmSwap(){
     if(tmSwapCount>=10)return false;
-    var cur=video.currentSrc||video.src||'';
-    var u;try{u=new URL(cur);}catch(e){return false;}
+    var u;try{u=new URL(curDirect);}catch(e){return false;}
     if(TM_HOSTS.indexOf(u.hostname)<0)return false;
     var t=video.currentTime||0,wasPlaying=!video.paused;
     var next=null;
