@@ -51,14 +51,14 @@ LIST_PAGES = 20        # list pages per sort per run (TOP pages only:
                         # and a 1000-page crawl timed out run #5; depth
                         # comes from author expansion instead)
 AUTHOR_MAX_PAGES = 30   # search pages per author (24 videos each)
-MAX_VIDEO_FETCHES = 4000  # video-page fetches per run (m3u8 + author)
+MAX_VIDEO_FETCHES = 2000  # video-page fetches per run (m3u8 + author)
 WORKERS = 20
 STALE_MINUTES = 90      # refresh m3u8 older than this (they expire ~2h)
 MAX_VIDEOS = 150000     # index cap: keeps data.json pushable + phone-loadable
 AUTHORS_PER_RUN = 80    # author catalogs expanded per run (rotation;
                         # run #12: 40 authors took ~55s, so 80 stays well
                         # inside TIME_BUDGET and ~doubles index growth/run)
-TIME_BUDGET = 540       # seconds: stop starting new fetch batches after
+TIME_BUDGET = 180       # seconds: stop starting new fetch batches after
                         # this so the run always finishes + writes
 
 # Authors the user complained about: their FULL catalog is fetched first,
