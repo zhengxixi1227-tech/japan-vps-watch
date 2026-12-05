@@ -479,7 +479,21 @@ def main(cfg):
                             roads=int(cfg.get("roads", 20)),
                             budget=int(cfg.get("budget", ROAD_BUDGET)),
                             end_hint=int(cfg.get("end_page_hint", 28349)))
-        return road_main(_ns)
+        res = road_main(_ns)
+        # Derive right after the road so its results become
+        # visible/searchable (grams/idmap/order + manifest count) in
+        # THIS run instead of only after all roads finish: derive is
+        # budget-gated and resumable, so it takes only the time left
+        # in the 15-min workflow and the next run finishes the rest.
+        if res == 0:
+            try:
+                left = int(810 - (time.time() - t0))
+                if left > 60:
+                    _dn = _ap.Namespace(budget=min(DERIVE_BUDGET, left))
+                    derive_main(_dn)
+            except Exception as _e:
+                log("post-road derive failed (non-fatal): %s" % _e)
+        return res
     if mode == "derive":
         # Fallback: derive via the haose-mirror gate.
         import argparse as _ap
