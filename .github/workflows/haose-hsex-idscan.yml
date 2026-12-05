@@ -82,6 +82,7 @@ jobs:
           HSEX_TIME_BUDGET: ${{ inputs.budget }}
         run: python3 haose/hsex.py idscan --chunk ${{ matrix.chunk }}
   derive:
+  import os
     needs: [setup, fetch]
     if: always()
     runs-on: ubuntu-latest
@@ -101,6 +102,7 @@ jobs:
         run: |
           python3 - <<'EOF'
           import json
+          import os
           unfinished = []
           for c in range(200):
               p = "haose-hsex-idscan/chunk-%02d.json" % c
