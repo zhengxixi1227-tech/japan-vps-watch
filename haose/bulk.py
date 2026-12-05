@@ -559,17 +559,23 @@ def main(cfg):
 # Parallel roads (matrix workflow): the back-catalog is split into 50
 # fixed micro-legs (page ranges = date bands, pages are date-ordered;
 # each video carries its own date, merge sorts by it afterwards).
-# A road covers 1+ consecutive micro-legs. Each road lists its range
-# AND enriches the videos it lists, so every entry it commits is
-# COMPLETE (author/duration/views/tags) -- author browsing works
-# immediately. Roads NEVER overlap (disjoint page ranges, duplicates
-# removed by video id at merge/verify).
+# Legs are CLAIMED, never statically assigned: a road job is a worker
+# that claims the next unfinished micro-leg, lists it AND enriches the
+# videos it lists (so every entry it commits is COMPLETE:
+# author/duration/views/tags -- author browsing works immediately),
+# then claims the next, until its budget is gone. Two overlapping runs
+# can never take the same leg (the claim file is the guarantee;
+# duplicates removed by video id at derive as backstop). A dispatcher
+# workflow (haose/dispatch.py, every 5 min) counts free runner slots
+# (50 - running fetch jobs) and dispatches a new bulk run with that
+# many workers, so a finished road's slot is reused immediately --
+# nobody waits for a run to end.
 #
 # Storage split (no races, no shared-file writes by roads):
 # - roads write ONLY their own meta shards (disjoint seq ranges: each
 #   micro-leg owns 20,000 seqs) + their own progress file. They never
 #   touch grams/idmap/order/meta.json/progress.json.
-# - the derive job (sequential, after the roads) rebuilds grams/idmap/
+# - the derive job (separate scheduled workflow) rebuilds grams/idmap/
 #   order incrementally from the new meta entries, applies upgrades and
 #   removals, and updates the manifests. It is the only shared writer.
 # Domestic-only filter throughout (scrape.py rules, ported from
@@ -584,6 +590,8 @@ ROAD_BUDGET = 720       # fetch seconds per road job
 DERIVE_BUDGET = 720
 ROAD_COMMIT_N = 5000    # commit after this many complete entries
 ROAD_COMMIT_SECS = 240
+CLAIM_TTL = 600         # seconds: a claim older than this is stale
+STEAL_MARGIN = 120      # seconds of budget kept in reserve when stealing
 
 
 def micro_leg_range(m, end_hint):
@@ -595,15 +603,159 @@ def micro_leg_range(m, end_hint):
     return start, end, seq_start, seq_start + MICRO_SEQS
 
 
-def road_micros(road, roads):
-    lo = road * MICRO_LEGS // roads
-    hi = (road + 1) * MICRO_LEGS // roads
-    return list(range(lo, hi))
-
-
 def prog_path(m):
     os.makedirs(STAGING_DIR, exist_ok=True)
     return os.path.join(STAGING_DIR, "ml-%02d.json" % m)
+
+
+# ------------------------------------------------------------- claims
+# Atomic micro-leg claims: a leg is owned by exactly one live worker.
+# The claim is a small file (haose-bulk-staging/claim-XX.json) pushed
+# to origin. Two racers both committing it collide on rebase, and the
+# loser backs off and takes the next leg. The owner refreshes its
+# claim on every data commit (at least every 240s), so a claim older
+# than CLAIM_TTL means the owner is gone and the leg is stealable.
+# Claims live in their own files (never inside the progress files),
+# so a road's progress write or a derive's merged_upto update can
+# never clobber them. A leg whose owner died mid-way is picked up by
+# the next worker from its progress cursor (resumable); duplicates
+# are impossible (id2seq) and conflicts are healed by recovery.
+def claim_path(m):
+    os.makedirs(STAGING_DIR, exist_ok=True)
+    return os.path.join(STAGING_DIR, "claim-%02d.json" % m)
+
+
+def _read_json_ref(ref, path):
+    """Read a JSON file from a git ref (no working-tree touch).
+    Returns dict or None."""
+    rc, out = git("show", "%s:%s" % (ref, path))
+    if rc != 0:
+        return None
+    try:
+        return json.loads(out)
+    except Exception:
+        return None
+
+
+def _read_json_file(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+def leg_done(prog):
+    """A micro-leg is done when it was fully listed, fully enriched,
+    and has no pending video fetches left."""
+    return bool(prog and prog.get("list_done") and prog.get("enrich_done")
+                and not prog.get("pending"))
+
+
+def claim_fresh(claim):
+    if not claim:
+        return False
+    try:
+        ts = int(claim.get("ts", 0))
+    except Exception:
+        return False
+    return time.time() - ts < CLAIM_TTL
+
+
+def scan_legs():
+    """Fetch origin, read every micro-leg's progress + claim from the
+    origin ref (no working-tree touch). Returns a list of
+    (m, prog-or-None, claim-or-None)."""
+    git("fetch", "origin", "main")
+    legs = []
+    for m in range(MICRO_LEGS):
+        prog = _read_json_ref(
+            "origin/main", "haose-bulk-staging/ml-%02d.json" % m)
+        claim = _read_json_ref(
+            "origin/main", "haose-bulk-staging/claim-%02d.json" % m)
+        legs.append((m, prog, claim))
+    return legs
+
+
+def _claim_once(m, owner):
+    git("fetch", "origin", "main")
+    prog = _read_json_ref("origin/main",
+                          "haose-bulk-staging/ml-%02d.json" % m)
+    if leg_done(prog):
+        return "done"
+    claim = _read_json_ref("origin/main",
+                           "haose-bulk-staging/claim-%02d.json" % m)
+    if claim_fresh(claim) and claim.get("by") != owner:
+        return "claimed"
+    cpath = claim_path(m)
+    with open(cpath, "w", encoding="utf-8") as f:
+        json.dump({"leg": m, "by": owner, "at": now_str(),
+                   "ts": int(time.time())}, f)
+    git("config", "user.name", GIT_USER)
+    git("config", "user.email", GIT_EMAIL)
+    git("add", cpath)
+    rc, _ = git("diff", "--cached", "--quiet")
+    if rc == 0:
+        return "ok"  # identical claim already on HEAD: we own it
+    rc, out = git("commit", "-m",
+                  "bulk claim micro-leg %02d by %s" % (m, owner))
+    if rc != 0:
+        log("claim commit failed: %s" % out)
+        return "failed"
+    for _ in range(5):
+        rc, out = git("pull", "--rebase", "origin", "main")
+        if rc != 0:
+            git("rebase", "--abort")
+            git("reset", "--hard", "origin/main")
+            # origin moved the claim file under us: re-read it --
+            # a live owner shows up fresh (claimed), a stale one
+            # lets us retry on a current base
+            return "retry"
+        rc, out = git("push", "origin", "main")
+        if rc == 0:
+            return "ok"
+        log("claim push retry: %s" % out)
+        time.sleep(2 + random.random() * 4)
+    git("reset", "--hard", "origin/main")
+    return "failed"
+
+
+def try_claim(m, owner):
+    """Atomically claim micro-leg m for owner. Returns "ok" (we own
+    it) / "claimed" (a live owner holds it) / "done" (leg already
+    complete) / "failed" (push failed; the caller may still run the
+    leg -- duplicates are handled by conflict recovery).
+    On a win the leg's progress file is synced from origin so the run
+    resumes from the freshest cursor."""
+    for _ in range(2):
+        res = _claim_once(m, owner)
+        if res != "retry":
+            if res == "ok":
+                # sync the leg's progress from origin so we resume
+                # from the freshest cursor (a previous owner may have
+                # pushed progress after our checkout); missing file =
+                # never started, ignore.
+                git("checkout", "origin/main", "--",
+                    "haose-bulk-staging/ml-%02d.json" % m)
+            return res
+    return "failed"
+
+
+def refresh_claim(m, owner):
+    """Refresh our claim's timestamp in the local claim file (no push;
+    the next data commit carries it). If we hold no claim file (the
+    claim push failed earlier), establish one locally -- it goes out
+    with the next data commit, and a rebase conflict there drops it
+    harmlessly if another owner claimed the leg meanwhile."""
+    cpath = claim_path(m)
+    cur = _read_json_file(cpath) or {}
+    cur.update({"leg": m, "by": owner, "at": now_str(),
+                "ts": int(time.time())})
+    try:
+        with open(cpath, "w", encoding="utf-8") as f:
+            json.dump(cur, f)
+    except Exception:
+        pass
 
 
 def road_push(msg):
@@ -646,8 +798,13 @@ class _Overflow(Exception):
 
 
 def road_main(args):
-    """One matrix road: list + enrich its micro-legs, commit complete
-    entries (meta shards) as they land."""
+    """One claim-based worker: claim the next unfinished micro-leg,
+    list + enrich it (complete entries only), commit as it lands,
+    then claim the next, until the budget is gone. Legs are NEVER
+    assigned statically: two overlapping runs cannot take the same
+    leg (the claim is the guarantee; derive dedups by video id as
+    backstop). A finished worker's slot is reused by the dispatcher
+    (new run) instead of waiting for the whole run to end."""
     road, roads = args.road, args.roads
     t0 = time.time()
     t_end = t0 + args.budget
@@ -655,43 +812,95 @@ def road_main(args):
         sys.stdout.reconfigure(line_buffering=True)
     except Exception:
         pass
+    owner = "road-%s-%d" % (os.environ.get("GITHUB_RUN_ID", "local"),
+                            road)
     end_hint = int(args.end_hint)
     idx = Index(IDX_DIR)
-    log("ROAD %d/%d loaded index: %d entries bulk_next_seq=%d (%.0fs)"
-        % (road, roads, len(idx.meta), idx.bulk_next_seq, time.time() - t0))
+    log("ROAD %d/%d (%s) loaded index: %d entries bulk_next_seq=%d "
+        "(%.0fs)" % (road, roads, owner, len(idx.meta),
+                     idx.bulk_next_seq, time.time() - t0))
     lookup = {}
     try:
         with open(DATA_PATH, encoding="utf-8") as f:
             lookup = json.load(f).get("videos", {})
     except Exception as e:
         log("ROAD %d data.json lookup unavailable: %s" % (road, e))
-    micros = road_micros(road, roads)
-    log("ROAD %d micro-legs %s" % (road, micros))
     totals = {"added": 0, "enriched": 0, "upgraded": 0, "removed": 0,
               "failed": 0, "pending": 0}
-    for m in micros:
-        if time.time() >= t_end:
+    legs_done = 0
+    while time.time() < t_end - STEAL_MARGIN:
+        candidates = []
+        for m, prog, claim in scan_legs():
+            if leg_done(prog):
+                continue
+            if claim_fresh(claim) and claim.get("by") != owner:
+                continue  # a live worker owns it
+            candidates.append(m)
+        if not candidates:
+            log("ROAD %d: no unfinished legs left" % road)
             break
-        st = run_micro_leg(idx, lookup, m, t_end, end_hint, t0)
+        # random pick spreads the claim race across legs instead of
+        # all workers piling onto the lowest-numbered leg at once
+        target = random.choice(candidates)
+        log("ROAD %d taking micro-leg %d" % (road, target))
+        st = run_micro_leg(idx, lookup, target, t_end, end_hint, t0,
+                           owner)
         for k in totals:
             totals[k] += st.get(k, 0)
         if st.get("push_failed"):
-            log("ROAD %d stopping: push failed on micro-leg %d" % (road, m))
+            log("ROAD %d stopping: push failed on micro-leg %d"
+                % (road, target))
             return 1
-    log("ROAD %d RESULT: +%d complete entries (%d new, %d upgraded, "
-        "%d removed, %d failed, %d pending) total=%.0fs maxrss=%dMB"
-        % (road, totals["added"] + totals["upgraded"], totals["added"],
-           totals["upgraded"], totals["removed"], totals["failed"],
-           totals["pending"], time.time() - t0, maxrss_mb()))
+        if not st.get("skipped"):
+            legs_done += 1
+        # skipped (claimed between scan and run): loop re-scans
+    log("ROAD %d RESULT: %d legs +%d complete entries (%d new, "
+        "%d upgraded, %d removed, %d failed, %d pending) total=%.0fs "
+        "maxrss=%dMB"
+        % (road, legs_done, totals["added"] + totals["upgraded"],
+           totals["added"], totals["upgraded"], totals["removed"],
+           totals["failed"], totals["pending"], time.time() - t0,
+           maxrss_mb()))
     return 0
 
 
-def run_micro_leg(idx, lookup, m, t_end, end_hint, t0):
+def status_main(args):
+    """Print leg status as JSON (for the dispatcher): total / done /
+    unfinished / claimable / claimed-live. Done is terminal;
+    claimable = unfinished and not held by a live claim."""
+    legs = scan_legs()
+    done = unfinished = claimable = live = 0
+    for m, prog, claim in legs:
+        if leg_done(prog):
+            done += 1
+        else:
+            unfinished += 1
+            if claim_fresh(claim):
+                live += 1
+            else:
+                claimable += 1
+    print(json.dumps({"total": MICRO_LEGS, "done": done,
+                      "unfinished": unfinished, "claimable": claimable,
+                      "claimed_live": live}))
+    return 0
+
+
+def run_micro_leg(idx, lookup, m, t_end, end_hint, t0, owner="local"):
     """List + enrich one micro-leg. Returns counts. Entries land
     complete: a video is added to the index only once its author (or a
     data.json author) is known; failed video fetches go to `pending`
     (persisted with title/date) and are retried on the next dispatch,
     never dropped."""
+    counts = {"added": 0, "enriched": 0, "upgraded": 0, "removed": 0,
+              "failed": 0, "pending": 0}
+    claim = try_claim(m, owner)
+    if claim in ("claimed", "done"):
+        log("MICRO-LEG %d skipped: %s (owner %s)" % (m, claim, owner))
+        counts["skipped"] = True
+        return counts
+    if claim == "failed":
+        log("MICRO-LEG %d claim push failed; running anyway (owner %s)"
+            % (m, owner))
     start, end, seq_start, seq_end = micro_leg_range(m, end_hint)
     ppath = prog_path(m)
     prog = {"micro_leg": m, "start": start, "end": end,
@@ -712,8 +921,6 @@ def run_micro_leg(idx, lookup, m, t_end, end_hint, t0):
     if used:
         prog["seq_next"] = max(int(prog.get("seq_next", seq_start)),
                                max(used) + 1)
-    counts = {"added": 0, "enriched": 0, "upgraded": 0, "removed": 0,
-              "failed": 0, "pending": 0}
     run_seq_base = int(prog.get("seq_next", seq_start))
     state = {"since_commit": 0, "last_commit": time.time()}
 
@@ -724,6 +931,7 @@ def run_micro_leg(idx, lookup, m, t_end, end_hint, t0):
 
     def commit(msg):
         nonlocal idx
+        refresh_claim(m, owner)
         idx.write_meta_only(sorted(idx.dirty_meta))
         save_prog()
         st = road_push("bulk road micro-leg %02d: %s" % (m, msg))
@@ -1151,9 +1359,12 @@ if __name__ == "__main__":
     _p.add_argument("--end-hint", type=int, default=28349)
     _p = _sub.add_parser("derive")
     _p.add_argument("--budget", type=int, default=DERIVE_BUDGET)
+    _p = _sub.add_parser("status")
     _args = _ap.parse_args()
     if _args.cmd == "road":
         sys.exit(road_main(_args))
     if _args.cmd == "derive":
         sys.exit(derive_main(_args))
+    if _args.cmd == "status":
+        sys.exit(status_main(_args))
     sys.exit(main(json.load(open(BULK_PATH, encoding="utf-8"))))
