@@ -1,12 +1,17 @@
 /* hstv official mirror — static frontend for 91porn.com data.
-   Data: data/videos.json (full crawl by GitHub Actions every 6h,
-   mp4 URLs refreshed hourly by the URL-refresh job).
-   No login, no ads, no VIP UI. One direct mp4 line per video (the
-   official site's guest stream). Author names are hidden from guests
-   on the official site, so rows show title + duration + views +
-   favorites + date. Videos newer than 7 days have no stream for guests
-   (official rule) — they are listed with a "新视频" mark and become
-   playable automatically once they age past 7 days. */
+   Data: data/videos-0.json + data/videos-1.json (sharded, 100k videos
+   each; the full ~172k-video archive is deep-crawled by GitHub
+   Actions every 5 min, mp4 URLs refreshed hourly by the URL-refresh
+   job). Falls back to the legacy data/videos.json if the shards are
+   not there yet. No login, no ads, no VIP UI. One direct mp4 line per
+   video (the official site's guest stream). Author names are hidden
+   from guests on the official site, so rows show title + duration +
+   views + favorites + date. Videos newer than 7 days have no stream
+   for guests (official rule) — they are listed with a "新视频" mark
+   and become playable automatically once they age past 7 days.
+   Chinese-title-only (Wang 2026-12-05): only videos whose title
+   contains a Chinese character are shown; pure-English titles are
+   hidden (the fetcher also never stores them). */
 (function () {
   "use strict";
   var PAGE_SIZE = 24;
@@ -27,6 +32,14 @@
   function fmtNum(n) {
     n = parseInt(n || "0", 10);
     return n ? String(n) : "";
+  }
+  // Chinese-title-only (Wang 2026-12-05): show only videos whose title
+  // contains at least one Chinese character. Safety net — the fetcher
+  // already drops non-Chinese titles before storing, but an old shard
+  // can still carry a few.
+  var CJK_RE = /[\u3400-\u4dbf\u4e00-\u9fff]/;
+  function hasChinese(t) {
+    return !!t && CJK_RE.test(t);
   }
   function params() {
     return new URLSearchParams(location.search);
@@ -74,6 +87,7 @@
     if (q) {
       var keys = q.toLowerCase().split(/\s+/).filter(Boolean);
       list = Object.values(DATA.videos).filter(function (v) {
+        if (!hasChinese(v.title)) return false;
         var t = (v.title || "").toLowerCase();
         var a = (v.author || "").toLowerCase();
         return keys.every(function (k) { return t.indexOf(k) >= 0 || a.indexOf(k) >= 0; });
@@ -82,7 +96,7 @@
       list.sort(function (a, b) { return (b.date || "").localeCompare(a.date || ""); });
     } else {
       var ids = (DATA.lists[sort] || DATA.lists.hot || []);
-      list = ids.map(function (id) { return DATA.videos[id]; }).filter(Boolean);
+      list = ids.map(function (id) { return DATA.videos[id]; }).filter(function (v) { return v && hasChinese(v.title); });
     }
     var totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
     if (page > totalPages) page = totalPages;
@@ -102,7 +116,7 @@
     var today = "";
     if (!q && sort === "new" && page === 1) {
       var tIds = (DATA.lists.today || []).slice(0, 8);
-      var tVs = tIds.map(function (id) { return DATA.videos[id]; }).filter(Boolean);
+      var tVs = tIds.map(function (id) { return DATA.videos[id]; }).filter(function (v) { return v && hasChinese(v.title); });
       if (tVs.length) {
         today = '<div class="sect"><span>●</span> 今日热门</div><div class="rows">' +
           tVs.map(rowHtml).join("") + "</div>";
@@ -122,7 +136,7 @@
 
   function playerView(id) {
     var v = DATA.videos[id];
-    if (!v) {
+    if (!v || !hasChinese(v.title)) {
       main.innerHTML = '<p class="err">这个视频不在当前数据里，可能是刚下架或还没收录。回首页再看看。</p><p><a class="back" href="?home=1">← 回首页</a></p>';
       document.title = "打不开 - 91资源全集";
       bindLinks();
@@ -140,7 +154,7 @@
       '<p class="meta">' + meta.join(" · ") + "</p>";
     if (!v.playable || !v.mp4) {
       main.innerHTML = head +
-        '<p class="warn">这个视频暂时没有播放地址，可能是刚发布或已下架，稍后再看（数据每6小时更新一次，播放地址每小时刷新）。</p>' +
+        '<p class="warn">这个视频暂时没有播放地址，可能是刚发布或已下架，稍后再看（数据每5分钟更新一次，播放地址每小时刷新）。</p>' +
         (v.thumb ? '<p><img src="' + esc(v.thumb) + '" style="width:100%;border-radius:8px" alt=""></p>' : "") +
         relatedHtml(v);
       document.title = v.title + " - 91资源全集";
@@ -172,10 +186,10 @@
     });
     // same author first
     var sameAuthor = Object.values(DATA.videos).filter(function (x) {
-      return v.author_uid && x.author_uid === v.author_uid && x.id !== v.id;
+      return hasChinese(x.title) && v.author_uid && x.author_uid === v.author_uid && x.id !== v.id;
     });
     var rel = sameAuthor.concat(pool.filter(function (x) {
-      return sameAuthor.indexOf(x) < 0;
+      return hasChinese(x.title) && sameAuthor.indexOf(x) < 0;
     })).slice(0, 12);
     if (!rel.length) return "";
     return '<div class="sect" style="margin-top:20px">相关推荐</div><div class="rows">' +
@@ -365,7 +379,7 @@
     });
     var foot = document.createElement("p");
     foot.className = "foot";
-    foot.textContent = "数据更新于 " + (DATA.updated || "") + " · 来源 91porn.com 官方 · 每6小时更新，播放地址每小时刷新 · 无登录 无广告";
+    foot.textContent = "数据更新于 " + (DATA.updated || "") + " · 来源 91porn.com 官方 · 每5分钟更新，播放地址每小时刷新 · 无登录 无广告";
     main.appendChild(foot);
   }
 
@@ -399,10 +413,38 @@
     else go("?sort=new");
   });
   window.addEventListener("popstate", render);
-  fetch("data/videos.json", { cache: "no-store" })
-    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  // Data lives in 2 shards (videos-0.json + videos-1.json, 100k videos
+  // each). Fetch both, merge the videos dicts, take lists from shard 0.
+  // A missing shard is treated as empty; if neither shard exists yet,
+  // fall back to the legacy single data/videos.json (pre-migration).
+  function loadShard(url) {
+    return fetch(url, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .catch(function () { return null; });
+  }
+  Promise.all([loadShard("data/videos-0.json"), loadShard("data/videos-1.json")])
+    .then(function (shards) {
+      var s0 = shards[0], s1 = shards[1];
+      if (!s0 && !s1) {
+        return loadShard("data/videos.json").then(function (d) {
+          if (!d) throw new Error("no data");
+          return d;
+        });
+      }
+      var videos = {};
+      var lists = (s0 && s0.lists) || {};
+      var updated = "";
+      [s0, s1].forEach(function (s) {
+        if (!s) return;
+        if (s.videos) {
+          Object.keys(s.videos).forEach(function (id) { videos[id] = s.videos[id]; });
+        }
+        if (s.updated && (!updated || s.updated > updated)) updated = s.updated;
+      });
+      return { updated: updated, source: (s0 && s0.source) || "https://91porn.com", lists: lists, videos: videos };
+    })
     .then(function (d) { DATA = d; render(); })
     .catch(function () {
-      main.innerHTML = '<p class="err">视频数据还没生成，请稍后再刷新。数据每6小时自动更新一次。</p>';
+      main.innerHTML = '<p class="err">视频数据还没生成，请稍后再刷新。数据每5分钟自动更新一次。</p>';
     });
 })();
