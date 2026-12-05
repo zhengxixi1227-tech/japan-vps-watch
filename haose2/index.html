@@ -46,22 +46,11 @@ a{color:#eee;text-decoration:none}
 .meta{color:#999;font-size:13px;margin:0 0 10px}
 .byline{font-size:16px;margin:10px 0;color:#999}
 .author{color:#e16659}
-/* ---- player ---- */
-.vwrap{position:relative;background:#000;border-radius:8px;overflow:hidden}
-video{width:100%;display:block;background:#000;-webkit-touch-callout:none}
-video.portrait{height:78vh;width:auto;max-width:100%;margin:0 auto;object-fit:cover}
+/* ---- player (original pages.dev player: native controls, auto-fullscreen) ---- */
+.vwrap{position:relative}
+video{width:100%;background:#000;border-radius:8px;-webkit-touch-callout:none}
+video.portrait{height:78vh;width:auto;max-width:100%;display:block;margin:0 auto;object-fit:cover}
 #spd{display:none;position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;font-size:15px;font-weight:700;padding:6px 14px;border-radius:20px;z-index:5;pointer-events:none}
-.controls{padding:10px 10px 12px;background:#0a0a0a}
-.pbar{position:relative;height:26px;touch-action:none;cursor:pointer}
-.pbar .track{position:absolute;left:0;right:0;top:9px;height:8px;border-radius:4px;background:#3a3a3a}
-.pbar .buf{position:absolute;left:0;top:9px;height:8px;border-radius:4px;background:#8fa8c0;width:0}
-.pbar .played{position:absolute;left:0;top:9px;height:8px;border-radius:4px;background:#fff;width:0}
-.pbar .handle{position:absolute;top:13px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #fff;transform:translate(-50%,-50%);left:0;box-shadow:0 0 6px rgba(0,0,0,.6)}
-.crow{display:flex;align-items:center;gap:12px;margin-top:6px}
-.cbtn{padding:8px 16px;border-radius:20px;border:0;background:#222;color:#fff;font-size:14px}
-.cbtn.on{background:#c5000f}
-.ctime{color:#ddd;font-size:14px;white-space:nowrap}
-.ctime b{color:#fff}
 .linesel{margin:12px 0 4px}
 .ls-toggle{padding:8px 16px;border-radius:20px;border:0;background:#222;color:#eee;font-size:14px}
 .ls-opts{display:flex;gap:8px;align-items:center;margin:8px 0 4px;flex-wrap:wrap}
@@ -225,9 +214,7 @@ function playerView(id){
     document.getElementById('main').innerHTML=
     '<div class="player"><a class="back" href="#/">← 回首页</a>'+
     '<h1>'+esc(v.t)+'</h1><p class="meta">'+esc(v.d||"")+' · '+fmtViews(v.v)+'次观看 · '+esc(v.dt||"")+'</p>'+
-    '<div class="vwrap"><video id="pv" src="'+esc(v.m)+'" preload="metadata" poster="'+esc(v.th)+'" crossorigin="anonymous" playsinline></video><div id="spd">2倍速</div>'+
-    '<div class="controls"><div class="pbar" id="pbar"><div class="track"></div><div class="buf" id="pbuf"></div><div class="played" id="pplayed"></div><div class="handle" id="phandle"></div></div>'+
-    '<div class="crow"><button class="cbtn" id="pback">◀ 10秒</button><button class="cbtn" id="pplay">▶ 播放</button><span class="ctime"><b id="pcur">00:00</b> / <span id="ptot">'+esc(v.d||"")+'</span></span><button class="cbtn" id="pfwd">10秒 ▶</button><button class="cbtn" id="pspd">2倍速</button><button class="cbtn" id="pfs">全屏</button></div></div></div>'+
+    '<div class="vwrap"><video id="pv" src="'+esc(v.m)+'" controls preload="metadata" poster="'+esc(v.th)+'" crossorigin="anonymous" oncontextmenu="return false"></video><div id="spd">2倍速</div></div>'+
     (v.a?'<p class="byline">作者：<a class="author" href="#/q/user_'+encodeURIComponent(v.a)+'">'+esc(v.a)+'（看他别的视频 →）</a></p>':"")+
     '<div class="linesel"><button class="ls-toggle" id="lsToggle" type="button">线路：VIP高速1 ▾</button>'+
     '<div class="ls-opts" id="lsOpts" style="display:none">'+
@@ -241,64 +228,18 @@ function playerView(id){
 }
 function initPlayer(v){
   var video=document.getElementById('pv');
-  var bar=document.getElementById('pbar'), buf=document.getElementById('pbuf'),
-      played=document.getElementById('pplayed'), handle=document.getElementById('phandle'),
-      cur=document.getElementById('pcur'), tot=document.getElementById('ptot'),
-      playBtn=document.getElementById('pplay'), spdBtn=document.getElementById('pspd'),
-      fsBtn=document.getElementById('pfs'), spd=document.getElementById('spd');
-  var DIRECT_M3U8=v.m, VID=v.id, DEF_LABEL={};
+  var spd=document.getElementById('spd');
+  var DIRECT_M3U8=v.m, VID=v.id;
   var curHost='tm.losers.app';
   try{curHost=new URL(DIRECT_M3U8).hostname;}catch(e){}
   function latClass(ms){if(ms==null)return '';if(ms<LAT_LOW)return 'lat-low';if(ms<LAT_HIGH)return 'lat-mid';return 'lat-high';}
-  function updateBar(){
-    var dur=video.duration||0;
-    if(!dur){played.style.width='0';handle.style.left='0';buf.style.width='0';return;}
-    var pct=video.currentTime/dur*100;
-    played.style.width=pct+'%';handle.style.left=pct+'%';
-    cur.textContent=fmtTime(video.currentTime);
-    tot.textContent=fmtTime(dur);
-    var bw=0;
-    try{
-      var b=video.buffered;
-      if(b.length){bw=Math.min(100,b.end(b.length-1)/dur*100);}
-    }catch(e){}
-    buf.style.width=bw+'%';
-  }
-  function seekFromEvent(e){
-    var r=bar.getBoundingClientRect();
-    var x=(e.clientX-r.left)/r.width;
-    x=Math.max(0,Math.min(1,x));
-    var dur=video.duration||0;
-    if(dur){try{video.currentTime=dur*x;}catch(err){}}
-    updateBar();
-  }
-  var dragging=false;
-  bar.addEventListener('pointerdown',function(e){dragging=true;try{bar.setPointerCapture(e.pointerId);}catch(err){}seekFromEvent(e);e.preventDefault();});
-  bar.addEventListener('pointermove',function(e){if(dragging)seekFromEvent(e);});
-  bar.addEventListener('pointerup',function(){dragging=false;});
-  bar.addEventListener('pointercancel',function(){dragging=false;});
-  video.addEventListener('timeupdate',updateBar);
-  video.addEventListener('progress',updateBar);
-  video.addEventListener('loadedmetadata',updateBar);
-  // fallback timer: keep the bar moving even if media events stall
-  // (native HLS on iOS); stops itself once this view is gone.
-  var barTimer=setInterval(function(){
-    if(!document.body.contains(video)){clearInterval(barTimer);return;}
-    updateBar();
-  },500);
-  video.addEventListener('play',function(){playBtn.textContent='❚❚ 暂停';});
-  video.addEventListener('pause',function(){playBtn.textContent='▶ 播放';});
-  playBtn.addEventListener('click',function(){if(video.paused)video.play().catch(function(){});else video.pause();});
-  var backBtn=document.getElementById('pback'), fwdBtn=document.getElementById('pfwd');
-  if(backBtn) backBtn.addEventListener('click',function(){video.currentTime=Math.max(0,video.currentTime-10);});
-  if(fwdBtn) fwdBtn.addEventListener('click',function(){if(isFinite(video.duration))video.currentTime=Math.min(video.duration,video.currentTime+10);});
-  video.addEventListener('click',function(){if(video.paused)video.play().catch(function(){});else video.pause();});
-  spdBtn.addEventListener('click',function(){
-    if(video.playbackRate===2){video.playbackRate=1;spdBtn.classList.remove('on');spd.style.display='none';}
-    else{video.playbackRate=2;spdBtn.classList.add('on');spd.style.display='block';setTimeout(function(){spd.style.display='none';},1200);}
-  });
-  fsBtn.addEventListener('click',function(){
-    if(video.requestFullscreen)video.requestFullscreen().catch(function(){});
+  // auto-fullscreen on first play (the original pages.dev player)
+  var fsDone=false;
+  video.addEventListener('play',function(){
+    if(fsDone) return;
+    fsDone=true;
+    if(document.fullscreenElement||document.webkitFullscreenElement) return;
+    if(video.requestFullscreen){video.requestFullscreen().catch(function(){});}
     else if(video.webkitEnterFullscreen){try{video.webkitEnterFullscreen();}catch(e){}}
   });
   // long-press 2x
@@ -308,6 +249,10 @@ function initPlayer(v){
   video.addEventListener('touchstart',lpStart,{passive:true});
   video.addEventListener('touchend',lpEnd);
   video.addEventListener('touchcancel',lpEnd);
+  video.addEventListener('mousedown',lpStart);
+  video.addEventListener('mouseup',lpEnd);
+  video.addEventListener('mouseleave',lpEnd);
+  video.addEventListener('contextmenu',function(e){e.preventDefault();});
   // line switching: swap m3u8 hostname, resume from current position
   function setSrc(url){video.src=url;video.load();}
   function switchTo(url){
