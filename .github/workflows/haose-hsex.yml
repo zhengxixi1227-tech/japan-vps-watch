@@ -10,7 +10,12 @@
 #            per chunk; stops at the time budget (re-dispatch continues).
 #   sync  -- new videos only (list pages 1..20 until a page yields zero
 #            new ids). Also runs on the schedule below (every 5h).
-# No secrets needed. Never touches haose/ (91porn.plus data) or haose-idx/.
+# Proxy: hsex blocks datacenter IPs (runner video pages got HTTP 403),
+# so all fetches go through URnetwork residential proxies via the repo
+# secret URN_PROXY_URLS (newline-separated URLs). The 50-road parallel
+# full run lives in haose-hsex-bulk.yml; this workflow stays for probe /
+# sync / single-task full.
+# Never touches haose/ (91porn.plus data) or haose-idx/.
 name: haose hsex grab
 on:
   workflow_dispatch:
@@ -51,6 +56,7 @@ jobs:
       - name: Run hsex scraper
         env:
           HSEX_TIME_BUDGET: ${{ inputs.budget }}
+          URN_PROXY_URLS: ${{ secrets.URN_PROXY_URLS }}
         run: |
           MODE="${{ inputs.mode }}"
           if [ "${{ github.event_name }}" = "schedule" ]; then MODE=sync; fi
