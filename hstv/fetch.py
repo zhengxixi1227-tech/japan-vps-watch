@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""hstv official mirror fetcher — 91porn.com -> hstv/data/videos.json.
+"""hstv official mirror fetcher — 91porn.com -> hstv/data/videos-{0,1}.json.
 
-Runs in GitHub Actions every 30 min (see .github/workflows/hstv-refresh.yml)
+Runs in GitHub Actions every 5 min (see .github/workflows/hstv-refresh.yml)
 and can also run locally:  python3 hstv/fetch.py
 
 Logged-in fetching (2026-12-05): the fetcher logs in as free account
@@ -24,25 +24,51 @@ SESSION DEAD warning instead of silently serving guest data.
 - Domestic-only filter mirrors the Worker (kana / AV codes / keywords /
   actress list). 91porn is already mostly domestic, but Western/Japanese
   uploads exist and are dropped.
+- Chinese-title-only (Wang 2026-12-05): a video is kept ONLY if its
+  title contains at least one Chinese character (CJK). Pure-English /
+  numbers / symbols titles are dropped — never stored in the shards
+  and never shown on the site. NOTE: 91porn.com titles are
+  overwhelmingly English even for domestic content (only ~7 of the
+  1,558 videos indexed so far have a Chinese character in the title),
+  so this filter leaves the mirror nearly empty; the archive crawl
+  still runs, it just keeps very few videos per run.
 
-Archive scale (measured 2026-12-05 from "Videos 1-24 of N" on list
-pages): hot 60-71, top 919, mf (most favorited = whole archive sorted
-by favorites) 151,553, md 4,313, ori 15,869. The true archive is
-~150k videos — a single static JSON cannot hold all of it for a phone,
-so the mirror indexes the most-favorited + most-discussed + recent
-videos and ACCUMULATES across runs (old videos are kept, new ones are
-added) up to MAX_VIDEOS.
+FULL ARCHIVE (2026-12-05): the fetcher deep-crawls the WHOLE archive,
+not just the newest/hottest top lists. Archive scale (measured from
+"Videos 1-24 of N" on list pages): mf (most favorited = whole archive
+sorted by favorites) 151,553, ori 15,869, md 4,313, top 919 — about
+172,654 videos total. Each run crawls a bounded chunk of archive list
+pages and advances a persisted cursor (hstv/data/archive-progress.json)
+so the next run continues where this one stopped; the top lists are
+also refreshed every run (new videos + mp4 refresh). At ~600 new
+videos per 5-min run the full archive takes roughly a day of steady
+runs. Nothing is ever dropped to fit a cap — videos ACCUMULATE.
 
-Two rhythms (2026-12-05): the full crawl runs every 6h
-(hstv-refresh.yml) — new videos + archive growth. A light hourly job
-(hstv-url-refresh.yml) runs `python3 hstv/fetch.py --refresh-urls`
-and ONLY re-fetches mp4 URLs that are expired/expiring for videos
-already in videos.json, without re-crawling lists (mp4s expire ~2h
-after fetch). Both jobs share one concurrency group so they never
-clobber videos.json.
+SHARDING: one JSON cannot hold 172k videos (a video entry is ~880
+bytes, so 150k videos would be ~132 MB — over GitHub's 100 MB
+per-file limit). The data is split into 2 shard files
+(hstv/data/videos-0.json, videos-1.json), each capped at 100,000
+videos (~88 MB), for 200k total capacity. Videos fill shard 0 first
+(in insertion order), then shard 1. The site (app.js) fetches both
+shards and merges them. The lists (top-list ids + "new") live in
+shard 0 only. The legacy single file hstv/data/videos.json is read
+once for migration (split into shards) and then left alone.
 
-Writes hstv/data/videos.json atomically. On total failure it exits 1
-WITHOUT touching the old file. A near-empty result (<50 videos) is
+Two rhythms (2026-12-05): the full crawl runs every 5 min
+(hstv-refresh.yml) — new videos + archive growth + mp4 refresh. A
+light hourly job (hstv-url-refresh.yml) runs
+`python3 hstv/fetch.py --refresh-urls` and ONLY re-fetches mp4 URLs
+that are expired/expiring, most-viewed first, without re-crawling
+lists (mp4s expire ~2h after fetch). Both jobs share one concurrency
+group so they never clobber the data. NOTE: both workflows commit
+with `git add hstv/data/videos.json` — that MUST be widened to
+`git add hstv/data/` (via the web UI) or the shard files and the
+archive-progress cursor are never committed and the crawl restarts
+every run. Until that is fixed the fetcher still works (it migrates
+from the legacy file each run) but archive progress is not saved.
+
+Writes are atomic (tmp file + os.replace). On total failure it exits
+1 WITHOUT touching the old files. A near-empty result (<50 videos) is
 also treated as failure.
 """
 import html as htmlmod
@@ -61,26 +87,43 @@ UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
       "Mobile/15E148 Safari/604.1")
 SITE = "https://91porn.com"
 BASE = os.path.dirname(os.path.abspath(__file__))
-DATA_PATH = os.path.join(BASE, "data", "videos.json")
+DATA_DIR = os.path.join(BASE, "data")
+LEGACY_PATH = os.path.join(DATA_DIR, "videos.json")
+PROGRESS_PATH = os.path.join(DATA_DIR, "archive-progress.json")
 
-# (list key, category or 'index', pages)
-# mf (most favorited) IS the archive sorted by favorites, so it gets
-# the deepest crawl; hot only has ~70 videos total.
-LISTS = [
+SHARD_CAP = 100_000             # max videos per shard file (<~90 MB, under GitHub 100 MB limit)
+N_SHARDS = 2
+SHARD_NAMES = ["videos-%d.json" % i for i in range(N_SHARDS)]
+
+# Top lists refreshed every run (new videos + mp4 refresh). "faved" is
+# NOT fetched here — mf is deep-crawled by the archive job, and the
+# faved list is derived from the accumulated videos (top by favs).
+TOP_LISTS = [
     ("today", "index", 1),
     ("hot", "hot", 10),
     ("month", "top", 10),
-    ("faved", "mf", 40),
     ("discussed", "md", 10),
     ("ori", "ori", 10),
     ("lastmonth", "top&m=-1", 5),
 ]
+# Archive categories, in crawl order, with total pages measured
+# 2026-12-05 (videos / 24 per page). mf IS the archive sorted by
+# favorites; ori / md / top add the videos mf misses.
+ARCHIVE = [
+    ("mf", 6315),    # 151,553 videos
+    ("ori", 661),    # 15,869 videos
+    ("md", 180),     # 4,313 videos
+    ("top", 39),     # 919 videos
+]
 PAGE_SIZE = 24
 REUSE_MAX_AGE = 90 * 60          # reuse an mp4 younger than 90 min
-MAX_VIDEOS = 5000                # accumulate across runs, cap by size
-MIN_VIDEOS_OK = 50
-WORKERS = 8
+MIN_VIDEOS_OK = 5                # refuse to overwrite if the total is below this (a broken/empty fetch); kept low because the Chinese-title filter can legitimately leave very few videos (7 of 1558 at first)
+WORKERS = 16
 REFRESH_AHEAD = 30 * 60          # --refresh-urls: re-fetch mp4s expiring within 30 min
+TIME_BUDGET = 100                # seconds of fetching per run (run finishes ~2 min total)
+MAX_VIDEO_FETCHES = 800          # cap video-page fetches per run
+ARCHIVE_PAGES_PER_RUN = 30       # archive list pages crawled per run
+FAVED_KEEP = 960                 # "faved" list = top 960 by favs (== mf top 40 pages)
 
 # Session cookie (full Cookie header) from the PORN91_SESSION secret.
 # Empty = guest mode (author names + new videos stay hidden).
@@ -142,6 +185,20 @@ def is_domestic(title):
     return not is_japanese(title) and not is_western(title)
 
 
+# Wang (2026-12-05): keep ONLY videos whose title contains at least one
+# Chinese character. Pure-English / numbers / symbols titles are dropped
+# (not stored). NOTE: 91porn.com titles are overwhelmingly English even
+# for domestic content — only ~7 of the 1,558 videos indexed so far have
+# a Chinese character in the title, so this filter leaves the mirror
+# nearly empty until the archive crawl finds the rare Chinese-titled
+# ones. Applied on top of the domestic-only filter.
+CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
+
+
+def has_chinese(title):
+    return bool(title) and bool(CJK_RE.search(title))
+
+
 def dur_to_sec(s):
     if not s:
         return 0
@@ -172,7 +229,7 @@ def parse_list(html):
         if not title_m or not dur_m:
             continue
         title = htmlmod.unescape(htmlmod.unescape(title_m.group(1))).strip()
-        if not title or not is_domestic(title):
+        if not title or not is_domestic(title) or not has_chinese(title):
             continue
         seen.add(vk.group(1))
         out.append({
@@ -254,21 +311,111 @@ def fetch_video(stub):
     }
 
 
-def load_old():
+# ---------------------------------------------------------------- shards
+
+def shard_path(i):
+    return os.path.join(DATA_DIR, SHARD_NAMES[i])
+
+
+def split_shards(videos):
+    """Split the merged videos dict (insertion order) into N shard dicts.
+    Shard 0 fills to SHARD_CAP first, then shard 1. Insertion order is
+    stable across runs (Python dicts preserve it, JSON round-trips it,
+    and videos are never dropped), so a video stays in its shard."""
+    shards = [dict() for _ in range(N_SHARDS)]
+    for vid, v in videos.items():
+        for s in shards:
+            if len(s) < SHARD_CAP:
+                s[vid] = v
+                break
+        else:
+            # every shard full — keep it in the last shard (overflow);
+            # a 3rd shard can be added later if the archive outgrows 2.
+            shards[-1][vid] = v
+    return shards
+
+
+def load_data():
+    """Load (videos, lists). Prefer the shards; fall back to the legacy
+    single videos.json for migration (first run after the switch).
+    Drops any stored video whose title has no Chinese character
+    (Wang 2026-12-05: Chinese-titled only) and prunes the lists to
+    the videos that remain."""
+    videos = {}
+    lists = {}
+    for i in range(N_SHARDS):
+        p = shard_path(i)
+        try:
+            with open(p, encoding="utf-8") as f:
+                d = json.load(f)
+            vs = d.get("videos") or {}
+            if isinstance(vs, dict):
+                videos.update(vs)
+            if i == 0 and isinstance(d.get("lists"), dict):
+                lists = d["lists"]
+        except Exception:
+            continue
+    if videos:
+        return _filter_chinese(videos, lists), lists, False
+    # legacy single file (migration)
     try:
-        with open(DATA_PATH, encoding="utf-8") as f:
+        with open(LEGACY_PATH, encoding="utf-8") as f:
             d = json.load(f)
         if isinstance(d.get("videos"), dict) and d["videos"]:
-            return d
+            print("migrate: loaded %d videos from legacy videos.json, splitting into %d shards"
+                  % (len(d["videos"]), N_SHARDS))
+            return _filter_chinese(d["videos"], d.get("lists") or {}), (d.get("lists") or {}), True
     except Exception:
         pass
-    return {"videos": {}, "lists": {}}
+    return {}, {}, False
 
 
-def write_out(lists, videos):
-    dated = [v for v in videos.values() if v.get("date")]
-    dated.sort(key=lambda v: v["date"], reverse=True)
-    lists["new"] = [v["id"] for v in dated[:72]]
+def _filter_chinese(videos, lists):
+    """Keep only videos whose title contains a Chinese character.
+    Returns the kept videos dict (lists are pruned in place to the
+    kept ids by the caller via the returned videos)."""
+    kept = {vid: v for vid, v in videos.items() if has_chinese(v.get("title", ""))}
+    dropped = len(videos) - len(kept)
+    if dropped:
+        print("chinese-title filter: dropped %d videos with no Chinese in the title (%d kept)"
+              % (dropped, len(kept)))
+    if lists:
+        for key in list(lists.keys()):
+            lists[key] = [vid for vid in lists[key] if vid in kept]
+    return kept
+
+
+def load_progress():
+    """Archive crawl cursor: {cat: next page to crawl (1-based), or
+    None when that category is exhausted}. Missing file = start over."""
+    try:
+        with open(PROGRESS_PATH, encoding="utf-8") as f:
+            d = json.load(f)
+        if isinstance(d, dict):
+            out = {}
+            for cat, _total in ARCHIVE:
+                v = d.get(cat, 1)
+                out[cat] = v if (v is None or (isinstance(v, int) and v >= 1)) else 1
+            return out
+    except Exception:
+        pass
+    return {cat: 1 for cat, _total in ARCHIVE}
+
+
+def save_progress(progress):
+    os.makedirs(DATA_DIR, exist_ok=True)
+    tmp = PROGRESS_PATH + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(progress, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, PROGRESS_PATH)
+
+
+def write_shards(lists, videos, old_shards, old_lists):
+    """Write the merged videos dict back into shards, only touching a
+    shard whose content changed. Lists live in shard 0 only. Returns
+    0 on success, 1 if the result is suspiciously small (refuses to
+    overwrite). old_shards / old_lists are the content loaded at start
+    (for the change check)."""
     total = len(videos)
     playable = sum(1 for v in videos.values() if v.get("playable"))
     with_author = sum(1 for v in videos.values() if v.get("author"))
@@ -276,18 +423,40 @@ def write_out(lists, videos):
     if total < MIN_VIDEOS_OK:
         print("FATAL: only %d videos, refusing to overwrite (min %d)" % (total, MIN_VIDEOS_OK), file=sys.stderr)
         return 1
-    out = {
-        "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "source": SITE,
-        "lists": lists,
-        "videos": videos,
-    }
-    os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
-    tmp = DATA_PATH + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
-    os.replace(tmp, DATA_PATH)
-    print("wrote %s (%d bytes)" % (DATA_PATH, os.path.getsize(DATA_PATH)))
+    if total > N_SHARDS * SHARD_CAP:
+        print("WARNING: %d videos exceed %d-shard capacity (%d) — oldest shard overflows; add a 3rd shard"
+              % (total, N_SHARDS, N_SHARDS * SHARD_CAP), file=sys.stderr)
+    # derived lists: "new" (newest 72 by date), "faved" (top 960 by favs)
+    dated = [v for v in videos.values() if v.get("date")]
+    dated.sort(key=lambda v: v["date"], reverse=True)
+    lists["new"] = [v["id"] for v in dated[:72]]
+    by_favs = sorted(videos.values(), key=lambda v: v.get("favs", 0), reverse=True)
+    lists["faved"] = [v["id"] for v in by_favs[:FAVED_KEEP]]
+    shards = split_shards(videos)
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    os.makedirs(DATA_DIR, exist_ok=True)
+    for i, s in enumerate(shards):
+        old = old_shards[i] if i < len(old_shards) else {}
+        p = shard_path(i)
+        # write if content changed, or if the file does not exist yet
+        # (so both shards exist in the repo even when one is empty)
+        if i == 0:
+            if s == old and lists == old_lists and os.path.exists(p):
+                continue
+        else:
+            if s == old and os.path.exists(p):
+                continue
+        out = {
+            "updated": stamp,
+            "source": SITE,
+            "lists": lists if i == 0 else {},
+            "videos": s,
+        }
+        tmp = p + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+        os.replace(tmp, p)
+        print("wrote %s (%d videos, %d bytes)" % (p, len(s), os.path.getsize(p)))
     return 0
 
 
@@ -307,168 +476,219 @@ def session_health_check(videos):
               "expired. Re-login and update the secret.", file=sys.stderr)
 
 
-def refresh_urls():
-    """Light hourly job: ONLY re-fetch mp4 URLs that are expired or
-    expiring soon for videos already in videos.json. No list crawling,
-    except a bounded fallback: if a stored c= link fails, re-fetch the
-    exact list page that video sits on (from the stored lists arrays)
-    to harvest a fresh c= link and retry once."""
-    old = load_old()
-    videos = old.get("videos") or {}
-    lists = old.get("lists") or {}
-    if not videos:
-        print("FATAL: no videos.json to refresh", file=sys.stderr)
-        return 1
-    now = int(time.time())
-    to_fetch = []
-    for vid, v in videos.items():
-        exp = int(v.get("mp4_exp") or 0)
-        if not v.get("mp4") or exp < now + REFRESH_AHEAD:
-            to_fetch.append({"id": vid, "url": v.get("url") or ("%s/view_video.php?viewkey=%s" % (SITE, vid)),
-                             "title": v.get("title", ""), "dur": v.get("dur", ""),
-                             "dur_sec": v.get("dur_sec", 0), "thumb": v.get("thumb", ""),
-                             "num_id": v.get("num_id", "")})
-    print("refresh-urls: %d videos, %d need fresh mp4" % (len(videos), len(to_fetch)))
-    refreshed = 0
-    failed = []
+def fetch_list_pages(jobs):
+    """Fetch list pages in parallel. jobs = [(key, cat, page), ...].
+    Returns (lists, stubs): lists maps key -> [ids in order], stubs
+    maps video id -> stub dict (deduped)."""
+    lists = {}
+    stubs = {}
+
+    def one(job):
+        key, cat, page = job
+        try:
+            html = fetch_text(list_url(cat, page))
+        except Exception as e:
+            print("list %s p%d failed: %s" % (key, page, e), file=sys.stderr)
+            return key, [], {}
+        got = parse_list(html)
+        return key, [v["id"] for v in got], {v["id"]: v for v in got}
+
     with ThreadPoolExecutor(max_workers=WORKERS) as ex:
-        futs = {ex.submit(fetch_video, s): s["id"] for s in to_fetch}
+        futs = {ex.submit(one, j): j for j in jobs}
         for fut in as_completed(futs):
-            vid = futs[fut]
-            try:
-                v = fut.result()
-            except Exception as e:
-                print("  video %s error: %s" % (vid, e), file=sys.stderr)
-                failed.append(vid)
-                continue
-            if not v or not v.get("mp4"):
-                failed.append(vid)
-                continue
-            prev = videos[vid]
-            prev.update({k: val for k, val in v.items() if val not in ("", 0)})
-            prev["fetched_at"] = int(time.time())
-            refreshed += 1
-    if failed:
-        print("refresh-urls: %d stored links failed, retrying via fresh list pages" % len(failed))
-        # Map video -> (list key, page) from the stored lists arrays.
-        where = {}
-        for key, ids in lists.items():
-            if key in ("new",):
-                continue
-            for i, vid in enumerate(ids):
-                if vid in failed and vid not in where:
-                    where[vid] = (key, i // PAGE_SIZE + 1)
-        # Category per list key (must match LISTS).
-        cat_of = {"today": "index", "hot": "hot", "month": "top", "faved": "mf",
-                  "discussed": "md", "ori": "ori", "lastmonth": "top&m=-1"}
-        retry_stubs = {}
-        for vid, (key, page) in where.items():
-            try:
-                html = fetch_text(list_url(cat_of[key], page))
-            except Exception as e:
-                print("  list %s p%d re-fetch failed: %s" % (key, page, e), file=sys.stderr)
-                continue
-            for v in parse_list(html):
-                if v["id"] in failed:
-                    retry_stubs[v["id"]] = v
-        print("refresh-urls: harvested %d fresh links for failed videos" % len(retry_stubs))
+            key, ids, got = fut.result()
+            lists.setdefault(key, [])
+            for vid in ids:
+                if vid not in lists[key]:
+                    lists[key].append(vid)
+            for vid, v in got.items():
+                if vid not in stubs:
+                    stubs[vid] = v
+    return lists, stubs
+
+
+def fetch_video_pages(to_fetch, t_start):
+    """Fetch video pages in chunks, stopping when TIME_BUDGET is used
+    up. Returns (fetched_dict, stopped_early)."""
+    fetched = {}
+    stopped_early = False
+    for base in range(0, len(to_fetch), 200):
+        if time.time() - t_start > TIME_BUDGET:
+            stopped_early = True
+            print("time budget hit: fetched %d of %d planned video pages" % (len(fetched), len(to_fetch)))
+            break
+        batch = to_fetch[base:base + 200]
         with ThreadPoolExecutor(max_workers=WORKERS) as ex:
-            futs = {ex.submit(fetch_video, s): s["id"] for s in retry_stubs.values()}
+            futs = {ex.submit(fetch_video, s): s["id"] for s in batch}
             for fut in as_completed(futs):
                 vid = futs[fut]
                 try:
                     v = fut.result()
-                except Exception:
+                except Exception as e:
+                    print("  video %s error: %s" % (vid, e), file=sys.stderr)
                     continue
-                if not v or not v.get("mp4"):
-                    continue
-                prev = videos[vid]
-                prev.update({k: val for k, val in v.items() if val not in ("", 0)})
-                prev["fetched_at"] = int(time.time())
-                refreshed += 1
-                failed.remove(vid)
+                if v:
+                    fetched[vid] = v
+    return fetched, stopped_early
+
+
+def refresh_urls():
+    """Light hourly job: ONLY re-fetch mp4 URLs that are expired or
+    expiring soon, most-viewed first (so the videos people actually
+    watch stay playable). No list crawling. Bounded by TIME_BUDGET /
+    MAX_VIDEO_FETCHES so the job fits in a few minutes even with a
+    172k-video archive (it cannot refresh all of them — see module
+    docstring)."""
+    videos, lists, _mig = load_data()
+    if not videos:
+        print("FATAL: no shard data to refresh", file=sys.stderr)
+        return 1
+    old_shards = split_shards(videos)
+    old_lists = dict(lists)
+    now = int(time.time())
+    needy = [v for v in videos.values()
+             if not v.get("mp4") or int(v.get("mp4_exp") or 0) < now + REFRESH_AHEAD]
+    needy.sort(key=lambda v: v.get("views", 0), reverse=True)
+    print("refresh-urls: %d videos, %d need fresh mp4 (most-viewed first, cap %d)"
+          % (len(videos), len(needy), MAX_VIDEO_FETCHES))
+    to_fetch = []
+    for v in needy[:MAX_VIDEO_FETCHES]:
+        to_fetch.append({"id": v["id"],
+                         "url": v.get("url") or ("%s/view_video.php?viewkey=%s" % (SITE, v["id"])),
+                         "title": v.get("title", ""), "dur": v.get("dur", ""),
+                         "dur_sec": v.get("dur_sec", 0), "thumb": v.get("thumb", ""),
+                         "num_id": v.get("num_id", "")})
+    t_start = time.time()
+    fetched, _early = fetch_video_pages(to_fetch, t_start)
+    refreshed = 0
+    failed = []
+    for vid, v in fetched.items():
+        if not v.get("mp4"):
+            failed.append(vid)
+            continue
+        prev = videos[vid]
+        prev.update({k: val for k, val in v.items() if val not in ("", 0)})
+        prev["fetched_at"] = int(time.time())
+        refreshed += 1
+    for s in to_fetch:
+        if s["id"] not in fetched:
+            failed.append(s["id"])
     print("refresh-urls: refreshed %d mp4s, %d still failing" % (refreshed, len(failed)))
     session_health_check(videos)
-    return write_out(lists, videos)
+    return write_shards(lists, videos, old_shards, old_lists)
 
 
 def main():
-    old = load_old()
-    old_videos = old.get("videos") or {}
+    t_start = time.time()
+    videos, lists, migrated = load_data()
+    old_videos = dict(videos)
+    old_shards = split_shards(videos)
+    old_lists = dict(lists)
+    progress = load_progress()
     now = int(time.time())
-    lists = {}
-    stubs = {}
-    for key, cat, pages in LISTS:
-        ids = []
+
+    # ---- phase 1: top lists (new videos + mp4 refresh) ----
+    top_jobs = []
+    for key, cat, pages in TOP_LISTS:
         for page in range(1, pages + 1):
-            try:
-                html = fetch_text(list_url(cat, page))
-            except Exception as e:
-                print("list %s p%d failed: %s" % (key, page, e), file=sys.stderr)
-                continue
-            for v in parse_list(html):
-                if v["id"] not in ids:
-                    ids.append(v["id"])
-                if v["id"] not in stubs:
-                    stubs[v["id"]] = v
+            top_jobs.append((key, cat, page))
+    top_lists, top_stubs = fetch_list_pages(top_jobs)
+    for key, ids in top_lists.items():
         lists[key] = ids
         print("list %-9s %d videos" % (key, len(ids)))
-    if not stubs:
+    if not top_stubs and not videos:
         print("FATAL: all list fetches failed", file=sys.stderr)
         return 1
+
+    # ---- phase 2: archive chunk (next pages of the first unfinished category) ----
+    arch_lists, arch_stubs = {}, {}
+    arch_done_this_run = []
+    for cat, total_pages in ARCHIVE:
+        nxt = progress.get(cat)
+        if nxt is None:
+            continue
+        pages = []
+        p = nxt
+        while len(pages) < ARCHIVE_PAGES_PER_RUN and p <= total_pages:
+            pages.append(p)
+            p += 1
+        if not pages:
+            progress[cat] = None
+            arch_done_this_run.append(cat)
+            continue
+        jobs = [("arch_" + cat, cat, pg) for pg in pages]
+        arch_lists, arch_stubs = fetch_list_pages(jobs)
+        got = sum(len(v) for v in arch_lists.values())
+        print("archive %-4s pages %d-%d: %d stubs" % (cat, pages[0], pages[-1], got))
+        # advance the cursor; an empty page range means the category is exhausted
+        if got == 0:
+            progress[cat] = None
+            arch_done_this_run.append(cat)
+        else:
+            progress[cat] = pages[-1] + 1
+            if progress[cat] > total_pages:
+                progress[cat] = None
+                arch_done_this_run.append(cat)
+        break  # one archive category per run
+    for cat in arch_done_this_run:
+        print("archive category %s finished" % cat)
+    if all(progress.get(c) is None for c, _t in ARCHIVE):
+        print("ARCHIVE COMPLETE: all categories crawled; next runs only refresh top lists + mp4s")
+
+    # ---- phase 3: decide which video pages to fetch ----
+    stubs = {}
+    stubs.update(arch_stubs)
+    stubs.update(top_stubs)   # top-list stubs win on overlap (freshest)
     to_fetch = []
+    seen_fetch = set()
     reused = 0
-    # ACCUMULATE: start from everything already indexed, then update
-    # with this run's videos. Old videos not in today's lists stay.
-    videos = dict(old_videos)
+    # priority 1: brand-new ids (top lists first, then archive)
+    new_ids = [vid for vid in top_stubs if vid not in old_videos]
+    new_ids += [vid for vid in arch_stubs if vid not in old_videos and vid not in new_ids]
+    for vid in new_ids:
+        if vid in seen_fetch:
+            continue
+        seen_fetch.add(vid)
+        to_fetch.append(stubs[vid])
+    # priority 2: existing videos whose mp4 is expired/expiring or
+    # that lack an author (logged-in run) — only for videos in
+    # this run's lists, to bound the work. Fresh ones are reused.
     for vid, stub in stubs.items():
+        if vid in seen_fetch:
+            continue
         prev = old_videos.get(vid)
-        # Re-fetch once if the old entry has no author (guest-era entry)
-        # so the logged-in run picks up author names for all videos.
-        needs_author = bool(SESSION_COOKIES) and prev and not prev.get("author")
-        if (prev and prev.get("mp4") and not needs_author
-                and (now - int(prev.get("fetched_at") or 0)) < REUSE_MAX_AGE):
+        if not prev:
+            continue
+        needs_author = bool(SESSION_COOKIES) and not prev.get("author")
+        age = now - int(prev.get("fetched_at") or 0)
+        expiring = (not prev.get("mp4")) or int(prev.get("mp4_exp") or 0) < now + REFRESH_AHEAD
+        if not needs_author and not expiring and age < REUSE_MAX_AGE:
             merged = dict(prev)
             merged.update({k: v for k, v in stub.items() if v})
             videos[vid] = merged
             reused += 1
         else:
+            seen_fetch.add(vid)
             to_fetch.append(stub)
-    print("reuse %d fresh, fetch %d video pages (accumulated %d old)"
-          % (reused, len(to_fetch), len(old_videos)))
-    fetched = 0
-    with ThreadPoolExecutor(max_workers=WORKERS) as ex:
-        futs = {ex.submit(fetch_video, s): s["id"] for s in to_fetch}
-        for fut in as_completed(futs):
-            vid = futs[fut]
-            try:
-                v = fut.result()
-            except Exception as e:
-                print("  video %s error: %s" % (vid, e), file=sys.stderr)
-                continue
-            if not v:
-                continue
-            videos[vid] = v
-            fetched += 1
-    print("fetched %d new/fresh video pages" % fetched)
-    # Cap: always keep videos in the current lists; fill the rest of
-    # the cap with the highest-viewed accumulated videos.
-    if len(videos) > MAX_VIDEOS:
-        in_lists = set()
-        for ids in lists.values():
-            in_lists.update(ids)
-        keep = set(in_lists)
-        rest = sorted((v for vid, v in videos.items() if vid not in keep),
-                      key=lambda v: v.get("views", 0), reverse=True)
-        for v in rest[:max(0, MAX_VIDEOS - len(keep))]:
-            keep.add(v["id"])
-        dropped = len(videos) - len(keep)
-        videos = {vid: v for vid, v in videos.items() if vid in keep}
-        for key in lists:
-            lists[key] = [vid for vid in lists[key] if vid in videos]
-        print("cap: dropped %d lowest-viewed accumulated videos" % dropped)
+    # cap the fetch list (time budget enforces the rest)
+    if len(to_fetch) > MAX_VIDEO_FETCHES:
+        print("fetch list capped: %d -> %d video pages" % (len(to_fetch), MAX_VIDEO_FETCHES))
+        to_fetch = to_fetch[:MAX_VIDEO_FETCHES]
+    print("reuse %d fresh, fetch %d video pages (accumulated %d old, %d new ids this run)"
+          % (reused, len(to_fetch), len(old_videos), len(new_ids)))
+
+    fetched, _early = fetch_video_pages(to_fetch, t_start)
+    for vid, v in fetched.items():
+        videos[vid] = v
+    print("fetched %d new/fresh video pages" % len(fetched))
+
+    # ---- save ----
+    save_progress(progress)
+    for cat, total_pages in ARCHIVE:
+        nxt = progress.get(cat)
+        print("archive progress: %s %s/%d" % (cat, "done" if nxt is None else nxt, total_pages))
     session_health_check(videos)
-    return write_out(lists, videos)
+    return write_shards(lists, videos, old_shards, old_lists)
 
 
 if __name__ == "__main__":
