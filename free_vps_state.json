@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(50)",
-      "checked_utc": "2026-12-05T04:49:37Z",
+      "checked_utc": "2026-12-05T06:50:43Z",
       "url": "https://vpsfree.io",
       "slots": 50
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-05T04:49:38Z",
+      "checked_utc": "2026-12-05T06:50:43Z",
       "url": "http://skeet.cc.cd"
     }
   },
@@ -37,6 +37,7 @@
     "gh/BloxSolana_vps_android",
     "gh/ByKite_datatoll_mcp",
     "gh/Carton_epic_auto_claim",
+    "gh/ChelseaKR_gtfs_scorecard",
     "gh/DamienDrash_404me",
     "gh/DoCaoThuan_vps_novnc",
     "gh/Doan00_vps_novnc",
@@ -112,6 +113,7 @@
     "gh/armyv7v_vps_keepalive",
     "gh/arpitjindal97_onvif_server",
     "gh/atakanelik34_clawifi_mcp",
+    "gh/audiala_mcp_server",
     "gh/azoway_NetServiceRec",
     "gh/b08988368_maker_openwire",
     "gh/baofengweilan_webtools",
@@ -242,6 +244,7 @@
     "gh/shewutrade_catalystdesk_mcp_server",
     "gh/skka3134_Free_servers",
     "gh/smallcornerlabs_ServerCloner",
+    "gh/smdg0974_hong_kong_vps_pricing",
     "gh/snakem982_proxypool",
     "gh/snapotter_hq_SnapOtter",
     "gh/soloblog_soloblog",
@@ -272,6 +275,7 @@
     "gh/ykarapazar_fontes",
     "gh/yusei4540123_glitch_VPS",
     "gh/zaimzamzuri_project_own",
+    "gh/zaimzamzuri_venturi",
     "gh/zhoushu44_r2hub",
     "gh/zhuoyue2019_dev_freebies_dashboard",
     "gh/zie300_amazon_lightsail_vps_selection",
@@ -300,6 +304,7 @@
     "let/https_lowendtalk_com_discussion_219604_leaseweb_price_increase_regular_occurrence",
     "let/https_lowendtalk_com_discussion_220032_wtb_hp_dl360_gen9_4lff_dual_e5_2680v4_2690v4_2697av4_256gb_up_to_1500_unit",
     "let/https_lowendtalk_com_discussion_220074_the_eternal_vaeinaemoeinen_seedboxes_starting_from_1_99_month_or_6_99_year_700_years_give_away",
+    "let/https_lowendtalk_com_discussion_220592_hestiacp_thread_come_see_what_has_been_released",
     "let/https_lowendtalk_com_discussion_220998_nolimithost_storage_vps_launch_sale_hdd_nvme_kvm_vps_freebie_nl",
     "let/https_lowendtalk_com_discussion_221258_from_2_25_mo_10_gbps_kvm_vps_los_angeles_new_jersey_miami_london_frankfurt",
     "let/https_lowendtalk_com_discussion_221353_crunchbits_is_moving_services_into_synteq_client_area",
@@ -312,6 +317,7 @@
     "let/https_lowendtalk_com_discussion_221872_giveaway_by_adminbolt_racknerd_100x_free_vps_for_a_year_20x_lifetime_licenses_let_039_s_talk",
     "let/https_lowendtalk_com_discussion_221872_giveaway_by_adminbolt_racknerd_100x_free_vps_for_a_year_20x_lifetime_licenses_lets_talk",
     "let/https_lowendtalk_com_discussion_221910_black_friday_2026_wishlist_thread",
+    "let/https_lowendtalk_com_discussion_222033_sharing_an_open_source_project_i_built",
     "let/https_lowendtalk_com_discussion_222107_frankfurt_dedicated_servers_from_95_mo_ryzen_xeon_nuxoa",
     "let/https_lowendtalk_com_discussion_222164_early_black_friday_sale_vps_dedicated_server_deals_starting_at_just_18_year",
     "let/https_lowendtalk_com_discussion_222378_looking_for_cheap_eu_ryzen_vps",
@@ -904,35 +910,35 @@
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-05T04:49:34Z",
+      "checked_utc": "2026-12-05T06:50:39Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-05T04:49:36Z",
-      "posts_seen": 40
+      "checked_utc": "2026-12-05T06:50:41Z",
+      "posts_seen": 38
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-05T04:49:36Z",
+      "checked_utc": "2026-12-05T06:50:42Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-05T04:49:37Z",
+      "checked_utc": "2026-12-05T06:50:42Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-05T04:49:37Z",
+      "checked_utc": "2026-12-05T06:50:42Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-05T04:49:38Z",
+      "checked_utc": "2026-12-05T06:50:43Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-05T04:49:38Z",
+  "last_checked_utc": "2026-12-05T06:50:43Z",
   "new_leads_this_run": 0
 }
