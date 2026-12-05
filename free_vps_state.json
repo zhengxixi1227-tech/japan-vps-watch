@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(50)",
-      "checked_utc": "2026-12-05T02:49:45Z",
+      "checked_utc": "2026-12-05T04:49:37Z",
       "url": "https://vpsfree.io",
       "slots": 50
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-05T02:49:46Z",
+      "checked_utc": "2026-12-05T04:49:38Z",
       "url": "http://skeet.cc.cd"
     }
   },
@@ -76,11 +76,13 @@
     "gh/RescuerHypnotize_filezilla_offline_installer",
     "gh/Ricardodpalmeida_openclaw_mslearn_mcp",
     "gh/Samyrrrrrr990_openleads",
+    "gh/ShiftingKill_escape_from_tarkraft",
     "gh/Silentely_xserver_vps_renew",
     "gh/SingletonYe_cloudcost_radar",
     "gh/Synapsr_sondine",
     "gh/TazeTeams2_free_proxy",
     "gh/TeacherPinpoint_LocalSend",
+    "gh/TinkerHost_upptime_free_hosting_central_servers",
     "gh/Tomas_Platero_PiCode",
     "gh/UnsortedStudent_relaytools_hub",
     "gh/VPNLK_online_VPNLK_online",
@@ -138,6 +140,7 @@
     "gh/dqxi42_buyvm_anycast_ip",
     "gh/dragonkin_aiworkhard_free_resources",
     "gh/dragonkin_aiworkhard_free_servers",
+    "gh/druid123_quasar",
     "gh/ebxybee_directadmin_vps_licensing",
     "gh/eslxxx_vps",
     "gh/ffroliva_gflow_cli",
@@ -202,6 +205,7 @@
     "gh/minhnhat2901_vps_novnc",
     "gh/mirrorrepomagic_free_v2ray_public_list",
     "gh/mnasikin_nascp",
+    "gh/movieclaw_MovieClaw",
     "gh/mrachny_oracle_machine",
     "gh/muhamadfajar160299_ctrl_airdrop_workers",
     "gh/music_assistant_server",
@@ -229,6 +233,7 @@
     "gh/rushabh05_SpaceSaver",
     "gh/saikatnjm_chobi",
     "gh/samli666_node_file_upload_endpoint",
+    "gh/sampple_korea_android_remote_control_mcp",
     "gh/saraesamwork_maker_lessonpilot",
     "gh/sayemvlogs131_afk_MIDNIGHT_HUB",
     "gh/selim163_reel_lens_mcp",
@@ -263,6 +268,7 @@
     "gh/wrg32786_aigent_talking_head",
     "gh/xmsu7m_art_sheep_ledger",
     "gh/xtdimt569_evoxt_vps_plans",
+    "gh/yinyin99_hunter_resurgence",
     "gh/ykarapazar_fontes",
     "gh/yusei4540123_glitch_VPS",
     "gh/zaimzamzuri_project_own",
@@ -270,6 +276,7 @@
     "gh/zhuoyue2019_dev_freebies_dashboard",
     "gh/zie300_amazon_lightsail_vps_selection",
     "gh/zjp2198_zjp2198_github_io",
+    "gh/zqtako8_sunserver_vps_tiers",
     "gh/zzhpilot_wall_prediction_neural_ode_server",
     "let/https_lowendtalk_com_discussion_156440_nanokvm_free_nat_kvm_multiple_locations",
     "let/https_lowendtalk_com_discussion_165452_microlxc_public_test",
@@ -288,6 +295,7 @@
     "let/https_lowendtalk_com_discussion_212624_winter_sale_15_year_7950x3d_vps",
     "let/https_lowendtalk_com_discussion_213583_linveo_com_intel_kvm_vps_with_4gb_ram_and_nvme_disk_from_2_85_month_ohio_texas_arizona",
     "let/https_lowendtalk_com_discussion_213720_spectraip_cloud_vps_amsterdam_nl_amd_epyc_only_3_89_month",
+    "let/https_lowendtalk_com_discussion_216572_onidel_top_provider_thread_40_off_object_storage_30_off_onibox_bonus_for_existing_customers",
     "let/https_lowendtalk_com_discussion_218976_1gservers_com_2026_summer_bandwidth_blitz_unmetered_dedicated_server_deals_us_west",
     "let/https_lowendtalk_com_discussion_219604_leaseweb_price_increase_regular_occurrence",
     "let/https_lowendtalk_com_discussion_220032_wtb_hp_dl360_gen9_4lff_dual_e5_2680v4_2690v4_2697av4_256gb_up_to_1500_unit",
@@ -350,6 +358,7 @@
     "let/https_lowendtalk_com_discussion_223658_infrawire_netherlands_now_available_introducing_vpc_nvme_vps_high_performance_from_9_55_mo",
     "let/https_lowendtalk_com_discussion_223663_transfer_2_bero_host_vps_frankfurt_2_colocrossing_servers_buffalo_more",
     "let/https_lowendtalk_com_discussion_223696_black_friday_specials_servury_no_kyc_encrypted_vps_from_4_99_mo_30_off_10x_giveaway",
+    "let/https_lowendtalk_com_discussion_223796_i_built_onerestock_an_agent_friendly_vps_catalog_and_restock_monitor",
     "let/https_lowendtalk_com_discussion_223804_looking_for_uk_vps",
     "let/https_lowendtalk_com_discussion_223809_fyi_namecrane_tripled_many_prices_around_7_nov_2026_without_warning_and_a_thread_was_deleted",
     "let/https_lowendtalk_com_discussion_223811_ks_le_b_9_9_eur_e3_1270v6_32g_switch_ks_le_6",
@@ -895,35 +904,35 @@
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-05T02:49:43Z",
+      "checked_utc": "2026-12-05T04:49:34Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-05T02:49:44Z",
+      "checked_utc": "2026-12-05T04:49:36Z",
       "posts_seen": 40
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-05T02:49:44Z",
+      "checked_utc": "2026-12-05T04:49:36Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-05T02:49:45Z",
+      "checked_utc": "2026-12-05T04:49:37Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-05T02:49:45Z",
+      "checked_utc": "2026-12-05T04:49:37Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-05T02:49:46Z",
+      "checked_utc": "2026-12-05T04:49:38Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-05T02:49:46Z",
+  "last_checked_utc": "2026-12-05T04:49:38Z",
   "new_leads_this_run": 0
 }
