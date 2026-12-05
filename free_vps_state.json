@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(50)",
-      "checked_utc": "2026-12-05T06:50:43Z",
+      "checked_utc": "2026-12-05T08:41:47Z",
       "url": "https://vpsfree.io",
       "slots": 50
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-05T06:50:43Z",
+      "checked_utc": "2026-12-05T08:41:48Z",
       "url": "http://skeet.cc.cd"
     }
   },
@@ -38,6 +38,7 @@
     "gh/ByKite_datatoll_mcp",
     "gh/Carton_epic_auto_claim",
     "gh/ChelseaKR_gtfs_scorecard",
+    "gh/ChitLay118_NOVANEX_VPN_SERVER",
     "gh/DamienDrash_404me",
     "gh/DoCaoThuan_vps_novnc",
     "gh/Doan00_vps_novnc",
@@ -57,6 +58,7 @@
     "gh/LingCore_WinShun",
     "gh/Link2theWorld_melorb_app",
     "gh/LodestonePanel_lodestone",
+    "gh/MarkRosemaker_openapi_codegen",
     "gh/Maytrella007_protonlite",
     "gh/Meliorate_agency_vps_panel",
     "gh/Milsimlabs_Mumble_Side_car_for_OpenMesh_Tak",
@@ -203,6 +205,7 @@
     "gh/meghajainn0011_droid_smartcomp",
     "gh/megumisodotcom_server_info",
     "gh/mehran_tab_free_vps",
+    "gh/mehran_tab_free_vps2",
     "gh/mimnets_open_source_print_server",
     "gh/minhnhat2901_vps_novnc",
     "gh/mirrorrepomagic_free_v2ray_public_list",
@@ -238,6 +241,7 @@
     "gh/sampple_korea_android_remote_control_mcp",
     "gh/saraesamwork_maker_lessonpilot",
     "gh/sayemvlogs131_afk_MIDNIGHT_HUB",
+    "gh/schultz_dev0_dcs_mission_mcp",
     "gh/selim163_reel_lens_mcp",
     "gh/serafinav_jiba_cu_ma",
     "gh/shamim0183_janala",
@@ -258,6 +262,7 @@
     "gh/tonhowtf_omniget",
     "gh/trkiendz2011_max_vps_android",
     "gh/truongbang_social_content_mcp",
+    "gh/unredacted_ansible_role_freesocks",
     "gh/uy2010cctv_apify_cn_data_mcp",
     "gh/victorgalleto_voobarato",
     "gh/vipiewihw2wu_cmyk_vps_novnc",
@@ -278,6 +283,7 @@
     "gh/zaimzamzuri_venturi",
     "gh/zhoushu44_r2hub",
     "gh/zhuoyue2019_dev_freebies_dashboard",
+    "gh/zhyf021_grok_freebie_radar",
     "gh/zie300_amazon_lightsail_vps_selection",
     "gh/zjp2198_zjp2198_github_io",
     "gh/zqtako8_sunserver_vps_tiers",
@@ -613,6 +619,8 @@
     "let/https_lowendtalk_com_discussion_224559_qwen_4_35b_a3b",
     "let/https_lowendtalk_com_discussion_224560_wtb_hostdzire_32tb_48tb_storage_dedicated_server_canada",
     "let/https_lowendtalk_com_discussion_224561_vps_required_specs_below",
+    "let/https_lowendtalk_com_discussion_224564_looking_for_a_reliable_hosting_provider_in_japan_singapore_or_hong_kong_with_fair_abuse_handling",
+    "let/https_lowendtalk_com_discussion_224565_smarthost_down",
     "stock/vpsfree",
     "x/2125625627449704898",
     "x/2125999793877209207",
@@ -905,40 +913,47 @@
       "url": "https://github.com/dingductri/vps-novnc",
       "reason": "paper match but no homepage URL in post",
       "text": "dingductri/vps-novnc Free VPS via GitHub Actions (vnc mode)"
+    },
+    {
+      "id": "gh/zhyf021_grok_freebie_radar",
+      "date": "2026-12-05",
+      "url": "https://github.com/zhyf021/grok-freebie-radar",
+      "reason": "paper match but no homepage URL in post",
+      "text": "zhyf021/grok-freebie-radar AI agent that scans X in real time for freebies (free VPS, AI credits, eSIM) using Grok's x_search, scores legitimacy and sends a bilingual daily digest."
     }
   ],
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-05T06:50:39Z",
+      "checked_utc": "2026-12-05T08:41:44Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-05T06:50:41Z",
+      "checked_utc": "2026-12-05T08:41:46Z",
       "posts_seen": 38
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-05T06:50:42Z",
+      "checked_utc": "2026-12-05T08:41:46Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-05T06:50:42Z",
+      "checked_utc": "2026-12-05T08:41:46Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-05T06:50:42Z",
+      "checked_utc": "2026-12-05T08:41:47Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-05T06:50:43Z",
+      "checked_utc": "2026-12-05T08:41:48Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-05T06:50:43Z",
+  "last_checked_utc": "2026-12-05T08:41:48Z",
   "new_leads_this_run": 0
 }
