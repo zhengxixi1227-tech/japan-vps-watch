@@ -50,7 +50,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # Do not dispatch if another mirror run is already active.
-          ACTIVE=$(gh run list --workflow haose-mirror.yml \
+          ACTIVE=$(gh run list -R zhengxixi1227-tech/japan-vps-watch --workflow haose-mirror.yml \
             --status in_progress --status queued --status waiting \
             --limit 20 --json databaseId \
             --jq '[.[] | select(.databaseId != ${{ github.run_id }})] | length')
@@ -60,4 +60,4 @@ jobs:
             exit 0
           fi
           echo "chaining next mirror refresh"
-          gh workflow run haose-mirror.yml
+          gh workflow run -R zhengxixi1227-tech/japan-vps-watch haose-mirror.yml
