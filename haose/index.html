@@ -88,24 +88,9 @@ function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"
 function fmtViews(n){n=parseInt(n||"0",10);if(!n)return "";if(n>=10000)return (n/10000).toFixed(1)+"万";if(n>=1000)return (n/1000).toFixed(1)+"k";return String(n);}
 function isJP(t){t=String(t||"");if(/[\u3040-\u309F\u30A0-\u30FF]/.test(t))return true;if(/[A-Za-z]{2,}[-\s]?\d{3,}/.test(t))return true;if(/日本|日系|女优|东京|大阪|骑兵|步兵/.test(t))return true;return false;}
 function isWest(t){return /欧美|梅兰妮|梦露|Monroe|Riley Reid|Mia Khalifa|Lisa Ann|Brandi Love|Angela White|Abella Danger|Stoya|Tori Black/.test(String(t||""));}
-function hasCN(t){return /[\u4e00-\u9fff]/.test(String(t||""));} // keep only Chinese-titled videos (backstop; the scraper already drops the rest)
 function loadData(cb){
   if(DATA && Date.now()-DATA_AT<5*60*1000){cb(DATA);return;}
-  var shardFiles=['data-0.json','data-1.json','data-2.json','data-3.json'];
-  var listsP=fetch('lists.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('lists');return r.json();});
-  var shardPs=shardFiles.map(function(u){
-    return fetch(u+'?t='+Date.now()).then(function(r){if(!r.ok)throw new Error(u);return r.json();}).catch(function(){return {videos:{}};});
-  });
-  Promise.all([listsP].concat(shardPs)).then(function(parts){
-    var lists=parts[0]||{};
-    var videos={};
-    for(var i=1;i<parts.length;i++){
-      var vids=(parts[i]||{}).videos||{};
-      for(var id in vids) videos[id]=vids[id];
-    }
-    var d={videos:videos, lists:lists.lists||{}, generated_at:lists.generated_at||'', count:lists.count||Object.keys(videos).length, fav_ranked_by:lists.fav_ranked_by||'views'};
-    DATA=d;DATA_AT=Date.now();cb(d);
-  }).catch(function(){document.getElementById('main').innerHTML='<p class="err">列表打不开，请稍后再试。</p>';});
+  fetch('data.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){DATA=d;DATA_AT=Date.now();cb(d);}).catch(function(){document.getElementById('main').innerHTML='<p class="err">列表打不开，请稍后再试。</p>';});
 }
 function cardHTML(v){
   return '<div class="card"><a href="#/v/'+esc(v.id)+'"><div class="thumb"><img src="'+esc(v.th)+'" loading="lazy" alt=""><span class="dur">'+esc(v.d||"")+'</span></div><h3>'+esc(v.t)+'</h3></a><p>'+fmtViews(v.v)+'次观看 · '+esc(v.dt||"")+' · <a class="author" href="#/q/user_'+encodeURIComponent(v.a||"")+'">'+esc(v.a||"")+'</a></p></div>';
@@ -188,8 +173,8 @@ function listView(sort,q,page){
       }
       title={hot:'当前最热',new:'最新',month:'本月最热',fav:'收藏最多'}[sort]||'当前最热';
     }
-    // client-side domestic filter (backstop) + Chinese-title only
-    ids=ids.filter(function(id){var v=d.videos[id];return v&&hasCN(v.t)&&!isJP(v.t)&&!isWest(v.t)&&!(v.a&&(/欧美/.test(v.a)||/[\u3040-\u309F\u30A0-\u30FF]/.test(v.a)));});
+    // client-side domestic filter (backstop)
+    ids=ids.filter(function(id){var v=d.videos[id];return v&&!isJP(v.t)&&!isWest(v.t)&&!(v.a&&(/欧美/.test(v.a)||/[\u3040-\u309F\u30A0-\u30FF]/.test(v.a)));});
     LIST_STATE={ids:ids,shown:0};
     var hotToday='';
     if(!q&&sort==='hot'){
@@ -200,7 +185,7 @@ function listView(sort,q,page){
       (q?'':tabsHTML(sort))+(q?'':tagsHTML(''))+hotToday+
       '<div class="grid" id="vgrid"></div>'+
       '<div class="pager"><span class="pginfo" id="pginfo"></span><input id="jumpPg" type="number" min="1" placeholder="页码"><button type="button" id="jumpBtn">跳页</button></div>'+
-      '<p class="hint">只显示国产视频。共收录 '+(d.count||ids.length)+' 个视频；搜索查标题、作者、标签。数据每 5 分钟更新一次。</p>';
+      '<p class="hint">只显示国产视频。共收录 '+(d.count||ids.length)+' 个视频；搜索查标题、作者、标签。数据每 10 分钟更新一次。</p>';
     bindListFoot();
     renderMore();
     if(page&&page>1) jumpToPage(page);
@@ -242,7 +227,7 @@ function playerView(id){
     '<h1>'+esc(v.t)+'</h1><p class="meta">'+esc(v.d||"")+' · '+fmtViews(v.v)+'次观看 · '+esc(v.dt||"")+'</p>'+
     '<div class="vwrap"><video id="pv" src="'+esc(v.m)+'" preload="metadata" poster="'+esc(v.th)+'" crossorigin="anonymous" playsinline></video><div id="spd">2倍速</div>'+
     '<div class="controls"><div class="pbar" id="pbar"><div class="track"></div><div class="buf" id="pbuf"></div><div class="played" id="pplayed"></div><div class="handle" id="phandle"></div></div>'+
-    '<div class="crow"><button class="cbtn" id="pback">◀ 10秒</button><button class="cbtn" id="pplay">▶ 播放</button><span class="ctime"><b id="pcur">00:00</b> / <span id="ptot">'+esc(v.d||"")+'</span></span><button class="cbtn" id="pfwd">10秒 ▶</button><button class="cbtn" id="pspd">2倍速</button><button class="cbtn" id="pfs">全屏</button><button class="cbtn" id="pdl">⬇ 下载</button></div><p class="lnote" id="dlStatus" style="display:none"></p></div></div>'+
+    '<div class="crow"><button class="cbtn" id="pback">◀ 10秒</button><button class="cbtn" id="pplay">▶ 播放</button><span class="ctime"><b id="pcur">00:00</b> / <span id="ptot">'+esc(v.d||"")+'</span></span><button class="cbtn" id="pfwd">10秒 ▶</button><button class="cbtn" id="pspd">2倍速</button><button class="cbtn" id="pfs">全屏</button></div></div></div>'+
     (v.a?'<p class="byline">作者：<a class="author" href="#/q/user_'+encodeURIComponent(v.a)+'">'+esc(v.a)+'（看他别的视频 →）</a></p>':"")+
     '<div class="linesel"><button class="ls-toggle" id="lsToggle" type="button">线路：VIP高速1 ▾</button>'+
     '<div class="ls-opts" id="lsOpts" style="display:none">'+
@@ -316,138 +301,6 @@ function initPlayer(v){
     if(video.requestFullscreen)video.requestFullscreen().catch(function(){});
     else if(video.webkitEnterFullscreen){try{video.webkitEnterFullscreen();}catch(e){}}
   });
-  // download: one whole file. The source offers no direct mp4 link
-  // (HLS only), so fetch the m3u8, download every .ts segment in
-  // parallel, merge into a single .ts Blob, then save it to the phone.
-  // Segments here are not encrypted, but EXT-X-KEY AES-128 (if ever
-  // present) is decrypted with WebCrypto. CORS is allowed by the CDN
-  // (Access-Control-Allow-Origin: *), so fetch() works from this page.
-  var dlBtn=document.getElementById('pdl'), dlStatus=document.getElementById('dlStatus');
-  var dlBusy=false;
-  function dlShow(t){if(dlStatus){dlStatus.style.display='block';dlStatus.textContent=t;}}
-  function dlName(){
-    var n=String(v.t||v.id||'video').replace(/[\/\\:*?"<>|]/g,'').replace(/\s+/g,' ').trim().slice(0,60);
-    if(!n)n=v.id||'video';
-    return n+'.ts';
-  }
-  function dlAbs(u,base){try{return new URL(u,base).href;}catch(e){return u;}}
-  function dlFetch(url,isBin){
-    var tries=0;
-    function go(){
-      tries++;
-      return fetch(url,{cache:'no-store'}).then(function(r){
-        if(!r.ok)throw new Error('HTTP '+r.status);
-        return isBin?r.arrayBuffer():r.text();
-      }).catch(function(e){if(tries<2)return go();throw e;});
-    }
-    return go();
-  }
-  function dlParseM3U8(text,baseUrl){
-    var lines=text.split(/\r?\n/);
-    var variants=[],segments=[],seq=0,curIv=null,curKeyUri=null;
-    for(var i=0;i<lines.length;i++){
-      var L=lines[i].trim();
-      if(!L)continue;
-      if(L.indexOf('#EXT-X-MEDIA-SEQUENCE:')===0){seq=parseInt(L.split(':')[1],10)||0;continue;}
-      if(L.indexOf('#EXT-X-STREAM-INF:')===0){
-        var bw=parseInt((L.match(/BANDWIDTH=(\d+)/)||[])[1]||'0',10);
-        var nx=(lines[i+1]||'').trim();
-        if(nx&&nx.charAt(0)!=='#')variants.push({uri:dlAbs(nx,baseUrl),bandwidth:bw});
-        continue;
-      }
-      if(L.indexOf('#EXT-X-KEY:')===0){
-        var mm=L.match(/METHOD=([^,]+)/), uu=L.match(/URI="([^"]+)"/), iv=L.match(/IV=0x([0-9a-fA-F]+)/);
-        var method=mm?mm[1].toUpperCase():'NONE';
-        if(method==='AES-128'&&uu){curKeyUri=dlAbs(uu[1],baseUrl);curIv=iv?iv[1]:null;}
-        else if(method==='NONE'){curKeyUri=null;curIv=null;}
-        else throw new Error('unsupported encryption: '+method);
-        continue;
-      }
-      if(L.charAt(0)==='#')continue;
-      segments.push({uri:dlAbs(L,baseUrl),seq:seq,iv:curIv,keyUri:curKeyUri});
-      seq++;
-    }
-    return {isMaster:variants.length>0,variants:variants,segments:segments};
-  }
-  function dlIvBytes(ivHex,seq){
-    var b=new Uint8Array(16);
-    if(ivHex){
-      var h=String(ivHex).replace(/^0x/,'');
-      for(var i=0;i<16&&i*2+1<h.length;i++)b[i]=parseInt(h.substr(i*2,2),16);
-      return b;
-    }
-    var s=seq>>>0;
-    b[12]=(s>>>24)&255;b[13]=(s>>>16)&255;b[14]=(s>>>8)&255;b[15]=s&255;
-    return b;
-  }
-  function dlDecrypt(buf,keyBuf,iv){
-    return window.crypto.subtle.importKey('raw',keyBuf,{name:'AES-CBC'},false,['decrypt']).then(function(key){
-      return window.crypto.subtle.decrypt({name:'AES-CBC',iv:iv},key,buf);
-    });
-  }
-  function dlDo(){
-    if(dlBusy)return;dlBusy=true;
-    dlBtn.disabled=true;dlBtn.textContent='准备中…';
-    var m3u8Url=DIRECT_M3U8;
-    dlFetch(m3u8Url,false).then(function(text){
-      var p=dlParseM3U8(text,m3u8Url);
-      if(p.isMaster){
-        p.variants.sort(function(a,b){return b.bandwidth-a.bandwidth;});
-        m3u8Url=p.variants[0].uri;
-        return dlFetch(m3u8Url,false).then(function(t2){return dlParseM3U8(t2,m3u8Url);});
-      }
-      return p;
-    }).then(function(p){
-      var segs=p.segments;
-      if(!segs.length)throw new Error('no segments in playlist');
-      dlShow('共 '+segs.length+' 段，正在下载…');
-      var keyUris=[];
-      segs.forEach(function(s){if(s.keyUri&&keyUris.indexOf(s.keyUri)<0)keyUris.push(s.keyUri);});
-      return Promise.all(keyUris.map(function(u){return dlFetch(u,true).then(function(b){return {u:u,b:b};});})).then(function(keys){
-        var keyMap={};keys.forEach(function(k){keyMap[k.u]=k.b;});
-        var bufs=new Array(segs.length);
-        var done=0,bytes=0,idx=0,CONC=6;
-        function worker(){
-          function next(){
-            if(idx>=segs.length)return Promise.resolve();
-            var i=idx++;
-            var s=segs[i];
-            return dlFetch(s.uri,true).then(function(buf){
-              var kb=s.keyUri?keyMap[s.keyUri]:null;
-              if(kb)return dlDecrypt(buf,kb,dlIvBytes(s.iv,s.seq));
-              return buf;
-            }).then(function(buf){
-              bufs[i]=buf;done++;bytes+=buf.byteLength;
-              dlBtn.textContent='下载中 '+done+'/'+segs.length;
-              dlShow('正在下载… '+done+'/'+segs.length+'（'+(bytes/1048576).toFixed(1)+'MB）');
-              return next();
-            });
-          }
-          return next();
-        }
-        var ws=[];for(var w=0;w<CONC;w++)ws.push(worker());
-        return Promise.all(ws).then(function(){return {bufs:bufs,bytes:bytes,n:segs.length};});
-      });
-    }).then(function(r){
-      dlBtn.textContent='正在合并…';
-      dlShow('正在合并成一个文件…');
-      var blob=new Blob(r.bufs,{type:'video/MP2T'});
-      var url=URL.createObjectURL(blob);
-      var a=document.createElement('a');
-      a.href=url;a.download=dlName();
-      document.body.appendChild(a);a.click();
-      setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1500);
-      dlBtn.textContent='⬇ 下载';
-      dlShow('已开始下载（'+(r.bytes/1048576).toFixed(1)+'MB，'+r.n+'段已合并成一个文件）。');
-    }).catch(function(e){
-      dlBtn.textContent='⬇ 下载';
-      var msg='下载失败';
-      if(e&&/HTTP 4|Failed to fetch|NetworkError|Load failed/i.test(String((e&&e.message)||e)))msg='下载失败：播放地址可能已过期，请返回刷新后再试';
-      else if(e&&e.message)msg='下载失败：'+e.message;
-      dlShow(msg);
-    }).then(function(){dlBusy=false;dlBtn.disabled=false;});
-  }
-  if(dlBtn)dlBtn.addEventListener('click',dlDo);
   // long-press 2x
   var lpTimer=null, lpOn=false;
   function lpStart(){if(lpOn)return;lpTimer=setTimeout(function(){lpOn=true;video.playbackRate=2;spd.style.display='block';},400);}
