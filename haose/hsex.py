@@ -69,6 +69,15 @@ Modes:
       Merge all road staging files into the fresh index
       haose-idx-hsex/ (dedup by video id), write meta/idmap/grams/
       order, commit. Idempotent; safe to re-run.
+  idscan --chunk N
+      One of 200 ID-scan chunks: chunk N scans video IDs
+      N*6325+1..(N+1)*6325 (max 1,264,884) with 3 workers, writing
+      haose-hsex-idscan/chunk-NN.json (found entries + failed ids +
+      done flag). Resumable; a finished chunk exits immediately.
+      Skips ids already in haose-idx-hsex/ (no re-fetch).
+  derive-idscan
+      Merge all idscan chunk files into haose-idx-hsex/ (dedup by
+      video id AND by normalized title+author). Idempotent.
 Stdlib only. Runs on the Actions runner (the VM cannot reach the site).
 """
 import json
@@ -247,8 +256,14 @@ def parse_tags(html):
     return tags[:8]
 
 
+def parse_video_title(html):
+    """Title from <title>{title} - 好色™ Tv</title>."""
+    m = re.search(r"<title>([^<]+?)\s*-\s*好色™ Tv</title>", html)
+    return m.group(1).strip() if m else ""
+
+
 def parse_video(html, anchor):
-    """Video page -> {a,d,v,dt,tg,m} or None (no stream found)."""
+    """Video page -> {t,a,d,v,dt,tg,m} or None (no stream found)."""
     m = re.search(r'<source id="video-source" src="([^"]+\.m3u8[^"]*)"', html)
     if not m:
         return None
@@ -259,6 +274,7 @@ def parse_video(html, anchor):
     dtm = re.search(r"日期：([^<]+)", html)
     dt_raw = dtm.group(1).strip() if dtm else ""
     return {
+        "t": parse_video_title(html),
         "a": author,
         "d": dm.group(1).strip() if dm else "",
         "v": parse_views(vm.group(1)) if vm else 0,
@@ -721,6 +737,337 @@ def run_derive():
     return 0
 
 
+# ---------------------------------------------------------------- idscan
+# Full-catalog ID scan: list pages only cover the newest 24k, so the
+# rest of the catalog is enumerated by video ID (1..1,264,884).
+# 200 chunks x 6,325 IDs; a chunk is scanned by ONE job with 3 workers
+# (10 workers x 50 roads got HTTP 429). Chunk state lives in
+# haose-hsex-idscan/chunk-NN.json; derive-idscan merges all chunks
+# into haose-idx-hsex/ (dedup by video id AND by normalized
+# title+author). The idscan workflow self-chains: when a chunk
+# finishes the next tops up.
+IDSCAN_CHUNKS = 200
+IDSCAN_MAX_ID = 1264884
+IDSCAN_CHUNK_SIZE = 6325
+IDSCAN_WORKERS = 3
+IDSCAN_BATCH = 30
+IDSCAN_COMMIT_EVERY = 200
+IDSCAN_MAX_FAILS = 3
+IDSCAN_DIR = os.path.join(REPO, "haose-hsex-idscan")
+
+
+def fetch_any(url, timeout=30):
+    """Like fetch() but returns (http_code, body) and never raises for
+    HTTP statuses. 404 is a normal result (no retry -- the id does not
+    exist). 429/5xx/connection failures retry up to 3x with exponential
+    backoff (2s, 4s), each attempt on a different proxy. Returns
+    ("000", "") if curl itself failed after retries. Proxy URLs are
+    never logged."""
+    last_code, last_body = "000", ""
+    for attempt in range(3):
+        proxy = _proxy_for(attempt)
+        cmd = ["curl", "-sS", "--compressed",
+               "--max-time", str(timeout), "--connect-timeout", "10",
+               "-A", UA, "-H", "Accept: text/html",
+               "-w", "\n%{http_code}"]
+        if proxy:
+            cmd += ["-x", proxy]
+        cmd.append(url)
+        try:
+            r = subprocess.run(cmd, capture_output=True,
+                               timeout=timeout + 15)
+            out = r.stdout.decode("utf-8", "ignore")
+            body, _, code = out.rpartition("\n")
+            code = code.strip()
+            if r.returncode == 0 and code:
+                if code in ("200", "404"):
+                    return code, body
+                last_code, last_body = code, body
+            else:
+                last_code, last_body = code or "000", body
+        except Exception:
+            last_code, last_body = "000", ""
+        if attempt < 2:
+            time.sleep(2.0 * (2 ** attempt))
+    return last_code, last_body
+
+
+def fetch_idscan_video(vid):
+    """Fetch one video page by id. Returns (status, entry|None).
+    status: ok (real video), missing (404, permanent), nostream
+    (page exists but no m3u8 -- retryable), failed (fetch error --
+    retryable). Entry shape matches road entries."""
+    code, html = fetch_any(SITE + "/video-%s.htm" % vid)
+    if code == "404":
+        return "missing", None
+    if code != "200":
+        return "failed", None
+    anchor = datetime.now(timezone.utc).date()
+    meta = parse_video(html, anchor)
+    if meta is None:
+        return "nostream", None
+    now_ts = int(datetime.now(timezone.utc).timestamp())
+    return "ok", {"id": str(vid), "t": meta.get("t", ""),
+                  "a": meta["a"], "d": meta["d"], "v": meta["v"],
+                  "th": "https://i.hdcdn.store/thumb/%s.webp" % vid,
+                  "dt": meta["dt"], "m": meta["m"], "tg": meta["tg"],
+                  "ts": now_ts}
+
+
+def idscan_range(chunk):
+    start = chunk * IDSCAN_CHUNK_SIZE + 1
+    end = min(start + IDSCAN_CHUNK_SIZE - 1, IDSCAN_MAX_ID)
+    return start, end
+
+
+def idscan_path(chunk):
+    os.makedirs(IDSCAN_DIR, exist_ok=True)
+    return os.path.join(IDSCAN_DIR, "chunk-%02d.json" % chunk)
+
+
+def _load_indexed_ids():
+    """Set of video ids already in haose-idx-hsex/ (str). Fast path:
+    idmap/*.json ({id: seq} sharded by first char). Falls back to a
+    full Index load if idmap covers <90% of the meta.json count."""
+    ids = set()
+    total = 0
+    try:
+        with open(os.path.join(IDX_DIR, "meta.json"),
+                  encoding="utf-8") as f:
+            total = int(json.load(f).get("count", 0) or 0)
+    except Exception:
+        total = 0
+    idmap_dir = os.path.join(IDX_DIR, "idmap")
+    if os.path.isdir(idmap_dir):
+        for fn in sorted(os.listdir(idmap_dir)):
+            if not fn.endswith(".json"):
+                continue
+            try:
+                with open(os.path.join(idmap_dir, fn),
+                          encoding="utf-8") as f:
+                    d = json.load(f)
+                if isinstance(d, dict):
+                    ids.update(str(k) for k in d.keys())
+                elif isinstance(d, list):
+                    ids.update(str(x) for x in d)
+            except Exception:
+                continue
+    if total and len(ids) < 0.9 * total:
+        try:
+            idx = Index(IDX_DIR)
+            ids = set(str(k) for k in idx.id2seq.keys())
+        except Exception:
+            pass
+    return ids
+
+
+def _norm_ta(s):
+    """Normalize title/author for dedup: whitespace removed, ASCII
+    lowercased."""
+    return re.sub(r"\s+", "", s or "").lower()
+
+
+def run_idscan(chunk):
+    """Scan one chunk of video IDs. Phase 1 retries failed IDs from
+    previous runs; phase 2 forward-scans from next_id. Resumable from
+    the chunk state file; a finished chunk exits immediately."""
+    t0 = time.time()
+    t_end = t0 + TIME_BUDGET
+    start, end = idscan_range(chunk)
+    ppath = idscan_path(chunk)
+    now = datetime.now(timezone.utc)
+    now_ts = int(now.timestamp())
+    st = {"chunk": chunk, "start": start, "end": end,
+          "next_id": start, "found": [], "failed": {}, "done": False}
+    if os.path.exists(ppath):
+        try:
+            st.update(json.load(open(ppath, encoding="utf-8")))
+        except Exception:
+            pass
+    if st.get("done"):
+        print("idscan chunk %d: already done (%d videos)"
+              % (chunk, len(st.get("found", []))))
+        return 0
+    found = st.setdefault("found", [])
+    failed = st.setdefault("failed", {})
+    found_ids = {e["id"] for e in found}
+    indexed = _load_indexed_ids()
+    print("idscan chunk %d: ids %d..%d, %d already indexed"
+          % (chunk, start, end, len(indexed)))
+
+    def save():
+        st["updated_at"] = datetime.now(timezone.utc).strftime(
+            "%Y-%m-%dT%H:%M:%SZ")
+        tmp = ppath + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(st, f, ensure_ascii=False)
+        os.replace(tmp, ppath)
+
+    def commit_now(msg):
+        save()
+        return road_commit([ppath], "hsex idscan chunk %02d: %s"
+                           % (chunk, msg))
+
+    def handle(vid, status, entry):
+        """Apply one fetch result. Returns True if a video was kept."""
+        vid = str(vid)
+        if status == "ok" and entry is not None:
+            if is_bad_author(entry["a"]):
+                failed.pop(vid, None)
+                return False
+            if is_japanese(entry["t"]) or is_western(entry["t"]):
+                failed.pop(vid, None)
+                return False
+            if vid not in found_ids:
+                found.append(entry)
+                found_ids.add(vid)
+            failed.pop(vid, None)
+            return True
+        if status == "missing":
+            failed.pop(vid, None)
+            return False
+        # nostream / failed: retryable; count failures, drop at MAX_FAILS
+        n = int(failed.get(vid, 0) or 0) + 1
+        if n >= IDSCAN_MAX_FAILS:
+            failed.pop(vid, None)
+        else:
+            failed[vid] = n
+        return False
+
+    # --- phase 1: retry failed IDs
+    if failed and time.time() < t_end:
+        todo = sorted(int(v) for v in list(failed.keys()))
+        print("idscan chunk %d: retrying %d failed ids"
+              % (chunk, len(todo)))
+        for i in range(0, len(todo), IDSCAN_BATCH):
+            if time.time() >= t_end:
+                break
+            batch = todo[i:i + IDSCAN_BATCH]
+            with ThreadPoolExecutor(max_workers=IDSCAN_WORKERS) as ex:
+                results = list(ex.map(fetch_idscan_video, batch))
+            for vid, (status, entry) in zip(batch, results):
+                handle(vid, status, entry)
+            save()
+    # --- phase 2: forward scan from next_id
+    next_id = int(st.get("next_id", start) or start)
+    committed_at = 0
+    while next_id <= end and time.time() < t_end:
+        batch = list(range(next_id, min(next_id + IDSCAN_BATCH, end + 1)))
+        todo = [v for v in batch if str(v) not in indexed
+                and str(v) not in found_ids]
+        if todo:
+            with ThreadPoolExecutor(max_workers=IDSCAN_WORKERS) as ex:
+                results = list(ex.map(fetch_idscan_video, todo))
+            for vid, (status, entry) in zip(todo, results):
+                handle(vid, status, entry)
+        next_id = batch[-1] + 1
+        st["next_id"] = next_id
+        if len(found) - committed_at >= IDSCAN_COMMIT_EVERY:
+            commit_now("found %d" % len(found))
+            committed_at = len(found)
+        else:
+            save()
+    # tail jump: if everything left is already indexed, skip to the end
+    if next_id <= end:
+        rest = [v for v in range(next_id, end + 1)
+                if str(v) not in indexed and str(v) not in found_ids]
+        if not rest:
+            next_id = end + 1
+            st["next_id"] = next_id
+    st["done"] = (next_id > end) and (not failed)
+    save()
+    commit_now("%d videos done=%s (%.0fs)"
+               % (len(found), st["done"], time.time() - t0))
+    print("IDSCAN %d DONE: %d videos, %d failed ids, done=%s (%.0fs)"
+          % (chunk, len(found), len(failed), st["done"],
+             time.time() - t0))
+    return 0
+
+
+def _derive_push_idscan(msg):
+    """Commit + push the index dir. Returns True if pushed (or there
+    was nothing to push). Retries pull --rebase + push up to 3x."""
+    subprocess.run(["git", "config", "user.name", "haose-hsex"],
+                   check=False)
+    subprocess.run(["git", "config", "user.email",
+                    "haose-hsex@users.noreply.github.com"], check=False)
+    subprocess.run(["git", "add", IDX_DIR], check=False)
+    r = subprocess.run(["git", "diff", "--cached", "--quiet"])
+    if r.returncode == 0:
+        return True
+    subprocess.run(["git", "commit", "-m", msg, "--quiet"], check=False)
+    for _ in range(3):
+        r = subprocess.run(["git", "push", "origin", "main"])
+        if r.returncode == 0:
+            return True
+        time.sleep(10)
+        subprocess.run(["git", "pull", "--rebase", "origin", "main"],
+                       check=False)
+    return False
+
+
+def run_derive_idscan():
+    """Merge all idscan chunk files into haose-idx-hsex/ (dedup by
+    video id AND by normalized title+author). Idempotent; safe to
+    re-run. Retries the whole merge up to 3x on push failure,
+    resetting to origin/main and re-merging. Returns 1 if it cannot
+    push."""
+    import subprocess as _sp
+    for attempt in range(3):
+        _sp.run(["git", "fetch", "origin", "main"], check=False)
+        _sp.run(["git", "checkout", "-B", "main", "origin/main"],
+                check=False)
+        idx = Index(IDX_DIR)
+        print("derive-idscan: index loaded: %d entries (attempt %d)"
+              % (len(idx.meta), attempt + 1))
+        # TA set from entries already in the index.
+        # meta entry: [id, t, a, d, v, dt, tg, ts]
+        ta_seen = set()
+        for e in idx.meta.values():
+            ta_seen.add(_norm_ta(e[1]) + "\x00" + _norm_ta(e[2]))
+        counts = {"new": 0, "updated": 0, "skip": 0, "dup_ta": 0}
+        chunks_seen = 0
+        staged = 0
+        for chunk in range(IDSCAN_CHUNKS):
+            ppath = idscan_path(chunk)
+            if not os.path.exists(ppath):
+                continue
+            try:
+                st = json.load(open(ppath, encoding="utf-8"))
+            except Exception as e:
+                print("derive-idscan: chunk %d unreadable: %s"
+                      % (chunk, e), file=sys.stderr)
+                continue
+            chunks_seen += 1
+            for e in st.get("found", []):
+                staged += 1
+                ta = (_norm_ta(e.get("t", "")) + "\x00"
+                      + _norm_ta(e.get("a", "")))
+                if ta in ta_seen:
+                    counts["dup_ta"] += 1
+                    continue
+                r = idx.add_or_update(e["id"], e)
+                counts[r] = counts.get(r, 0) + 1
+                if r in ("new", "updated"):
+                    ta_seen.add(ta)
+        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        idx.write(now)
+        ok = _derive_push_idscan(
+            "hsex idscan derive: %d videos from %d chunks"
+            % (len(idx.meta), chunks_seen))
+        print("DERIVE-IDSCAN attempt %d: %d chunk files, %d staged, "
+              "merge=%s, index=%d videos, pushed=%s"
+              % (attempt + 1, chunks_seen, staged, counts,
+                 len(idx.meta), ok))
+        if ok:
+            return 0
+        print("derive-idscan: push failed, retrying whole merge",
+              file=sys.stderr)
+    print("derive-idscan: push FAILED after 3 attempts", file=sys.stderr)
+    return 1
+
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser()
@@ -734,6 +1081,9 @@ def main():
     pr = sub.add_parser("road")
     pr.add_argument("--road", type=int, required=True)
     sub.add_parser("derive")
+    pi = sub.add_parser("idscan")
+    pi.add_argument("--chunk", type=int, required=True)
+    sub.add_parser("derive-idscan")
     args = ap.parse_args()
     if args.cmd == "probe":
         return run_probe(args)
@@ -743,6 +1093,10 @@ def main():
         return run_road(args.road)
     if args.cmd == "derive":
         return run_derive()
+    if args.cmd == "idscan":
+        return run_idscan(args.chunk)
+    if args.cmd == "derive-idscan":
+        return run_derive_idscan()
     return run_full(sync=True)
 
 
