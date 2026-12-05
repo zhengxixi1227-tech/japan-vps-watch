@@ -38,7 +38,12 @@ The workflow's commit step only runs `git add haose/data.json`, so this
 script stages its own outputs (git add data-*.json lists.json
 progress.json) at the end; the workflow then commits whatever is
 staged. The legacy single haose/data.json is migrated into shards on
-the first sharded run and then deleted.
+the first sharded run but deliberately LEFT in place (not deleted):
+deleting it makes the workflow's `git add haose/data.json` fail
+("pathspec did not match any files") because the path no longer
+matches anything, and the workflow file cannot be changed via the
+API. The stale data.json is harmless (the site no longer reads it)
+and serves as a fallback if the shards are ever lost.
 
 Video pages are ~1.1MB of SSR HTML; the runner fetches ~12-20 pages/s
 (measured 2026-12-05), so ~4000 fetches fit in the 15-min workflow
@@ -753,22 +758,14 @@ def main():
     print("wrote lists.json (%d videos) + progress.json (authors_done=%d, "
           "deep=%s)" % (len(videos), len(authors_done), deep))
 
-    # Migrate: drop the legacy single data.json now that its content
-    # lives in shards (the workflow's `git add haose/data.json` stages
-    # the deletion).
-    if migrated:
-        try:
-            os.remove(legacy_path)
-            print("removed legacy data.json (migrated into shards)")
-        except Exception as e:
-            print("could not remove legacy data.json: %s" % e,
-                  file=sys.stderr)
-
+    # Migrate note: the legacy single data.json is NOT deleted (its
+    # content now lives in shards). Deleting it would break the
+    # workflow's `git add haose/data.json` (pathspec no longer matches),
+    # and the workflow file cannot be changed via the API. The stale
+    # data.json is harmless and serves as a fallback.
     if not TEST:
         repo_root = os.path.dirname(base_dir)
         rel = ["haose/" + os.path.basename(p) for p in written]
-        if migrated:
-            rel.append("haose/data.json")
         r = subprocess.run(["git", "-C", repo_root, "add"] + rel,
                            capture_output=True, text=True)
         if r.returncode != 0:
