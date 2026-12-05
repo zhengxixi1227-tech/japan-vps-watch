@@ -486,6 +486,15 @@ def main(cfg):
     run_state = {"list_items": [], "enrich": []}
     mode = cfg.get("mode", "list")
     status = "ok"
+    if mode == "road":
+        # Fallback: one road via the haose-mirror gate (sequential, for
+        # use when the matrix workflow file is not yet in place).
+        import argparse as _ap
+        _ns = _ap.Namespace(road=int(cfg.get("road", 0)),
+                            roads=int(cfg.get("roads", 20)),
+                            budget=int(cfg.get("budget", ROAD_BUDGET)),
+                            end_hint=int(cfg.get("end_page_hint", 28349)))
+        return road_main(_ns)
     if mode == "pilot":
         n_new, n_enr, t_list, t_en, status = run_pilot(
             idx, cfg, lookup, t_end, run_state)
@@ -537,5 +546,492 @@ def main(cfg):
     return 0 if st in ("pushed", "noop") else 1
 
 
+# ================================================================ roads
+# Parallel roads (matrix workflow): the back-catalog is split into 50
+# fixed micro-legs (page ranges = date bands, pages are date-ordered;
+# each video carries its own date, merge sorts by it afterwards).
+# A road covers 1+ consecutive micro-legs. Each road lists its range
+# AND enriches the videos it lists, so every entry it commits is
+# COMPLETE (author/duration/views/tags) -- author browsing works
+# immediately. Roads NEVER overlap (disjoint page ranges, duplicates
+# removed by video id at merge/verify).
+#
+# Storage split (no races, no shared-file writes by roads):
+# - roads write ONLY their own meta shards (disjoint seq ranges: each
+#   micro-leg owns 20,000 seqs) + their own progress file. They never
+#   touch grams/idmap/order/meta.json/progress.json.
+# - the derive job (sequential, after the roads) rebuilds grams/idmap/
+#   order incrementally from the new meta entries, applies upgrades and
+#   removals, and updates the manifests. It is the only shared writer.
+# Domestic-only filter throughout (scrape.py rules, ported from
+# hstv-unlimited/worker.js). Broken/truncated videos STAY, never
+# deleted. No m3u8 is stored: streams come on demand at tap time.
+MICRO_LEGS = 50
+MICRO_SEQS = 20000      # seqs reserved per micro-leg (max videos in one
+                        # micro-leg is 565 pages x 24 = 13,560, fits)
+MICRO_PAGES = 565       # pages per micro-leg (28,239 pages / 50)
+STAGING_DIR = os.path.join(REPO, "haose-bulk-staging")
+ROAD_BUDGET = 720       # fetch seconds per road job
+DERIVE_BUDGET = 720
+ROAD_COMMIT_N = 5000    # commit after this many complete entries
+ROAD_COMMIT_SECS = 240
+
+
+def micro_leg_range(m, end_hint):
+    total = end_hint - 111 + 1
+    per = (total + MICRO_LEGS - 1) // MICRO_LEGS
+    start = 111 + m * per
+    end = min(111 + (m + 1) * per - 1, end_hint)
+    seq_start = BULK_BASE + m * MICRO_SEQS
+    return start, end, seq_start, seq_start + MICRO_SEQS
+
+
+def road_micros(road, roads):
+    lo = road * MICRO_LEGS // roads
+    hi = (road + 1) * MICRO_LEGS // roads
+    return list(range(lo, hi))
+
+
+def prog_path(m):
+    os.makedirs(STAGING_DIR, exist_ok=True)
+    return os.path.join(STAGING_DIR, "ml-%02d.json" % m)
+
+
+def road_push(msg):
+    """Commit + push a road's files (its meta shards + its progress
+    files). Roads touch disjoint files, so pull --rebase is clean;
+    retry the push a few times. Returns bool."""
+    git("config", "user.name", GIT_USER)
+    git("config", "user.email", GIT_EMAIL)
+    git("add", "haose-idx/meta", "haose-bulk-staging")
+    rc, _ = git("diff", "--cached", "--quiet")
+    if rc == 0:
+        return True
+    rc, out = git("commit", "-m", msg)
+    if rc != 0:
+        log("road commit failed: %s" % out)
+        return False
+    for _ in range(5):
+        rc, out = git("pull", "--rebase", "origin", "main")
+        if rc != 0:
+            git("rebase", "--abort")
+            log("road rebase failed: %s" % out)
+            return False
+        rc, out = git("push", "origin", "main")
+        if rc == 0:
+            return True
+        log("road push retry: %s" % out)
+        time.sleep(5)
+    return False
+
+
+class _Overflow(Exception):
+    pass
+
+
+def road_main(args):
+    """One matrix road: list + enrich its micro-legs, commit complete
+    entries (meta shards) as they land."""
+    road, roads = args.road, args.roads
+    t0 = time.time()
+    t_end = t0 + args.budget
+    try:
+        sys.stdout.reconfigure(line_buffering=True)
+    except Exception:
+        pass
+    end_hint = int(args.end_hint)
+    idx = Index(IDX_DIR)
+    log("ROAD %d/%d loaded index: %d entries bulk_next_seq=%d (%.0fs)"
+        % (road, roads, len(idx.meta), idx.bulk_next_seq, time.time() - t0))
+    lookup = {}
+    try:
+        with open(DATA_PATH, encoding="utf-8") as f:
+            lookup = json.load(f).get("videos", {})
+    except Exception as e:
+        log("ROAD %d data.json lookup unavailable: %s" % (road, e))
+    micros = road_micros(road, roads)
+    log("ROAD %d micro-legs %s" % (road, micros))
+    totals = {"added": 0, "enriched": 0, "upgraded": 0, "removed": 0,
+              "failed": 0, "pending": 0}
+    for m in micros:
+        if time.time() >= t_end:
+            break
+        st = run_micro_leg(idx, lookup, m, t_end, end_hint, t0)
+        for k in totals:
+            totals[k] += st.get(k, 0)
+        if st.get("push_failed"):
+            log("ROAD %d stopping: push failed on micro-leg %d" % (road, m))
+            return 1
+    log("ROAD %d RESULT: +%d complete entries (%d new, %d upgraded, "
+        "%d removed, %d failed, %d pending) total=%.0fs maxrss=%dMB"
+        % (road, totals["added"] + totals["upgraded"], totals["added"],
+           totals["upgraded"], totals["removed"], totals["failed"],
+           totals["pending"], time.time() - t0, maxrss_mb()))
+    return 0
+
+
+def run_micro_leg(idx, lookup, m, t_end, end_hint, t0):
+    """List + enrich one micro-leg. Returns counts. Entries land
+    complete: a video is added to the index only once its author (or a
+    data.json author) is known; failed video fetches go to `pending`
+    (persisted with title/date) and are retried on the next dispatch,
+    never dropped."""
+    start, end, seq_start, seq_end = micro_leg_range(m, end_hint)
+    ppath = prog_path(m)
+    prog = {"micro_leg": m, "start": start, "end": end,
+            "next_page": start, "seq_start": seq_start,
+            "seq_next": seq_start, "list_done": False,
+            "enrich_done": False, "added": 0, "enriched": 0,
+            "removed": 0, "pending": [], "upgrades": [],
+            "removed_ids": [], "failed_pages": [],
+            "failed_attempts": {}}
+    if os.path.exists(ppath):
+        try:
+            prog.update(json.load(open(ppath, encoding="utf-8")))
+        except Exception:
+            pass
+    # seq_next must cover the pilot's spill (pilot used 1000000..1005799
+    # across pages 111..985, i.e. inside micro-leg 0/1 ranges).
+    used = [s for s in idx.meta if seq_start <= s < seq_end]
+    if used:
+        prog["seq_next"] = max(int(prog.get("seq_next", seq_start)),
+                               max(used) + 1)
+    counts = {"added": 0, "enriched": 0, "upgraded": 0, "removed": 0,
+              "failed": 0, "pending": 0}
+    state = {"since_commit": 0, "last_commit": time.time()}
+
+    def save_prog():
+        prog["updated_at"] = now_str()
+        with open(ppath, "w", encoding="utf-8") as f:
+            json.dump(prog, f, ensure_ascii=False)
+
+    def commit(msg):
+        idx.write_meta_only(sorted(idx.dirty_meta))
+        save_prog()
+        ok = road_push("bulk road micro-leg %02d: %s" % (m, msg))
+        if ok:
+            idx.dirty_meta.clear()
+            state["since_commit"] = 0
+            state["last_commit"] = time.time()
+        return ok
+
+    def apply_complete(vid, title, date, meta, is_new):
+        if is_new:
+            if prog["seq_next"] >= seq_end:
+                log("MICRO-LEG %d SEQ OVERFLOW at %d; stopping leg"
+                    % (m, prog["seq_next"]))
+                raise _Overflow()
+            seq = prog["seq_next"]
+            prog["seq_next"] += 1
+            entry = [vid, title, meta.get("a", ""), meta.get("d", ""),
+                     int(meta.get("v", 0) or 0), date,
+                     list(meta.get("tg", []) or []),
+                     int(time.time())]
+            idx.meta[seq] = entry
+            idx.id2seq[vid] = seq
+            idx.dirty_meta.add(seq // 5000)
+            prog["added"] += 1
+            counts["added"] += 1
+            state["since_commit"] += 1
+        else:
+            prog["upgrades"].append({
+                "id": vid, "a": meta.get("a", ""),
+                "d": meta.get("d", ""),
+                "v": int(meta.get("v", 0) or 0),
+                "tg": list(meta.get("tg", []) or []),
+                "ts": int(time.time())})
+            prog["enriched"] += 1
+            counts["upgraded"] += 1
+            state["since_commit"] += 1
+        pend = prog.get("pending", [])
+        prog["pending"] = [p for p in pend if p["id"] != vid]
+
+    def enrich_batch(jobs):
+        """jobs: list of (vid, title, date, is_new). Fetch video pages
+        and apply complete results."""
+        if not jobs:
+            return
+        todo = []
+        for vid, title, date, is_new in jobs:
+            dv = lookup.get(vid) or {}
+            if dv.get("a"):
+                # data.json already knows the author: complete, no fetch
+                apply_complete(vid, title, date,
+                               {"a": dv.get("a", ""),
+                                "d": dv.get("d", ""),
+                                "v": int(dv.get("v", 0) or 0),
+                                "tg": list(dv.get("tg", []) or [])},
+                               is_new)
+            else:
+                todo.append((vid, title, date, is_new))
+        i = 0
+        while i < len(todo) and time.time() < t_end:
+            batch = todo[i:i + VIDEO_BATCH]
+            i += len(batch)
+            with ThreadPoolExecutor(max_workers=VIDEO_WORKERS) as ex:
+                res = list(ex.map(fetch_video_one,
+                                  [j[0] for j in batch]))
+            by_id = {j[0]: j for j in batch}
+            for vid, meta in res:
+                _, title, date, is_new = by_id[vid]
+                if meta is None:
+                    if not any(p["id"] == vid for p in prog["pending"]):
+                        prog["pending"].append({"id": vid, "t": title,
+                                               "dt": date})
+                    counts["failed"] += 1
+                    continue
+                if is_bad_author(meta.get("a", "")):
+                    if not is_new and vid not in prog["removed_ids"]:
+                        prog["removed_ids"].append(vid)
+                    counts["removed"] += 1
+                    continue
+                apply_complete(vid, title, date, meta, is_new)
+
+    def process_items(items):
+        """Classify + enrich one list batch. Returns 'overflow' or None."""
+        jobs = []
+        for it in items:
+            vid = it["id"]
+            if is_japanese(it["title"]) or is_western(it["title"]):
+                continue
+            seq = idx.id2seq.get(vid)
+            if seq is not None:
+                if idx.meta[seq][2] != "":
+                    continue  # already complete in the index
+                jobs.append((vid, it["title"], it["date"], False))
+            else:
+                jobs.append((vid, it["title"], it["date"], True))
+        try:
+            enrich_batch(jobs)
+        except _Overflow:
+            return "overflow"
+        return None
+
+    # --- retry failed pages from previous dispatches first
+    failed = [p for p in prog.get("failed_pages", [])]
+    if failed and time.time() < t_end:
+        log("MICRO-LEG %d retrying %d failed pages" % (m, len(failed)))
+        with ThreadPoolExecutor(max_workers=LIST_WORKERS) as ex:
+            res = list(ex.map(fetch_list_page, failed))
+        for p, items, err in res:
+            if items is None:
+                continue
+            if process_items(items) == "overflow":
+                break
+        attempts = prog.setdefault("failed_attempts", {})
+        still = []
+        for p, items, err in res:
+            if items is None:
+                attempts[str(p)] = int(attempts.get(str(p), 0)) + 1
+                if int(attempts[str(p)]) < 3:
+                    still.append(p)
+        prog["failed_pages"] = still
+        commit("failed-page retry")
+    # --- main list loop (list + enrich together, per batch)
+    page = int(prog.get("next_page", start))
+    overflow = False
+    while page <= end and time.time() < t_end and not overflow:
+        batch = list(range(page, min(page + LIST_BATCH, end + 1)))
+        with ThreadPoolExecutor(max_workers=LIST_WORKERS) as ex:
+            res = list(ex.map(fetch_list_page, batch))
+        for p, items, err in res:
+            if items is None:
+                if p not in prog["failed_pages"]:
+                    prog.setdefault("failed_pages", []).append(p)
+                log("MICRO-LEG %d list p%d FAILED: %s" % (m, p, err))
+                continue
+            if process_items(items) == "overflow":
+                overflow = True
+                break
+        page = batch[-1] + 1
+        prog["next_page"] = page
+        if (state["since_commit"] >= ROAD_COMMIT_N
+                or time.time() - state["last_commit"] > ROAD_COMMIT_SECS):
+            if not commit("+%d complete (page %d)"
+                         % (state["since_commit"], page - 1)):
+                counts["push_failed"] = True
+                return counts
+    if page > end and not prog.get("failed_pages"):
+        prog["list_done"] = True
+    # --- retry pending enrichments with remaining budget
+    if prog.get("pending") and time.time() < t_end and not overflow:
+        jobs = [(p["id"], p["t"], p["dt"], p["id"] not in idx.id2seq)
+                for p in prog["pending"]]
+        try:
+            enrich_batch(jobs)
+        except _Overflow:
+            pass
+    if prog.get("list_done") and not prog.get("pending"):
+        prog["enrich_done"] = True
+    counts["pending"] = len(prog.get("pending", []))
+    if state["since_commit"] > 0:
+        if not commit("micro-leg %02d checkpoint (page %s)"
+                     % (m, prog.get("next_page"))):
+            counts["push_failed"] = True
+    else:
+        save_prog()
+        road_push("bulk road micro-leg %02d: progress" % m)
+    log("MICRO-LEG %d done: added=%d upgraded=%d removed=%d pending=%d "
+        "list_done=%s enrich_done=%s next_page=%s (%.0fs)"
+        % (m, counts["added"], counts["upgraded"], counts["removed"],
+           counts["pending"], prog.get("list_done"),
+           prog.get("enrich_done"), prog.get("next_page"),
+           time.time() - t0))
+    return counts
+
+
+# ------------------------------------------------------------- derive
+def derive_main(args):
+    """Sequential derive: rebuild grams/idmap/order for newly added meta
+    entries (tracked by micro-leg progress files), apply upgrades and
+    removals, update manifests. The only shared-file writer. Reloads
+    from origin before pushing so a concurrent index-build push can
+    never silently clobber its gram writes; a final verify rebuild
+    heals any residual race."""
+    t0 = time.time()
+    t_end = t0 + args.budget
+    try:
+        sys.stdout.reconfigure(line_buffering=True)
+    except Exception:
+        pass
+    for attempt in range(3):
+        git("fetch", "origin", "main")
+        _, rev0 = git("rev-parse", "origin/main")
+        idx = Index(IDX_DIR)
+        log("DERIVE attempt %d loaded index: %d entries (%.0fs)"
+            % (attempt + 1, len(idx.meta), time.time() - t0))
+        # dedup guard: same id at two seqs (boundary shift) -> keep
+        # the lowest seq. Rebuild id2seq from meta afterwards so any
+        # compaction move inside remove() stays consistent.
+        seen = {}
+        dups = 0
+        for seq in sorted(idx.meta):
+            vid = idx.meta[seq][0]
+            if vid in seen:
+                if idx.remove(vid):
+                    dups += 1
+            else:
+                seen[vid] = seq
+        if dups:
+            idx.id2seq = {e[0]: s for s, e in idx.meta.items()}
+            for c in {v[0].lower() for v in idx.id2seq}:
+                idx.dirty_idmap.add(c)
+            log("DERIVE removed %d duplicate-id entries" % dups)
+        # group bulk seqs by micro-leg in one pass
+        by_leg = {}
+        for s in idx.meta:
+            if s >= BULK_BASE:
+                by_leg.setdefault((s - BULK_BASE) // MICRO_SEQS, []).append(s)
+        n_new = n_up = n_rem = 0
+        progs = {}
+        for m in range(MICRO_LEGS):
+            ppath = prog_path(m)
+            if not os.path.exists(ppath):
+                continue
+            try:
+                prog = json.load(open(ppath, encoding="utf-8"))
+            except Exception:
+                continue
+            progs[m] = (ppath, prog)
+            lo = int(prog.get("merged_upto", prog.get("seq_start", 0)))
+            hi = int(prog.get("seq_next", lo))
+            for seq in sorted(s for s in by_leg.get(m, []) if lo <= s < hi):
+                e = idx.meta[seq]
+                idx._merge_grams(tokenize(e[1], e[2], e[6]), seq)
+                idx.dirty_idmap.add(e[0][0].lower())
+                n_new += 1
+            for up in prog.get("upgrades", []):
+                vid = up["id"]
+                seq = idx.id2seq.get(vid)
+                if seq is None:
+                    continue
+                old = idx.meta[seq]
+                if old[2]:
+                    continue  # already complete (another derive did it)
+                old[2] = up.get("a", "")
+                old[3] = up.get("d", "")
+                old[4] = int(up.get("v", 0) or 0)
+                old[6] = list(up.get("tg", []) or [])
+                old[7] = int(up.get("ts", 0) or 0)
+                idx.dirty_meta.add(seq // 5000)
+                idx._merge_grams(tokenize(old[1], old[2], old[6]), seq)
+                idx.dirty_idmap.add(vid[0].lower())
+                n_up += 1
+            for vid in prog.get("removed_ids", []):
+                seq = idx.id2seq.get(vid)
+                if seq is not None:
+                    old = idx.meta[seq]
+                    if not old[2] or is_bad_author(old[2]):
+                        if idx.remove(vid):
+                            n_rem += 1
+            prog["merged_upto"] = hi
+            prog["updated_at"] = now_str()
+            with open(ppath, "w", encoding="utf-8") as f:
+                json.dump(prog, f, ensure_ascii=False)
+        idx.write(now_str())
+        git("config", "user.name", GIT_USER)
+        git("config", "user.email", GIT_EMAIL)
+        git("add", "haose-idx", "haose-bulk-staging")
+        rc, _ = git("diff", "--cached", "--quiet")
+        if rc == 0:
+            log("DERIVE no changes (new=%d up=%d rem=%d dups=%d)"
+                % (n_new, n_up, n_rem, dups))
+            return 0
+        rc, out = git("commit", "-m",
+                      "bulk derive: +%d grams +%d upgraded %d removed"
+                      % (n_new, n_up, n_rem))
+        if rc != 0:
+            log("DERIVE commit failed: %s" % out)
+            return 1
+        git("fetch", "origin", "main")
+        _, rev1 = git("rev-parse", "origin/main")
+        if rev1 != rev0:
+            # origin moved while deriving: discard, reload fresh, redo.
+            log("DERIVE origin moved during work; reloading and redoing")
+            git("reset", "--hard", "origin/main")
+            continue
+        rc, out = git("push", "origin", "main")
+        if rc == 0:
+            # success: clear the consumed upgrades/removals in a small
+            # follow-up commit (re-applying them would be idempotent,
+            # so a failed follow-up is harmless).
+            for m, (ppath, prog) in progs.items():
+                prog["upgrades"] = []
+                prog["removed_ids"] = []
+                prog["updated_at"] = now_str()
+                with open(ppath, "w", encoding="utf-8") as f:
+                    json.dump(prog, f, ensure_ascii=False)
+            git("add", "haose-bulk-staging")
+            rc2, _ = git("diff", "--cached", "--quiet")
+            if rc2 != 0:
+                git("commit", "-m", "bulk derive: checkpoint", "--quiet")
+                git("pull", "--rebase", "origin", "main")
+                git("push", "origin", "main")
+            log("DERIVE done: new=%d upgraded=%d removed=%d dups=%d "
+                "index=%d total=%.0fs maxrss=%dMB"
+                % (n_new, n_up, n_rem, dups, len(idx.meta),
+                   time.time() - t0, maxrss_mb()))
+            return 0
+        log("DERIVE push failed: %s" % out)
+        git("reset", "--hard", "origin/main")
+    log("DERIVE failed after 3 attempts")
+    return 1
+
+
 if __name__ == "__main__":
+    import argparse
+    _ap = argparse.ArgumentParser()
+    _sub = _ap.add_subparsers(dest="cmd")
+    _p = _sub.add_parser("road")
+    _p.add_argument("--road", type=int, required=True)
+    _p.add_argument("--roads", type=int, default=20)
+    _p.add_argument("--budget", type=int, default=ROAD_BUDGET)
+    _p.add_argument("--end-hint", type=int, default=28349)
+    _p = _sub.add_parser("derive")
+    _p.add_argument("--budget", type=int, default=DERIVE_BUDGET)
+    _args = _ap.parse_args()
+    if _args.cmd == "road":
+        sys.exit(road_main(_args))
+    if _args.cmd == "derive":
+        sys.exit(derive_main(_args))
     sys.exit(main(json.load(open(BULK_PATH, encoding="utf-8"))))

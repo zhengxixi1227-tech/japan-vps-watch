@@ -308,6 +308,25 @@ class Index:
                 self.grams[g].add(seq)
                 self.dirty_gram.add(bucket)
 
+    def write_meta_only(self, shard_keys):
+        """Write ONLY the given meta shard files (road mode: roads own
+        disjoint shards; shared files are the derive job's job)."""
+        if self.layout == "single":
+            items = sorted(self.meta.items())
+            self._write_json(os.path.join(self.out, "meta-0.json"),
+                             {"start": 0, "videos": [e for _, e in items]})
+            return
+        os.makedirs(os.path.join(self.out, "meta"), exist_ok=True)
+        by_shard = {}
+        for s, e in self.meta.items():
+            by_shard.setdefault(s // SHARD_SIZE, []).append((s, e))
+        for key in sorted(shard_keys):
+            items = sorted(by_shard.get(key, []))
+            path = os.path.join(self.out, "meta", "%04d.json" % key)
+            data = {"start": key * SHARD_SIZE,
+                    "videos": [e for _, e in items]}
+            self._write_json(path, data)
+
     def remove(self, vid):
         """Delete an entry (non-domestic author found on enrich). The
         shard file must stay DENSE (load() assigns seqs by position), so
