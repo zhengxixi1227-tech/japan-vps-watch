@@ -379,8 +379,9 @@ function initPlayer(v){
   var stallLastT=-1,stallSince=0;
   setInterval(function(){
     if(video.paused||video.ended){stallLastT=video.currentTime;stallSince=Date.now();return;}
+    if(video.readyState<2){stallLastT=video.currentTime;stallSince=Date.now();return;} // still loading, not stalled — never swap before data flows
     if(video.currentTime!==stallLastT){stallLastT=video.currentTime;stallSince=Date.now();return;}
-    if(Date.now()-stallSince>6000){stallSince=Date.now();tmSwap();}
+    if(Date.now()-stallSince>20000){stallSince=Date.now();tmSwap();}
   },2000);
 }
 function route(){
