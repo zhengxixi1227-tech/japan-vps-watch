@@ -1,44 +1,66 @@
 #!/usr/bin/env python3
-"""haose mirror scraper: 91porn.plus -> static JSON for GitHub Pages.
+"""haose mirror scraper: 91porn.plus -> sharded static JSON for GitHub Pages.
 
 Phases (ACCUMULATING across runs; the index is kept, not rebuilt):
-  1. Lists: hot + new, LIST_PAGES each (TOP pages only; deep /videos
-     pages are OFFSET-slow and timed out run #5). List pages give
+  1. Lists: hot + new, LIST_PAGES each (TOP pages only). List pages give
      id/title/thumb/date with NO video-page fetch, so the search index
      grows fast. New ids are stored at once as index-only entries
-     (no m3u8 yet) so search covers them. Depth comes from author
-     expansion (per-author search pages have small offsets).
+     (no m3u8 yet) so search covers them.
+  1b. Deep lists: systematic full-catalog coverage. Works through
+      /videos pages in order (hot, then new) from a persisted cursor
+      (progress.json deep[sort]), bounded per run (DEEP_LIST_PAGES /
+      DEEP_LIST_SECONDS) so the m3u8 fills still get time. A page
+      returning <24 items ends that sort. Depth ALSO comes from author
+      expansion (per-author search pages have small offsets).
   2. Video pages for fresh ids (newest first) -> m3u8 (hd1/VIP line),
      author, duration, views, tags. Bounded by MAX_VIDEO_FETCHES.
   3. Author expansion: new authors from this run + a rotating subset
      of not-yet-complete authors (AUTHOR_MAX_PAGES each); a completion
-     flag per author is persisted in data.json.
+     flag per author is persisted in progress.json.
   4. Video pages for author-catalog ids, then stale refresh (m3u8
      older than STALE_MINUTES, oldest first), within the same budget.
   5. Domestic-only filter throughout (kana / AV codes / keywords /
-     actress list / western names, same as before).
+     actress list / western names, same as before), PLUS a Chinese-
+     title filter: only videos whose title contains at least one
+     Chinese character (CJK) are kept; pure English / numbers-only
+     titles are dropped (not stored, not shown).
+
+SHARDING: the full source is ~560k videos, too big for one file
+(GitHub per-file limit ~100MB; a 150k-video file is ~45MB). Videos are
+split across NUM_SHARDS files (haose/data-0.json ... data-3.json) by
+crc32(id) % NUM_SHARDS, each holding at most ~SHARD_CAP videos.
+Global lists (hot/new/month/fav) go in haose/lists.json (small).
+Progress (authors_done, deep-list cursors) goes in haose/progress.json.
+The site loads lists.json + all shard files and merges them.
+Only shards whose content changed are rewritten each run.
+
+The workflow's commit step only runs `git add haose/data.json`, so this
+script stages its own outputs (git add data-*.json lists.json
+progress.json) at the end; the workflow then commits whatever is
+staged. The legacy single haose/data.json is migrated into shards on
+the first sharded run and then deleted.
 
 Video pages are ~1.1MB of SSR HTML; the runner fetches ~12-20 pages/s
 (measured 2026-12-05), so ~4000 fetches fit in the 15-min workflow
 timeout. The VM is ~10x slower - local test runs should use the
 HAOSE_TEST=1 mode (small subset) and let the workflow build the full
-index. Index cap: MAX_VIDEOS (keeps data.json pushable via git and
-loadable on a phone); over the cap the oldest index-only entries drop.
-
-Output: haose/data.json next to this script (HAOSE_OUT overrides).
-Safety: if a previous data.json exists and the new index is <50% of
-its size, refuse to write (a bad run must not wipe the index).
+index. NO index cap: nothing is dropped for size (sharding holds it all);
+if a shard ever exceeds SHARD_CAP a warning is printed.
+Safety: if the new index is <50% of the loaded one, refuse to write
+(a bad run must not wipe the index).
 Stdlib only. Retry once after 0.8s on failure.
 """
 import gzip
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.request
 import urllib.error
 import urllib.parse
+import zlib
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
@@ -46,20 +68,22 @@ SITE = "https://91porn.plus"
 UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) "
       "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 "
       "Mobile/15E148 Safari/604.1")
-LIST_PAGES = 20        # list pages per sort per run (TOP pages only:
-                        # deep /videos pages are OFFSET-slow on the source
-                        # and a 1000-page crawl timed out run #5; depth
-                        # comes from author expansion instead)
+LIST_PAGES = 20        # list pages per sort per run (TOP pages only)
 AUTHOR_MAX_PAGES = 30   # search pages per author (24 videos each)
 MAX_VIDEO_FETCHES = 2000  # video-page fetches per run (m3u8 + author)
 WORKERS = 20
 STALE_MINUTES = 90      # refresh m3u8 older than this (they expire ~2h)
-MAX_VIDEOS = 150000     # index cap: keeps data.json pushable + phone-loadable
 AUTHORS_PER_RUN = 80    # author catalogs expanded per run (rotation;
                         # run #12: 40 authors took ~55s, so 80 stays well
                         # inside TIME_BUDGET and ~doubles index growth/run)
 TIME_BUDGET = 180       # seconds: stop starting new fetch batches after
                         # this so the run always finishes + writes
+NUM_SHARDS = 4          # data-0.json .. data-3.json; 560k / 4 = 140k each
+SHARD_CAP = 140000      # soft per-shard target (warning only, never drops)
+DEEP_LIST_PAGES = 100   # deep /videos pages per sort per run (hot + new
+                        # each get up to this many; DEEP_LIST_SECONDS is
+                        # the shared time cap for the whole deep phase)
+DEEP_LIST_SECONDS = 45  # max seconds spent on the deep-list phase
 
 # Authors the user complained about: their FULL catalog is fetched first,
 # before the round-robin share-out below. Add more names here (comma
@@ -75,6 +99,8 @@ if TEST:
     LIST_PAGES = 2
     AUTHOR_MAX_PAGES = 2
     MAX_VIDEO_FETCHES = 120
+    DEEP_LIST_PAGES = 4
+    DEEP_LIST_SECONDS = 10
 FORCE_AUTHORS = [a for a in
                  os.environ.get("HAOSE_FORCE_AUTHORS", "").split(",")
                  if a]
@@ -112,6 +138,15 @@ JP_RE = re.compile(JP_ACTRESSES)
 WESTERN_RE = re.compile(
     r"欧美|梅兰妮|梦露|Monroe|Riley Reid|Mia Khalifa|Lisa Ann|"
     r"Brandi Love|Angela White|Abella Danger|Stoya|Tori Black")
+CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+
+
+def has_chinese(title):
+    """Keep only videos whose title contains at least one Chinese
+    character (CJK). Pure English / numbers / symbols titles are
+    dropped (display-and-storage filter, on top of the domestic-only
+    filter)."""
+    return bool(CJK_RE.search(title or ""))
 
 
 def is_japanese(title):
@@ -138,6 +173,11 @@ def is_bad_author(author):
     if re.search(r"[\u3040-\u309F\u30A0-\u30FF]", a):
         return True
     return False
+
+
+def shard_of(vid):
+    """Deterministic shard for a video id (stable across runs)."""
+    return zlib.crc32(vid.encode("utf-8")) % NUM_SHARDS
 
 
 def fetch(url, timeout=30):
@@ -277,14 +317,16 @@ def main():
     out_path = os.environ.get(
         "HAOSE_OUT",
         os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.json"))
-    old = {}
-    old_count = 0
-    try:
-        with open(out_path, encoding="utf-8") as f:
-            old = json.load(f)
-            old_count = len(old.get("videos", {}))
-    except Exception:
-        pass
+    base_dir = os.path.dirname(os.path.abspath(out_path))
+    if TEST and "HAOSE_OUT" not in os.environ:
+        import tempfile
+        base_dir = tempfile.mkdtemp(prefix="haose_test_")
+        print("TEST mode: writing shards to %s" % base_dir)
+    shard_paths = [os.path.join(base_dir, "data-%d.json" % i)
+                   for i in range(NUM_SHARDS)]
+    lists_path = os.path.join(base_dir, "lists.json")
+    progress_path = os.path.join(base_dir, "progress.json")
+    legacy_path = os.path.join(base_dir, "data.json")
     now = datetime.now(timezone.utc)
     now_ts = int(now.timestamp())
     t0 = time.time()
@@ -293,21 +335,65 @@ def main():
     except Exception:
         pass
 
-    # --- Accumulation: keep the previous index. Each entry carries "ts"
-    # (epoch of its last video-page fetch); ts=0 means index-only (no
-    # m3u8 yet) and "tr" counts failed video-page fetches.
+    # --- Load: all shards + progress, else migrate the legacy data.json.
+    # Each entry carries "ts" (epoch of its last video-page fetch);
+    # ts=0 means index-only (no m3u8 yet) and "tr" counts failed fetches.
     videos = {}
-    for vid, v in old.get("videos", {}).items():
-        v = dict(v)
-        v.setdefault("ts", 0)
-        videos[vid] = v
-    authors_done = set(old.get("authors_done", []))
-    print("loaded old index: %d videos, authors_done=%d"
-          % (len(videos), len(authors_done)))
+    loaded_shards = {}
+    for i, sp in enumerate(shard_paths):
+        try:
+            with open(sp, encoding="utf-8") as f:
+                d = json.load(f)
+                loaded_shards[i] = d.get("videos", {})
+        except Exception:
+            loaded_shards[i] = {}
+        for vid, v in loaded_shards[i].items():
+            v = dict(v)
+            v.setdefault("ts", 0)
+            videos[vid] = v
+    authors_done = set()
+    deep = {"hot": 21, "new": 21}
+    try:
+        with open(progress_path, encoding="utf-8") as f:
+            prog = json.load(f)
+            authors_done = set(prog.get("authors_done", []))
+            deep = prog.get("deep", {"hot": 21, "new": 21})
+            deep.setdefault("hot", 21)
+            deep.setdefault("new", 21)
+    except Exception:
+        pass
+    migrated = False
+    if not videos:
+        # No shards yet: migrate the legacy single data.json (first
+        # sharded run). Its authors_done carries over too.
+        try:
+            with open(legacy_path, encoding="utf-8") as f:
+                old = json.load(f)
+                for vid, v in old.get("videos", {}).items():
+                    v = dict(v)
+                    v.setdefault("ts", 0)
+                    videos[vid] = v
+                authors_done |= set(old.get("authors_done", []))
+                migrated = True
+                print("migrated legacy data.json: %d videos, "
+                      "authors_done=%d" % (len(videos), len(authors_done)))
+        except Exception:
+            pass
+    # Purge: keep only videos whose title contains Chinese characters.
+    # (Drops English-titled / numbers-only videos already stored.)
+    purged = 0
+    for vid in list(videos):
+        if not has_chinese(videos[vid].get("t", "")):
+            del videos[vid]
+            purged += 1
+    if purged:
+        print("purged %d videos with no Chinese characters in title"
+              % purged)
+    old_count = len(videos)
+    print("loaded index: %d videos, authors_done=%d, deep=%s"
+          % (len(videos), len(authors_done), deep))
 
     # --- Phase 1: lists (hot + new), TOP pages only, always from page 1.
-    # (Deep /videos pages are OFFSET-slow on the source; a 1000-page
-    # crawl timed out run #5. Depth comes from author expansion.)
     # A failed page is skipped (3 consecutive failures stop the sort).
     seen = {}
     for vid, v in videos.items():
@@ -332,7 +418,8 @@ def main():
             if not items:
                 break
             for v in items:
-                if is_japanese(v["title"]) or is_western(v["title"]):
+                if (is_japanese(v["title"]) or is_western(v["title"])
+                        or not has_chinese(v["title"])):
                     continue
                 if v["id"] not in seen:
                     seen[v["id"]] = v
@@ -343,18 +430,97 @@ def main():
     print("lists: hot=%d new=%d unique=%d (%.0fs)"
           % (len(hot_ids), len(new_ids), len(list_ids), time.time() - t0))
 
-    # Index-only entries: every newly discovered id is stored at once
-    # (title/thumb/date, no m3u8) so search covers it immediately; the
-    # video-page fetch below fills in m3u8/author/views/tags.
-    added = 0
-    for vid in list_ids:
-        if vid not in videos:
-            base = seen[vid]
-            videos[vid] = {"t": base["title"], "a": "", "d": "", "v": 0,
-                           "th": base["thumb"], "dt": base["date"],
-                           "m": "", "tg": [], "ts": 0}
-            added += 1
-    print("index-only added: %d (total %d)" % (added, len(videos)))
+    def add_index_only(ids):
+        # Every newly discovered id is stored at once (title/thumb/date,
+        # no m3u8) so search covers it immediately; the video-page fetch
+        # below fills in m3u8/author/views/tags.
+        n = 0
+        for vid in ids:
+            if vid not in videos:
+                base = seen[vid]
+                videos[vid] = {"t": base["title"], "a": "", "d": "",
+                               "v": 0, "th": base["thumb"],
+                               "dt": base["date"], "m": "", "tg": [],
+                               "ts": 0}
+                n += 1
+        return n
+
+    added = add_index_only(list_ids)
+    print("index-only added (lists): %d (total %d)"
+          % (added, len(videos)))
+
+    # --- Phase 1b: deep lists - systematic full-catalog coverage.
+    # Works through /videos pages in order from a persisted cursor
+    # (progress.json deep[sort]; -1 = that sort is finished). Bounded
+    # per run (DEEP_LIST_PAGES / DEEP_LIST_SECONDS) so the m3u8 fills
+    # still get time. Pages are fetched in parallel batches of 10; a
+    # page returning <24 items ends its sort. A failed page is skipped
+    # (its 24 videos may surface later via author expansion) rather
+    # than stalling the crawl; 3 failures in a row stop the sort.
+    deep_ids = []
+    deep_t0 = time.time()
+    deep_pages_done = 0
+    for sort in ("hot", "new"):
+        cur = int(deep.get(sort, 21) or 21)
+        if cur < 0:
+            continue
+        if cur < 21:
+            cur = 21
+        finished = False
+        fails = 0
+        pages_this_sort = 0
+        while pages_this_sort < DEEP_LIST_PAGES:
+            if time.time() - t0 > 60 or time.time() - deep_t0 > DEEP_LIST_SECONDS:
+                break
+            batch = list(range(cur, cur + 10))[:DEEP_LIST_PAGES - pages_this_sort]
+            if not batch:
+                break
+
+            def _fp(p, _s=sort):
+                try:
+                    html = fetch(SITE + "/videos?page=%d&type=%s" % (p, _s))
+                    return p, parse_list(html)
+                except Exception:
+                    return p, None
+
+            with ThreadPoolExecutor(max_workers=5) as ex:
+                res = dict(ex.map(_fp, batch))
+            broke = False
+            for p in batch:
+                items = res.get(p)
+                pages_this_sort += 1
+                deep_pages_done += 1
+                if items is None:
+                    fails += 1
+                    cur = p + 1
+                    if fails >= 3:
+                        broke = True
+                        break
+                    continue
+                fails = 0
+                for v in items:
+                    if (is_japanese(v["title"]) or is_western(v["title"])
+                            or not has_chinese(v["title"])):
+                        continue
+                    if v["id"] not in seen:
+                        seen[v["id"]] = v
+                        deep_ids.append(v["id"])
+                cur = p + 1
+                if len(items) < 24:
+                    finished = True
+                    broke = True
+                    break
+            if broke:
+                deep[sort] = -1 if finished else cur
+                break
+            deep[sort] = cur
+        else:
+            deep[sort] = cur
+    added_deep = add_index_only(deep_ids)
+    print("deep lists: %d pages, %d new ids (%d index-only added), "
+          "deep cursors=%s (%.0fs)"
+          % (deep_pages_done, len(deep_ids), added_deep, deep,
+             time.time() - t0))
 
     # --- Video-page fetches, one shared per-run budget.
     # put_video: fill (or replace) an entry from a fetched video page.
@@ -411,7 +577,7 @@ def main():
 
     budget = MAX_VIDEO_FETCHES
     # Round A: fresh list ids, newest first (their authors feed phase 3).
-    fresh = [i for i in list_ids
+    fresh = [i for i in list_ids + deep_ids
              if i in videos and not videos[i].get("m")]
     fresh.sort(key=lambda i: (videos[i].get("dt", ""), i), reverse=True)
     got_a = fetch_many(fresh, MAX_VIDEO_FETCHES // 2)
@@ -455,7 +621,8 @@ def main():
             authors_done.add(author)
         fresh_ids = []
         for v in items:
-            if is_japanese(v["title"]) or is_western(v["title"]):
+            if (is_japanese(v["title"]) or is_western(v["title"])
+                    or not has_chinese(v["title"])):
                 continue
             if v["id"] not in seen:
                 seen[v["id"]] = v
@@ -465,14 +632,7 @@ def main():
         author_ids[author] = fresh_ids
         author_new.extend(fresh_ids)
     # Author-catalog ids also become index-only entries at once.
-    added_a = 0
-    for vid in author_new:
-        if vid not in videos:
-            base = seen[vid]
-            videos[vid] = {"t": base["title"], "a": "", "d": "", "v": 0,
-                           "th": base["thumb"], "dt": base["date"],
-                           "m": "", "tg": [], "ts": 0}
-            added_a += 1
+    added_a = add_index_only(author_new)
     print("phase3: %d new author ids (%d index-only added), authors_done=%d "
           "(%.0fs)" % (len(author_new), added_a, len(authors_done),
                        time.time() - t0))
@@ -516,18 +676,20 @@ def main():
                       sum(1 for v in videos.values() if v.get("m")),
                       len(videos)))
 
-    # --- Cap: keep the index pushable + phone-loadable. Entries with a
-    # stream are always kept; index-only entries drop oldest first.
-    if len(videos) > MAX_VIDEOS:
-        with_m = [vid for vid, v in videos.items() if v.get("m")]
-        without_m = [vid for vid, v in videos.items() if not v.get("m")]
-        without_m.sort(key=lambda i: (videos[i].get("dt", ""), i),
-                       reverse=True)
-        keep = set(with_m) | set(without_m[:max(0, MAX_VIDEOS - len(with_m))])
-        dropped = len(videos) - len(keep)
-        videos = {vid: v for vid, v in videos.items() if vid in keep}
-        print("cap: dropped %d oldest index-only entries (kept %d)"
-              % (dropped, len(videos)))
+    # --- No index cap: sharding holds the full catalog, nothing is
+    # dropped for size. Warn if a shard grows past its soft cap.
+    shard_counts = {}
+    for vid in videos:
+        s = shard_of(vid)
+        shard_counts[s] = shard_counts.get(s, 0) + 1
+    for s in sorted(shard_counts):
+        if shard_counts[s] > SHARD_CAP:
+            print("WARNING: shard %d has %d videos (> soft cap %d); "
+                  "raise NUM_SHARDS" % (s, shard_counts[s], SHARD_CAP),
+                  file=sys.stderr)
+    if len(videos) > NUM_SHARDS * SHARD_CAP:
+        print("WARNING: total %d > %d shards x %d cap; raise NUM_SHARDS"
+              % (len(videos), NUM_SHARDS, SHARD_CAP), file=sys.stderr)
 
     if len(videos) < 10:
         print("ERROR: too few videos, refusing to write", file=sys.stderr)
@@ -549,23 +711,73 @@ def main():
         (i for i, v in videos.items() if v["dt"].startswith(month_prefix)),
         key=lambda i: videos[i]["v"], reverse=True)[:1000]
     fav = sorted(videos, key=lambda i: videos[i]["v"], reverse=True)[:10000]
-    data = {
+    lists_data = {
         "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "count": len(videos),
-        "videos": videos,
         "lists": {"hot": hot, "new": new, "month": month, "fav": fav},
         # 收藏最多: the source publishes no favorites count, so this list
         # is ranked by views (the closest popularity signal it exposes).
         "fav_ranked_by": "views",
-        "authors_done": sorted(authors_done),
     }
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    tmp = out_path + ".tmp"
+
+    # --- Write back: only shards whose content changed, plus lists.json
+    # and progress.json (both small, every run). Stage the written files
+    # with git add (the workflow only adds data.json, so the script
+    # stages its own outputs for the workflow's commit step).
+    os.makedirs(base_dir, exist_ok=True)
+    written = []
+    for i in range(NUM_SHARDS):
+        shard_videos = {vid: v for vid, v in videos.items()
+                        if shard_of(vid) == i}
+        if shard_videos != loaded_shards.get(i, {}):
+            tmp = shard_paths[i] + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump({"shard": i, "count": len(shard_videos),
+                           "videos": shard_videos}, f,
+                          ensure_ascii=False, separators=(",", ":"))
+            os.replace(tmp, shard_paths[i])
+            written.append(shard_paths[i])
+            print("wrote shard %d (%d bytes, %d videos)"
+                  % (i, os.path.getsize(shard_paths[i]), len(shard_videos)))
+    tmp = lists_path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
-    os.replace(tmp, out_path)
-    print("wrote %s (%d bytes, %d videos, %d with stream, %.0fs total)"
-          % (out_path, os.path.getsize(out_path), len(videos),
+        json.dump(lists_data, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, lists_path)
+    written.append(lists_path)
+    tmp = progress_path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump({"authors_done": sorted(authors_done), "deep": deep}, f,
+                  ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, progress_path)
+    written.append(progress_path)
+    print("wrote lists.json (%d videos) + progress.json (authors_done=%d, "
+          "deep=%s)" % (len(videos), len(authors_done), deep))
+
+    # Migrate: drop the legacy single data.json now that its content
+    # lives in shards (the workflow's `git add haose/data.json` stages
+    # the deletion).
+    if migrated:
+        try:
+            os.remove(legacy_path)
+            print("removed legacy data.json (migrated into shards)")
+        except Exception as e:
+            print("could not remove legacy data.json: %s" % e,
+                  file=sys.stderr)
+
+    if not TEST:
+        repo_root = os.path.dirname(base_dir)
+        rel = ["haose/" + os.path.basename(p) for p in written]
+        if migrated:
+            rel.append("haose/data.json")
+        r = subprocess.run(["git", "-C", repo_root, "add"] + rel,
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            print("ERROR: git add failed: %s %s"
+                  % (r.stdout, r.stderr), file=sys.stderr)
+            return 1
+        print("git add staged: %s" % " ".join(rel))
+    print("wrote %d videos, %d with stream, %.0fs total"
+          % (len(videos),
              sum(1 for v in videos.values() if v.get("m")),
              time.time() - t0))
     return 0
