@@ -1,0 +1,38 @@
+# haose bulk derive (standalone): rebuilds grams/idmap/order from the
+# meta shards roads committed, applies upgrades/removals, updates
+# manifests. Runs on a schedule (every 10 min) + manual dispatch.
+# It is the ONLY writer of the shared derived files; it reloads from
+# origin and retries if origin moved, so it is safe to run while fetch
+# roads are still working -- a derive that misses a just-committed
+# shard is picked up by the next scheduled run (merged_upto only
+# advances over what it processed). Own concurrency group so it never
+# blocks fetch runs. NOTE: GitHub fires scheduled workflows ~hourly
+# in practice, not every 10 min; the watch dispatches it right after
+# a bulk run completes so the count jumps immediately.
+name: haose bulk derive (scheduled)
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      budget:
+        description: 'Derive seconds'
+        required: false
+        default: '720'
+permissions:
+  contents: write
+concurrency:
+  group: haose-bulk-derive
+  cancel-in-progress: false
+jobs:
+  derive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Derive grams/idmap/order from new meta entries
+        run: python3 haose/bulk.py derive --budget ${{ inputs.budget || 720 }}
