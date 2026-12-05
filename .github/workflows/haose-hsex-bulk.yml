@@ -1,0 +1,69 @@
+# haose hsex 50-road grab (hsex.men / 91lol.im -- the ORIGINAL Haose TV).
+# One run, 50 roads in parallel: road N lists pages N*20+1..(N+1)*20
+# and enriches every video (author + stream), writing its own staging
+# file haose-hsex-staging/road-NN.json. A derive job then merges all
+# staging files into the fresh index haose-idx-hsex/.
+# hsex blocks datacenter IPs (runner video pages got HTTP 403), so ALL
+# fetches go through URnetwork residential proxies: the repo secret
+# URN_PROXY_URLS holds newline-separated proxy URLs; road N uses entry
+# (N % count). No proxy URL is ever printed in logs.
+# Re-dispatch is safe: finished roads skip (staging file done), failed
+# roads resume from their staging cursor; derive dedups by video id.
+# Never touches haose/ (91porn.plus data) or haose-idx/.
+name: haose hsex 50-road grab
+on:
+  workflow_dispatch:
+    inputs:
+      roads:
+        description: 'Worker count (roads): 1-50'
+        required: false
+        default: '50'
+      budget:
+        description: 'Fetch seconds per road job'
+        required: false
+        default: '900'
+permissions:
+  contents: write
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      roads: ${{ steps.mk.outputs.roads }}
+    steps:
+      - id: mk
+        run: |
+          N="${{ inputs.roads }}"
+          python3 -c "import json; print('roads=' + json.dumps(list(range(int('$N')))))" >> "$GITHUB_OUTPUT"
+  fetch:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        road: ${{ fromJSON(needs.setup.outputs.roads) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run road
+        env:
+          URN_PROXY_URLS: ${{ secrets.URN_PROXY_URLS }}
+          HSEX_PROXY_INDEX: ${{ matrix.road }}
+          HSEX_TIME_BUDGET: ${{ inputs.budget }}
+        run: python3 haose/hsex.py road --road ${{ matrix.road }}
+  derive:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Merge road staging files into haose-idx-hsex
+        run: python3 haose/hsex.py derive
