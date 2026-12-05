@@ -345,18 +345,19 @@ def fetch_author_pages(author):
 
 
 def main():
-    # --- PROBE MODE (TEMPORARY, 2026-12-05, bulk-backfill probe): if
-    # haose/probe.json exists, run haose/probe.py instead of the normal
-    # refresh and return. Touches NOTHING in the repo (no data.json
-    # write). Revert this gate + delete probe.py/probe.json right after
-    # the probe run. Never ship with the gate in place.
+    # --- BULK MODE (2026-12-05): if haose/bulk.json exists AND this run
+    # was manually dispatched (GITHUB_EVENT_NAME == "workflow_dispatch"),
+    # run haose/bulk.py instead of the normal refresh and return.
+    # Scheduled runs (GITHUB_EVENT_NAME == "schedule") are unaffected
+    # and keep doing the normal slow sync. Never touches data.json.
     _here = os.path.dirname(os.path.abspath(__file__))
-    _probe_cfg = os.path.join(_here, "probe.json")
-    if os.path.exists(_probe_cfg):
+    _bulk_cfg = os.path.join(_here, "bulk.json")
+    if (os.path.exists(_bulk_cfg)
+            and os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"):
         sys.path.insert(0, _here)
-        import probe as _probe
-        with open(_probe_cfg, encoding="utf-8") as _f:
-            return _probe.main(json.load(_f))
+        import bulk as _bulk
+        with open(_bulk_cfg, encoding="utf-8") as _f:
+            return _bulk.main(json.load(_f))
     out_path = os.environ.get(
         "HAOSE_OUT",
         os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.json"))

@@ -50,6 +50,12 @@ from datetime import datetime, timezone
 
 SHARD_SIZE = 5000
 
+# Bulk backfill seq space (haose/bulk.py): bulk entries get seqs >=
+# BULK_BASE, normal (data.json merge) entries stay < BULK_BASE. The two
+# counters are tracked separately so the two writers can never collide
+# on a seq, even when their runs interleave.
+BULK_BASE = 1000000
+
 # ---------------------------------------------------------------- codec
 def varint_encode(n):
     out = bytearray()
@@ -171,7 +177,8 @@ class Index:
         self.layout = layout
         self.meta = {}          # seq -> [id, t, a, d, v, dt, tg, ts]
         self.id2seq = {}        # id -> seq
-        self.next_seq = 0
+        self.next_seq = 0       # next normal seq (< BULK_BASE)
+        self.bulk_next_seq = BULK_BASE  # next bulk seq (>= BULK_BASE)
         self.grams = {}         # gram -> set(seq)
         self.dirty_meta = set()  # shard numbers to rewrite
         self.dirty_gram = set()  # bucket names to rewrite
@@ -202,6 +209,8 @@ class Index:
             try:
                 p = json.load(open(prog, encoding="utf-8"))
                 self.next_seq = int(p.get("next_seq", 0))
+                self.bulk_next_seq = int(p.get("bulk_next_seq",
+                                               BULK_BASE))
             except Exception:
                 pass
         mfile = os.path.join(self.out, "meta.json")
@@ -226,7 +235,10 @@ class Index:
                 seq = start + i
                 self.meta[seq] = entry
                 self.id2seq[entry[0]] = seq
-                if seq >= self.next_seq:
+                if seq >= BULK_BASE:
+                    if seq >= self.bulk_next_seq:
+                        self.bulk_next_seq = seq + 1
+                elif seq >= self.next_seq:
                     self.next_seq = seq + 1
         # gram buckets (only loaded lazily per bucket on merge; full load
         # for the small single layout)
@@ -296,51 +308,105 @@ class Index:
                 self.grams[g].add(seq)
                 self.dirty_gram.add(bucket)
 
-    # -- write
+    def remove(self, vid):
+        """Delete an entry (non-domestic author found on enrich). The
+        shard file must stay DENSE (load() assigns seqs by position), so
+        the shard's last entry is moved into the hole (swap-with-last):
+        only one other entry changes seq. Returns True if removed."""
+        seq = self.id2seq.get(vid)
+        if seq is None:
+            return False
+        old = self.meta.get(seq)
+        if old is None:
+            return False
+        shard = seq // SHARD_SIZE if self.layout != "single" else 0
+        # drop the removed entry's gram postings
+        for g in tokenize(old[1], old[2], old[6]):
+            s = self.grams.get(g)
+            if s is not None and seq in s:
+                s.discard(seq)
+                self.dirty_gram.add(gram_bucket(g))
+        del self.meta[seq]
+        del self.id2seq[vid]
+        self.dirty_idmap.add(vid[0].lower())
+        # move the shard's last entry into the hole (if it isn't the hole)
+        in_shard = sorted(s for s in self.meta
+                          if (s // SHARD_SIZE if self.layout != "single"
+                              else 0) == shard)
+        if in_shard and in_shard[-1] > seq:
+            # entries exist after the hole: move the shard's last entry
+            # down into it (hole was mid-shard). If the hole was the
+            # shard's last seq, the shard is already dense: nothing to do.
+            last = in_shard[-1]
+            entry = self.meta.pop(last)
+            moved_id = entry[0]
+            for g in tokenize(entry[1], entry[2], entry[6]):
+                s = self.grams.get(g)
+                if s is not None and last in s:
+                    s.discard(last)
+                    s.add(seq)
+                    self.dirty_gram.add(gram_bucket(g))
+            self.meta[seq] = entry
+            self.id2seq[moved_id] = seq
+            self.dirty_idmap.add(moved_id[0].lower())
+        if seq >= BULK_BASE and seq == self.bulk_next_seq - 1:
+            self.bulk_next_seq = seq
+        self.dirty_meta.add(shard)
+        return True
+
+    def rebuild_derived(self):
+        """Rebuild idmap/gram/order from meta (repair pass after races).
+        Marks everything dirty so the next write() rewrites all files."""
+        self.grams = {}
+        for seq, e in self.meta.items():
+            for g in tokenize(e[1], e[2], e[6]):
+                self.grams.setdefault(g, set()).add(seq)
+        for bucket in {gram_bucket(g) for g in self.grams}:
+            self.dirty_gram.add(bucket)
+        for c in {v[0].lower() for v in self.id2seq}:
+            self.dirty_idmap.add(c)
+        for s in self.meta:
+            self.dirty_meta.add(s // SHARD_SIZE
+                                if self.layout != "single" else 0)
+
+    # -- write (dirty-only in sharded layout: only shards/buckets/idmap
+    # chars touched this run are rewritten; untouched files on disk are
+    # left alone. Single layout keeps the old full rewrite (small).)
     def write(self, generated_at):
         os.makedirs(self.out, exist_ok=True)
-        # meta shards
-        shards = {}
-        for seq, entry in self.meta.items():
-            key = seq // SHARD_SIZE if self.layout != "single" else 0
-            shards.setdefault(key, []).append((seq, entry))
-        for key, items in shards.items():
-            items.sort()
-            if self.layout == "single":
-                path = os.path.join(self.out, "meta-0.json")
-                start = 0
-            else:
-                os.makedirs(os.path.join(self.out, "meta"), exist_ok=True)
-                path = os.path.join(self.out, "meta",
-                                    "%04d.json" % key)
-                start = key * SHARD_SIZE
-            data = {"start": start,
-                    "videos": [e for _, e in items]}
-            self._write_json(path, data)
-        # gram buckets
         if self.layout == "single":
+            items = sorted(self.meta.items())
+            self._write_json(os.path.join(self.out, "meta-0.json"),
+                             {"start": 0, "videos": [e for _, e in items]})
             data = {g: encode_seq_list(sorted(s))
                     for g, s in sorted(self.grams.items()) if s}
             self._write_json(os.path.join(self.out, "gram.json"), data)
-        else:
-            by_bucket = {}
-            for g, s in self.grams.items():
-                by_bucket.setdefault(gram_bucket(g), {})[g] = \
-                    encode_seq_list(sorted(s))
-            os.makedirs(os.path.join(self.out, "gram"), exist_ok=True)
-            for bucket, data in by_bucket.items():
-                self._write_json(os.path.join(self.out, "gram",
-                                              bucket + ".json"), data)
-        # idmap
-        if self.layout == "single":
             self._write_json(os.path.join(self.out, "idmap.json"),
                              dict(self.id2seq))
         else:
-            by_char = {}
-            for vid, seq in self.id2seq.items():
-                by_char.setdefault(vid[0].lower(), {})[vid] = seq
+            os.makedirs(os.path.join(self.out, "meta"), exist_ok=True)
+            os.makedirs(os.path.join(self.out, "gram"), exist_ok=True)
             os.makedirs(os.path.join(self.out, "idmap"), exist_ok=True)
-            for c, data in by_char.items():
+            # meta shards (dirty only)
+            for key in sorted(self.dirty_meta):
+                items = sorted((s, e) for s, e in self.meta.items()
+                               if s // SHARD_SIZE == key)
+                path = os.path.join(self.out, "meta", "%04d.json" % key)
+                data = {"start": key * SHARD_SIZE,
+                        "videos": [e for _, e in items]}
+                self._write_json(path, data)
+            # gram buckets (dirty only; buckets were loaded on merge,
+            # so self.grams holds their full current content)
+            for bucket in sorted(self.dirty_gram):
+                data = {g: encode_seq_list(sorted(s))
+                        for g, s in self.grams.items()
+                        if gram_bucket(g) == bucket and s}
+                self._write_json(os.path.join(self.out, "gram",
+                                              bucket + ".json"), data)
+            # idmap chars (dirty only)
+            for c in sorted(self.dirty_idmap):
+                data = {vid: seq for vid, seq in self.id2seq.items()
+                        if vid[0].lower() == c}
                 self._write_json(os.path.join(self.out, "idmap",
                                               c + ".json"), data)
         # order arrays (rebuilt each run: cheap, one sort each)
@@ -362,9 +428,13 @@ class Index:
         })
         self._write_json(os.path.join(self.out, "progress.json"), {
             "next_seq": self.next_seq,
+            "bulk_next_seq": self.bulk_next_seq,
             "indexed": len(self.meta),
             "updated_at": generated_at,
         })
+        self.dirty_meta.clear()
+        self.dirty_gram.clear()
+        self.dirty_idmap.clear()
 
     @staticmethod
     def _write_json(path, data):
