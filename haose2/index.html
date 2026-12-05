@@ -215,7 +215,7 @@ function playerView(id){
     document.getElementById('main').innerHTML=
     '<div class="player"><a class="back" href="#/">← 回首页</a>'+
     '<h1>'+esc(v.t)+'</h1><p class="meta">'+esc(v.d||"")+' · '+fmtViews(v.v)+'次观看 · '+esc(v.dt||"")+'</p>'+
-    '<div class="vwrap"><video id="pv" src="'+esc(PROXY+v.m)+'" controls preload="auto" oncontextmenu="return false"></video><div id="spd">2倍速</div></div>'+
+    '<div class="vwrap"><video id="pv" src="'+esc(PROXY+v.m)+'" controls preload="auto" playsinline webkit-playsinline oncontextmenu="return false"></video><div id="spd">2倍速</div></div>'+
     (v.a?'<p class="byline">作者：<a class="author" href="#/q/user_'+encodeURIComponent(v.a)+'">'+esc(v.a)+'（看他别的视频 →）</a></p>':"")+
     '<div class="linesel"><button class="ls-toggle" id="lsToggle" type="button">线路：VIP高速1 ▾</button>'+
     '<div class="ls-opts" id="lsOpts" style="display:none">'+
@@ -235,13 +235,23 @@ function initPlayer(v){
   var curHost='tm.losers.app';
   try{curHost=new URL(DIRECT_M3U8).hostname;}catch(e){}
   function latClass(ms){if(ms==null)return '';if(ms<LAT_LOW)return 'lat-low';if(ms<LAT_HIGH)return 'lat-mid';return 'lat-high';}
-  // auto-fullscreen on first 'playing' (after playback actually starts, so the
-  // fullscreen transition cannot interrupt the initial load — iOS Safari stalls
-  // when fullscreen is requested on 'play' before frames flow)
+  // auto-fullscreen ONLY on the very first play of the session (after playback
+  // actually starts, so the fullscreen transition cannot interrupt the initial
+  // load — iOS Safari stalls when fullscreen is requested on 'play' before
+  // frames flow). iPhone Safari without playsinline forces fullscreen on EVERY
+  // play, so the tag now has playsinline; and once the user has exited
+  // fullscreen, never auto-fullscreen again in this session — fullscreen only
+  // returns when he taps the fullscreen button himself.
   var fsDone=false;
+  try{fsDone=sessionStorage.getItem('haose_fs_done')==='1'||sessionStorage.getItem('haose_fs_off')==='1';}catch(e){}
+  function fsOff(){fsDone=true;try{sessionStorage.setItem('haose_fs_off','1');}catch(e){}}
+  document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)fsOff();});
+  document.addEventListener('webkitfullscreenchange',function(){if(!document.webkitFullscreenElement)fsOff();});
+  video.addEventListener('webkitendfullscreen',fsOff);
   video.addEventListener('playing',function(){
     if(fsDone) return;
     fsDone=true;
+    try{sessionStorage.setItem('haose_fs_done','1');}catch(e){}
     if(document.fullscreenElement||document.webkitFullscreenElement) return;
     if(video.requestFullscreen){video.requestFullscreen().catch(function(){});}
     else if(video.webkitEnterFullscreen){try{video.webkitEnterFullscreen();}catch(e){}}
@@ -347,6 +357,7 @@ function initPlayer(v){
     return false;
   }
   video.addEventListener('error',function(){
+    if(video.seeking)return; // transient seek error — don't nuke the buffer with a host swap
     var c=video.error&&video.error.code;
     if(c===2||c===3||c===4)tmSwap();
   });
@@ -390,8 +401,16 @@ function initPlayer(v){
   });
   window.addEventListener('pageshow',function(){onShow();});
   var stallLastT=-1,stallSince=0;
+  // never treat a seek as a stall: reset the stall clock on seeking/seeked,
+  // and never host-swap while a seek is in flight (a swap discards the whole
+  // buffer and restarts the video — that is what turns a slow drag into a
+  // long freeze on iOS, where a seek can sit with readyState>=2 while the
+  // new segment is still arriving)
+  video.addEventListener('seeking',function(){stallLastT=video.currentTime;stallSince=Date.now();});
+  video.addEventListener('seeked',function(){stallLastT=video.currentTime;stallSince=Date.now();});
   setInterval(function(){
     if(video.paused||video.ended){stallLastT=video.currentTime;stallSince=Date.now();return;}
+    if(video.seeking){stallLastT=video.currentTime;stallSince=Date.now();return;} // seek in flight — not a stall
     if(video.readyState<2){stallLastT=video.currentTime;stallSince=Date.now();return;} // still loading, not stalled — never swap before data flows
     if(video.currentTime!==stallLastT){stallLastT=video.currentTime;stallSince=Date.now();return;}
     if(Date.now()-stallSince>20000){stallSince=Date.now();tmSwap();}
