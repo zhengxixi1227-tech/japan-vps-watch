@@ -345,19 +345,12 @@ def fetch_author_pages(author):
 
 
 def main():
-    # --- BULK MODE (2026-12-05): if haose/bulk.json exists AND this run
-    # was manually dispatched (GITHUB_EVENT_NAME == "workflow_dispatch"),
-    # run haose/bulk.py instead of the normal refresh and return.
-    # Scheduled runs (GITHUB_EVENT_NAME == "schedule") are unaffected
-    # and keep doing the normal slow sync. Never touches data.json.
-    _here = os.path.dirname(os.path.abspath(__file__))
-    _bulk_cfg = os.path.join(_here, "bulk.json")
-    if (os.path.exists(_bulk_cfg)
-            and os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"):
-        sys.path.insert(0, _here)
-        import bulk as _bulk
-        with open(_bulk_cfg, encoding="utf-8") as _f:
-            return _bulk.main(json.load(_f))
+    # NOTE (2026-12-06): the old BULK MODE branch used to hijack
+    # workflow_dispatch runs into haose/bulk.py (which then skipped,
+    # so a manual mirror refresh never updated data.json and the
+    # stream signatures expired). The bulk backfill has its own
+    # workflow (haose-bulk.yml) and never needs this branch, so it
+    # is removed: every mirror run now does the normal refresh.
     out_path = os.environ.get(
         "HAOSE_OUT",
         os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.json"))
