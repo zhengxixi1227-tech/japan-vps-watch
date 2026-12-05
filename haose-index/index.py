@@ -387,28 +387,37 @@ class Index:
             os.makedirs(os.path.join(self.out, "meta"), exist_ok=True)
             os.makedirs(os.path.join(self.out, "gram"), exist_ok=True)
             os.makedirs(os.path.join(self.out, "idmap"), exist_ok=True)
-            # meta shards (dirty only)
+            # Group ONCE per collection (single pass), then write only
+            # the dirty shards/buckets/chars. (A per-bucket scan of all
+            # grams here was quadratic and cost ~3 min per commit.)
+            by_shard = {}
+            for s, e in self.meta.items():
+                by_shard.setdefault(s // SHARD_SIZE, []).append((s, e))
             for key in sorted(self.dirty_meta):
-                items = sorted((s, e) for s, e in self.meta.items()
-                               if s // SHARD_SIZE == key)
+                items = sorted(by_shard.get(key, []))
                 path = os.path.join(self.out, "meta", "%04d.json" % key)
                 data = {"start": key * SHARD_SIZE,
                         "videos": [e for _, e in items]}
                 self._write_json(path, data)
             # gram buckets (dirty only; buckets were loaded on merge,
             # so self.grams holds their full current content)
+            by_bucket = {}
+            for g, s in self.grams.items():
+                if s:
+                    by_bucket.setdefault(gram_bucket(g), {})[g] = \
+                        encode_seq_list(sorted(s))
             for bucket in sorted(self.dirty_gram):
-                data = {g: encode_seq_list(sorted(s))
-                        for g, s in self.grams.items()
-                        if gram_bucket(g) == bucket and s}
                 self._write_json(os.path.join(self.out, "gram",
-                                              bucket + ".json"), data)
+                                              bucket + ".json"),
+                                 by_bucket.get(bucket, {}))
             # idmap chars (dirty only)
+            by_char = {}
+            for vid, seq in self.id2seq.items():
+                by_char.setdefault(vid[0].lower(), {})[vid] = seq
             for c in sorted(self.dirty_idmap):
-                data = {vid: seq for vid, seq in self.id2seq.items()
-                        if vid[0].lower() == c}
                 self._write_json(os.path.join(self.out, "idmap",
-                                              c + ".json"), data)
+                                              c + ".json"),
+                                 by_char.get(c, {}))
         # order arrays (rebuilt each run: cheap, one sort each)
         by_date = sorted(self.meta,
                          key=lambda s: (self.meta[s][5], self.meta[s][4]),
