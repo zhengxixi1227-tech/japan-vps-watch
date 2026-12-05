@@ -53,7 +53,7 @@ LIST_PAGES = 20        # list pages per sort per run (TOP pages only:
 AUTHOR_MAX_PAGES = 30   # search pages per author (24 videos each)
 MAX_VIDEO_FETCHES = 2000  # video-page fetches per run (m3u8 + author)
 WORKERS = 20
-STALE_MINUTES = 90      # refresh m3u8 older than this (they expire ~2h)
+STALE_MINUTES = 10      # refresh m3u8 older than this (they expire ~15 min, NOT 2h - measured 2026-12-06: a 00:25 signature was 403 by 00:53)
 MAX_VIDEOS = 150000     # index cap: keeps data.json pushable + phone-loadable
 AUTHORS_PER_RUN = 80    # author catalogs expanded per run (rotation;
                         # run #12: 40 authors took ~55s, so 80 stays well
