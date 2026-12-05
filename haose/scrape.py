@@ -55,7 +55,9 @@ MAX_VIDEO_FETCHES = 4000  # video-page fetches per run (m3u8 + author)
 WORKERS = 20
 STALE_MINUTES = 90      # refresh m3u8 older than this (they expire ~2h)
 MAX_VIDEOS = 150000     # index cap: keeps data.json pushable + phone-loadable
-AUTHORS_PER_RUN = 40    # author catalogs expanded per run (rotation)
+AUTHORS_PER_RUN = 80    # author catalogs expanded per run (rotation;
+                        # run #12: 40 authors took ~55s, so 80 stays well
+                        # inside TIME_BUDGET and ~doubles index growth/run)
 TIME_BUDGET = 540       # seconds: stop starting new fetch batches after
                         # this so the run always finishes + writes
 
