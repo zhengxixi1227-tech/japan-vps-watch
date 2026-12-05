@@ -43,10 +43,10 @@ URnetwork residential proxy, via curl subprocess (urllib cannot do
 TLS-to-proxy: it sends a plain CONNECT to a TLS port and the proxy
 closes the connection). The proxy URL comes from env, never
 hardcoded: HSEX_PROXY (single URL) or URN_PROXY_URLS (newline-separated
-list) + HSEX_PROXY_INDEX (which entry this worker uses; the 50-road
-matrix workflow sets it to the road number so roads spread across the
-proxies). The secret is URN_PROXY_URLS on the repo. No proxy URL is
-ever printed in logs.
+list) + HSEX_PROXY_INDEX (starting entry; fetch() rotates through the
+list on retries, and the 50-road matrix workflow sets the index to the
+road number so roads spread across the proxies). The secret is
+URN_PROXY_URLS on the repo. No proxy URL is ever printed in logs.
 
 Modes:
   probe [--local-dir D] [--pages N] [--enrich N]
@@ -104,46 +104,53 @@ PROGRESS_PATH = os.path.join(HERE, "hsex-progress.json")
 PROBE_DIR = os.path.join(HERE, "hsex-probe")
 
 
-def _proxy_url():
-    """Proxy URL from env (never hardcoded, never logged). HSEX_PROXY
-    wins; else entry HSEX_PROXY_INDEX of newline-separated
-    URN_PROXY_URLS (the matrix workflow sets the index to the road
-    number so 50 roads spread across the proxies)."""
+def _proxy_urls():
+    """Proxy URLs from env (never hardcoded, never logged). HSEX_PROXY
+    wins (single URL); else newline-separated URN_PROXY_URLS. The
+    secret is URN_PROXY_URLS on the repo. fetch() rotates through the
+    list on retries so one dead proxy cannot kill a run."""
     single = os.environ.get("HSEX_PROXY", "").strip()
     if single:
-        return single
+        return [single]
     raw = os.environ.get("URN_PROXY_URLS", "").strip()
     if not raw:
-        return ""
-    urls = [u.strip() for u in raw.replace(",", "\n").splitlines()
+        return []
+    return [u.strip() for u in raw.replace(",", "\n").splitlines()
             if u.strip()]
-    if not urls:
+
+
+_PROXY_URLS = _proxy_urls()
+try:
+    _PROXY_START = int(os.environ.get("HSEX_PROXY_INDEX", "0") or 0)
+except ValueError:
+    _PROXY_START = 0
+
+
+def _proxy_for(attempt):
+    """Proxy URL for this attempt (rotates); empty string = direct."""
+    if not _PROXY_URLS:
         return ""
-    try:
-        idx = int(os.environ.get("HSEX_PROXY_INDEX", "0") or 0)
-    except ValueError:
-        idx = 0
-    return urls[idx % len(urls)]
-
-
-_PROXY_URL = _proxy_url()
+    return _PROXY_URLS[(_PROXY_START + attempt) % len(_PROXY_URLS)]
 
 
 def fetch(url, timeout=30):
     """Fetch via curl subprocess. urllib cannot do TLS-to-proxy (it
     sends a plain CONNECT to a TLS port and the proxy closes the
-    connection); curl handles https:// proxies natively. Retries 3x.
+    connection); curl handles https:// proxies natively. Retries 3x,
+    each attempt on a DIFFERENT proxy (round-robin from
+    HSEX_PROXY_INDEX) so one dead proxy cannot kill a run.
     curl's stderr is dropped -- it may name the proxy host -- only the
-    exit code and HTTP status are ever reported."""
-    cmd = ["curl", "-sS", "--compressed",
-           "--max-time", str(timeout), "--connect-timeout", "10",
-           "-A", UA, "-H", "Accept: text/html",
-           "-w", "\n%{http_code}"]
-    if _PROXY_URL:
-        cmd += ["-x", _PROXY_URL]
-    cmd.append(url)
+    exit code, HTTP status and proxy INDEX are ever reported."""
     last = None
     for attempt in range(3):
+        proxy = _proxy_for(attempt)
+        cmd = ["curl", "-sS", "--compressed",
+               "--max-time", str(timeout), "--connect-timeout", "10",
+               "-A", UA, "-H", "Accept: text/html",
+               "-w", "\n%{http_code}"]
+        if proxy:
+            cmd += ["-x", proxy]
+        cmd.append(url)
         try:
             r = subprocess.run(cmd, capture_output=True,
                                timeout=timeout + 15)
@@ -152,8 +159,11 @@ def fetch(url, timeout=30):
             code = code.strip()
             if r.returncode == 0 and code == "200":
                 return body
-            raise RuntimeError("curl exit %d http %s"
-                               % (r.returncode, code or "?"))
+            raise RuntimeError("curl exit %d http %s (proxy idx %d)"
+                               % (r.returncode, code or "?",
+                                  (_PROXY_START + attempt)
+                                  % len(_PROXY_URLS) if _PROXY_URLS
+                                  else -1))
         except Exception as e:
             last = e
             if attempt < 2:
