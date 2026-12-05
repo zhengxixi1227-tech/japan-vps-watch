@@ -470,6 +470,21 @@ def main(cfg):
     except Exception:
         pass
     log("start mode=%s cfg=%s" % (cfg.get("mode"), json.dumps(cfg)[:400]))
+    mode = cfg.get("mode", "list")
+    if mode == "road":
+        # Fallback: one road via the haose-mirror gate (sequential, for
+        # use when the matrix workflow file is not yet in place).
+        import argparse as _ap
+        _ns = _ap.Namespace(road=int(cfg.get("road", 0)),
+                            roads=int(cfg.get("roads", 20)),
+                            budget=int(cfg.get("budget", ROAD_BUDGET)),
+                            end_hint=int(cfg.get("end_page_hint", 28349)))
+        return road_main(_ns)
+    if mode == "derive":
+        # Fallback: derive via the haose-mirror gate.
+        import argparse as _ap
+        _ns = _ap.Namespace(budget=int(cfg.get("budget", DERIVE_BUDGET)))
+        return derive_main(_ns)
     idx = Index(IDX_DIR)
     log("loaded index: %d entries next_seq=%d bulk_next_seq=%d (%.0fs)"
         % (len(idx.meta), idx.next_seq, idx.bulk_next_seq, time.time() - t0))
@@ -484,17 +499,7 @@ def main(cfg):
     cfg["bulk_next_seq"] = max(idx.bulk_next_seq,
                                int(cfg.get("bulk_next_seq", BULK_BASE)))
     run_state = {"list_items": [], "enrich": []}
-    mode = cfg.get("mode", "list")
     status = "ok"
-    if mode == "road":
-        # Fallback: one road via the haose-mirror gate (sequential, for
-        # use when the matrix workflow file is not yet in place).
-        import argparse as _ap
-        _ns = _ap.Namespace(road=int(cfg.get("road", 0)),
-                            roads=int(cfg.get("roads", 20)),
-                            budget=int(cfg.get("budget", ROAD_BUDGET)),
-                            end_hint=int(cfg.get("end_page_hint", 28349)))
-        return road_main(_ns)
     if mode == "pilot":
         n_new, n_enr, t_list, t_en, status = run_pilot(
             idx, cfg, lookup, t_end, run_state)
@@ -925,6 +930,9 @@ def derive_main(args):
         n_new = n_up = n_rem = 0
         progs = {}
         for m in range(MICRO_LEGS):
+            if time.time() > t_end and (n_new or n_up or n_rem):
+                log("DERIVE budget exhausted, remaining legs next run")
+                break
             ppath = prog_path(m)
             if not os.path.exists(ppath):
                 continue
