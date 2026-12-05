@@ -1,34 +1,26 @@
 #!/usr/bin/env python3
-"""BULK-BACKFILL PROBE (temporary, 2026-12-05). Runs on the Actions runner
+"""BULK-BACKFILL PROBE 2 (temporary, 2026-12-05). Runs on the Actions runner
 only, via the haose-mirror workflow, when haose/probe.json exists.
-Answers, before the bulk backfill is designed:
-  (a) total pages of /videos?type=new (end detection + deep-page latency)
-  (b) whether list JSON-LD items carry author/duration/views
-      (if yes, video-page fetches can be skipped for those fields)
-  (c) list/video fetch rate at higher concurrency (20-40 list, 40-60 video)
+Mode "endfind" (cfg):
+  - find the true last page of /videos?type=new (adaptive bisection)
+  - duplicate ids / date monotonicity across pages 24000-24009
+  - /embed/<id> size + fields (smaller enrichment source?)
+  - video-page wire size (compressed vs decompressed)
+  - sustained video-page rate: 120s at 40 workers, error rate over time
 Writes NOTHING to the repo; all results go to stdout (Actions log).
 Stdlib only. Safe to delete after the probe.
 """
+import gzip
 import json
 import re
 import sys
 import time
+import urllib.request
+import urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
-from scrape import SITE, fetch, parse_list, fetch_video  # noqa: E402
-
-
-def raw_list_json(html):
-    m = re.search(
-        r'<script type="application/ld\+json" id="json-ld-(?:video|search)-list">'
-        r"([\s\S]*?)</script>", html)
-    if not m:
-        return None
-    try:
-        return json.loads(m.group(1))
-    except Exception:
-        return None
+from scrape import SITE, UA, fetch, parse_list, fetch_video  # noqa: E402
 
 
 def timed_fetch_list(page, timeout=90):
@@ -36,7 +28,8 @@ def timed_fetch_list(page, timeout=90):
     try:
         html = fetch(SITE + "/videos?page=%d&type=new" % page, timeout=timeout)
     except Exception as e:
-        return {"page": page, "error": str(e)[:120], "secs": round(time.time() - t0, 1)}
+        return {"page": page, "error": str(e)[:120],
+                "secs": round(time.time() - t0, 1)}
     items = parse_list(html)
     return {"page": page, "n": len(items),
             "first_date": items[0]["date"] if items else "",
@@ -44,121 +37,161 @@ def timed_fetch_list(page, timeout=90):
             "secs": round(time.time() - t0, 1)}
 
 
+def page_count(page, timeout=90):
+    """Just the item count of one list page (-1 on error)."""
+    r = timed_fetch_list(page, timeout=timeout)
+    return r.get("n", -1), r
+
+
 def main(cfg):
     t0 = time.time()
-    print("PROBE start cfg=%s" % json.dumps(cfg), flush=True)
+    print("PROBE2 start cfg=%s" % json.dumps(cfg), flush=True)
 
-    # --- P0: what fields does list JSON-LD actually carry?
-    try:
-        html = fetch(SITE + "/videos?page=1&type=new", timeout=30)
-    except Exception as e:
-        print("P0 list page 1 FAILED: %s" % e, flush=True)
-        return 1
-    data = raw_list_json(html)
-    items = parse_list(html)
-    print("P0 list page 1: %d items" % len(items), flush=True)
-    if data:
-        for g in data.get("@graph", []):
-            if g.get("@type") == "ItemList":
-                els = g.get("itemListElement", [])
-                if els:
-                    print("P0 first list item JSON keys: %s"
-                          % sorted(els[0].get("item", {}).keys()), flush=True)
-                    print("P0 first list item FULL: %s"
-                          % json.dumps(els[0].get("item", {}),
-                                      ensure_ascii=False)[:1500], flush=True)
-                break
-    # one video page: what does its JSON-LD carry that the list does not?
-    if items:
-        vid = items[0]["id"]
-        try:
-            vhtml = fetch(SITE + "/video/" + vid + "?server=hd1", timeout=30)
-            vm = re.search(r'"author"\s*:\s*\{[^}]*"name"\s*:\s*"([^"]+)"', vhtml)
-            dm = re.search(r'"duration"\s*:\s*"([^"]+)"', vhtml)
-            cm = re.search(r'"contentUrl"\s*:\s*"([^"]+)"', vhtml)
-            print("P0 video page %s: author=%s duration=%s contentUrl=%s"
-                  % (vid, bool(vm), bool(dm), bool(cm)), flush=True)
-        except Exception as e:
-            print("P0 video page FAILED: %s" % e, flush=True)
-
-    # --- P1: deep-page latency + end detection (concurrent, 6 workers)
-    deep_pages = cfg.get("deep_pages",
-                         [111, 500, 1000, 2000, 5000, 10000, 15000, 20000,
-                          23000, 23300, 23500, 24000])
-    with ThreadPoolExecutor(max_workers=6) as ex:
-        deep = list(ex.map(lambda p: timed_fetch_list(p, timeout=90),
-                           deep_pages))
-    for r in deep:
-        print("P1 deep: %s" % json.dumps(r, ensure_ascii=False), flush=True)
-    ok = [r for r in deep if "n" in r]
-    if ok:
-        lat = sorted(r["secs"] for r in ok)
-        print("P1 latency: min=%.1f median=%.1f max=%.1f (n=%d)"
-              % (lat[0], lat[len(lat) // 2], lat[-1], len(lat)), flush=True)
-
-    # --- P2: list-page rate at 20 then 40 workers (mid-depth pages)
-    p2_ids = []
-    for workers, pages in ((20, list(range(200, 250))),
-                           (40, list(range(300, 350)))):
-        t1 = time.time()
-        with ThreadPoolExecutor(max_workers=workers) as ex:
-            res = list(ex.map(lambda p: timed_fetch_list(p, timeout=60),
-                              pages))
-        dt = time.time() - t1
-        good = [r for r in res if "n" in r]
-        bad = [r for r in res if "error" in r]
-        tot_items = sum(r["n"] for r in good)
-        dates = [r["last_date"] for r in good if r.get("last_date")]
-        print("P2 list workers=%d pages=%d ok=%d err=%d items=%d "
-              "rate=%.2f pages/s (%.1f videos/s) elapsed=%.0fs "
-              "date_range=%s..%s errors=%s"
-              % (workers, len(pages), len(good), len(bad), tot_items,
-                 len(good) / dt, tot_items / dt, dt,
-                 min(dates) if dates else "", max(dates) if dates else "",
-                 [b["error"][:60] for b in bad[:3]]), flush=True)
-    # --- P3: video-page rate at 40 then 60 workers.
-    # Collect fresh ids from a few mid-depth list pages first.
-    if time.time() - t0 < 420:
-        id_pages = list(range(400, 412))
-        with ThreadPoolExecutor(max_workers=12) as ex:
-            htmls = list(ex.map(
-                lambda p: fetch(SITE + "/videos?page=%d&type=new" % p,
-                                timeout=60), id_pages))
-        ids = []
-        for h in htmls:
-            if h:
-                ids.extend(v["id"] for v in parse_list(h))
-        ids = list(dict.fromkeys(ids))
-        print("P3 collected %d ids for video-rate test" % len(ids), flush=True)
-        for workers, batch in ((40, ids[:100]), (60, ids[100:200])):
-            if not batch:
-                continue
-            t1 = time.time()
-            errs = [0]
-            oks = [0]
-
-            def _one(vid):
-                try:
-                    r = fetch_video(vid)
-                    if r and r.get("m"):
-                        oks[0] += 1
-                    else:
-                        errs[0] += 1
-                except Exception:
-                    errs[0] += 1
-
-            with ThreadPoolExecutor(max_workers=workers) as ex:
-                list(ex.map(_one, batch))
-            dt = time.time() - t1
-            print("P3 video workers=%d n=%d ok=%d err=%d rate=%.2f pages/s "
-                  "elapsed=%.0fs"
-                  % (workers, len(batch), oks[0], errs[0],
-                     len(batch) / dt, dt), flush=True)
-    else:
-        print("P3 skipped: probe elapsed %.0fs already" % (time.time() - t0),
+    # --- E1: adaptive bisection for the last full page.
+    # Invariant: lo is full (24), hi is not-full (<24 or error/empty).
+    lo, hi = 24000, None
+    probes = [26000, 32000, 40000, 50000, 80000]
+    with ThreadPoolExecutor(max_workers=5) as ex:
+        res = list(ex.map(page_count, probes))
+    for p, (n, r) in zip(probes, res):
+        print("E1 probe page %d -> n=%s %s" % (p, n, r), flush=True)
+        if n == 24:
+            lo = max(lo, p)
+        elif n >= 0:
+            hi = p if hi is None else min(hi, p)
+    if hi is None:
+        hi = 160000
+        n, r = page_count(hi)
+        print("E1 probe page %d -> n=%s %s" % (hi, n, r), flush=True)
+        if n == 24:
+            lo = hi
+            hi = 320000
+            n, r = page_count(hi)
+            print("E1 probe page %d -> n=%s %s" % (hi, n, r), flush=True)
+    while hi - lo > 1 and time.time() - t0 < 240:
+        mid = (lo + hi) // 2
+        n, r = page_count(mid)
+        print("E1 bisect page %d -> n=%s secs=%s" % (mid, n, r.get("secs")),
               flush=True)
+        if n == 24:
+            lo = mid
+        elif n >= 0:
+            hi = mid
+        else:
+            print("E1 bisect page %d error, treating as hi" % mid, flush=True)
+            hi = mid
+    print("E1 RESULT: last full page=%d, first non-full page=%d "
+          "(~%d videos)" % (lo, hi, lo * 24), flush=True)
 
-    print("PROBE done total=%.0fs" % (time.time() - t0), flush=True)
+    # --- E2: duplicates + date monotonicity, pages 24000-24009
+    with ThreadPoolExecutor(max_workers=10) as ex:
+        res = list(ex.map(lambda p: timed_fetch_list(p, timeout=60),
+                          list(range(24000, 24010))))
+    print("E2 pages 24000-24009: %s"
+          % json.dumps([(r.get("page"), r.get("n"), r.get("first_date"),
+                         r.get("last_date")) for r in res],
+                        ensure_ascii=False), flush=True)
+    # duplicate check needs ids: refetch is cheap, but parse again from
+    # the same fetch is not stored; do a light id pass instead.
+    with ThreadPoolExecutor(max_workers=10) as ex:
+        htmls = list(ex.map(
+            lambda p: fetch(SITE + "/videos?page=%d&type=new" % p,
+                            timeout=60), list(range(24000, 24010))))
+    ids = []
+    for h in htmls:
+        if h:
+            ids.extend(v["id"] for v in parse_list(h))
+    print("E2 ids: total=%d unique=%d dup=%d"
+          % (len(ids), len(set(ids)), len(ids) - len(set(ids))), flush=True)
+
+    # --- E3: /embed/<id> as a smaller enrichment source?
+    if ids:
+        vid = ids[0]
+        try:
+            req = urllib.request.Request(
+                SITE + "/embed/" + vid,
+                headers={"User-Agent": UA, "Accept": "text/html",
+                         "Accept-Encoding": "gzip"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                raw = r.read()
+                enc = r.headers.get("Content-Encoding")
+            dec = gzip.decompress(raw) if enc == "gzip" else raw
+            html = dec.decode("utf-8", "ignore")
+            print("E3 embed %s: wire=%dB raw=%dB author=%s duration=%s "
+                  "views=%s contentUrl=%s"
+                  % (vid, len(raw), len(dec),
+                     bool(re.search(r'"author"', html)),
+                     bool(re.search(r'"duration"', html)),
+                     bool(re.search(r'userInteractionCount', html)),
+                     bool(re.search(r'\.m3u8', html))), flush=True)
+        except Exception as e:
+            print("E3 embed FAILED: %s" % e, flush=True)
+        # video page wire size for comparison
+        try:
+            req = urllib.request.Request(
+                SITE + "/video/" + vid + "?server=hd1",
+                headers={"User-Agent": UA, "Accept": "text/html",
+                         "Accept-Encoding": "gzip"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                raw = r.read()
+                enc = r.headers.get("Content-Encoding")
+            dec = gzip.decompress(raw) if enc == "gzip" else raw
+            print("E3 video page %s: wire=%dB raw=%dB"
+                  % (vid, len(raw), len(dec)), flush=True)
+        except Exception as e:
+            print("E3 video page size FAILED: %s" % e, flush=True)
+
+    # --- E4: sustained video-page rate, 120s at 40 workers.
+    # Fresh ids from mid-depth pages.
+    id_pages = list(range(600, 640))
+    with ThreadPoolExecutor(max_workers=20) as ex:
+        htmls = list(ex.map(
+            lambda p: fetch(SITE + "/videos?page=%d&type=new" % p,
+                            timeout=60), id_pages))
+    vids = []
+    for h in htmls:
+        if h:
+            vids.extend(v["id"] for v in parse_list(h))
+    vids = list(dict.fromkeys(vids))
+    print("E4 collected %d ids" % len(vids), flush=True)
+    stats = {"ok": 0, "err": 0, "t": []}
+
+    def _one(vid):
+        t1 = time.time()
+        try:
+            r = fetch_video(vid)
+            if r and r.get("m"):
+                stats["ok"] += 1
+            else:
+                stats["err"] += 1
+        except Exception:
+            stats["err"] += 1
+        stats["t"].append(time.time() - t1)
+
+    deadline = time.time() + 120
+    e4_start = time.time()
+    batch_no = 0
+    with ThreadPoolExecutor(max_workers=40) as ex:
+        while time.time() < deadline and batch_no * 100 < len(vids):
+            batch = vids[batch_no * 100:(batch_no + 1) * 100]
+            if not batch:
+                break
+            bt = time.time()
+            list(ex.map(_one, batch))
+            print("E4 batch %d: 100 videos in %.1fs (ok=%d err=%d so far)"
+                  % (batch_no, time.time() - bt, stats["ok"], stats["err"]),
+                  flush=True)
+            batch_no += 1
+    n = len(stats["t"])
+    lat = sorted(stats["t"]) if n else [0]
+    print("E4 RESULT: %d video fetches in %.0fs -> %.2f/s ok=%d err=%d "
+          "latency median=%.2fs p95=%.2fs max=%.2fs"
+          % (n, time.time() - e4_start, n / max(1, time.time() - e4_start),
+             stats["ok"], stats["err"],
+             lat[len(lat) // 2], lat[int(len(lat) * 0.95)], lat[-1]),
+          flush=True)
+
+    print("PROBE2 done total=%.0fs" % (time.time() - t0), flush=True)
     return 0
 
 
