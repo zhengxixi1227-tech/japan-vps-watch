@@ -1,0 +1,81 @@
+# haose bulk backfill (parallel roads): back-catalog (before 2026-12-04).
+# The catalog is split into 50 fixed micro-legs (page ranges = date
+# bands; each video carries its own date). A road covers 1+ consecutive
+# micro-legs: it lists its range AND enriches the videos it lists, so
+# every entry it commits is COMPLETE (author/duration/views/tags) and
+# author browsing works immediately. Roads NEVER overlap (disjoint page
+# ranges, duplicates removed by video id at derive/verify).
+#
+# Storage: roads write ONLY their own meta shards (disjoint seq ranges)
+# directly into haose-idx/ + their own progress file; the derive job
+# (sequential, after the roads) rebuilds grams/idmap/order and applies
+# upgrades/removals. Never touches haose/ or hstv/; the hourly slow
+# sync is unaffected (separate workflow, separate concurrency group).
+#
+# RAMP: start at 20 roads; if the source stays clean, go 30, then 50.
+# If the source ever blocks/errors, drop the road count and report it.
+#
+# SETUP (one-time, web UI): copy this file to
+# .github/workflows/haose-bulk.yml in repo zhengxixi1227-tech/japan-vps-watch
+# (gh API cannot add workflow files: no workflow scope), then enable it.
+# No secrets needed.
+name: haose bulk backfill (parallel roads)
+on:
+  workflow_dispatch:
+    inputs:
+      roads:
+        description: 'Road count: 20, 30 or 50'
+        required: false
+        default: '20'
+      budget:
+        description: 'Fetch seconds per road job'
+        required: false
+        default: '720'
+      merge_budget:
+        description: 'Seconds for the derive job'
+        required: false
+        default: '720'
+permissions:
+  contents: write
+concurrency:
+  group: haose-bulk
+  cancel-in-progress: false
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      roads: ${{ steps.mk.outputs.roads }}
+    steps:
+      - id: mk
+        run: |
+          N="${{ inputs.roads }}"
+          python3 -c "import json; print('roads=' + json.dumps(list(range(int('$N')))))" >> "$GITHUB_OUTPUT"
+  fetch:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        road: ${{ fromJSON(needs.setup.outputs.roads) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run road
+        run: python3 haose/bulk.py road --road ${{ matrix.road }} --roads ${{ inputs.roads }} --budget ${{ inputs.budget }}
+  derive:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Derive grams/idmap/order from new meta entries
+        run: python3 haose/bulk.py derive --budget ${{ inputs.merge_budget }}
