@@ -37,6 +37,15 @@ not part of this scraper).
 Domestic filter reused from scrape.py as a safety net (viewed range is
 all domestic self-shot, not proven for the whole site).
 
+Proxy: hsex blocks datacenter IPs -- the Actions runner's video-page
+fetches got HTTP 403 (list pages were fine). ALL fetches go through a
+URnetwork residential proxy. The proxy URL comes from env, never
+hardcoded: HSEX_PROXY (single URL) or URN_PROXY_URLS (newline-separated
+list) + HSEX_PROXY_INDEX (which entry this worker uses; the 50-road
+matrix workflow sets it to the road number so roads spread across the
+proxies). The secret is URN_PROXY_URLS on the repo. No proxy URL is
+ever printed in logs.
+
 Modes:
   probe [--local-dir D] [--pages N] [--enrich N]
       Fetch (or read local HTML) list pages 1..N, enrich the first M
@@ -45,14 +54,27 @@ Modes:
   full  Crawl sort=new pages 1..1000 from progress, enrich every video,
       write the fresh index. Resumable via haose/hsex-progress.json;
       commits per chunk; stops at TIME_BUDGET (next dispatch continues).
+      Single-task fallback; the 50-road matrix is the fast path.
   sync  New videos only: list pages 1..20 until a page yields zero new
       ids, enrich the new ones. Cheap no-op when nothing is new.
+  road --road N
+      One of 50 parallel roads: road N lists pages N*20+1..(N+1)*20
+      and enriches every video, writing its own staging file
+      haose-hsex-staging/road-NN.json (complete entries + listed +
+      failed_pages + done flag). Resumable from the staging file; a
+      finished road exits immediately. Commits only its own file.
+  derive
+      Merge all road staging files into the fresh index
+      haose-idx-hsex/ (dedup by video id), write meta/idmap/grams/
+      order, commit. Idempotent; safe to re-run.
 Stdlib only. Runs on the Actions runner (the VM cannot reach the site).
 """
 import gzip
 import json
 import os
+import random
 import re
+import subprocess
 import sys
 import time
 import urllib.request
@@ -84,14 +106,42 @@ PROGRESS_PATH = os.path.join(HERE, "hsex-progress.json")
 PROBE_DIR = os.path.join(HERE, "hsex-probe")
 
 
+def _proxy_url():
+    """Proxy URL from env (never hardcoded, never logged). HSEX_PROXY
+    wins; else entry HSEX_PROXY_INDEX of newline-separated
+    URN_PROXY_URLS (the matrix workflow sets the index to the road
+    number so 50 roads spread across the proxies)."""
+    single = os.environ.get("HSEX_PROXY", "").strip()
+    if single:
+        return single
+    raw = os.environ.get("URN_PROXY_URLS", "").strip()
+    if not raw:
+        return ""
+    urls = [u.strip() for u in raw.replace(",", "\n").splitlines()
+            if u.strip()]
+    if not urls:
+        return ""
+    try:
+        idx = int(os.environ.get("HSEX_PROXY_INDEX", "0") or 0)
+    except ValueError:
+        idx = 0
+    return urls[idx % len(urls)]
+
+
+_PROXY_URL = _proxy_url()
+_OPENER = (urllib.request.build_opener(urllib.request.ProxyHandler(
+    {"http": _PROXY_URL, "https": _PROXY_URL})) if _PROXY_URL else
+    urllib.request.build_opener())
+
+
 def fetch(url, timeout=30):
     last = None
-    for attempt in range(2):
+    for attempt in range(3):
         try:
             req = urllib.request.Request(
                 url, headers={"User-Agent": UA, "Accept": "text/html",
                               "Accept-Encoding": "gzip"})
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            with _OPENER.open(req, timeout=timeout) as r:
                 if r.status != 200:
                     raise urllib.error.HTTPError(
                         url, r.status, "HTTP %d" % r.status, None, None)
@@ -101,8 +151,8 @@ def fetch(url, timeout=30):
                 return raw.decode("utf-8", "ignore")
         except Exception as e:
             last = e
-            if attempt == 0:
-                time.sleep(0.8)
+            if attempt < 2:
+                time.sleep(1.0 * (attempt + 1))
     raise last
 
 
@@ -454,6 +504,202 @@ def _fetch_list(page):
         return None
 
 
+# ---------------------------------------------------------------- roads
+# 50 parallel roads, STATIC partition (no claims needed: one run, one
+# road per page range, disjoint staging files, no shared writes).
+# Road N owns list pages N*20+1..(N+1)*20 (1000 pages / 50 roads) and
+# writes ONLY haose-hsex-staging/road-NN.json. The derive job merges
+# all staging files into haose-idx-hsex/ (dedup by video id).
+ROADS = 50
+PAGES_PER_ROAD = 20
+ROAD_VIDEO_WORKERS = 10
+ROAD_COMMIT_EVERY = 200  # commit staging after this many enriched
+STAGING_DIR = os.path.join(REPO, "haose-hsex-staging")
+
+
+def road_range(road):
+    start = road * PAGES_PER_ROAD + 1
+    end = min(start + PAGES_PER_ROAD - 1, MAX_LIST_PAGE)
+    return start, end
+
+
+def road_path(road):
+    os.makedirs(STAGING_DIR, exist_ok=True)
+    return os.path.join(STAGING_DIR, "road-%02d.json" % road)
+
+
+def road_commit(paths, msg):
+    """Commit + push a road's own files only. Retries the rebase+push
+    cycle (50 concurrent roads collide); returns True on pushed/noop."""
+    subprocess.run(["git", "config", "user.name", "haose-hsex"],
+                   check=False)
+    subprocess.run(["git", "config", "user.email",
+                    "haose-hsex@users.noreply.github.com"], check=False)
+    subprocess.run(["git", "add"] + paths, check=False)
+    r = subprocess.run(["git", "diff", "--cached", "--quiet"])
+    if r.returncode == 0:
+        return True
+    subprocess.run(["git", "commit", "-m", msg, "--quiet"], check=False)
+    for _ in range(8):
+        r = subprocess.run(["git", "pull", "--rebase", "origin", "main"])
+        if r.returncode != 0:
+            subprocess.run(["git", "rebase", "--abort"], check=False)
+            print("road push: rebase conflict", file=sys.stderr)
+            return False
+        r = subprocess.run(["git", "push", "origin", "main"])
+        if r.returncode == 0:
+            return True
+        time.sleep(5 + random.random() * 10)
+    print("road push: FAILED after retries", file=sys.stderr)
+    return False
+
+
+def run_road(road):
+    """One static road: list its 20 pages, enrich every video, write
+    its staging file. Resumable; a finished road exits immediately."""
+    t0 = time.time()
+    t_end = t0 + TIME_BUDGET
+    start, end = road_range(road)
+    ppath = road_path(road)
+    now = datetime.now(timezone.utc)
+    anchor = now.date()
+    now_ts = int(now.timestamp())
+    st = {"road": road, "start": start, "end": end, "next_page": start,
+          "listed": {}, "videos": [], "failed_pages": [], "done": False}
+    if os.path.exists(ppath):
+        try:
+            st.update(json.load(open(ppath, encoding="utf-8")))
+        except Exception:
+            pass
+    if st.get("done"):
+        print("road %d: already done (%d videos)"
+              % (road, len(st.get("videos", []))))
+        return 0
+    listed = st.setdefault("listed", {})
+    videos = st.setdefault("videos", [])
+    done_ids = {e["id"] for e in videos}
+
+    def save():
+        st["updated_at"] = datetime.now(timezone.utc).strftime(
+            "%Y-%m-%dT%H:%M:%SZ")
+        tmp = ppath + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(st, f, ensure_ascii=False)
+        os.replace(tmp, ppath)
+
+    def commit_now(msg):
+        save()
+        return road_commit([ppath], "hsex road %02d: %s" % (road, msg))
+
+    # --- list phase: remaining pages (failed pages retried once)
+    pages = sorted(set(st.get("failed_pages", [])) |
+                   set(range(int(st.get("next_page", start) or start),
+                             end + 1)))
+    for _rnd in range(2):
+        if not pages or time.time() >= t_end:
+            break
+        todo, pages = pages, []
+        for i in range(0, len(todo), LIST_BATCH):
+            if time.time() >= t_end:
+                pages.extend(todo[i:])
+                break
+            batch = todo[i:i + LIST_BATCH]
+            with ThreadPoolExecutor(max_workers=LIST_WORKERS) as ex:
+                htmls = list(ex.map(_fetch_list, batch))
+            for p, html in zip(batch, htmls):
+                if html is None:
+                    pages.append(p)
+                    continue
+                items = parse_list(html, anchor)
+                print("road %d: list p%d: %d videos" % (road, p, len(items)))
+                for v in items:
+                    if is_japanese(v["title"]) or is_western(v["title"]):
+                        continue
+                    if v["id"] not in listed and v["id"] not in done_ids:
+                        listed[v["id"]] = v
+    st["failed_pages"] = sorted(set(pages))
+    st["next_page"] = min(pages) if pages else end + 1
+    commit_now("listed %d videos (pages %d..%d)"
+               % (len(listed), start, end))
+    # --- enrich phase: video pages for everything listed (two rounds)
+    enriched = 0
+    for _rnd in range(2):
+        todo = [vid for vid in list(listed) if vid not in done_ids]
+        if not todo or time.time() >= t_end:
+            break
+        for i in range(0, len(todo), VIDEO_BATCH):
+            if time.time() >= t_end:
+                break
+            batch = todo[i:i + VIDEO_BATCH]
+            with ThreadPoolExecutor(max_workers=ROAD_VIDEO_WORKERS) as ex:
+                metas = list(ex.map(fetch_video, batch))
+            for vid, meta in zip(batch, metas):
+                item = listed.get(vid)
+                if item is None:
+                    continue
+                if meta is None:
+                    continue  # stays listed; retried next round/run
+                if is_bad_author(meta["a"]):
+                    del listed[vid]
+                    continue
+                if is_japanese(item["title"]) or is_western(item["title"]):
+                    del listed[vid]
+                    continue
+                videos.append({"id": vid, "t": item["title"],
+                               "a": meta["a"],
+                               "d": meta["d"] or item["duration"],
+                               "v": meta["v"] or item["views"],
+                               "th": item["thumb"],
+                               "dt": meta["dt"] or item["date"],
+                               "m": meta["m"], "tg": meta["tg"],
+                               "ts": now_ts})
+                done_ids.add(vid)
+                del listed[vid]
+                enriched += 1
+                if enriched % ROAD_COMMIT_EVERY == 0:
+                    commit_now("enriched %d" % enriched)
+    st["done"] = (not listed) and (not st["failed_pages"])
+    save()
+    commit_now("%d videos done=%s (%.0fs)"
+               % (len(videos), st["done"], time.time() - t0))
+    print("ROAD %d DONE: %d videos, %d still listed, failed_pages=%s "
+          "done=%s (%.0fs)"
+          % (road, len(videos), len(listed), st["failed_pages"],
+             st["done"], time.time() - t0))
+    return 0
+
+
+def run_derive():
+    """Merge all road staging files into haose-idx-hsex/ (dedup by
+    video id). Idempotent; safe to re-run."""
+    idx = Index(IDX_DIR)
+    print("derive: index loaded: %d entries" % len(idx.meta))
+    counts = {"new": 0, "updated": 0, "skip": 0}
+    roads_seen = 0
+    staged = 0
+    for road in range(ROADS):
+        ppath = road_path(road)
+        if not os.path.exists(ppath):
+            continue
+        try:
+            st = json.load(open(ppath, encoding="utf-8"))
+        except Exception as e:
+            print("derive: road %d unreadable: %s" % (road, e),
+                  file=sys.stderr)
+            continue
+        roads_seen += 1
+        for e in st.get("videos", []):
+            staged += 1
+            counts[idx.add_or_update(e["id"], e)] += 1
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    idx.write(now)
+    commit([IDX_DIR], "hsex derive: %d videos from %d roads"
+           % (len(idx.meta), roads_seen))
+    print("DERIVE DONE: %d road files, %d staged videos, merge=%s, "
+          "index=%d videos" % (roads_seen, staged, counts, len(idx.meta)))
+    return 0
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser()
@@ -464,11 +710,18 @@ def main():
     pp.add_argument("--enrich", default="3")
     sub.add_parser("full")
     sub.add_parser("sync")
+    pr = sub.add_parser("road")
+    pr.add_argument("--road", type=int, required=True)
+    sub.add_parser("derive")
     args = ap.parse_args()
     if args.cmd == "probe":
         return run_probe(args)
     if args.cmd == "full":
         return run_full(sync=False)
+    if args.cmd == "road":
+        return run_road(args.road)
+    if args.cmd == "derive":
+        return run_derive()
     return run_full(sync=True)
 
 
