@@ -1,0 +1,44 @@
+# haose index build: data.json -> haose-idx/ sharded metadata index.
+# Slow, resumable, outside Muse. Only touches haose-idx/ (never haose/
+# page code, never hstv/). data.json keeps growing via haose-mirror.yml.
+#
+# SETUP (one-time, web UI): copy this file to
+# .github/workflows/haose-index-build.yml in repo zhengxixi1227-tech/japan-vps-watch
+# (gh API cannot add workflow files: no workflow scope), then enable it.
+# No secrets needed: index files are committed to the same repo.
+name: haose index build
+on:
+  schedule:
+    - cron: "17,47 * * * *"   # offset from haose-mirror (*/5) to avoid races
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: haose-index
+  cancel-in-progress: false   # never cancel mid-merge; a half index is worse than a late one
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Merge data.json into haose-idx/
+        run: python3 haose-index/index.py
+      - name: Commit haose-idx/ if changed
+        run: |
+          git config user.name "haose-index"
+          git config user.email "haose-index@users.noreply.github.com"
+          git add haose-idx/
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "haose-idx: build $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git pull --rebase origin main || true
+            for i in 1 2 3; do git push origin main && break || { sleep 15; git pull --rebase origin main || true; }; done
+          fi
