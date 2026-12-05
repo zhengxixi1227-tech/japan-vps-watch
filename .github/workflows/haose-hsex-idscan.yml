@@ -82,7 +82,6 @@ jobs:
           HSEX_TIME_BUDGET: ${{ inputs.budget }}
         run: python3 haose/hsex.py idscan --chunk ${{ matrix.chunk }}
   derive:
-  import os
     needs: [setup, fetch]
     if: always()
     runs-on: ubuntu-latest
