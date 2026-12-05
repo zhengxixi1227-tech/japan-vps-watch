@@ -210,12 +210,12 @@ function playerView(id){
     Object.keys(d.videos).forEach(function(k){if(k!==id&&d.videos[k].a&&v.a&&d.videos[k].a===v.a)rel.push(k);});
     (d.lists.hot||[]).forEach(function(k){if(k!==id&&rel.indexOf(k)<0)rel.push(k);});
     rel=rel.slice(0,8);
-    var relHTML=rel.map(function(k){var x=d.videos[k];x.id=k;return cardHTML(x);}).join('');
+    var relHTML=rel.map(function(k){var x=d.videos[k];x.id=k;return cardHTML(x);}).join('').replace(/<img src="/g,'<img data-src="'); // defer related thumbs until playback starts (don't starve the first segment)
     if(!v.m){document.getElementById('main').innerHTML='<div class="player"><a class="back" href="#/">← 回首页</a><h1>'+esc(v.t)+'</h1><p class="meta">'+esc(v.dt||"")+'</p><p class="err">播放地址正在抓取，稍后再来试试。</p>'+(relHTML?'<div class="rel"><h2>相关推荐</h2><div class="grid">'+relHTML+'</div></div>':'')+'</div>';setNav('hot');window.scrollTo(0,0);return;}
     document.getElementById('main').innerHTML=
     '<div class="player"><a class="back" href="#/">← 回首页</a>'+
     '<h1>'+esc(v.t)+'</h1><p class="meta">'+esc(v.d||"")+' · '+fmtViews(v.v)+'次观看 · '+esc(v.dt||"")+'</p>'+
-    '<div class="vwrap"><video id="pv" src="'+esc(PROXY+v.m)+'" controls preload="metadata" poster="'+esc(v.th)+'" oncontextmenu="return false"></video><div id="spd">2倍速</div></div>'+
+    '<div class="vwrap"><video id="pv" src="'+esc(PROXY+v.m)+'" controls preload="auto" oncontextmenu="return false"></video><div id="spd">2倍速</div></div>'+
     (v.a?'<p class="byline">作者：<a class="author" href="#/q/user_'+encodeURIComponent(v.a)+'">'+esc(v.a)+'（看他别的视频 →）</a></p>':"")+
     '<div class="linesel"><button class="ls-toggle" id="lsToggle" type="button">线路：VIP高速1 ▾</button>'+
     '<div class="ls-opts" id="lsOpts" style="display:none">'+
@@ -246,6 +246,18 @@ function initPlayer(v){
     if(video.requestFullscreen){video.requestFullscreen().catch(function(){});}
     else if(video.webkitEnterFullscreen){try{video.webkitEnterFullscreen();}catch(e){}}
   });
+  // activate deferred related thumbnails once the first frame is in (the first
+  // segment has arrived, so thumbs can no longer starve it)
+  var relDone=false;
+  function activateRel(){
+    if(relDone) return; relDone=true;
+    document.querySelectorAll('.rel img[data-src]').forEach(function(im){
+      im.src=im.getAttribute('data-src'); im.removeAttribute('data-src');
+    });
+  }
+  video.addEventListener('loadeddata',activateRel);
+  video.addEventListener('playing',activateRel);
+  setTimeout(activateRel,30000); // fallback: never leave related blank forever
   // long-press 2x
   var lpTimer=null, lpOn=false;
   function lpStart(){if(lpOn)return;lpTimer=setTimeout(function(){lpOn=true;video.playbackRate=2;spd.style.display='block';},400);}
@@ -312,7 +324,8 @@ function initPlayer(v){
       if(hl)hl.innerHTML='各主机延迟：'+TM_HOSTS.map(function(h){var ms=hostLat[h];return h.replace(/^tm\./,'')+' <span class="lat '+latClass(ms)+'">'+(ms==null?'—':ms+'ms')+'</span>';}).join(' · ');
     });
   }
-  refreshLat();
+  // (latency probes deferred: only measured when the user opens the line menu,
+  // so 6 parallel fetches don't starve the first segment at startup)
   var tmTried=[],tmSwapCount=0;
   function tmSwap(){
     if(tmSwapCount>=10)return false;
