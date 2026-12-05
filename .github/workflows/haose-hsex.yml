@@ -1,0 +1,75 @@
+# haose hsex grab (hsex.men / 91lol.im -- the ORIGINAL Haose TV).
+# hsex-ONLY catalog (user decision 2026-12-05 20:45): builds a FRESH
+# index in haose-idx-hsex/; the 91porn.plus library is dropped.
+# Modes (workflow_dispatch input `mode`):
+#   probe -- small live test: list pages 1..N + enrich first M videos,
+#            writes haose/hsex-probe/probe.json (committed by this workflow).
+#            Run this FIRST and check probe.json before any full run.
+#   full  -- crawl sort=new list-1..1000, enrich every video, write the
+#            fresh index. Resumable via haose/hsex-progress.json; commits
+#            per chunk; stops at the time budget (re-dispatch continues).
+#   sync  -- new videos only (list pages 1..20 until a page yields zero
+#            new ids). Also runs on the schedule below (every 5h).
+# No secrets needed. Never touches haose/ (91porn.plus data) or haose-idx/.
+name: haose hsex grab
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'probe | full | sync'
+        required: false
+        default: 'probe'
+      pages:
+        description: 'probe: list pages to fetch'
+        required: false
+        default: '2'
+      enrich:
+        description: 'probe: videos to enrich'
+        required: false
+        default: '3'
+      budget:
+        description: 'fetch seconds for full/sync'
+        required: false
+        default: '1500'
+  schedule:
+    - cron: '17 */5 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: haose-hsex
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run hsex scraper
+        env:
+          HSEX_TIME_BUDGET: ${{ inputs.budget }}
+        run: |
+          MODE="${{ inputs.mode }}"
+          if [ "${{ github.event_name }}" = "schedule" ]; then MODE=sync; fi
+          if [ "$MODE" = "probe" ]; then
+            python3 haose/hsex.py probe --pages "${{ inputs.pages }}" --enrich "${{ inputs.enrich }}"
+          elif [ "$MODE" = "full" ]; then
+            python3 haose/hsex.py full
+          else
+            python3 haose/hsex.py sync
+          fi
+      - name: Commit probe/progress/index if changed
+        run: |
+          git config user.name "haose-hsex"
+          git config user.email "haose-hsex@users.noreply.github.com"
+          git add haose/hsex-probe haose/hsex-progress.json haose-idx-hsex 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "hsex: ${{ inputs.mode }} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git pull --rebase origin main || true
+            for i in 1 2 3; do git push origin main && break || { sleep 15; git pull --rebase origin main || true; }; done
+          fi
