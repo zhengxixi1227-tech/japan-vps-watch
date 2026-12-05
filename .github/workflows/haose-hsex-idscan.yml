@@ -1,0 +1,137 @@
+# haose hsex ID scan (full catalog, ~721k videos).
+# List pages only cover the newest 24k; this scans video IDs
+# 1..1,264,884 in 200 chunks x 6,325 IDs. One run does up to 50 chunks
+# in parallel (3 workers per chunk -- 10 workers x 50 roads got HTTP 429).
+# The derive job merges chunks into haose-idx-hsex/ and, if work remains
+# and no other idscan run is active, dispatches the next run (self-chain:
+# when a chunk finishes the next tops up, non-stop).
+# Re-dispatch is safe: finished chunks skip, unfinished resume from
+# next_id; derive dedups by video id AND by normalized title+author.
+# Never touches haose/ (91porn.plus data) or haose-idx/.
+name: haose hsex ID scan
+on:
+  workflow_dispatch:
+    inputs:
+      chunks:
+        description: 'Chunks per run (lanes): 1-50'
+        required: false
+        default: '50'
+      budget:
+        description: 'Fetch seconds per chunk job'
+        required: false
+        default: '900'
+      chain:
+        description: 'Self-chain next run when work remains (true/false)'
+        required: false
+        default: 'true'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: haose-hsex-idscan
+  cancel-in-progress: false
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      chunks: ${{ steps.mk.outputs.chunks }}
+      remaining: ${{ steps.mk.outputs.remaining }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: mk
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          N = int("${{ inputs.chunks }}")
+          unfinished = []
+          for c in range(200):
+              p = "haose-hsex-idscan/chunk-%02d.json" % c
+              done = False
+              if os.path.exists(p):
+                  try:
+                      done = bool(json.load(open(p, encoding="utf-8")).get("done"))
+                  except Exception:
+                      done = False
+              if not done:
+                  unfinished.append(c)
+          pick = unfinished[:N]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("chunks=" + json.dumps(pick) + "\n")
+              f.write("remaining=%d\n" % len(unfinished))
+          print("unfinished chunks: %d, picked: %s" % (len(unfinished), pick))
+          EOF
+  fetch:
+    needs: setup
+    if: needs.setup.outputs.chunks != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ${{ fromJSON(needs.setup.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run idscan chunk
+        env:
+          URN_PROXY_URLS: ${{ secrets.URN_PROXY_URLS }}
+          HSEX_PROXY_INDEX: ${{ matrix.chunk }}
+          HSEX_TIME_BUDGET: ${{ inputs.budget }}
+        run: python3 haose/hsex.py idscan --chunk ${{ matrix.chunk }}
+  derive:
+    needs: [setup, fetch]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Merge idscan chunks into haose-idx-hsex
+        run: python3 haose/hsex.py derive-idscan
+      - name: Chain next run if work remains
+        if: inputs.chain == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'EOF'
+          import json
+          unfinished = []
+          for c in range(200):
+              p = "haose-hsex-idscan/chunk-%02d.json" % c
+              done = False
+              if os.path.exists(p):
+                  try:
+                      done = bool(json.load(open(p, encoding="utf-8")).get("done"))
+                  except Exception:
+                      done = False
+              if not done:
+                  unfinished.append(c)
+          print("unfinished chunks: %d" % len(unfinished))
+          open("/tmp/unfinished.txt", "w").write(str(len(unfinished)))
+          EOF
+          REMAINING=$(cat /tmp/unfinished.txt)
+          if [ "$REMAINING" = "0" ]; then
+            echo "all chunks done, not chaining"
+            exit 0
+          fi
+          # do not dispatch if another idscan run is already active
+          ACTIVE=$(gh run list --workflow haose-hsex-idscan.yml \
+            --status in_progress --status queued --status waiting \
+            --limit 20 --json databaseId \
+            --jq '[.[] | select(.databaseId != ${{ github.run_id }})] | length')
+          echo "other active idscan runs: $ACTIVE"
+          if [ "$ACTIVE" != "0" ]; then
+            echo "another run is active, not chaining"
+            exit 0
+          fi
+          echo "chaining next run ($REMAINING chunks left)"
+          gh workflow run haose-hsex-idscan.yml \
+            -f chunks="${{ inputs.chunks }}" \
+            -f budget="${{ inputs.budget }}" \
+            -f chain=true
