@@ -1,0 +1,38 @@
+# haose bulk dispatch (slot filler): every 5 min, count fetch jobs
+# currently queued/running across in-progress bulk runs; free slots =
+# 50 - running. If free slots > 0 AND claimable micro-legs remain,
+# dispatch a new haose-bulk run with roads = min(free, claimable).
+# Total concurrent fetch jobs are capped at 50. Does nothing if
+# nothing is free or no legs remain. Own concurrency group (a fresh
+# count is always better, so a new dispatch cancels a running one).
+# The dispatcher uses GITHUB_TOKEN to call workflow_dispatch on the
+# same repo (actions: write) -- no browser needed. NOTE: GitHub fires
+# scheduled workflows ~hourly in practice; the watch also dispatches
+# this workflow when it sees a bulk run in progress, so freed slots
+# get filled within ~5 min.
+name: haose bulk dispatch (slot filler)
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: haose-bulk-dispatch
+  cancel-in-progress: true
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fill free slots with a new bulk run if legs remain
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: python3 haose/dispatch.py
