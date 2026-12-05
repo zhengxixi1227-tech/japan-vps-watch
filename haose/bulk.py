@@ -32,6 +32,7 @@ Stdlib only.
 """
 import json
 import os
+import random
 import resource
 import subprocess
 import sys
@@ -472,28 +473,17 @@ def main(cfg):
     log("start mode=%s cfg=%s" % (cfg.get("mode"), json.dumps(cfg)[:400]))
     mode = cfg.get("mode", "list")
     if mode == "road":
-        # Fallback: one road via the haose-mirror gate (sequential, for
-        # use when the matrix workflow file is not yet in place).
-        import argparse as _ap
-        _ns = _ap.Namespace(road=int(cfg.get("road", 0)),
-                            roads=int(cfg.get("roads", 20)),
-                            budget=int(cfg.get("budget", ROAD_BUDGET)),
-                            end_hint=int(cfg.get("end_page_hint", 28349)))
-        res = road_main(_ns)
-        # Derive right after the road so its results become
-        # visible/searchable (grams/idmap/order + manifest count) in
-        # THIS run instead of only after all roads finish: derive is
-        # budget-gated and resumable, so it takes only the time left
-        # in the 15-min workflow and the next run finishes the rest.
-        if res == 0:
-            try:
-                left = int(810 - (time.time() - t0))
-                if left > 60:
-                    _dn = _ap.Namespace(budget=min(DERIVE_BUDGET, left))
-                    derive_main(_dn)
-            except Exception as _e:
-                log("post-road derive failed (non-fatal): %s" % _e)
-        return res
+        # The haose-bulk matrix workflow owns road execution. The
+        # haose-mirror gate used to run a road as a fallback before
+        # the matrix workflow file existed; a gate road dispatched
+        # while a matrix run is active puts TWO workers on the same
+        # micro-legs and kills the matrix road on rebase conflict
+        # (run 47507830953 fetch (0) died this way: gate run
+        # 47507626235 did road 0 legs 0-1 while the matrix did the
+        # same). Never run a road from the gate: skip.
+        log("gate: road mode is owned by the haose-bulk matrix "
+            "workflow; skipping")
+        return 0
     if mode == "derive":
         # Fallback: derive via the haose-mirror gate.
         import argparse as _ap
@@ -618,30 +608,37 @@ def prog_path(m):
 
 def road_push(msg):
     """Commit + push a road's files (its meta shards + its progress
-    files). Roads touch disjoint files, so pull --rebase is clean;
-    retry the push a few times. Returns bool."""
+    files). Returns "ok" / "noop" / "conflict" / "failed".
+    Roads touch disjoint files, so pull --rebase is normally clean.
+    A rebase conflict means another writer touched our files (a
+    duplicate road worker, or derive editing our progress file) --
+    the caller recovers by resetting to origin and re-applying its
+    leg's in-memory entries; do NOT die here. A rejected push just
+    means another road pushed first: retry with jitter. At 40 roads
+    several pushers can collide in the same second, so retry the
+    rebase+push cycle up to 8 times."""
     git("config", "user.name", GIT_USER)
     git("config", "user.email", GIT_EMAIL)
     git("add", "haose-idx/meta", "haose-bulk-staging")
     rc, _ = git("diff", "--cached", "--quiet")
     if rc == 0:
-        return True
+        return "noop"
     rc, out = git("commit", "-m", msg)
     if rc != 0:
         log("road commit failed: %s" % out)
-        return False
-    for _ in range(5):
+        return "failed"
+    for attempt in range(8):
         rc, out = git("pull", "--rebase", "origin", "main")
         if rc != 0:
             git("rebase", "--abort")
             log("road rebase failed: %s" % out)
-            return False
+            return "conflict"
         rc, out = git("push", "origin", "main")
         if rc == 0:
-            return True
-        log("road push retry: %s" % out)
-        time.sleep(5)
-    return False
+            return "ok"
+        log("road push retry %d/8: %s" % (attempt + 1, out))
+        time.sleep(5 + random.random() * 10)
+    return "failed"
 
 
 class _Overflow(Exception):
@@ -717,6 +714,7 @@ def run_micro_leg(idx, lookup, m, t_end, end_hint, t0):
                                max(used) + 1)
     counts = {"added": 0, "enriched": 0, "upgraded": 0, "removed": 0,
               "failed": 0, "pending": 0}
+    run_seq_base = int(prog.get("seq_next", seq_start))
     state = {"since_commit": 0, "last_commit": time.time()}
 
     def save_prog():
@@ -725,14 +723,116 @@ def run_micro_leg(idx, lookup, m, t_end, end_hint, t0):
             json.dump(prog, f, ensure_ascii=False)
 
     def commit(msg):
+        nonlocal idx
         idx.write_meta_only(sorted(idx.dirty_meta))
         save_prog()
-        ok = road_push("bulk road micro-leg %02d: %s" % (m, msg))
-        if ok:
+        st = road_push("bulk road micro-leg %02d: %s" % (m, msg))
+        if st in ("ok", "noop"):
             idx.dirty_meta.clear()
             state["since_commit"] = 0
             state["last_commit"] = time.time()
-        return ok
+            return True
+        if st == "conflict":
+            # Another writer touched our files: reset to fresh origin,
+            # re-apply this leg's in-memory entries onto it, and push
+            # again once. Never die on the first conflict: at 40 roads
+            # a duplicate worker or a concurrent derive edit can land
+            # mid-leg, and the fetched work is still in memory.
+            log("MICRO-LEG %d push conflict; recovering onto origin" % m)
+            if recover_conflict():
+                idx.write_meta_only(sorted(idx.dirty_meta))
+                save_prog()
+                st2 = road_push("bulk road micro-leg %02d: %s (recovered)"
+                                % (m, msg))
+                if st2 in ("ok", "noop"):
+                    idx.dirty_meta.clear()
+                    state["since_commit"] = 0
+                    state["last_commit"] = time.time()
+                    return True
+                log("MICRO-LEG %d recovery push failed: %s" % (m, st2))
+            else:
+                log("MICRO-LEG %d recovery failed" % m)
+        return False
+
+    def recover_conflict():
+        """Reset to origin/main and re-apply this leg's in-memory
+        entries onto the fresh index. Returns True on success (idx is
+        rebound to the fresh Index). Entries already on origin (a
+        duplicate worker added the same video) are skipped; a seq
+        already occupied by a different video gets a fresh seq from
+        the merged seq counter. Progress cursors take the furthest
+        of local/fresh; list fields are unioned by id."""
+        nonlocal idx
+        snap = {s: list(e) for s, e in idx.meta.items()
+                if seq_start <= s < seq_end}
+        # Fetch FIRST: without it origin/main is the stale ref from
+        # checkout time, reset lands on the old base, and the
+        # recovered commit conflicts again on the same files.
+        git("fetch", "origin", "main")
+        git("reset", "--hard", "origin/main")
+        fresh = {}
+        if os.path.exists(ppath):
+            try:
+                fresh = json.load(open(ppath, encoding="utf-8"))
+            except Exception:
+                fresh = {}
+        new_idx = Index(IDX_DIR)
+        seq_next = max(int(prog.get("seq_next", seq_start)),
+                       int(fresh.get("seq_next", seq_start)))
+        skipped = 0
+        skipped_this_run = 0
+        for s in sorted(snap):
+            e = snap[s]
+            vid = e[0]
+            if vid in new_idx.id2seq:
+                skipped += 1
+                if s >= run_seq_base:
+                    skipped_this_run += 1
+                continue
+            if s in new_idx.meta and new_idx.meta[s][0] != vid:
+                # seq taken by another worker's video: fresh seq
+                if seq_next >= seq_end:
+                    log("MICRO-LEG %d recovery: seq space exhausted" % m)
+                    return False
+                s = seq_next
+                seq_next += 1
+            new_idx.meta[s] = e
+            new_idx.id2seq[vid] = s
+            new_idx.dirty_meta.add(s // 5000)
+        prog["next_page"] = max(int(prog.get("next_page", start)),
+                                int(fresh.get("next_page", start)))
+        prog["seq_next"] = seq_next
+        # Reporting counters only (shards are ground truth): the other
+        # worker's cumulative total plus this run's net new entries
+        # (duplicates of this run already on origin are subtracted).
+        counts["added"] = max(0, counts["added"] - skipped_this_run)
+        prog["added"] = int(fresh.get("added", 0)) + counts["added"]
+        prog["enriched"] = (int(fresh.get("enriched", 0))
+                            + counts["upgraded"])
+        for key in ("pending", "upgrades", "removed_ids"):
+            seen_ids = set()
+            merged = []
+            for p in list(prog.get(key, [])) + list(fresh.get(key, [])):
+                pid = p.get("id") if isinstance(p, dict) else p
+                if pid in seen_ids:
+                    continue
+                seen_ids.add(pid)
+                merged.append(p)
+            prog[key] = merged
+        prog["failed_pages"] = sorted(set(prog.get("failed_pages", []))
+                                      | set(fresh.get("failed_pages", [])))
+        for key in ("list_done", "enrich_done"):
+            prog[key] = bool(prog.get(key)) or bool(fresh.get(key))
+        prog["merged_upto"] = max(int(prog.get("merged_upto",
+                                               prog.get("seq_start", 0))),
+                                   int(fresh.get("merged_upto",
+                                                 fresh.get("seq_start", 0))))
+        if skipped:
+            log("MICRO-LEG %d recovery: %d entries already on origin, "
+                "skipped (%d of them this run's)"
+                % (m, skipped, skipped_this_run))
+        idx = new_idx
+        return True
 
     def apply_complete(vid, title, date, meta, is_new):
         if is_new:
@@ -882,14 +982,14 @@ def run_micro_leg(idx, lookup, m, t_end, end_hint, t0):
             pass
     if prog.get("list_done") and not prog.get("pending"):
         prog["enrich_done"] = True
+    prog["removed"] = int(prog.get("removed", 0)) + counts["removed"]
     counts["pending"] = len(prog.get("pending", []))
     if state["since_commit"] > 0:
         if not commit("micro-leg %02d checkpoint (page %s)"
                      % (m, prog.get("next_page"))):
             counts["push_failed"] = True
     else:
-        save_prog()
-        road_push("bulk road micro-leg %02d: progress" % m)
+        commit("progress")
     log("MICRO-LEG %d done: added=%d upgraded=%d removed=%d pending=%d "
         "list_done=%s enrich_done=%s next_page=%s (%.0fs)"
         % (m, counts["added"], counts["upgraded"], counts["removed"],
