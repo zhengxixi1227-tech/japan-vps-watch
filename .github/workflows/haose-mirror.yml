@@ -1,5 +1,9 @@
 # haose mirror: refresh 91porn.plus lists + fresh m3u8 every 30 min.
 # Only touches haose/data.json. Never touches hstv/ or hstv-test/.
+# Self-chains: each run dispatches the next one when it finishes, so
+# data.json stays fresh. Stream signatures last ~14 min, but GitHub's
+# scheduler only fires ~1/hour, which left long dead windows where
+# nothing could play. The chain keeps the refresh running on its own.
 name: haose mirror refresh
 on:
   schedule:
@@ -7,9 +11,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: haose-mirror
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -34,3 +39,25 @@ jobs:
             git pull --rebase origin main || true
             for i in 1 2 3; do git push origin main && break || { sleep 15; git pull --rebase origin main || true; }; done
           fi
+  chain:
+    needs: refresh
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Chain next refresh (keep data fresh)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Do not dispatch if another mirror run is already active.
+          ACTIVE=$(gh run list --workflow haose-mirror.yml \
+            --status in_progress --status queued --status waiting \
+            --limit 20 --json databaseId \
+            --jq '[.[] | select(.databaseId != ${{ github.run_id }})] | length')
+          echo "other active mirror runs: $ACTIVE"
+          if [ "$ACTIVE" != "0" ]; then
+            echo "another run is active, not chaining"
+            exit 0
+          fi
+          echo "chaining next mirror refresh"
+          gh workflow run haose-mirror.yml
