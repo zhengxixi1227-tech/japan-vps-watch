@@ -78,6 +78,8 @@ video.portrait{height:78vh;width:auto;max-width:100%;margin:0 auto;object-fit:co
 .cbtn.on{background:#c5000f}
 .ctime{color:#ddd;font-size:14px;white-space:nowrap}
 .ctime b{color:#ff2d2d}
+.qbadge{display:inline-block;background:#c5000f;color:#fff;font-size:14px;font-weight:700;padding:3px 10px;border-radius:11px;white-space:nowrap;vertical-align:middle}
+.card .qbdg{position:absolute;left:6px;bottom:6px;background:#c5000f;color:#fff;font-size:11px;font-weight:700;padding:2px 6px;border-radius:4px}
 .lnote{color:#999;font-size:12px;line-height:1.5;margin:4px 0 0}
 .rel{margin-top:18px}
 .rel h2{font-size:16px;margin:0 0 10px}
@@ -89,6 +91,17 @@ video.portrait{height:78vh;width:auto;max-width:100%;margin:0 auto;object-fit:co
 <main id="main"><p class="hint">正在加载…</p></main>
 <script>
 var DATA=null, DATA_AT=0, DATA_SRC='';
+var RES={}, RES_DONE=false; /* measured resolutions: res.json {v:{id:height-class}} */
+function loadRes(cb){
+  if(RES_DONE){cb();return;}
+  var done=false;
+  function fin(){if(!done){done=true;RES_DONE=true;cb();}}
+  fetch('res.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('no res');return r.json();}).then(function(j){RES=(j&&j.v)||{};fin();}).catch(fin);
+  setTimeout(fin,2000);
+}
+function resBucket(h){h=parseInt(h||'0',10);if(h>=1000)return 1080;if(h>=600)return 720;if(h>=450)return 480;if(h>=300)return 360;return h||0;}
+function resCache(){try{return JSON.parse(localStorage.getItem('zpx91_res')||'{}');}catch(e){return {};}}
+function resOf(id){return RES[id]||resCache()[id]||0;}
 var savedScroll=0; // list scroll position to restore when coming back from a video
 var CUR_SORT='hot', CUR_Q='', CUR_PAGE=1;
 function backHref(){
@@ -231,19 +244,20 @@ document.addEventListener('click',function(e){
   }
 });
 function loadData(cb){
-  if(DATA && Date.now()-DATA_AT<5*60*1000){cb(DATA);return;}
+  if(DATA && Date.now()-DATA_AT<5*60*1000){loadRes(function(){cb(DATA);});return;}
   fetch('../haose/data.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('live fail');return r.json();}).then(function(d){
     DATA_SRC='../haose/data.json';
-    DATA=applyFilter(d);DATA_AT=Date.now();cb(DATA);
+    DATA=applyFilter(d);DATA_AT=Date.now();loadRes(function(){cb(DATA);});
   }).catch(function(){
     fetch('data.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
       DATA_SRC='data.json';
-      DATA=applyFilter(d);DATA_AT=Date.now();cb(DATA);
+      DATA=applyFilter(d);DATA_AT=Date.now();loadRes(function(){cb(DATA);});
     }).catch(function(){document.getElementById('main').innerHTML='<p class="err">列表打不开，请稍后再试。</p>';});
   });
 }
 function cardHTML(v){
-  return '<div class="card"><a href="#/v/'+esc(v.id)+'"><div class="thumb"><img src="'+esc(v.th)+'" loading="lazy" alt=""><span class="dur">'+esc(v.d||"")+'</span></div><h3>'+esc(v.t)+'</h3></a><p>'+fmtViews(v.v)+'次观看 · '+esc(v.dt||"")+(v.a?' · <a class="author" href="#/q/user_'+encodeURIComponent(v.a)+'">'+esc(v.a)+'</a>':'')+'</p></div>';
+  var rq=resOf(v.id);
+  return '<div class="card"><a href="#/v/'+esc(v.id)+'"><div class="thumb"><img src="'+esc(v.th)+'" loading="lazy" alt=""><span class="dur">'+esc(v.d||"")+'</span>'+(rq?'<span class="qbdg">'+rq+'P</span>':'')+'</div><h3>'+esc(v.t)+'</h3></a><p>'+fmtViews(v.v)+'次观看 · '+esc(v.dt||"")+(v.a?' · <a class="author" href="#/q/user_'+encodeURIComponent(v.a)+'">'+esc(v.a)+'</a>':'')+'</p></div>';
 }
 function tabsHTML(on){
   var t=[['new','最新'],['hot','当前最热'],['month','本月最热'],['fav','收藏最多']];
@@ -532,6 +546,9 @@ function playerView(id){
     var v=d.videos[id];
     if(!v){document.getElementById('main').innerHTML='<p class="err">这个视频找不到了，可能已被删除。</p><a class="back" href="'+backHref()+'">← 回首页</a>';return;}
     v.id=id;
+    var rq=resOf(id);
+    var qbadgeHTML=rq?'<span id="qbadge" class="qbadge">'+rq+'P</span>':'<span id="qbadge" class="qbadge" style="display:none"></span>';
+    var qbadge2HTML=rq?'<span class="qbadge" id="qbadge2">'+rq+'P</span>':'<span class="qbadge" id="qbadge2" style="display:none"></span>';
     var rel=[];
     Object.keys(d.videos).forEach(function(k){if(k!==id&&d.videos[k].a&&v.a&&d.videos[k].a===v.a)rel.push(k);});
     (d.lists.hot||[]).forEach(function(k){if(k!==id&&rel.indexOf(k)<0)rel.push(k);});
@@ -540,10 +557,10 @@ function playerView(id){
     if(!v.m){document.getElementById('main').innerHTML='<div class="player"><a class="back" href="'+backHref()+'">← 回首页</a><h1>'+esc(v.t)+'</h1><p class="meta">'+esc(v.dt||"")+'</p><p class="err">播放地址正在抓取，稍后再来试试。</p>'+authorRowHTML(v)+'<p class="lnote">没有播放地址的视频先留着，地址有了就能播。</p>'+(relHTML?'<div class="rel"><h2>相关推荐</h2><div class="grid">'+relHTML+'</div></div>':'')+'</div>';setNav('home');refreshActBtns();window.scrollTo(0,0);return;}
     document.getElementById('main').innerHTML=
     '<div class="player"><a class="back" href="'+backHref()+'">← 回首页</a>'+
-    '<h1>'+esc(v.t)+'</h1><p class="meta">'+esc(v.d||"")+' · '+fmtViews(v.v)+'次观看 · '+esc(v.dt||"")+'<span id="qbadge"></span></p>'+
+    '<h1>'+esc(v.t)+'</h1><p class="meta">'+esc(v.d||"")+' · '+fmtViews(v.v)+'次观看 · '+esc(v.dt||"")+' '+qbadgeHTML+'</p>'+
     '<div class="vwrap"><video id="pv" src="'+esc(v.m)+'" preload="auto" poster="'+esc(v.th)+'" crossorigin="anonymous" playsinline webkit-playsinline></video><div id="spd">2倍速</div><div class="seekind" id="seekindL"><span class="arr">◀◀</span></div><div class="seekind" id="seekindR"><span class="arr">▶▶</span></div>'+
     '<div class="controls"><div class="pbar" id="pbar"><div class="track"></div><div class="buf" id="pbuf"></div><div class="played" id="pplayed"></div><div class="handle" id="phandle"></div></div>'+
-    '<div class="crow"><button class="cbtn" id="pback" aria-label="后退">◀</button><button class="cbtn" id="pplay">▶ 播放</button><span class="ctime"><b id="pcur">00:00</b> / <span id="ptot">'+esc(v.d||"")+'</span></span><button class="cbtn" id="pfwd" aria-label="前进">▶</button><button class="cbtn" id="pspd">2倍速</button><button class="cbtn" id="pfs">全屏</button><a class="cbtn" id="pdl" href="'+esc(v.m)+'" download>⬇ 下载</a></div></div></div>'+
+    '<div class="crow"><button class="cbtn" id="pback" aria-label="后退">◀</button><button class="cbtn" id="pplay">▶ 播放</button><span class="ctime"><b id="pcur">00:00</b> / <span id="ptot">'+esc(v.d||"")+'</span></span>'+qbadge2HTML+'<button class="cbtn" id="pfwd" aria-label="前进">▶</button><button class="cbtn" id="pspd">2倍速</button><button class="cbtn" id="pfs">全屏</button><a class="cbtn" id="pdl" href="'+esc(v.m)+'" download>⬇ 下载</a></div></div></div>'+
     '<p class="perr" id="perr" style="display:none"></p>'+
     (v.a?'<p class="byline">作者：<a class="author" href="#/q/user_'+encodeURIComponent(v.a)+'">'+esc(v.a)+'（看他别的视频 →）</a></p>':'')+
     authorRowHTML(v)+
@@ -596,8 +613,11 @@ function initPlayer(v){
   video.addEventListener('progress',updateBar);
   video.addEventListener('loadedmetadata',updateBar);
   video.addEventListener('loadedmetadata',function(){
-    var q=document.getElementById('qbadge');
-    if(q&&video.videoHeight){q.textContent=' · '+video.videoHeight+'P';}
+    var b=resBucket(video.videoHeight||0);
+    if(!b)return;
+    var lbl=b+'P';
+    ['qbadge','qbadge2'].forEach(function(i){var q=document.getElementById(i);if(q){q.textContent=lbl;q.style.display='inline-block';}});
+    try{var rc=resCache();rc[v.id]=b;localStorage.setItem('zpx91_res',JSON.stringify(rc));}catch(e){}
   });
   var barTimer=setInterval(function(){
     if(!document.body.contains(video)){clearInterval(barTimer);return;}
