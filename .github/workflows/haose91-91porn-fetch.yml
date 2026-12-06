@@ -1,0 +1,47 @@
+# haose91: fetch 91porn.com lists via residential proxy, match to the
+# 91porn.plus mirror for play URLs, merge into haose91/data.json.
+# Runs every 30 min. Search terms rotate across runs so coverage
+# accumulates (merge never deletes). Only touches haose91/data.json.
+name: haose91 91porn fetch
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: haose91-fetch
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch 91porn.com + merge
+        env:
+          URN_PROXY_URLS: ${{ secrets.URN_PROXY_URLS }}
+          HAOSE91_MIRROR: haose/data.json
+          HAOSE91_PREV: haose91/data.json
+          HAOSE91_OUT: haose91/data.json
+          HAOSE91_TERMS_PER_RUN: "6"
+          HAOSE91_PAGES_PER_TERM: "30"
+          HAOSE91_LIST_PAGES: "12"
+          HAOSE91_CAT_PAGES: "12"
+        run: python3 haose91/fetch91.py
+      - name: Commit data.json if changed
+        run: |
+          git config user.name "haose91-fetch"
+          git config user.email "haose91-fetch@users.noreply.github.com"
+          git add haose91/data.json
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "haose91: fetch 91porn.com $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git pull --rebase origin main || true
+            for i in 1 2 3; do git push origin main && break || { sleep 15; git pull --rebase origin main || true; }; done
+          fi
