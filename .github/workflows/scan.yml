@@ -14,6 +14,10 @@ name: VPS stock scan
 # GitHub does not pause the schedule after 60 days without pushes).
 # On a hit, HIT.md is written/updated. No emails, no notifications --
 # the files in this repo ARE the signal.
+# 2026-12-06: commit step now pulls --rebase before pushing (with a
+# soft-reset fallback) -- main moves constantly from the haose
+# workflows, so a plain push was rejected as non-fast-forward and
+# every run failed from 2026-12-05 ~16:38 UTC onward.
 
 on:
   schedule:
@@ -28,6 +32,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -39,4 +45,5 @@ jobs:
           git config user.email "vps-watch-bot@users.noreply.github.com"
           git add -A
           git diff --cached --quiet || git commit -m "scan $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git pull --rebase || { git rebase --abort || true; git fetch origin main; git reset --soft origin/main; git add -A; git diff --cached --quiet || git commit -m "scan $(date -u +%Y-%m-%dT%H:%M:%SZ)"; }
           git push
