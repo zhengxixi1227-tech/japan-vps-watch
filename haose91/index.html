@@ -88,14 +88,14 @@ video.portrait{height:78vh;width:auto;max-width:100%;margin:0 auto;object-fit:co
 <script>
 var DATA=null, DATA_AT=0, DATA_SRC='';
 var savedScroll=0; // list scroll position to restore when coming back from a video
-var TAGS=['母狗','调教','小母狗','自拍','原创','后入','黑丝','人妻','完整版','肥臀'];
+var TAGS=['后入','母狗','原创','少妇','人妻','老婆','黑丝','熟女','内射','女友'];
 var TM_HOSTS=["tm.losers.app","tm.helloye.com","tm.family4k.com","tm.365novel.com","tm.pppsuccess.com","tm.fuck.domains"];
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function fmtViews(n){n=parseInt(n||"0",10);if(!n)return "";if(n>=10000)return (n/10000).toFixed(1)+"万";if(n>=1000)return (n/1000).toFixed(1)+"k";return String(n);}
 function isJP(t){t=String(t||"");if(/[\u3040-\u309F\u30A0-\u30FF]/.test(t))return true;if(/[A-Za-z]{2,}[-\s]?\d{3,}/.test(t))return true;if(/日本|日系|女优|东京|大阪|骑兵|步兵/.test(t))return true;return false;}
 function isWest(t){return /欧美|梅兰妮|梦露|Monroe|Riley Reid|Mia Khalifa|Lisa Ann|Brandi Love|Angela White|Abella Danger|Stoya|Tori Black|european|france|french|interracial|latina|ebony|blonde|german|italian|russian|czech|brazilian|american|british|western|caucasian|spain|italia|deutsch/i.test(String(t||""));}
 function hasCJK(v){return /[\u4e00-\u9fff]/.test((v.t||'')+' '+(v.a||'')+' '+((v.tg||[]).join(' ')));}
-/* ---- 内容过滤：只留自拍 + 国产SM，不要日韩欧美 ---- */
+/* ---- 内容过滤：91porn 全站本来就是国产自拍，只去掉日韩欧美 ---- */
 var SM_RE=/bdsm|(^|[^a-z])sm([^a-z]|$)/i;
 var SM_CN=['调教','捆绑','性虐','虐待','母狗','母猪','束缚','凌辱','性奴','奴隶'];
 function isZipai(v){
@@ -130,7 +130,6 @@ function applyFilter(d){
   for(id in src){
     v=src[id];
     if(!v)continue;
-    if(!isZipai(v)&&!isSM(v))continue;
     if(isJP(v.t)||isWest(v.t))continue;
     if(!hasCJK(v))continue;
     if(v.a&&(/欧美/.test(v.a)||/[\u3040-\u309F\u30A0-\u30FF]/.test(v.a)))continue;
@@ -362,7 +361,7 @@ function listView(sort,q,page){
       (q?'<div class="sec">'+esc(title)+' · 共 '+ids.length+' 条</div>':'')+
       '<div class="grid" id="vgrid"></div>'+
       listFootHTML()+
-      '<p class="hint">只显示国产自拍和国产SM视频，不用登录，直接搜索，想搜就搜没有等待。VIP已解锁：高清、不限量、无广告、可下载。共收录 '+(d.count||ids.length)+' 个视频；搜索查标题、作者、标签。数据随主站更新，新视频会自动出现。</p>';
+      '<p class="hint">全站都是国产自拍，不用登录，直接搜索，想搜就搜没有等待。VIP已解锁：高清、不限量、无广告、可下载。共收录 '+(d.count||ids.length)+' 个视频；搜索查标题、作者、标签。数据随主站更新，新视频会自动出现。</p>';
     bindListFoot();
     renderMore();
     if(page&&page>1) jumpToPage(page);
@@ -421,7 +420,7 @@ function followingView(){
 }
 function forumView(){
   loadData(function(d){
-    var ids=Object.keys(d.videos).filter(function(id){return isZipai(d.videos[id]);})
+    var ids=Object.keys(d.videos)
       .sort(function(a,b){
         var c=(d.videos[b].dt||'').localeCompare(d.videos[a].dt||'');
         return c!==0?c:((d.videos[b].v||0)-(d.videos[a].v||0));
@@ -431,7 +430,7 @@ function forumView(){
       '<div class="sec">自拍论坛 · 共 '+ids.length+' 条</div>'+
       '<div class="grid" id="vgrid"></div>'+
       listFootHTML()+
-      '<p class="hint">这里是自拍区，只显示国产自拍视频，不用登录。</p>';
+      '<p class="hint">这里是自拍区，全站都是国产自拍，不用登录。</p>';
     bindListFoot();
     renderMore();
     setNav('forum');
