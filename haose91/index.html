@@ -5,41 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>91精选</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#141414;color:#eee;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html,body{overflow-x:hidden}body{margin:0;background:#141414;color:#eee;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}img,video{max-width:100%}
 header{background:#2b333f;position:sticky;top:0;z-index:10}
 header .bar{max-width:760px;margin:0 auto;padding:10px 12px;display:flex;align-items:center;gap:10px}
 header .brand{color:#fff;font-size:18px;font-weight:700;white-space:nowrap;text-decoration:none}
 header .brand b{color:#ff4d4d}
 header .vip{background:#f5c518;color:#111;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap}
-header form{flex:1;display:flex}
-header input{flex:1;min-width:0;padding:8px 10px;border-radius:6px 0 0 6px;border:0;background:#1c222c;color:#eee;font-size:15px;outline:none}
-header button{padding:8px 12px;border-radius:0 6px 6px 0;border:0;background:#c5000f;color:#fff;font-size:15px}
+header form{flex:1;display:flex;min-width:0}
+header input{flex:1;min-width:0;padding:8px 10px;border-radius:6px 0 0 6px;border:0;background:#1c222c;color:#eee;font-size:14px;outline:none}
+header button{padding:8px 12px;border-radius:0 6px 6px 0;border:0;background:#c5000f;color:#fff;font-size:14px}
 nav{background:#1c222c;border-bottom:1px solid #333}
 nav .row{max-width:760px;margin:0 auto;padding:0 12px;display:flex;gap:4px;overflow-x:auto}
-nav a{color:#ccc;text-decoration:none;font-size:15px;padding:11px 12px;white-space:nowrap}
+nav a{color:#ccc;text-decoration:none;font-size:14px;padding:11px 12px;white-space:nowrap}
 nav a.on{color:#fff;border-bottom:2px solid #c5000f}
 main{max-width:760px;margin:0 auto;padding:12px}
 a{color:#eee;text-decoration:none}
 .tabs{display:flex;gap:8px;margin:4px 0 12px;flex-wrap:wrap}
-.tabs a{padding:8px 16px;border-radius:20px;background:#222;font-size:15px}
+.tabs a{padding:8px 16px;border-radius:20px;background:#222;font-size:14px}
 .tabs a.on{background:#c5000f;color:#fff}
-.tabs button{padding:8px 16px;border-radius:20px;background:#222;font-size:15px;color:#eee;border:0}
+.tabs button{padding:8px 16px;border-radius:20px;background:#222;font-size:14px;color:#eee;border:0}
 .tabs button.on{background:#c5000f;color:#fff}
 .tags{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
-.tags a{padding:6px 14px;border-radius:16px;background:#1c222c;color:#bbb;font-size:14px}
+.tags a{padding:6px 14px;border-radius:16px;background:#1c222c;color:#bbb;font-size:13px}
 .tags a.on{background:#c5000f;color:#fff}
 .sec{font-size:16px;font-weight:700;margin:14px 0 10px;color:#fff}
 .sec:first-child{margin-top:4px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#222;display:block}
 .card .thumb{position:relative;display:block}
 .card .dur{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.8);color:#fff;font-size:11px;padding:2px 6px;border-radius:4px}
-.card{padding-bottom:8px}
-.card h3{font-size:15px;line-height:1.55;margin:8px 0 4px;font-weight:500;color:#ffa500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card p{color:#999;font-size:13px;line-height:1.6;margin:5px 0 0}
-.card .byline{font-size:16px;font-weight:700;margin:9px 0 2px;line-height:1.6}
-.byline .author{color:#e16659;font-weight:700;text-decoration:none}
-.acts{display:flex;gap:10px;margin-top:10px}
+.card h3{font-size:14px;line-height:1.35;margin:6px 0 2px;font-weight:500;color:#ffa500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card p{color:#999;font-size:12px;margin:0}
+.card p .author{color:#e16659}
 .abtn{padding:6px 12px;border-radius:16px;border:0;background:#222;color:#eee;font-size:13px}
 .abtn.on{background:#c5000f;color:#fff}
 .hint{color:#aaa;font-size:13px;line-height:1.6}
@@ -48,17 +45,16 @@ a{color:#eee;text-decoration:none}
 .pager a.off{opacity:.4;pointer-events:none}
 .pager .pginfo{color:#ccc;font-size:14px}
 .pager input{width:64px;padding:8px 6px;border-radius:6px;border:0;background:#1c222c;color:#eee;font-size:14px;text-align:center}
-.pager .pgnum.on{background:#c5000f;color:#fff}
-.pager .pgdots{color:#888;font-size:14px}
 .err{color:#ff8a80;font-size:14px}
 .perr{color:#ff8a80;font-size:14px;background:#2b1a1a;border:1px solid #7a2e2e;border-radius:8px;padding:10px 12px;line-height:1.5}
 .back{display:inline-block;margin:6px 0 10px;color:#e16659}
-.player h1{font-size:18px;line-height:1.5;margin:10px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.meta{color:#999;font-size:13px;line-height:1.6;margin:0 0 12px}
-.byline{font-size:16px;margin:10px 0;color:#ccc}
-.player .byline{font-size:18px;font-weight:700;padding:12px 14px;background:#1c1c1c;border-radius:8px;line-height:1.6}
+.player h1{font-size:18px;line-height:1.4;margin:8px 0}
+.meta{color:#999;font-size:13px;margin:0 0 10px}
+.byline{font-size:16px;margin:10px 0;color:#999}
 .author{color:#e16659}
-.pacts{display:flex;gap:10px;margin:10px 0;flex-wrap:wrap}
+.pacts{display:flex;gap:10px;margin:10px 0;flex-wrap:wrap;align-items:center}
+.pauth{font-size:15px;color:#999}
+.pauth .author{color:#e16659;font-weight:700}
 .pacts .abtn{padding:10px 18px;font-size:15px}
 .frow{display:flex;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid #2a2a2a}
 .frow .nm{flex:1;font-size:16px}
@@ -69,23 +65,22 @@ video.portrait{height:78vh;width:auto;max-width:100%;margin:0 auto;object-fit:co
 #spd{display:none;position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;font-size:15px;font-weight:700;padding:6px 14px;border-radius:20px;z-index:5;pointer-events:none}
 .seekind{position:absolute;top:50%;transform:translateY(-50%);display:none;flex-direction:column;align-items:center;justify-content:center;width:88px;height:88px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;z-index:6;pointer-events:none}
 .seekind .arr{font-size:30px;line-height:1}
-.seekind .t{font-size:13px;margin-top:5px}
 #seekindL{left:13%}
 #seekindR{right:13%}
 .controls{padding:10px 10px 12px;background:#0a0a0a}
 .pbar{position:relative;height:26px;touch-action:none;cursor:pointer}
 .pbar .track{position:absolute;left:0;right:0;top:9px;height:8px;border-radius:4px;background:#3a3a3a}
 .pbar .buf{position:absolute;left:0;top:9px;height:8px;border-radius:4px;background:#8fa8c0;width:0}
-.pbar .played{position:absolute;left:0;top:9px;height:8px;border-radius:4px;background:#fff;width:0}
-.pbar .handle{position:absolute;top:13px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #fff;transform:translate(-50%,-50%);left:0;box-shadow:0 0 6px rgba(0,0,0,.6)}
-.crow{display:flex;align-items:center;gap:12px;margin-top:6px}
-.cbtn{padding:8px 16px;border-radius:20px;border:0;background:#222;color:#fff;font-size:14px}
+.pbar .played{position:absolute;left:0;top:9px;height:8px;border-radius:4px;background:#ff2d2d;width:0}
+.pbar .handle{position:absolute;top:13px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #ff2d2d;transform:translate(-50%,-50%);left:0;box-shadow:0 0 6px rgba(0,0,0,.6)}
+.crow{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.cbtn{padding:8px 12px;border-radius:20px;border:0;background:#222;color:#fff;font-size:14px}
 .cbtn.on{background:#c5000f}
 .ctime{color:#ddd;font-size:14px;white-space:nowrap}
-.ctime b{color:#fff}
-.lnote{color:#999;font-size:13px;line-height:1.8;margin:8px 0}
-.rel{margin-top:26px}
-.rel h2{font-size:16px;margin:0 0 14px}
+.ctime b{color:#ff2d2d}
+.lnote{color:#999;font-size:12px;line-height:1.5;margin:4px 0 0}
+.rel{margin-top:18px}
+.rel h2{font-size:16px;margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -248,11 +243,7 @@ function loadData(cb){
   });
 }
 function cardHTML(v){
-  return '<div class="card"><a href="#/v/'+esc(v.id)+'"><div class="thumb"><img src="'+esc(v.th)+'" loading="lazy" alt=""><span class="dur">'+esc(v.d||"")+'</span></div><h3>'+esc(v.t)+'</h3></a>'+
-  (v.a?'<div class="byline">作者：<a class="author" href="#/q/user_'+encodeURIComponent(v.a)+'">'+esc(v.a)+'（全部视频 →）</a></div>':'')+
-  '<p>'+fmtViews(v.v)+'次观看 · '+esc(v.dt||"")+'</p>'+
-  '<div class="acts"><button type="button" class="abtn'+(isFav(v.id)?' on':'')+'" data-fav="'+esc(v.id)+'" data-base="收藏">'+(isFav(v.id)?'★ 已收藏':'☆ 收藏')+'</button>'+
-  '<button type="button" class="abtn'+(isFollowing(v.a||'')?' on':'')+'" data-fol="'+esc(v.a||"")+'" data-base="关注">'+(isFollowing(v.a||'')?'✓ 已关注':'＋ 关注')+'</button></div></div>';
+  return '<div class="card"><a href="#/v/'+esc(v.id)+'"><div class="thumb"><img src="'+esc(v.th)+'" loading="lazy" alt=""><span class="dur">'+esc(v.d||"")+'</span></div><h3>'+esc(v.t)+'</h3></a><p>'+fmtViews(v.v)+'次观看 · '+esc(v.dt||"")+(v.a?' · <a class="author" href="#/q/user_'+encodeURIComponent(v.a)+'">'+esc(v.a)+'</a>':'')+'</p></div>';
 }
 function tabsHTML(on){
   var t=[['new','最新'],['hot','当前最热'],['month','本月最热'],['fav','收藏最多']];
@@ -271,20 +262,6 @@ function pageHref(sort,q,page){
   if(q) return '#/q/'+encodeURIComponent(q)+'/p'+page;
   return '#/'+sort+'/p'+page;
 }
-function pageNumsHTML(sort,q,page,pages){
-  var out=[], i, seen={};
-  function add(n){ if(n>=1&&n<=pages&&!seen[n]){seen[n]=1;out.push(n);} }
-  add(1); add(pages);
-  for(i=page-2;i<=page+2;i++) add(i);
-  out.sort(function(a,b){return a-b;});
-  var html='', prev=0;
-  out.forEach(function(n){
-    if(prev&&n-prev>1) html+='<span class="pgdots">…</span>';
-    html+='<a class="pgnum'+(n===page?' on':'')+'" href="'+pageHref(sort,q,n)+'">'+n+'</a>';
-    prev=n;
-  });
-  return html;
-}
 function pagerHTML(sort,q,page,total){
   var pages=Math.max(1,Math.ceil(total/PAGE_SIZE));
   page=Math.max(1,Math.min(pages,page));
@@ -292,7 +269,6 @@ function pagerHTML(sort,q,page,total){
   h+='<a class="'+(page<=1?'off':'')+'" href="'+pageHref(sort,q,1)+'">首页</a>';
   h+='<a class="'+(page<=1?'off':'')+'" href="'+pageHref(sort,q,page-1)+'">上一页</a>';
   h+='<span class="pginfo">第 '+page+' 页 / 共 '+pages+' 页</span>';
-  h+=pageNumsHTML(sort,q,page,pages);
   h+='<a class="'+(page>=pages?'off':'')+'" href="'+pageHref(sort,q,page+1)+'">下一页</a>';
   h+='<a class="'+(page>=pages?'off':'')+'" href="'+pageHref(sort,q,pages)+'">尾页</a>';
   h+='<input id="jumpPg" type="number" min="1" max="'+pages+'" placeholder="页码"><button type="button" id="jumpBtn">跳页</button>';
@@ -355,7 +331,7 @@ function listView(sort,q,page){
       (q?'<div class="sec">'+esc(title)+' · 共 '+ids.length+' 条</div>':'')+
       '<div class="grid">'+(cards||'<p class="err">没有找到视频，换个词试试。</p>')+'</div>'+
       pagerHTML(sort,q,page,total)+
-      '<p class="hint">全站都是国产自拍，不用登录，直接搜索，想搜就搜没有等待。VIP已解锁：高清、不限量、无广告、可下载。共收录 '+(d.count||ids.length)+' 个视频；搜索查标题、作者、标签。数据随主站更新，新视频会自动出现。</p>';
+      '<p class="hint">全站都是国产自拍，不用登录，直接搜索，想搜就搜没有等待。VIP已解锁：最高清晰度、不限量、无广告、可下载。共收录 '+(d.count||ids.length)+' 个视频；搜索查标题、作者、标签。数据随主站更新，新视频会自动出现。</p>';
     bindPager(sort,q,pages);
     setNav('home');
     if(savedScroll>0){var y=savedScroll;savedScroll=0;requestAnimationFrame(function(){window.scrollTo(0,y);});setTimeout(function(){window.scrollTo(0,y);},150);}
@@ -445,7 +421,7 @@ function vipView(){
     '<div class="frow"><span class="nm">没有广告</span><span class="cnt">已解锁</span></div>'+
     '<div class="frow"><span class="nm">下载视频</span><span class="cnt">已解锁</span></div>'+
     '<div class="frow"><span class="nm">搜索没有等待，想搜就搜</span><span class="cnt">已解锁</span></div>'+
-    '<p class="hint">所有视频都是高清线，点开就能看。</p>';
+    '<p class="hint">按源站最高清晰度播放：新视频 720P，老视频源站只有 360P 的就播 360P。</p>';
   setNav('vip');
   window.scrollTo(0,0);
 }
@@ -536,6 +512,20 @@ function fmtTime(s){
   if(h) return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(ss).padStart(2,"0");
   return String(m).padStart(2,"0")+":"+String(ss).padStart(2,"0");
 }
+function authorRowHTML(v){
+  var a=(v.a||'').trim();
+  var auth;
+  if(a){
+    auth='<span class="pauth">作者：<a class="author" href="#/q/user_'+encodeURIComponent(a)+'">'+esc(a)+'（全部视频 →）</a></span>';
+  }else if(v.tg&&v.tg.length){
+    auth='<span class="pauth">作者：<a class="author" href="#/q/'+encodeURIComponent(v.tg[0])+'">未知作者</a></span>';
+  }else{
+    auth='<span class="pauth">作者：未知作者</span>';
+  }
+  return '<div class="pacts">'+auth+
+    '<button type="button" class="abtn'+(isFav(v.id)?' on':'')+'" data-fav="'+esc(v.id)+'" data-base="收藏这个视频">'+(isFav(v.id)?'★ 已收藏这个视频':'☆ 收藏这个视频')+'</button>'+
+    (a?'<button type="button" class="abtn'+(isFollowing(a)?' on':'')+'" data-fol="'+esc(a)+'" data-base="关注作者">'+(isFollowing(a)?'✓ 已关注作者':'＋ 关注作者')+'</button>':'')+'</div>';
+}
 function playerView(id){
   savedScroll=window.scrollY||window.pageYOffset||0; // remember list position
   loadData(function(d){
@@ -547,18 +537,17 @@ function playerView(id){
     (d.lists.hot||[]).forEach(function(k){if(k!==id&&rel.indexOf(k)<0)rel.push(k);});
     rel=rel.slice(0,8);
     var relHTML=rel.map(function(k){var x=d.videos[k];x.id=k;return cardHTML(x);}).join('');
-    if(!v.m){document.getElementById('main').innerHTML='<div class="player"><a class="back" href="'+backHref()+'">← 回首页</a><h1>'+esc(v.t)+'</h1><p class="meta">'+esc(v.dt||"")+'</p>'+(v.a?'<p class="byline">作者：<a class="author" href="#/q/user_'+encodeURIComponent(v.a)+'">'+esc(v.a)+'（全部视频 →）</a></p>':'')+'<p class="err">播放地址正在抓取，稍后再来试试。</p>'+(relHTML?'<div class="rel"><h2>相关推荐</h2><div class="grid">'+relHTML+'</div></div>':'')+'</div>';setNav('home');window.scrollTo(0,0);return;}
+    if(!v.m){document.getElementById('main').innerHTML='<div class="player"><a class="back" href="'+backHref()+'">← 回首页</a><h1>'+esc(v.t)+'</h1><p class="meta">'+esc(v.dt||"")+'</p><p class="err">播放地址正在抓取，稍后再来试试。</p>'+authorRowHTML(v)+'<p class="lnote">没有播放地址的视频先留着，地址有了就能播。</p>'+(relHTML?'<div class="rel"><h2>相关推荐</h2><div class="grid">'+relHTML+'</div></div>':'')+'</div>';setNav('home');refreshActBtns();window.scrollTo(0,0);return;}
     document.getElementById('main').innerHTML=
     '<div class="player"><a class="back" href="'+backHref()+'">← 回首页</a>'+
-    '<h1>'+esc(v.t)+'</h1><p class="meta">'+esc(v.d||"")+' · '+fmtViews(v.v)+'次观看 · '+esc(v.dt||"")+'</p>'+
-    (v.a?'<p class="byline">作者：<a class="author" href="#/q/user_'+encodeURIComponent(v.a)+'">'+esc(v.a)+'（全部视频 →）</a></p>':'')+
-    '<div class="vwrap"><video id="pv" src="'+esc(v.m)+'" preload="auto" poster="'+esc(v.th)+'" crossorigin="anonymous" playsinline webkit-playsinline></video><div id="spd">2倍速</div><div class="seekind" id="seekindL"><span class="arr">◀◀</span><span class="t">10秒</span></div><div class="seekind" id="seekindR"><span class="arr">▶▶</span><span class="t">10秒</span></div>'+
+    '<h1>'+esc(v.t)+'</h1><p class="meta">'+esc(v.d||"")+' · '+fmtViews(v.v)+'次观看 · '+esc(v.dt||"")+'<span id="qbadge"></span></p>'+
+    '<div class="vwrap"><video id="pv" src="'+esc(v.m)+'" preload="auto" poster="'+esc(v.th)+'" crossorigin="anonymous" playsinline webkit-playsinline></video><div id="spd">2倍速</div><div class="seekind" id="seekindL"><span class="arr">◀◀</span></div><div class="seekind" id="seekindR"><span class="arr">▶▶</span></div>'+
     '<div class="controls"><div class="pbar" id="pbar"><div class="track"></div><div class="buf" id="pbuf"></div><div class="played" id="pplayed"></div><div class="handle" id="phandle"></div></div>'+
-    '<div class="crow"><button class="cbtn" id="pback">◀ 10秒</button><button class="cbtn" id="pplay">▶ 播放</button><span class="ctime"><b id="pcur">00:00</b> / <span id="ptot">'+esc(v.d||"")+'</span></span><button class="cbtn" id="pfwd">10秒 ▶</button><button class="cbtn" id="pspd">2倍速</button><button class="cbtn" id="pfs">全屏</button><a class="cbtn" id="pdl" href="'+esc(v.m)+'" download>⬇ 下载</a></div></div></div>'+
+    '<div class="crow"><button class="cbtn" id="pback" aria-label="后退">◀</button><button class="cbtn" id="pplay">▶ 播放</button><span class="ctime"><b id="pcur">00:00</b> / <span id="ptot">'+esc(v.d||"")+'</span></span><button class="cbtn" id="pfwd" aria-label="前进">▶</button><button class="cbtn" id="pspd">2倍速</button><button class="cbtn" id="pfs">全屏</button><a class="cbtn" id="pdl" href="'+esc(v.m)+'" download>⬇ 下载</a></div></div></div>'+
     '<p class="perr" id="perr" style="display:none"></p>'+
-    '<div class="pacts"><button type="button" class="abtn'+(isFav(id)?' on':'')+'" data-fav="'+esc(id)+'" data-base="收藏这个视频">'+(isFav(id)?'★ 已收藏这个视频':'☆ 收藏这个视频')+'</button>'+
-    (v.a?'<button type="button" class="abtn'+(isFollowing(v.a)?' on':'')+'" data-fol="'+esc(v.a)+'" data-base="关注作者">'+(isFollowing(v.a)?'✓ 已关注作者':'＋ 关注作者')+'</button>':'')+'</div>'+
-    '<p class="lnote">VIP高速线（高清）。点 ▶ 播放在页面里，不会全屏；想全屏点右边的全屏按钮。双击视频左边退10秒、右边进10秒；点一下视频就显示 ◀ ▶ 快进快退箭头，松开就没了；长按视频 2 倍速。⬇ 下载可以把视频存下来。</p>'+
+    (v.a?'<p class="byline">作者：<a class="author" href="#/q/user_'+encodeURIComponent(v.a)+'">'+esc(v.a)+'（看他别的视频 →）</a></p>':'')+
+    authorRowHTML(v)+
+    '<p class="lnote">VIP高速线。点 ▶ 播放在页面里，不会全屏；想全屏点全屏按钮。双击视频左边 ◀ 后退、右边 ▶ 前进；点一下视频就显示 ◀ ▶ 箭头，松开就没了；长按视频 2 倍速。</p>'+
     '<div class="rel"><h2>相关推荐</h2><div class="grid">'+relHTML+'</div></div></div>';
     setNav('home');
     initPlayer(v);
@@ -606,6 +595,10 @@ function initPlayer(v){
   video.addEventListener('timeupdate',updateBar);
   video.addEventListener('progress',updateBar);
   video.addEventListener('loadedmetadata',updateBar);
+  video.addEventListener('loadedmetadata',function(){
+    var q=document.getElementById('qbadge');
+    if(q&&video.videoHeight){q.textContent=' · '+video.videoHeight+'P';}
+  });
   var barTimer=setInterval(function(){
     if(!document.body.contains(video)){clearInterval(barTimer);return;}
     updateBar();
@@ -624,7 +617,7 @@ function initPlayer(v){
   var backBtn=document.getElementById('pback'), fwdBtn=document.getElementById('pfwd');
   if(backBtn) backBtn.addEventListener('click',function(){video.currentTime=Math.max(0,video.currentTime-10);});
   if(fwdBtn) fwdBtn.addEventListener('click',function(){if(isFinite(video.duration))video.currentTime=Math.min(video.duration,video.currentTime+10);});
-  /* 单击视频：播放/暂停；双击视频左边退10秒、右边进10秒 */
+  /* 单击视频：播放/暂停；双击视频左边后退、右边前进 */
   var tapTimer=null, lastTapT=0;
   function showSeekSide(dir){
     var el=document.getElementById(dir<0?'seekindL':'seekindR');
