@@ -255,7 +255,7 @@ function cardHTML(v){
   '<button type="button" class="abtn'+(isFollowing(v.a||'')?' on':'')+'" data-fol="'+esc(v.a||"")+'" data-base="关注">'+(isFollowing(v.a||'')?'✓ 已关注':'＋ 关注')+'</button></div></div>';
 }
 function tabsHTML(on){
-  var t=[['hot','当前最热'],['new','最新'],['month','本月最热'],['fav','收藏最多']];
+  var t=[['new','最新'],['hot','当前最热'],['month','本月最热'],['fav','收藏最多']];
   return '<div class="tabs">'+t.map(function(x){return '<a class="'+(on===x[0]?'on':'')+'" href="#/'+x[0]+'">'+x[1]+'</a>';}).join('')+'</div>';
 }
 function catTabsHTML(){
@@ -326,7 +326,7 @@ function listView(sort,q,page){
       title=byUser?('作者：'+kw):('搜索：'+kw);
     }else{
       if(sort==='new'){
-        ids=Object.keys(d.videos).sort(function(a,b){return (d.videos[b].dt||'').localeCompare(d.videos[a].dt||'');});
+        ids=Object.keys(d.videos).sort(function(a,b){var c=(d.videos[b].dt||'').localeCompare(d.videos[a].dt||'');return c!==0?c:((d.videos[b].ts||0)-(d.videos[a].ts||0));});
       }else if(sort==='month'){
         var mp=(d.generated_at||'').slice(0,7);
         ids=Object.keys(d.videos).filter(function(id){return (d.videos[id].dt||'').indexOf(mp)===0;}).sort(function(a,b){return (d.videos[b].v||0)-(d.videos[a].v||0);});
@@ -804,7 +804,7 @@ function route(){
     if(qparts.length&&/^p\d+$/.test(qparts[qparts.length-1])){qpage=parseInt(qparts.pop().slice(1),10)||1;}
     listView('hot',decodeURIComponent(qparts.join('/')),qpage);return;
   }
-  var sort=['hot','new','month','fav'].indexOf(parts[0])>=0?parts[0]:'hot';
+  var sort=['hot','new','month','fav'].indexOf(parts[0])>=0?parts[0]:'new';
   var lpage=1;
   if(parts[1]&&/^p\d+$/.test(parts[1])){lpage=parseInt(parts[1].slice(1),10)||1;}
   try{
