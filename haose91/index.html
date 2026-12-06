@@ -36,7 +36,8 @@ a{color:#eee;text-decoration:none}
 .card .dur{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.8);color:#fff;font-size:11px;padding:2px 6px;border-radius:4px}
 .card h3{font-size:15px;line-height:1.35;margin:6px 0 2px;font-weight:500;color:#ffa500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card p{color:#999;font-size:13px;margin:0}
-.card p .author{color:#e16659}
+.card .byline{font-size:16px;font-weight:700;margin:6px 0 0;line-height:1.5}
+.byline .author{color:#e16659;font-weight:700;text-decoration:none}
 .acts{display:flex;gap:8px;margin-top:6px}
 .abtn{padding:6px 12px;border-radius:16px;border:0;background:#222;color:#eee;font-size:13px}
 .abtn.on{background:#c5000f;color:#fff}
@@ -51,7 +52,8 @@ a{color:#eee;text-decoration:none}
 .back{display:inline-block;margin:6px 0 10px;color:#e16659}
 .player h1{font-size:18px;line-height:1.4;margin:8px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .meta{color:#999;font-size:13px;margin:0 0 10px}
-.byline{font-size:16px;margin:10px 0;color:#999}
+.byline{font-size:16px;margin:10px 0;color:#ccc}
+.player .byline{font-size:18px;font-weight:700;padding:10px 12px;background:#1c1c1c;border-radius:8px}
 .author{color:#e16659}
 .pacts{display:flex;gap:10px;margin:10px 0;flex-wrap:wrap}
 .pacts .abtn{padding:10px 18px;font-size:15px}
@@ -235,7 +237,9 @@ function loadData(cb){
   });
 }
 function cardHTML(v){
-  return '<div class="card"><a href="#/v/'+esc(v.id)+'"><div class="thumb"><img src="'+esc(v.th)+'" loading="lazy" alt=""><span class="dur">'+esc(v.d||"")+'</span></div><h3>'+esc(v.t)+'</h3></a><p>'+fmtViews(v.v)+'次观看 · '+esc(v.dt||"")+' · <a class="author" href="#/q/user_'+encodeURIComponent(v.a||"")+'">'+esc(v.a||"")+'</a></p>'+
+  return '<div class="card"><a href="#/v/'+esc(v.id)+'"><div class="thumb"><img src="'+esc(v.th)+'" loading="lazy" alt=""><span class="dur">'+esc(v.d||"")+'</span></div><h3>'+esc(v.t)+'</h3></a>'+
+  (v.a?'<div class="byline">作者：<a class="author" href="#/q/user_'+encodeURIComponent(v.a)+'">'+esc(v.a)+'（全部视频 →）</a></div>':'')+
+  '<p>'+fmtViews(v.v)+'次观看 · '+esc(v.dt||"")+'</p>'+
   '<div class="acts"><button type="button" class="abtn'+(isFav(v.id)?' on':'')+'" data-fav="'+esc(v.id)+'" data-base="收藏">'+(isFav(v.id)?'★ 已收藏':'☆ 收藏')+'</button>'+
   '<button type="button" class="abtn'+(isFollowing(v.a||'')?' on':'')+'" data-fol="'+esc(v.a||"")+'" data-base="关注">'+(isFollowing(v.a||'')?'✓ 已关注':'＋ 关注')+'</button></div></div>';
 }
@@ -545,17 +549,17 @@ function playerView(id){
     (d.lists.hot||[]).forEach(function(k){if(k!==id&&rel.indexOf(k)<0)rel.push(k);});
     rel=rel.slice(0,8);
     var relHTML=rel.map(function(k){var x=d.videos[k];x.id=k;return cardHTML(x);}).join('');
-    if(!v.m){document.getElementById('main').innerHTML='<div class="player"><a class="back" href="#/">← 回首页</a><h1>'+esc(v.t)+'</h1><p class="meta">'+esc(v.dt||"")+'</p><p class="err">播放地址正在抓取，稍后再来试试。</p>'+(relHTML?'<div class="rel"><h2>相关推荐</h2><div class="grid">'+relHTML+'</div></div>':'')+'</div>';setNav('home');window.scrollTo(0,0);return;}
+    if(!v.m){document.getElementById('main').innerHTML='<div class="player"><a class="back" href="#/">← 回首页</a><h1>'+esc(v.t)+'</h1><p class="meta">'+esc(v.dt||"")+'</p>'+(v.a?'<p class="byline">作者：<a class="author" href="#/q/user_'+encodeURIComponent(v.a)+'">'+esc(v.a)+'（全部视频 →）</a></p>':'')+'<p class="err">播放地址正在抓取，稍后再来试试。</p>'+(relHTML?'<div class="rel"><h2>相关推荐</h2><div class="grid">'+relHTML+'</div></div>':'')+'</div>';setNav('home');window.scrollTo(0,0);return;}
     document.getElementById('main').innerHTML=
     '<div class="player"><a class="back" href="#/">← 回首页</a>'+
     '<h1>'+esc(v.t)+'</h1><p class="meta">'+esc(v.d||"")+' · '+fmtViews(v.v)+'次观看 · '+esc(v.dt||"")+'</p>'+
+    (v.a?'<p class="byline">作者：<a class="author" href="#/q/user_'+encodeURIComponent(v.a)+'">'+esc(v.a)+'（全部视频 →）</a></p>':'')+
     '<div class="vwrap"><video id="pv" src="'+esc(v.m)+'" preload="auto" poster="'+esc(v.th)+'" crossorigin="anonymous" playsinline webkit-playsinline></video><div id="spd">2倍速</div><div id="seekind"></div>'+
     '<div class="controls"><div class="pbar" id="pbar"><div class="track"></div><div class="buf" id="pbuf"></div><div class="played" id="pplayed"></div><div class="handle" id="phandle"></div></div>'+
     '<div class="crow"><button class="cbtn" id="pback">◀ 10秒</button><button class="cbtn" id="pplay">▶ 播放</button><span class="ctime"><b id="pcur">00:00</b> / <span id="ptot">'+esc(v.d||"")+'</span></span><button class="cbtn" id="pfwd">10秒 ▶</button><button class="cbtn" id="pspd">2倍速</button><button class="cbtn" id="pfs">全屏</button><a class="cbtn" id="pdl" href="'+esc(v.m)+'" download>⬇ 下载</a></div></div></div>'+
     '<p class="perr" id="perr" style="display:none"></p>'+
     '<div class="pacts"><button type="button" class="abtn'+(isFav(id)?' on':'')+'" data-fav="'+esc(id)+'" data-base="收藏这个视频">'+(isFav(id)?'★ 已收藏这个视频':'☆ 收藏这个视频')+'</button>'+
     (v.a?'<button type="button" class="abtn'+(isFollowing(v.a)?' on':'')+'" data-fol="'+esc(v.a)+'" data-base="关注作者">'+(isFollowing(v.a)?'✓ 已关注作者':'＋ 关注作者')+'</button>':'')+'</div>'+
-    (v.a?'<p class="byline">作者：<a class="author" href="#/q/user_'+encodeURIComponent(v.a)+'">'+esc(v.a)+'（看他别的视频 →）</a></p>':"")+
     '<p class="lnote">VIP高速线（高清）。点 ▶ 播放会全屏；双击视频左边退10秒、右边进10秒；长按视频 2 倍速。⬇ 下载可以把视频存下来。</p>'+
     '<div class="rel"><h2>相关推荐</h2><div class="grid">'+relHTML+'</div></div></div>';
     setNav('home');
