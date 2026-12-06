@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(51)",
-      "checked_utc": "2026-12-06T06:50:31Z",
+      "checked_utc": "2026-12-06T08:40:11Z",
       "url": "https://vpsfree.io",
       "slots": 51
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-06T06:50:32Z",
+      "checked_utc": "2026-12-06T08:40:12Z",
       "url": "http://skeet.cc.cd"
     }
   },
@@ -92,6 +92,7 @@
     "gh/ShiftingKill_escape_from_tarkraft",
     "gh/Silentely_xserver_vps_renew",
     "gh/SingletonYe_cloudcost_radar",
+    "gh/Sudip_Santra_cleenico_landing",
     "gh/Synapsr_sondine",
     "gh/TazeTeams2_free_proxy",
     "gh/TeacherPinpoint_LocalSend",
@@ -115,6 +116,7 @@
     "gh/Zinn_Digital_zinn_reseller_toolkit",
     "gh/a068864_crowd_vs_cash",
     "gh/abhinav002_byte_Ping_Later_Whatsapp_and_SMS_message_scheduler",
+    "gh/abordage_awesome_selfhosted",
     "gh/addlayer_io_dbine",
     "gh/aemrekadioglu_vps_bootstrap",
     "gh/aeterna_nakara_oss",
@@ -184,6 +186,7 @@
     "gh/freediamodns_claim_free_vps_bot",
     "gh/freefiredongdoiem710_lang_vps_android",
     "gh/freefiredongdoiem710_lang_vps_novnc",
+    "gh/frostyyyy1_Roblox_Freedom_Distribution_Servers",
     "gh/ftsdg232_vps_free_trial_refund",
     "gh/furyteamtop_fury_antidetect_browser",
     "gh/geolibrerian_gismap",
@@ -251,6 +254,7 @@
     "gh/mrachny_oracle_machine",
     "gh/muhamadfajar160299_ctrl_airdrop_workers",
     "gh/music_assistant_server",
+    "gh/mutonby_openshorts",
     "gh/nahteld_vps_novnc",
     "gh/nazirxz_freevps_test",
     "gh/neckfors_alert",
@@ -309,6 +313,7 @@
     "gh/trkiendz2011_max_vps_android",
     "gh/truongbang_social_content_mcp",
     "gh/unredacted_ansible_role_freesocks",
+    "gh/utkarshkabra_mangal_sarthi",
     "gh/uy2010cctv_apify_cn_data_mcp",
     "gh/victorgalleto_voobarato",
     "gh/vipiewihw2wu_cmyk_vps_novnc",
@@ -1057,35 +1062,35 @@
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-06T06:50:27Z",
+      "checked_utc": "2026-12-06T08:40:08Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-06T06:50:29Z",
+      "checked_utc": "2026-12-06T08:40:10Z",
       "posts_seen": 40
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-06T06:50:30Z",
+      "checked_utc": "2026-12-06T08:40:10Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-06T06:50:30Z",
+      "checked_utc": "2026-12-06T08:40:10Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-06T06:50:31Z",
+      "checked_utc": "2026-12-06T08:40:11Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-06T06:50:32Z",
+      "checked_utc": "2026-12-06T08:40:12Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-06T06:50:32Z",
+  "last_checked_utc": "2026-12-06T08:40:12Z",
   "new_leads_this_run": 0
 }
