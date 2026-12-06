@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>91精选</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141414;color:#eee;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#2b333f;position:sticky;top:0;z-index:10}
+header .bar{max-width:760px;margin:0 auto;padding:10px 12px;display:flex;align-items:center;gap:10px}
+header .brand{color:#fff;font-size:18px;font-weight:700;white-space:nowrap;text-decoration:none}
+header .brand b{color:#ff4d4d}
+header .vip{background:#f5c518;color:#111;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap}
+header form{flex:1;display:flex}
+header input{flex:1;min-width:0;padding:8px 10px;border-radius:6px 0 0 6px;border:0;background:#1c222c;color:#eee;font-size:15px;outline:none}
+header button{padding:8px 12px;border-radius:0 6px 6px 0;border:0;background:#c5000f;color:#fff;font-size:15px}
+nav{background:#1c222c;border-bottom:1px solid #333}
+nav .row{max-width:760px;margin:0 auto;padding:0 12px;display:flex;gap:4px;overflow-x:auto}
+nav a{color:#ccc;text-decoration:none;font-size:15px;padding:11px 12px;white-space:nowrap}
+nav a.on{color:#fff;border-bottom:2px solid #c5000f}
+main{max-width:760px;margin:0 auto;padding:12px}
+a{color:#eee;text-decoration:none}
+.tabs{display:flex;gap:8px;margin:4px 0 12px;flex-wrap:wrap}
+.tabs a{padding:8px 16px;border-radius:20px;background:#222;font-size:15px}
+.tabs a.on{background:#c5000f;color:#fff}
+.tabs button{padding:8px 16px;border-radius:20px;background:#222;font-size:15px;color:#eee;border:0}
+.tabs button.on{background:#c5000f;color:#fff}
+.tags{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.tags a{padding:6px 14px;border-radius:16px;background:#1c222c;color:#bbb;font-size:14px}
+.tags a.on{background:#c5000f;color:#fff}
+.sec{font-size:16px;font-weight:700;margin:14px 0 10px;color:#fff}
+.sec:first-child{margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#222;display:block}
+.card .thumb{position:relative;display:block}
+.card .dur{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.8);color:#fff;font-size:11px;padding:2px 6px;border-radius:4px}
+.card h3{font-size:15px;line-height:1.35;margin:6px 0 2px;font-weight:500;color:#ffa500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card p{color:#999;font-size:13px;margin:0}
+.card p .author{color:#e16659}
+.acts{display:flex;gap:8px;margin-top:6px}
+.abtn{padding:6px 12px;border-radius:16px;border:0;background:#222;color:#eee;font-size:13px}
+.abtn.on{background:#c5000f;color:#fff}
+.hint{color:#aaa;font-size:13px;line-height:1.6}
+.pager{display:flex;align-items:center;gap:8px;justify-content:center;margin:18px 0 6px;flex-wrap:wrap}
+.pager a,.pager button{padding:8px 14px;border-radius:20px;background:#222;color:#eee;font-size:14px;border:0;text-decoration:none}
+.pager a.off{opacity:.4;pointer-events:none}
+.pager .pginfo{color:#ccc;font-size:14px}
+.pager input{width:64px;padding:8px 6px;border-radius:6px;border:0;background:#1c222c;color:#eee;font-size:14px;text-align:center}
+.err{color:#ff8a80;font-size:14px}
+.perr{color:#ff8a80;font-size:14px;background:#2b1a1a;border:1px solid #7a2e2e;border-radius:8px;padding:10px 12px;line-height:1.5}
+.back{display:inline-block;margin:6px 0 10px;color:#e16659}
+.player h1{font-size:18px;line-height:1.4;margin:8px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{color:#999;font-size:13px;margin:0 0 10px}
+.byline{font-size:16px;margin:10px 0;color:#999}
+.author{color:#e16659}
+.pacts{display:flex;gap:10px;margin:10px 0;flex-wrap:wrap}
+.pacts .abtn{padding:10px 18px;font-size:15px}
+.frow{display:flex;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid #2a2a2a}
+.frow .nm{flex:1;font-size:16px}
+.frow .cnt{color:#999;font-size:13px}
+.vwrap{position:relative;background:#000;border-radius:8px;overflow:hidden}
+video{width:100%;display:block;background:#000;-webkit-touch-callout:none;touch-action:manipulation}
+video.portrait{height:78vh;width:auto;max-width:100%;margin:0 auto;object-fit:cover}
+#spd{display:none;position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;font-size:15px;font-weight:700;padding:6px 14px;border-radius:20px;z-index:5;pointer-events:none}
+#seekind{display:none;position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;font-size:15px;font-weight:700;padding:6px 14px;border-radius:20px;z-index:5;pointer-events:none}
+.controls{padding:10px 10px 12px;background:#0a0a0a}
+.pbar{position:relative;height:26px;touch-action:none;cursor:pointer}
+.pbar .track{position:absolute;left:0;right:0;top:9px;height:8px;border-radius:4px;background:#3a3a3a}
+.pbar .buf{position:absolute;left:0;top:9px;height:8px;border-radius:4px;background:#8fa8c0;width:0}
+.pbar .played{position:absolute;left:0;top:9px;height:8px;border-radius:4px;background:#fff;width:0}
+.pbar .handle{position:absolute;top:13px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #fff;transform:translate(-50%,-50%);left:0;box-shadow:0 0 6px rgba(0,0,0,.6)}
+.crow{display:flex;align-items:center;gap:12px;margin-top:6px}
+.cbtn{padding:8px 16px;border-radius:20px;border:0;background:#222;color:#fff;font-size:14px}
+.cbtn.on{background:#c5000f}
+.ctime{color:#ddd;font-size:14px;white-space:nowrap}
+.ctime b{color:#fff}
+.lnote{color:#999;font-size:12px;line-height:1.5;margin:4px 0 0}
+.rel{margin-top:18px}
+.rel h2{font-size:16px;margin:0 0 10px}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="#/"><b>91</b>精选</a><span class="vip">VIP已解锁</span><form id="sf"><input id="sq" placeholder="搜索标题、作者、标签…"><button type="submit">搜索</button></form></div></header>
+<nav><div class="row"><a href="#/" data-nav="home">首页</a><a href="#/forum" data-nav="forum">自拍论坛</a><a href="#/vip" data-nav="vip">VIP会员</a><a href="#/upload" data-nav="upload">上传</a><a href="#/myvideos" data-nav="myvideos">我的视频</a><a href="#/favme" data-nav="favme">我的收藏</a><a href="#/follows" data-nav="follows">我的关注</a><a href="#/following" data-nav="following">关注的视频</a><a href="#/messages" data-nav="messages">我的留言</a><a href="#/invite" data-nav="invite">论坛邀请码</a></div></nav>
+<main id="main"><p class="hint">正在加载…</p></main>
+<script>
+var DATA=null, DATA_AT=0, DATA_SRC='';
+var savedScroll=0; // list scroll position to restore when coming back from a video
+var TAGS=['母狗','调教','小母狗','自拍','原创','后入','黑丝','人妻','完整版','肥臀'];
+var TM_HOSTS=["tm.losers.app","tm.helloye.com","tm.family4k.com","tm.365novel.com","tm.pppsuccess.com","tm.fuck.domains"];
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function fmtViews(n){n=parseInt(n||"0",10);if(!n)return "";if(n>=10000)return (n/10000).toFixed(1)+"万";if(n>=1000)return (n/1000).toFixed(1)+"k";return String(n);}
+function isJP(t){t=String(t||"");if(/[\u3040-\u309F\u30A0-\u30FF]/.test(t))return true;if(/[A-Za-z]{2,}[-\s]?\d{3,}/.test(t))return true;if(/日本|日系|女优|东京|大阪|骑兵|步兵/.test(t))return true;return false;}
+function isWest(t){return /欧美|梅兰妮|梦露|Monroe|Riley Reid|Mia Khalifa|Lisa Ann|Brandi Love|Angela White|Abella Danger|Stoya|Tori Black|european|france|french|interracial|latina|ebony|blonde|german|italian|russian|czech|brazilian|american|british|western|caucasian|spain|italia|deutsch/i.test(String(t||""));}
+function hasCJK(v){return /[\u4e00-\u9fff]/.test((v.t||'')+' '+(v.a||'')+' '+((v.tg||[]).join(' ')));}
+/* ---- 内容过滤：只留自拍 + 国产SM，不要日韩欧美 ---- */
+var SM_RE=/bdsm|(^|[^a-z])sm([^a-z]|$)/i;
+var SM_CN=['调教','捆绑','性虐','虐待','母狗','母猪','束缚','凌辱','性奴','奴隶'];
+function isZipai(v){
+  var t=v.t||'';
+  if(t.indexOf('自拍')>=0)return true;
+  var tg=v.tg||[];
+  for(var i=0;i<tg.length;i++){if((tg[i]||'').indexOf('自拍')>=0)return true;}
+  return false;
+}
+function isSM(v){
+  var t=v.t||'', tg=v.tg||[], i, j;
+  if(SM_RE.test(t))return true;
+  for(i=0;i<tg.length;i++){if(SM_RE.test(tg[i]))return true;}
+  for(i=0;i<SM_CN.length;i++){if(t.indexOf(SM_CN[i])>=0)return true;}
+  for(i=0;i<tg.length;i++){for(j=0;j<SM_CN.length;j++){if((tg[i]||'').indexOf(SM_CN[j])>=0)return true;}}
+  return false;
+}
+function rebuildLists(videos, monthPrefix){
+  var ids=Object.keys(videos);
+  var byViews=ids.slice().sort(function(a,b){return (videos[b].v||0)-(videos[a].v||0);});
+  var byNew=ids.slice().sort(function(a,b){
+    var c=(videos[b].dt||'').localeCompare(videos[a].dt||'');
+    return c!==0?c:((videos[b].v||0)-(videos[a].v||0));
+  });
+  var month=ids.filter(function(id){return (videos[id].dt||'').indexOf(monthPrefix)===0;})
+    .sort(function(a,b){return (videos[b].v||0)-(videos[a].v||0);});
+  return {hot:byViews.slice(0,500), new:byNew.slice(0,500), month:month.slice(0,1000), fav:byViews.slice(0,10000)};
+}
+function applyFilter(d){
+  var videos={}, id, v;
+  var src=d.videos||{};
+  for(id in src){
+    v=src[id];
+    if(!v)continue;
+    if(!isZipai(v)&&!isSM(v))continue;
+    if(isJP(v.t)||isWest(v.t))continue;
+    if(!hasCJK(v))continue;
+    if(v.a&&(/欧美/.test(v.a)||/[\u3040-\u309F\u30A0-\u30FF]/.test(v.a)))continue;
+    videos[id]=v;
+  }
+  var mp=(d.generated_at||'').slice(0,7)||new Date().toISOString().slice(0,7);
+  return {generated_at:d.generated_at||'', count:Object.keys(videos).length, videos:videos, lists:rebuildLists(videos, mp)};
+}
+/* ---- 收藏 / 关注（存在手机本地，不用登录） ---- */
+function lsGet(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):[];}catch(e){return [];}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function favs(){return lsGet('zpx91_favs');}
+function isFav(id){return favs().indexOf(id)>=0;}
+function toggleFav(id){
+  var f=favs(), i=f.indexOf(id), on;
+  if(i>=0){f.splice(i,1);on=false;}else{f.unshift(id);on=true;}
+  lsSet('zpx91_favs',f);return on;
+}
+function follows(){return lsGet('zpx91_follows');}
+function isFollowing(a){return follows().indexOf(a)>=0;}
+function toggleFollow(a){
+  var f=follows(), i=f.indexOf(a), on;
+  if(i>=0){f.splice(i,1);on=false;}else{f.push(a);on=true;}
+  lsSet('zpx91_follows',f);return on;
+}
+function refreshActBtns(){
+  document.querySelectorAll('[data-fav]').forEach(function(b){
+    var id=b.getAttribute('data-fav'), on=isFav(id), base=b.getAttribute('data-base')||'收藏';
+    b.classList.toggle('on',on);
+    b.textContent=(on?'★ 已':'☆ ')+base;
+  });
+  document.querySelectorAll('[data-fol]').forEach(function(b){
+    var a=b.getAttribute('data-fol'), on=isFollowing(a), base=b.getAttribute('data-base')||'关注';
+    b.classList.toggle('on',on);
+    b.textContent=(on?'✓ 已':'＋ ')+base;
+  });
+}
+function copyText(txt, btn){
+  function done(ok){if(btn){btn.textContent=ok?'已复制':'复制失败，长按复制';}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){done(true);},function(){done(false);});
+  }else{
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      var ok=document.execCommand('copy');
+      document.body.removeChild(ta);done(ok);
+    }catch(e){done(false);}
+  }
+}
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(!t||!t.getAttribute)return;
+  var cat=t.getAttribute('data-cat');
+  if(cat){CAT=cat;route();return;}
+  var fid=t.getAttribute('data-fav');
+  if(fid){
+    toggleFav(fid);
+    refreshActBtns();
+    if((location.hash||'')==='#/favme')favmeView();
+    return;
+  }
+  var fol=t.getAttribute('data-fol');
+  if(fol){
+    toggleFollow(fol);
+    refreshActBtns();
+    var h=location.hash||'';
+    if(h==='#/follows')followsView();
+    else if(h==='#/following')followingView();
+    return;
+  }
+  var du=t.getAttribute('data-delup');
+  if(du!==null&&du!==''){
+    var ups=lsGet('zpx91_uploads');
+    ups.splice(parseInt(du,10),1);
+    lsSet('zpx91_uploads',ups);
+    myvideosView();
+    return;
+  }
+  var dm=t.getAttribute('data-delmsg');
+  if(dm!==null&&dm!==''){
+    var msgs=lsGet('zpx91_messages');
+    msgs.splice(parseInt(dm,10),1);
+    lsSet('zpx91_messages',msgs);
+    messagesView();
+    return;
+  }
+  if(t.getAttribute('data-copy-invite')!==null){
+    var code=(lsGet('zpx91_invite')[0])||'';
+    copyText(code, t);
+  }
+});
+function loadData(cb){
+  if(DATA && Date.now()-DATA_AT<5*60*1000){cb(DATA);return;}
+  fetch('../haose/data.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('live fail');return r.json();}).then(function(d){
+    DATA_SRC='../haose/data.json';
+    DATA=applyFilter(d);DATA_AT=Date.now();cb(DATA);
+  }).catch(function(){
+    fetch('data.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+      DATA_SRC='data.json';
+      DATA=applyFilter(d);DATA_AT=Date.now();cb(DATA);
+    }).catch(function(){document.getElementById('main').innerHTML='<p class="err">列表打不开，请稍后再试。</p>';});
+  });
+}
+function cardHTML(v){
+  return '<div class="card"><a href="#/v/'+esc(v.id)+'"><div class="thumb"><img src="'+esc(v.th)+'" loading="lazy" alt=""><span class="dur">'+esc(v.d||"")+'</span></div><h3>'+esc(v.t)+'</h3></a><p>'+fmtViews(v.v)+'次观看 · '+esc(v.dt||"")+' · <a class="author" href="#/q/user_'+encodeURIComponent(v.a||"")+'">'+esc(v.a||"")+'</a></p>'+
+  '<div class="acts"><button type="button" class="abtn'+(isFav(v.id)?' on':'')+'" data-fav="'+esc(v.id)+'" data-base="收藏">'+(isFav(v.id)?'★ 已收藏':'☆ 收藏')+'</button>'+
+  '<button type="button" class="abtn'+(isFollowing(v.a||'')?' on':'')+'" data-fol="'+esc(v.a||"")+'" data-base="关注">'+(isFollowing(v.a||'')?'✓ 已关注':'＋ 关注')+'</button></div></div>';
+}
+function tabsHTML(on){
+  var t=[['hot','当前最热'],['new','最新'],['month','本月最热'],['fav','收藏最多']];
+  return '<div class="tabs">'+t.map(function(x){return '<a class="'+(on===x[0]?'on':'')+'" href="#/'+x[0]+'">'+x[1]+'</a>';}).join('')+'</div>';
+}
+function catTabsHTML(){
+  var c=[['all','全部'],['zipai','自拍'],['sm','国产SM']];
+  return '<div class="tabs">'+c.map(function(x){return '<button type="button" class="'+(CAT===x[0]?'on':'')+'" data-cat="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div>';
+}
+function tagsHTML(q){
+  return '<div class="tags">'+TAGS.map(function(t){return '<a class="'+(q===t?'on':'')+'" href="#/q/'+encodeURIComponent(t)+'">'+t+'</a>';}).join('')+'</div>';
+}
+var PAGE_SIZE=24;
+var CAT='all'; /* all | zipai | sm : 首页分类筛选 */
+var LIST_STATE={ids:[],shown:0};
+function pageText(){
+  var st=LIST_STATE;
+  var pages=Math.max(1,Math.ceil(st.ids.length/PAGE_SIZE));
+  var cur=Math.max(1,Math.ceil(st.shown/PAGE_SIZE));
+  if(cur>pages)cur=pages;
+  return '第 '+cur+' 页 / 共 '+pages+' 页';
+}
+function renderMore(){
+  var st=LIST_STATE;
+  var grid=document.getElementById('vgrid');
+  if(!grid||!st.ids.length||st.shown>=st.ids.length) return;
+  var next=Math.min(st.ids.length,st.shown+PAGE_SIZE);
+  var html='';
+  for(var i=st.shown;i<next;i++){
+    var v=DATA.videos[st.ids[i]];
+    if(!v) continue;
+    v.id=st.ids[i];
+    html+=cardHTML(v);
+  }
+  grid.insertAdjacentHTML('beforeend',html);
+  st.shown=next;
+  var info=document.getElementById('pginfo');
+  if(info) info.textContent=pageText()+' · 已显示 '+st.shown+' 条 / 共 '+st.ids.length+' 条';
+}
+function jumpToPage(p){
+  var st=LIST_STATE;
+  var pages=Math.max(1,Math.ceil(st.ids.length/PAGE_SIZE));
+  p=Math.max(1,Math.min(pages,p||1));
+  while(st.shown<Math.min(st.ids.length,p*PAGE_SIZE)) renderMore();
+  var grid=document.getElementById('vgrid');
+  var target=grid&&grid.children[(p-1)*PAGE_SIZE];
+  if(target) window.scrollTo(0,target.getBoundingClientRect().top+window.scrollY-8);
+  var info=document.getElementById('pginfo');
+  if(info) info.textContent=pageText()+' · 已显示 '+st.shown+' 条 / 共 '+st.ids.length+' 条';
+}
+function onListScroll(){
+  var grid=document.getElementById('vgrid');
+  if(!grid) return;
+  var st=LIST_STATE;
+  if(!st.ids.length||st.shown>=st.ids.length) return;
+  if(window.innerHeight+window.scrollY>document.body.scrollHeight-800) renderMore();
+}
+function bindListFoot(){
+  var b=document.getElementById('jumpBtn'), inp=document.getElementById('jumpPg');
+  if(b&&inp){
+    var go=function(){var p=parseInt(inp.value,10);if(!p||p<1)p=1;jumpToPage(p);};
+    b.addEventListener('click',go);
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  }
+  window.removeEventListener('scroll',onListScroll);
+  window.addEventListener('scroll',onListScroll);
+}
+function listFootHTML(){
+  return '<div class="pager"><span class="pginfo" id="pginfo"></span><input id="jumpPg" type="number" min="1" placeholder="页码"><button type="button" id="jumpBtn">跳页</button></div>';
+}
+function restoreScroll(){
+  if(savedScroll>0){
+    var y=savedScroll;savedScroll=0;
+    var guard=0;
+    while(LIST_STATE.shown<LIST_STATE.ids.length&&document.body.scrollHeight<y+window.innerHeight&&guard++<200) renderMore();
+    requestAnimationFrame(function(){window.scrollTo(0,y);});
+    setTimeout(function(){window.scrollTo(0,y);},150);
+  }
+  else window.scrollTo(0,0);
+}
+function listView(sort,q,page){
+  loadData(function(d){
+    var ids, title;
+    if(q){
+      var kw=q.replace(/^user_/,'');
+      var byUser=q.indexOf('user_')===0;
+      var keys=kw.split(/\s+/).filter(Boolean);
+      ids=Object.keys(d.videos).filter(function(id){
+        var v=d.videos[id];
+        if(byUser) return (v.a||'')===kw;
+        var hay=(v.t||'')+' '+(v.a||'')+' '+((v.tg||[]).join(' '));
+        return keys.every(function(k){return hay.indexOf(k)>=0;});
+      });
+      title=byUser?('作者：'+kw):('搜索：'+kw);
+    }else{
+      if(sort==='new'){
+        ids=Object.keys(d.videos).sort(function(a,b){return (d.videos[b].dt||'').localeCompare(d.videos[a].dt||'');});
+      }else if(sort==='month'){
+        var mp=(d.generated_at||'').slice(0,7);
+        ids=Object.keys(d.videos).filter(function(id){return (d.videos[id].dt||'').indexOf(mp)===0;}).sort(function(a,b){return (d.videos[b].v||0)-(d.videos[a].v||0);});
+      }else{
+        ids=(d.lists.fav||Object.keys(d.videos)).slice();
+      }
+      title={hot:'当前最热',new:'最新',month:'本月最热',fav:'收藏最多'}[sort]||'当前最热';
+    }
+    ids=ids.filter(function(id){var v=d.videos[id];return v&&!isJP(v.t)&&!isWest(v.t)&&!(v.a&&(/欧美/.test(v.a)||/[\u3040-\u309F\u30A0-\u30FF]/.test(v.a)));});
+    if(!q&&CAT!=='all'){
+      ids=ids.filter(function(id){var v=d.videos[id];return CAT==='zipai'?isZipai(v):isSM(v);});
+    }
+    LIST_STATE={ids:ids,shown:0};
+    var hotToday='';
+    if(!q&&sort==='hot'){
+      var top=(d.lists.hot||[]).slice(0,6).filter(function(id){return d.videos[id];});
+      hotToday='<div class="sec">今日热门</div><div class="grid">'+top.map(function(id){var v=d.videos[id];v.id=id;return cardHTML(v);}).join('')+'</div><div class="sec">全部视频 · 共 '+ids.length+' 条（最近更新 '+esc(d.generated_at||'')+'）</div>';
+    }
+    document.getElementById('main').innerHTML=
+      (q?'':tabsHTML(sort)+catTabsHTML())+(q?'':tagsHTML(''))+hotToday+
+      (q?'<div class="sec">'+esc(title)+' · 共 '+ids.length+' 条</div>':'')+
+      '<div class="grid" id="vgrid"></div>'+
+      listFootHTML()+
+      '<p class="hint">只显示国产自拍和国产SM视频，不用登录，直接搜索，想搜就搜没有等待。VIP已解锁：高清、不限量、无广告、可下载。共收录 '+(d.count||ids.length)+' 个视频；搜索查标题、作者、标签。数据随主站更新，新视频会自动出现。</p>';
+    bindListFoot();
+    renderMore();
+    if(page&&page>1) jumpToPage(page);
+    setNav('home');
+    restoreScroll();
+  });
+}
+function favmeView(){
+  loadData(function(d){
+    var ids=favs().filter(function(id){return d.videos[id];});
+    LIST_STATE={ids:ids,shown:0};
+    document.getElementById('main').innerHTML=
+      '<div class="sec">我的收藏 · 共 '+ids.length+' 条</div>'+
+      (ids.length?'':'<p class="hint">你还没有收藏视频。在视频下面点“☆ 收藏”，这里就能看到。收藏存在你手机本地，不用登录。</p>')+
+      '<div class="grid" id="vgrid"></div>'+
+      (ids.length?listFootHTML():'');
+    bindListFoot();
+    renderMore();
+    setNav('favme');
+    window.scrollTo(0,0);
+  });
+}
+function followsView(){
+  loadData(function(d){
+    var fl=follows();
+    var rows=fl.map(function(a){
+      var cnt=Object.keys(d.videos).filter(function(id){return d.videos[id].a===a;}).length;
+      return '<div class="frow"><a class="nm" href="#/q/user_'+encodeURIComponent(a)+'">'+esc(a)+'</a><span class="cnt">'+cnt+' 个视频</span><button type="button" class="abtn on" data-fol="'+esc(a)+'" data-base="关注">✓ 已关注</button></div>';
+    }).join('');
+    document.getElementById('main').innerHTML=
+      '<div class="sec">我的关注 · 共 '+fl.length+' 人</div>'+
+      (fl.length?rows:'<p class="hint">你还没有关注作者。在视频作者名字旁边点“＋ 关注”，这里就能看到。关注存在你手机本地，不用登录。</p>');
+    setNav('follows');
+    window.scrollTo(0,0);
+  });
+}
+function followingView(){
+  loadData(function(d){
+    var fl=follows();
+    var ids=Object.keys(d.videos).filter(function(id){return fl.indexOf(d.videos[id].a)>=0;})
+      .sort(function(a,b){
+        var c=(d.videos[b].dt||'').localeCompare(d.videos[a].dt||'');
+        return c!==0?c:((d.videos[b].v||0)-(d.videos[a].v||0));
+      });
+    LIST_STATE={ids:ids,shown:0};
+    document.getElementById('main').innerHTML=
+      '<div class="sec">我关注用户的视频 · 共 '+ids.length+' 条</div>'+
+      (ids.length?'':'<p class="hint">你还没有关注作者，先去关注几个作者，这里就会显示他们的新视频。</p>')+
+      '<div class="grid" id="vgrid"></div>'+
+      (ids.length?listFootHTML():'');
+    bindListFoot();
+    renderMore();
+    setNav('following');
+    window.scrollTo(0,0);
+  });
+}
+function forumView(){
+  loadData(function(d){
+    var ids=Object.keys(d.videos).filter(function(id){return isZipai(d.videos[id]);})
+      .sort(function(a,b){
+        var c=(d.videos[b].dt||'').localeCompare(d.videos[a].dt||'');
+        return c!==0?c:((d.videos[b].v||0)-(d.videos[a].v||0));
+      });
+    LIST_STATE={ids:ids,shown:0};
+    document.getElementById('main').innerHTML=
+      '<div class="sec">自拍论坛 · 共 '+ids.length+' 条</div>'+
+      '<div class="grid" id="vgrid"></div>'+
+      listFootHTML()+
+      '<p class="hint">这里是自拍区，只显示国产自拍视频，不用登录。</p>';
+    bindListFoot();
+    renderMore();
+    setNav('forum');
+    window.scrollTo(0,0);
+  });
+}
+function vipView(){
+  document.getElementById('main').innerHTML=
+    '<div class="sec">VIP会员 · 已解锁</div>'+
+    '<p class="hint">你的 VIP 已经全开了，不用登录，不用花钱：</p>'+
+    '<div class="frow"><span class="nm">高清播放</span><span class="cnt">已解锁</span></div>'+
+    '<div class="frow"><span class="nm">每天看多少个都行（没有 10 个上限）</span><span class="cnt">已解锁</span></div>'+
+    '<div class="frow"><span class="nm">没有广告</span><span class="cnt">已解锁</span></div>'+
+    '<div class="frow"><span class="nm">下载视频</span><span class="cnt">已解锁</span></div>'+
+    '<div class="frow"><span class="nm">搜索没有等待，想搜就搜</span><span class="cnt">已解锁</span></div>'+
+    '<p class="hint">所有视频都是高清线，点开就能看。</p>';
+  setNav('vip');
+  window.scrollTo(0,0);
+}
+function uploadView(){
+  document.getElementById('main').innerHTML=
+    '<div class="sec">上传视频</div>'+
+    '<p class="hint">没有服务器，上传只保存在你手机本地，不会真的发到网上。填好点“保存”，就能在“我的视频”里看到。</p>'+
+    '<form id="upf"><p><input id="upTitle" placeholder="视频标题" style="width:100%;padding:10px;border-radius:6px;border:0;background:#1c222c;color:#eee;font-size:15px"></p>'+
+    '<p><input id="upTags" placeholder="标签，用空格隔开（比如：自拍 人妻）" style="width:100%;padding:10px;border-radius:6px;border:0;background:#1c222c;color:#eee;font-size:15px"></p>'+
+    '<p><input id="upFile" type="file" accept="video/*" style="width:100%;color:#ccc;font-size:14px"></p>'+
+    '<p><button type="submit" class="abtn on" style="padding:10px 22px;font-size:15px">保存到我的视频</button></p></form>'+
+    '<p class="hint" id="upMsg"></p>';
+  setNav('upload');
+  window.scrollTo(0,0);
+  document.getElementById('upf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var t=document.getElementById('upTitle').value.trim();
+    if(!t){document.getElementById('upMsg').textContent='先填个标题。';return;}
+    var tg=document.getElementById('upTags').value.trim().split(/\s+/).filter(Boolean);
+    var f=document.getElementById('upFile').files[0];
+    var ups=lsGet('zpx91_uploads');
+    ups.unshift({t:t, tg:tg, fname:f?f.name:'', dt:new Date().toISOString().slice(0,10)});
+    lsSet('zpx91_uploads',ups);
+    document.getElementById('upMsg').textContent='已保存到“我的视频”（只在你手机本地）。';
+    document.getElementById('upTitle').value='';
+    document.getElementById('upTags').value='';
+  });
+}
+function myvideosView(){
+  var ups=lsGet('zpx91_uploads');
+  var rows=ups.map(function(u,i){
+    return '<div class="frow"><span class="nm">'+esc(u.t)+'<br><span class="cnt">'+esc((u.tg||[]).join(' '))+' · '+esc(u.dt||'')+(u.fname?' · '+esc(u.fname):'')+' · 本地记录，未上传</span></span><button type="button" class="abtn" data-delup="'+i+'">删除</button></div>';
+  }).join('');
+  document.getElementById('main').innerHTML=
+    '<div class="sec">我的视频 · 共 '+ups.length+' 条</div>'+
+    (ups.length?rows:'<p class="hint">你还没有上传视频。去“上传”传一个（只保存在你手机本地）。</p>')+
+    '<p class="hint"><a href="#/upload" style="color:#e16659">去上传 →</a></p>';
+  setNav('myvideos');
+  window.scrollTo(0,0);
+}
+function messagesView(){
+  var msgs=lsGet('zpx91_messages');
+  var rows=msgs.map(function(m,i){
+    return '<div class="frow"><span class="nm">'+esc(m.t)+'<br><span class="cnt">'+esc(m.dt||'')+'</span></span><button type="button" class="abtn" data-delmsg="'+i+'">删除</button></div>';
+  }).join('');
+  document.getElementById('main').innerHTML=
+    '<div class="sec">我的留言 · 共 '+msgs.length+' 条</div>'+
+    '<p class="hint">留言只保存在你手机本地，只有你自己能看到。</p>'+
+    '<form id="msgf"><p><input id="msgText" placeholder="写点什么…" style="width:100%;padding:10px;border-radius:6px;border:0;background:#1c222c;color:#eee;font-size:15px"></p>'+
+    '<p><button type="submit" class="abtn on" style="padding:10px 22px;font-size:15px">发留言</button></p></form>'+
+    (msgs.length?rows:'<p class="hint">还没有留言。</p>');
+  setNav('messages');
+  window.scrollTo(0,0);
+  document.getElementById('msgf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var t=document.getElementById('msgText').value.trim();
+    if(!t)return;
+    var list=lsGet('zpx91_messages');
+    list.unshift({t:t, dt:new Date().toISOString().slice(0,10)+' '+new Date().toTimeString().slice(0,5)});
+    lsSet('zpx91_messages',list);
+    messagesView();
+  });
+}
+function inviteView(){
+  var inv=lsGet('zpx91_invite');
+  if(!inv.length){
+    var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', code='ZP91-';
+    for(var i=0;i<6;i++){code+=chars[Math.floor(Math.random()*chars.length)];}
+    lsSet('zpx91_invite',[code]);
+    inv=[code];
+  }
+  document.getElementById('main').innerHTML=
+    '<div class="sec">论坛邀请码</div>'+
+    '<p class="hint">这是本站的邀请码（本机生成，只保存在你手机上）：</p>'+
+    '<p style="font-size:26px;font-weight:700;letter-spacing:2px;color:#f5c518">'+esc(inv[0])+'</p>'+
+    '<p><button type="button" class="abtn on" style="padding:10px 22px;font-size:15px" data-copy-invite>复制邀请码</button></p>'+
+    '<p class="hint">点一下就复制好了。</p>';
+  setNav('invite');
+  window.scrollTo(0,0);
+}
+function setNav(n){
+  document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-nav')===n);});
+}
+function fmtTime(s){
+  if(!isFinite(s)||s==null) return "00:00";
+  s=Math.max(0,Math.floor(s));
+  var h=Math.floor(s/3600), m=Math.floor(s%3600/60), ss=s%60;
+  if(h) return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(ss).padStart(2,"0");
+  return String(m).padStart(2,"0")+":"+String(ss).padStart(2,"0");
+}
+function playerView(id){
+  savedScroll=window.scrollY||window.pageYOffset||0; // remember list position
+  loadData(function(d){
+    var v=d.videos[id];
+    if(!v){document.getElementById('main').innerHTML='<p class="err">这个视频找不到了，可能已被删除。</p><a class="back" href="#/">← 回首页</a>';return;}
+    v.id=id;
+    var rel=[];
+    Object.keys(d.videos).forEach(function(k){if(k!==id&&d.videos[k].a&&v.a&&d.videos[k].a===v.a)rel.push(k);});
+    (d.lists.hot||[]).forEach(function(k){if(k!==id&&rel.indexOf(k)<0)rel.push(k);});
+    rel=rel.slice(0,8);
+    var relHTML=rel.map(function(k){var x=d.videos[k];x.id=k;return cardHTML(x);}).join('');
+    if(!v.m){document.getElementById('main').innerHTML='<div class="player"><a class="back" href="#/">← 回首页</a><h1>'+esc(v.t)+'</h1><p class="meta">'+esc(v.dt||"")+'</p><p class="err">播放地址正在抓取，稍后再来试试。</p>'+(relHTML?'<div class="rel"><h2>相关推荐</h2><div class="grid">'+relHTML+'</div></div>':'')+'</div>';setNav('home');window.scrollTo(0,0);return;}
+    document.getElementById('main').innerHTML=
+    '<div class="player"><a class="back" href="#/">← 回首页</a>'+
+    '<h1>'+esc(v.t)+'</h1><p class="meta">'+esc(v.d||"")+' · '+fmtViews(v.v)+'次观看 · '+esc(v.dt||"")+'</p>'+
+    '<div class="vwrap"><video id="pv" src="'+esc(v.m)+'" preload="auto" poster="'+esc(v.th)+'" crossorigin="anonymous" playsinline webkit-playsinline></video><div id="spd">2倍速</div><div id="seekind"></div>'+
+    '<div class="controls"><div class="pbar" id="pbar"><div class="track"></div><div class="buf" id="pbuf"></div><div class="played" id="pplayed"></div><div class="handle" id="phandle"></div></div>'+
+    '<div class="crow"><button class="cbtn" id="pback">◀ 10秒</button><button class="cbtn" id="pplay">▶ 播放</button><span class="ctime"><b id="pcur">00:00</b> / <span id="ptot">'+esc(v.d||"")+'</span></span><button class="cbtn" id="pfwd">10秒 ▶</button><button class="cbtn" id="pspd">2倍速</button><button class="cbtn" id="pfs">全屏</button><a class="cbtn" id="pdl" href="'+esc(v.m)+'" download>⬇ 下载</a></div></div></div>'+
+    '<p class="perr" id="perr" style="display:none"></p>'+
+    '<div class="pacts"><button type="button" class="abtn'+(isFav(id)?' on':'')+'" data-fav="'+esc(id)+'" data-base="收藏这个视频">'+(isFav(id)?'★ 已收藏这个视频':'☆ 收藏这个视频')+'</button>'+
+    (v.a?'<button type="button" class="abtn'+(isFollowing(v.a)?' on':'')+'" data-fol="'+esc(v.a)+'" data-base="关注作者">'+(isFollowing(v.a)?'✓ 已关注作者':'＋ 关注作者')+'</button>':'')+'</div>'+
+    (v.a?'<p class="byline">作者：<a class="author" href="#/q/user_'+encodeURIComponent(v.a)+'">'+esc(v.a)+'（看他别的视频 →）</a></p>':"")+
+    '<p class="lnote">VIP高速线（高清）。点 ▶ 播放会全屏；双击视频左边退10秒、右边进10秒；长按视频 2 倍速。⬇ 下载可以把视频存下来。</p>'+
+    '<div class="rel"><h2>相关推荐</h2><div class="grid">'+relHTML+'</div></div></div>';
+    setNav('home');
+    initPlayer(v);
+    window.scrollTo(0,0);
+  });
+}
+function initPlayer(v){
+  var video=document.getElementById('pv');
+  var bar=document.getElementById('pbar'), buf=document.getElementById('pbuf'),
+      played=document.getElementById('pplayed'), handle=document.getElementById('phandle'),
+      cur=document.getElementById('pcur'), tot=document.getElementById('ptot'),
+      playBtn=document.getElementById('pplay'), spdBtn=document.getElementById('pspd'),
+      fsBtn=document.getElementById('pfs'), spd=document.getElementById('spd'),
+      perr=document.getElementById('perr');
+  var DIRECT_M3U8=v.m, VID=v.id;
+  function showErr(msg){if(perr){perr.style.display='block';perr.textContent=msg;}}
+  function hideErr(){if(perr){perr.style.display='none';}}
+  function updateBar(){
+    var dur=video.duration||0;
+    if(!dur){played.style.width='0';handle.style.left='0';buf.style.width='0';return;}
+    var pct=video.currentTime/dur*100;
+    played.style.width=pct+'%';handle.style.left=pct+'%';
+    cur.textContent=fmtTime(video.currentTime);
+    tot.textContent=fmtTime(dur);
+    var bw=0;
+    try{
+      var b=video.buffered;
+      if(b.length){bw=Math.min(100,b.end(b.length-1)/dur*100);}
+    }catch(e){}
+    buf.style.width=bw+'%';
+  }
+  function seekFromEvent(e){
+    var r=bar.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width;
+    x=Math.max(0,Math.min(1,x));
+    var dur=video.duration||0;
+    if(dur){try{video.currentTime=dur*x;}catch(err){}}
+    updateBar();
+  }
+  var dragging=false;
+  bar.addEventListener('pointerdown',function(e){dragging=true;try{bar.setPointerCapture(e.pointerId);}catch(err){}seekFromEvent(e);e.preventDefault();});
+  bar.addEventListener('pointermove',function(e){if(dragging)seekFromEvent(e);});
+  bar.addEventListener('pointerup',function(){dragging=false;});
+  bar.addEventListener('pointercancel',function(){dragging=false;});
+  video.addEventListener('timeupdate',updateBar);
+  video.addEventListener('progress',updateBar);
+  video.addEventListener('loadedmetadata',updateBar);
+  var barTimer=setInterval(function(){
+    if(!document.body.contains(video)){clearInterval(barTimer);return;}
+    updateBar();
+  },500);
+  video.addEventListener('play',function(){playBtn.textContent='❚❚ 暂停';});
+  video.addEventListener('pause',function(){playBtn.textContent='▶ 播放';});
+  function enterFullscreen(){
+    if(document.fullscreenElement||document.webkitFullscreenElement)return;
+    if(video.requestFullscreen){video.requestFullscreen().catch(function(){});}
+    else if(video.webkitEnterFullscreen){try{video.webkitEnterFullscreen();}catch(e){}}
+  }
+  playBtn.addEventListener('click',function(){
+    if(video.paused){enterFullscreen();video.play().catch(function(){});}
+    else{video.pause();}
+  });
+  var backBtn=document.getElementById('pback'), fwdBtn=document.getElementById('pfwd');
+  if(backBtn) backBtn.addEventListener('click',function(){video.currentTime=Math.max(0,video.currentTime-10);});
+  if(fwdBtn) fwdBtn.addEventListener('click',function(){if(isFinite(video.duration))video.currentTime=Math.min(video.duration,video.currentTime+10);});
+  /* 单击视频：播放/暂停；双击视频左边退10秒、右边进10秒 */
+  var tapTimer=null, lastTapT=0;
+  function showSeek(dir){
+    var ind=document.getElementById('seekind');
+    if(!ind)return;
+    ind.textContent=dir<0?'◀◀ 10秒':'10秒 ▶▶';
+    ind.style.display='block';
+    clearTimeout(ind._t);
+    ind._t=setTimeout(function(){ind.style.display='none';},800);
+  }
+  function seekBy(sec){
+    if(!isFinite(video.duration))return;
+    try{video.currentTime=Math.max(0,Math.min(video.duration,video.currentTime+sec));}catch(e){}
+    updateBar();
+  }
+  video.addEventListener('click',function(e){
+    var now=Date.now();
+    if(now-lastTapT<300){
+      if(tapTimer){clearTimeout(tapTimer);tapTimer=null;}
+      lastTapT=0;
+      var r=video.getBoundingClientRect();
+      var dir=((e.clientX||0)-r.left)<r.width/2?-1:1;
+      seekBy(dir*10);
+      showSeek(dir);
+      return;
+    }
+    lastTapT=now;
+    tapTimer=setTimeout(function(){
+      tapTimer=null;
+      if(video.paused)video.play().catch(function(){});else video.pause();
+    },280);
+  });
+  spdBtn.addEventListener('click',function(){
+    if(video.playbackRate===2){video.playbackRate=1;spdBtn.classList.remove('on');spd.style.display='none';}
+    else{video.playbackRate=2;spdBtn.classList.add('on');spd.style.display='block';setTimeout(function(){spd.style.display='none';},1200);}
+  });
+  fsBtn.addEventListener('click',function(){enterFullscreen();});
+  var lpTimer=null, lpOn=false;
+  function lpStart(){if(lpOn)return;lpTimer=setTimeout(function(){lpOn=true;video.playbackRate=2;spd.style.display='block';},400);}
+  function lpEnd(e){if(lpTimer){clearTimeout(lpTimer);lpTimer=null;}if(lpOn){lpOn=false;video.playbackRate=1;spd.style.display='none';if(e)e.preventDefault();}}
+  video.addEventListener('touchstart',lpStart,{passive:true});
+  video.addEventListener('touchend',lpEnd);
+  video.addEventListener('touchcancel',lpEnd);
+  function setSrc(url){video.src=url;video.load();}
+  function switchTo(url){
+    var t=video.currentTime||0;
+    setSrc(url);
+    video.addEventListener('loadedmetadata',function h(){
+      video.removeEventListener('loadedmetadata',h);
+      if(t>1){try{video.currentTime=t;}catch(e){}}
+    });
+    video.play().catch(function(){});
+  }
+  var dlBtn=document.getElementById('pdl');
+  if(dlBtn)dlBtn.addEventListener('click',function(){dlBtn.href=video.currentSrc||video.src||DIRECT_M3U8;});
+  var tmTried=[],tmSwapCount=0, refreshTried=false, finalErrShown=false;
+  function tmSwap(){
+    if(tmSwapCount>=10)return false;
+    var cur=video.currentSrc||video.src||'';
+    var u;try{u=new URL(cur);}catch(e){return false;}
+    if(TM_HOSTS.indexOf(u.hostname)<0)return false;
+    var t=video.currentTime||0,wasPlaying=!video.paused;
+    var next=null;
+    for(var i=0;i<TM_HOSTS.length;i++){if(TM_HOSTS[i]!==u.hostname&&tmTried.indexOf(TM_HOSTS[i])<0){next=TM_HOSTS[i];break;}}
+    function go(url){
+      tmSwapCount++;
+      setSrc(url);
+      video.addEventListener('loadedmetadata',function h(){
+        video.removeEventListener('loadedmetadata',h);
+        if(t>1){try{video.currentTime=t;}catch(e){}}
+      });
+      if(wasPlaying)video.play().catch(function(){});
+    }
+    if(next){tmTried.push(u.hostname);tmTried.push(next);u.hostname=next;go(u.toString());return true;}
+    return false;
+  }
+  /* 播放地址会过期：所有线路都失败后，重新拉一份最新数据，
+     拿到新的播放地址再播一次；还不行就提示源站坏了。 */
+  function refreshPlayUrl(){
+    if(refreshTried)return;
+    refreshTried=true;
+    showErr('播放地址过期了，正在刷新…');
+    var src=DATA_SRC||'data.json';
+    fetch(src+'?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+      var nd=applyFilter(d);
+      DATA=nd;DATA_AT=Date.now();
+      var nv=nd.videos[VID];
+      if(nv&&nv.m&&nv.m!==DIRECT_M3U8){
+        DIRECT_M3U8=nv.m;hideErr();
+        switchTo(nv.m);
+      }else{
+        showErr('这个视频现在播不了，源站可能坏了，过会儿再来试试。');
+        finalErrShown=true;
+      }
+    }).catch(function(){
+      showErr('这个视频现在播不了，源站可能坏了，过会儿再来试试。');
+      finalErrShown=true;
+    });
+  }
+  video.addEventListener('error',function(){
+    var c=video.error&&video.error.code;
+    if(c===2||c===3||c===4){
+      if(tmSwap())return;
+      if(!finalErrShown)refreshPlayUrl();
+    }
+  });
+  var barCanvas=document.createElement('canvas');
+  function contentIsNarrow(){
+    try{
+      var w=72,h=40;barCanvas.width=w;barCanvas.height=h;
+      var ctx=barCanvas.getContext('2d');ctx.drawImage(video,0,0,w,h);
+      var d=ctx.getImageData(0,0,w,h).data,midY=Math.floor(h/2);
+      var isDark=function(x,y){var i=(y*w+x)*4;return d[i]<24&&d[i+1]<24&&d[i+2]<24;};
+      var left=0;while(left<w&&isDark(left,midY))left++;
+      var right=w-1;while(right>=0&&isDark(right,midY))right--;
+      return (right-left+1)<w*0.62;
+    }catch(e){return false;}
+  }
+  function fitVideo(){
+    if(!video.videoWidth||!video.videoHeight)return;
+    var isPortrait=video.videoHeight>video.videoWidth||contentIsNarrow();
+    if(isPortrait)video.classList.add('portrait');else video.classList.remove('portrait');
+  }
+  video.addEventListener('loadedmetadata',fitVideo);
+  var lastFit=0;
+  video.addEventListener('timeupdate',function(){
+    var now=Date.now();
+    if(now-lastFit<2000)return;lastFit=now;
+    if(!video.paused&&video.readyState>=2)fitVideo();
+  });
+  var wasPlayingBeforeHide=false;
+  function onShow(){
+    if(!wasPlayingBeforeHide)return;wasPlayingBeforeHide=false;
+    var t=video.currentTime||0;video.load();
+    video.addEventListener('loadedmetadata',function h(){
+      video.removeEventListener('loadedmetadata',h);
+      if(t>1){try{video.currentTime=t;}catch(e){}}
+      video.play().catch(function(){});
+    });
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){wasPlayingBeforeHide=!video.paused&&!video.ended;}
+    else{onShow();}
+  });
+  window.addEventListener('pageshow',function(){onShow();});
+  var stallLastT=-1,stallSince=0;
+  setInterval(function(){
+    if(video.paused||video.ended){stallLastT=video.currentTime;stallSince=Date.now();return;}
+    if(video.currentTime!==stallLastT){stallLastT=video.currentTime;stallSince=Date.now();return;}
+    if(Date.now()-stallSince>6000){stallSince=Date.now();if(!tmSwap()&&!finalErrShown)refreshPlayUrl();}
+  },2000);
+}
+function route(){
+  var h=(location.hash||'#/').replace(/^#\/?/,'');
+  var parts=h.split('/');
+  if(parts[0]==='v'&&parts[1]){playerView(decodeURIComponent(parts[1]));return;}
+  if(parts[0]==='favme'){favmeView();return;}
+  if(parts[0]==='follows'){followsView();return;}
+  if(parts[0]==='following'){followingView();return;}
+  if(parts[0]==='forum'){forumView();return;}
+  if(parts[0]==='vip'){vipView();return;}
+  if(parts[0]==='upload'){uploadView();return;}
+  if(parts[0]==='myvideos'){myvideosView();return;}
+  if(parts[0]==='messages'){messagesView();return;}
+  if(parts[0]==='invite'){inviteView();return;}
+  if(parts[0]==='q'){
+    var qparts=parts.slice(1);
+    var qpage=1;
+    if(qparts.length&&/^p\d+$/.test(qparts[qparts.length-1])){qpage=parseInt(qparts.pop().slice(1),10)||1;}
+    listView('hot',decodeURIComponent(qparts.join('/')),qpage);return;
+  }
+  var sort=['hot','new','month','fav'].indexOf(parts[0])>=0?parts[0]:'hot';
+  var lpage=1;
+  if(parts[1]&&/^p\d+$/.test(parts[1])){lpage=parseInt(parts[1].slice(1),10)||1;}
+  try{
+    if(!parts[0]&&!location.hash){var last=localStorage.getItem('zpx91_last');if(last&&last!==location.href){location.replace(last);return;}}
+    else if(parts[0]||h){localStorage.setItem('zpx91_last',location.href);}
+  }catch(e){}
+  listView(sort,'',lpage);
+}
+document.getElementById('sf').addEventListener('submit',function(e){
+  e.preventDefault();
+  var q=document.getElementById('sq').value.trim();
+  if(q)location.hash='#/q/'+encodeURIComponent(q);
+});
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
