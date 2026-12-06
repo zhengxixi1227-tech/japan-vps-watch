@@ -105,15 +105,34 @@ def save_and_push(idx, cfg, msg):
     if rc != 0:
         log("commit failed: %s" % out)
         return "failed"
-    for _ in range(3):
-        rc, out = git("pull", "--rebase", "origin", "main")
-        if rc != 0:
-            git("rebase", "--abort")
-            return "conflict"
+    # main moves constantly (the hsex ID scan pushes ~every minute), so
+    # a plain push is often rejected as non-fast-forward. Retry the
+    # push up to 5 times, rebasing between attempts; on a rebase
+    # conflict fall back to a soft reset to origin/main and re-commit
+    # our state (same pattern as the scanner workflows). A final push
+    # after the loop makes a fully-exhausted retry fail loudly.
+    for attempt in range(5):
         rc, out = git("push", "origin", "main")
         if rc == 0:
             return "pushed"
-        log("push retry: %s" % out)
+        log("push retry %d/5: %s" % (attempt + 1, out))
+        time.sleep(10)
+        rc, out = git("pull", "--rebase", "origin", "main")
+        if rc != 0:
+            git("rebase", "--abort")
+            git("fetch", "origin", "main")
+            git("reset", "--soft", "origin/main")
+            git("add", "haose-idx", "haose/bulk.json")
+            rc2, _ = git("diff", "--cached", "--quiet")
+            if rc2 != 0:
+                rc2, out2 = git("commit", "-m", msg)
+                if rc2 != 0:
+                    log("re-commit failed: %s" % out2)
+                    return "failed"
+    rc, out = git("push", "origin", "main")
+    if rc == 0:
+        return "pushed"
+    log("push failed after 5 retries: %s" % out)
     return "failed"
 
 
