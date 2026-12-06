@@ -1335,34 +1335,56 @@ def derive_main(args):
         git("fetch", "origin", "main")
         _, rev1 = git("rev-parse", "origin/main")
         if rev1 != rev0:
-            # origin moved while deriving: discard, reload fresh, redo.
-            log("DERIVE origin moved during work; reloading and redoing")
+            # origin moved while deriving: rebase our commit onto the
+            # new origin and retry the push instead of discarding the
+            # whole derive (concurrent pushes touch different paths,
+            # so the rebase is clean; a conflict falls back to a redo).
+            log("DERIVE origin moved during work; rebasing and retrying push")
+            rc_r, out_r = git("pull", "--rebase", "origin", "main")
+            if rc_r != 0:
+                git("rebase", "--abort")
+                git("reset", "--hard", "origin/main")
+                time.sleep(10)
+                continue
+        # Push with retries: another writer can land between the rev
+        # check and the push, so retry (rebase + push) up to 5 times.
+        pushed = False
+        out = ""
+        for _ in range(5):
+            rc, out = git("push", "origin", "main")
+            if rc == 0:
+                pushed = True
+                break
+            log("DERIVE push failed, retrying: %s" % out)
+            time.sleep(10)
+            rc_r, out_r = git("pull", "--rebase", "origin", "main")
+            if rc_r != 0:
+                git("rebase", "--abort")
+                break
+        if not pushed:
+            log("DERIVE push failed after retries: %s" % out)
             git("reset", "--hard", "origin/main")
             continue
-        rc, out = git("push", "origin", "main")
-        if rc == 0:
-            # success: clear the consumed upgrades/removals in a small
-            # follow-up commit (re-applying them would be idempotent,
-            # so a failed follow-up is harmless).
-            for m, (ppath, prog) in progs.items():
-                prog["upgrades"] = []
-                prog["removed_ids"] = []
-                prog["updated_at"] = now_str()
-                with open(ppath, "w", encoding="utf-8") as f:
-                    json.dump(prog, f, ensure_ascii=False)
-            git("add", "haose-bulk-staging")
-            rc2, _ = git("diff", "--cached", "--quiet")
-            if rc2 != 0:
-                git("commit", "-m", "bulk derive: checkpoint", "--quiet")
-                git("pull", "--rebase", "origin", "main")
-                git("push", "origin", "main")
-            log("DERIVE done: new=%d upgraded=%d removed=%d dups=%d "
-                "index=%d total=%.0fs maxrss=%dMB"
-                % (n_new, n_up, n_rem, dups, len(idx.meta),
-                   time.time() - t0, maxrss_mb()))
-            return 0
-        log("DERIVE push failed: %s" % out)
-        git("reset", "--hard", "origin/main")
+        # success: clear the consumed upgrades/removals in a small
+        # follow-up commit (re-applying them would be idempotent,
+        # so a failed follow-up is harmless).
+        for m, (ppath, prog) in progs.items():
+            prog["upgrades"] = []
+            prog["removed_ids"] = []
+            prog["updated_at"] = now_str()
+            with open(ppath, "w", encoding="utf-8") as f:
+                json.dump(prog, f, ensure_ascii=False)
+        git("add", "haose-bulk-staging")
+        rc2, _ = git("diff", "--cached", "--quiet")
+        if rc2 != 0:
+            git("commit", "-m", "bulk derive: checkpoint", "--quiet")
+            git("pull", "--rebase", "origin", "main")
+            git("push", "origin", "main")
+        log("DERIVE done: new=%d upgraded=%d removed=%d dups=%d "
+            "index=%d total=%.0fs maxrss=%dMB"
+            % (n_new, n_up, n_rem, dups, len(idx.meta),
+               time.time() - t0, maxrss_mb()))
+        return 0
     log("DERIVE failed after 3 attempts")
     return 1
 
