@@ -1,14 +1,14 @@
 {
   "pages": {
     "vpsfree": {
-      "state": "available(51)",
-      "checked_utc": "2026-12-06T02:53:09Z",
+      "state": "available(52)",
+      "checked_utc": "2026-12-06T04:52:51Z",
       "url": "https://vpsfree.io",
-      "slots": 51
+      "slots": 52
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-06T02:53:10Z",
+      "checked_utc": "2026-12-06T04:52:52Z",
       "url": "http://skeet.cc.cd"
     }
   },
@@ -61,6 +61,7 @@
     "gh/JustDashboard_Just_Dashboard",
     "gh/KTMGv5_The_Sims_Freeplay_Private_Server",
     "gh/Kietpham1019_vps_novnc",
+    "gh/LeeAlvin2705_vps_novnc",
     "gh/Lightminedust_Kubo",
     "gh/LingCore_WinShun",
     "gh/Link2theWorld_melorb_app",
@@ -147,6 +148,7 @@
     "gh/chituqaq2_dotcom_free_vps_playbook",
     "gh/chopmob_cloud_algovoi_agent_trust_bench",
     "gh/chris4aker_OfflineDAoC_LivingServer",
+    "gh/cmgqx478_blastvps_no_kyc_pricing",
     "gh/comelo625_freetier_atlas",
     "gh/connormatthewdouglas_agent_work_stack_deals",
     "gh/coolbress_owlfolio",
@@ -175,6 +177,7 @@
     "gh/founden_bot_bestaffiliateprograms_mcp",
     "gh/founden_bot_bestprintondemand_mcp",
     "gh/freediamodns_claim_free_vps_bot",
+    "gh/freefiredongdoiem710_lang_vps_android",
     "gh/freefiredongdoiem710_lang_vps_novnc",
     "gh/ftsdg232_vps_free_trial_refund",
     "gh/furyteamtop_fury_antidetect_browser",
@@ -192,6 +195,7 @@
     "gh/hproxy_com_free_proxy_list",
     "gh/htuananh1_vps_novnc",
     "gh/incubacloud_incubacloud",
+    "gh/instinctagentai_api_router",
     "gh/isaiasmariano148_eng_DesktopControlNexus",
     "gh/islandboymv_devtop",
     "gh/itsHabib_free_to_learn",
@@ -213,6 +217,7 @@
     "gh/lengyuqu_agentkeybox",
     "gh/leonardotemochko_oracle_vps_free",
     "gh/lhausermann_checkmypqc",
+    "gh/licheng527_Free_servers",
     "gh/liquidmonks_silo_synology",
     "gh/lonelyasdjwasd_vps_novnc",
     "gh/lowattnspan_mildly_sure",
@@ -248,6 +253,7 @@
     "gh/nguyenmdang_vps_android",
     "gh/nguyenmdang_vps_bore",
     "gh/nguyenmdang_vps_novnc",
+    "gh/nhantran11325_netizen_vps_novnc",
     "gh/ntlinhkana_pdfcraft_pascal",
     "gh/offx366_parseshelf_mcp",
     "gh/oij718_vps_snapshot_policies",
@@ -316,6 +322,7 @@
     "gh/zaimzamzuri_project_own",
     "gh/zaimzamzuri_venturi",
     "gh/zees_games_game_fatal_contact",
+    "gh/zerdata_vps_novnc",
     "gh/zhoushu44_r2hub",
     "gh/zhuoyue2019_dev_freebies_dashboard",
     "gh/zhyf021_grok_freebie_radar",
@@ -348,6 +355,7 @@
     "let/https_lowendtalk_com_discussion_220074_the_eternal_vaeinaemoeinen_seedboxes_starting_from_1_99_month_or_6_99_year_700_years_give_away",
     "let/https_lowendtalk_com_discussion_220592_hestiacp_thread_come_see_what_has_been_released",
     "let/https_lowendtalk_com_discussion_220998_nolimithost_storage_vps_launch_sale_hdd_nvme_kvm_vps_freebie_nl",
+    "let/https_lowendtalk_com_discussion_221011_looking_for_ovh_ks_le_a_or_ks_le_1",
     "let/https_lowendtalk_com_discussion_221165_softshellweb_from_9_95_yr_nvme_10_gbps_ddos_protection_2_bandwidth",
     "let/https_lowendtalk_com_discussion_221258_from_2_25_mo_10_gbps_kvm_vps_los_angeles_new_jersey_miami_london_frankfurt",
     "let/https_lowendtalk_com_discussion_221353_crunchbits_is_moving_services_into_synteq_client_area",
@@ -684,6 +692,8 @@
     "let/https_lowendtalk_com_discussion_224597_would_you_buy_another_server",
     "let/https_lowendtalk_com_discussion_224598_three_weeks_chasing_natbox_039_s_free_vps_an_honest_field_report_on_the_claim_process",
     "let/https_lowendtalk_com_discussion_224599_request_us_vps_ubuntu_where_the_youtube_android_client_works_not_bot_blocked_residential_isp",
+    "let/https_lowendtalk_com_discussion_224600_who_would_want_to_be_a_shared_reseller_in_todays_market",
+    "let/https_lowendtalk_com_discussion_224601_need_vps_sponsorship_for_tech_blog_and_private_email_hosting",
     "stock/vpsfree",
     "x/2125625627449704898",
     "x/2125999793877209207",
@@ -990,40 +1000,68 @@
       "url": "https://github.com/sunnthaha/vps-novnc",
       "reason": "paper match but no homepage URL in post",
       "text": "sunnthaha/vps-novnc Free VPS via GitHub Actions (vnc mode)"
+    },
+    {
+      "id": "gh/freefiredongdoiem710_lang_vps_android",
+      "date": "2026-11-12",
+      "url": "https://github.com/freefiredongdoiem710-lang/vps-android",
+      "reason": "paper match but no homepage URL in post",
+      "text": "freefiredongdoiem710-lang/vps-android Free VPS via GitHub Actions (android mode)"
+    },
+    {
+      "id": "gh/LeeAlvin2705_vps_novnc",
+      "date": "2026-11-12",
+      "url": "https://github.com/LeeAlvin2705/vps-novnc",
+      "reason": "paper match but no homepage URL in post",
+      "text": "LeeAlvin2705/vps-novnc Free VPS via GitHub Actions (vnc mode)"
+    },
+    {
+      "id": "gh/zerdata_vps_novnc",
+      "date": "2026-11-12",
+      "url": "https://github.com/zerdata/vps-novnc",
+      "reason": "paper match but no homepage URL in post",
+      "text": "zerdata/vps-novnc Free VPS via GitHub Actions (vnc mode)"
+    },
+    {
+      "id": "gh/nhantran11325_netizen_vps_novnc",
+      "date": "2026-11-12",
+      "url": "https://github.com/nhantran11325-netizen/vps-novnc",
+      "reason": "paper match but no homepage URL in post",
+      "text": "nhantran11325-netizen/vps-novnc Free VPS via GitHub Actions (vnc mode)"
     }
   ],
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-06T02:53:06Z",
+      "checked_utc": "2026-12-06T04:52:49Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-06T02:53:08Z",
+      "checked_utc": "2026-12-06T04:52:50Z",
       "posts_seen": 40
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-06T02:53:08Z",
+      "checked_utc": "2026-12-06T04:52:50Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-06T02:53:08Z",
+      "checked_utc": "2026-12-06T04:52:51Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-06T02:53:09Z",
+      "checked_utc": "2026-12-06T04:52:51Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-06T02:53:10Z",
+      "checked_utc": "2026-12-06T04:52:52Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-06T02:53:10Z",
+  "last_checked_utc": "2026-12-06T04:52:52Z",
   "new_leads_this_run": 0
 }
