@@ -37,4 +37,5 @@ jobs:
           git add -A
           git diff --cached --quiet || git commit -m "keep-number scan $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           git pull --rebase || { git rebase --abort || true; git fetch origin main; git reset --soft origin/main; git add -A; git diff --cached --quiet || git commit -m "keep-number scan $(date -u +%Y-%m-%dT%H:%M:%SZ)"; }
+          for i in 1 2 3 4 5; do git push && break; sleep 10; git pull --rebase || { git rebase --abort || true; git fetch origin main; git reset --soft origin/main; git add -A; git diff --cached --quiet || git commit -m "keep-number scan $(date -u +%Y-%m-%dT%H:%M:%SZ)"; }; done
           git push
