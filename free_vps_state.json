@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(51)",
-      "checked_utc": "2026-12-07T01:36:22Z",
+      "checked_utc": "2026-12-07T10:43:42Z",
       "url": "https://vpsfree.io",
       "slots": 51
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-07T01:36:22Z",
+      "checked_utc": "2026-12-07T10:43:42Z",
       "url": "http://skeet.cc.cd"
     }
   },
@@ -36,6 +36,7 @@
     "gh/BackupBaTTerY_energypriceforecast_mcp",
     "gh/Badmunda05_ShizuMusic",
     "gh/BadrWaqas_cherry",
+    "gh/BigG2222_airside_mcp",
     "gh/BloxSolana_vps_android",
     "gh/ByKite_datatoll_mcp",
     "gh/C4_Raven_c4raven_server_setup",
@@ -43,6 +44,7 @@
     "gh/ChelseaKR_gtfs_scorecard",
     "gh/ChitLay118_NOVANEX_VPN_SERVER",
     "gh/DamienDrash_404me",
+    "gh/DennisPohlmann_openHLSW",
     "gh/DoCaoThuan_vps_novnc",
     "gh/Doan00_vps_novnc",
     "gh/Dominic_Shirazi_Whisper_Unchained_Server",
@@ -123,6 +125,7 @@
     "gh/addlayer_io_dbine",
     "gh/aemrekadioglu_vps_bootstrap",
     "gh/aeterna_nakara_oss",
+    "gh/ahoracapzy_Qanat",
     "gh/ahssoe93_wq_khp_vpn_subscription",
     "gh/aiddd557_vps_novnc",
     "gh/airshiplabs_plaintask",
@@ -154,6 +157,7 @@
     "gh/bwd47276_glitch_Game_boost",
     "gh/candyqueenjr_TrueStretch",
     "gh/caozuohua_free_resources",
+    "gh/chaishpish_free_server_v2ray",
     "gh/chituqaq2_dotcom_free_vps_playbook",
     "gh/chopmob_cloud_algovoi_agent_trust_bench",
     "gh/chris4aker_OfflineDAoC_LivingServer",
@@ -161,6 +165,7 @@
     "gh/comelo625_freetier_atlas",
     "gh/connormatthewdouglas_agent_work_stack_deals",
     "gh/coolbress_owlfolio",
+    "gh/crayonxiaoxin_yangmao",
     "gh/crossxx_labs_free_proxy",
     "gh/ctasca_spechatch",
     "gh/dalisoft_awesome_hosting",
@@ -168,6 +173,7 @@
     "gh/daoudandiaye98_alt_mare_liberum",
     "gh/darealKin_roblox_ping_region",
     "gh/dc_holdings_spa_arena_tunnel",
+    "gh/dha798_vmrack_vps_plans",
     "gh/dhaulagani_awesome_free_developer_infra",
     "gh/dingductri_vps_novnc",
     "gh/dqxi42_buyvm_anycast_ip",
@@ -228,6 +234,7 @@
     "gh/kusanagi_ventures_taoswap_sdk",
     "gh/launchwren_launchwren_mcp",
     "gh/laurensiusjonathan_ID_Nara_Clipper",
+    "gh/lavkeshdwivedi_geo_pulse",
     "gh/left_official_1_ServerCloner",
     "gh/lengyuqu_agentkeybox",
     "gh/leonardotemochko_oracle_vps_free",
@@ -273,6 +280,7 @@
     "gh/nguyenmdang_vps_bore",
     "gh/nguyenmdang_vps_novnc",
     "gh/nhantran11325_netizen_vps_novnc",
+    "gh/nlwdp2025_cmyk_fvn_n1_http",
     "gh/ntlinhkana_pdfcraft_pascal",
     "gh/offx366_parseshelf_mcp",
     "gh/oij718_vps_snapshot_policies",
@@ -298,6 +306,7 @@
     "gh/sanjeettiwari1299_eng_free_vps",
     "gh/saraesamwork_maker_lessonpilot",
     "gh/sayemvlogs131_afk_MIDNIGHT_HUB",
+    "gh/schrodinger01_ebbr_vps_mcp",
     "gh/schultz_dev0_dcs_mission_mcp",
     "gh/selim163_reel_lens_mcp",
     "gh/serafinav_jiba_cu_ma",
@@ -1098,40 +1107,48 @@
       "url": "https://github.com/aiddd557/vps-novnc",
       "reason": "paper match but no homepage URL in post",
       "text": "aiddd557/vps-novnc Free VPS via GitHub Actions (vnc mode)"
+    },
+    {
+      "id": "gh/crayonxiaoxin_yangmao",
+      "date": "2026-12-07",
+      "url": "https://github.com/crayonxiaoxin/yangmao",
+      "homepage": "http://provide.us.ci/",
+      "reason": "pre-check failed: blocked: card required",
+      "text": "crayonxiaoxin/yangmao 最近羊毛合集 - 每日更新的免费 VPS / 域名 / AI 额度福利清单"
     }
   ],
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-07T01:36:18Z",
+      "checked_utc": "2026-12-07T10:43:38Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-07T01:36:20Z",
-      "posts_seen": 39
+      "checked_utc": "2026-12-07T10:43:41Z",
+      "posts_seen": 35
     },
     "let-rss": {
-      "status": "ok",
-      "checked_utc": "2026-12-07T01:36:20Z",
-      "posts_seen": 99
+      "status": "unreachable",
+      "checked_utc": "2026-12-07T10:43:41Z",
+      "posts_seen": 0
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-07T01:36:21Z",
+      "checked_utc": "2026-12-07T10:43:41Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-07T01:36:21Z",
+      "checked_utc": "2026-12-07T10:43:41Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-07T01:36:22Z",
+      "checked_utc": "2026-12-07T10:43:42Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-07T01:36:22Z",
+  "last_checked_utc": "2026-12-07T10:43:42Z",
   "new_leads_this_run": 0
 }
