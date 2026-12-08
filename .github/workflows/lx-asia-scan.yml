@@ -1,0 +1,79 @@
+name: lx-asia-scan
+on:
+  push:
+    paths:
+      - '.github/workflows/lx-asia-scan.yml'
+  workflow_dispatch:
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan LightningX Asia hosts on port 443
+        run: |
+          python3 - <<'EOF'
+          import socket, json, time
+          HOSTS = [
+            ("HK", "183.179.43.253"),
+            ("HK", "183.179.43.254"),
+            ("HK", "119.247.126.190"),
+            ("JP", "154.47.20.33"),
+            ("JP", "23.175.24.20"),
+            ("JP", "38.207.136.235"),
+            ("JP", "23.175.24.14"),
+            ("JP", "23.175.24.15"),
+            ("JP", "23.175.24.13"),
+            ("JP", "109.166.37.221"),
+            ("JP", "109.166.37.218"),
+            ("JP", "45.76.212.47"),
+            ("JP", "38.54.50.92"),
+            ("KR", "182.219.37.102"),
+            ("KR", "114.204.54.58"),
+            ("KR", "158.247.214.144"),
+            ("SG", "152.233.86.81"),
+            ("SG", "185.151.146.42"),
+            ("SG", "185.151.146.64"),
+            ("SG", "185.151.146.211"),
+            ("SG", "185.151.146.40"),
+            ("SG", "23.94.192.248"),
+            ("SG", "149.28.151.140"),
+            ("SG", "5.180.78.22"),
+            ("KR", "158.247.220.63"),
+            ("TW", "125.227.210.79"),
+            ("TW", "125.227.210.80"),
+            ("TW", "125.227.210.81"),
+            ("TW", "125.227.213.190"),
+            ("TW", "213.210.5.108"),
+            ("TW", "142.249.60.39"),
+            ("TW", "85.237.206.249"),
+            ("TW", "213.210.5.248"),
+            ("TW", "85.237.207.189"),
+          ]
+          results = []
+          for country, host in HOSTS:
+              t0 = time.time()
+              s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+              s.settimeout(5)
+              try:
+                  s.connect((host, 443))
+                  ms = round((time.time() - t0) * 1000)
+                  results.append({'country': country, 'host': host, 'open': True, 'ms': ms})
+                  print(f'OPEN    {country} {host} {ms} ms', flush=True)
+              except Exception as e:
+                  results.append({'country': country, 'host': host, 'open': False, 'ms': None, 'error': type(e).__name__ + ': ' + str(e)})
+                  print(f'CLOSED  {country} {host} {type(e).__name__}', flush=True)
+              finally:
+                  s.close()
+          open_n = sum(1 for r in results if r['open'])
+          print(f'RESULT: {open_n}/{len(results)} open', flush=True)
+          with open('lx-asia-scan-results.json', 'w') as f:
+              json.dump(results, f, indent=2)
+          EOF
+      - name: Commit results
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add lx-asia-scan-results.json
+          if git diff --cached --quiet; then echo 'no changes'; else git commit -m 'lx-asia-scan results [skip ci]' && git push; fi
