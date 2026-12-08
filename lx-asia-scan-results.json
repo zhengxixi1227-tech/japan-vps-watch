@@ -1,0 +1,206 @@
+[
+  {
+    "country": "HK",
+    "host": "183.179.43.253",
+    "open": true,
+    "ms": 141
+  },
+  {
+    "country": "HK",
+    "host": "183.179.43.254",
+    "open": true,
+    "ms": 140
+  },
+  {
+    "country": "HK",
+    "host": "119.247.126.190",
+    "open": true,
+    "ms": 143
+  },
+  {
+    "country": "JP",
+    "host": "154.47.20.33",
+    "open": true,
+    "ms": 98
+  },
+  {
+    "country": "JP",
+    "host": "23.175.24.20",
+    "open": true,
+    "ms": 99
+  },
+  {
+    "country": "JP",
+    "host": "38.207.136.235",
+    "open": true,
+    "ms": 99
+  },
+  {
+    "country": "JP",
+    "host": "23.175.24.14",
+    "open": true,
+    "ms": 98
+  },
+  {
+    "country": "JP",
+    "host": "23.175.24.15",
+    "open": true,
+    "ms": 100
+  },
+  {
+    "country": "JP",
+    "host": "23.175.24.13",
+    "open": true,
+    "ms": 99
+  },
+  {
+    "country": "JP",
+    "host": "109.166.37.221",
+    "open": true,
+    "ms": 114
+  },
+  {
+    "country": "JP",
+    "host": "109.166.37.218",
+    "open": true,
+    "ms": 124
+  },
+  {
+    "country": "JP",
+    "host": "45.76.212.47",
+    "open": true,
+    "ms": 99
+  },
+  {
+    "country": "JP",
+    "host": "38.54.50.92",
+    "open": true,
+    "ms": 99
+  },
+  {
+    "country": "KR",
+    "host": "182.219.37.102",
+    "open": true,
+    "ms": 124
+  },
+  {
+    "country": "KR",
+    "host": "114.204.54.58",
+    "open": true,
+    "ms": 122
+  },
+  {
+    "country": "KR",
+    "host": "158.247.214.144",
+    "open": true,
+    "ms": 121
+  },
+  {
+    "country": "SG",
+    "host": "152.233.86.81",
+    "open": true,
+    "ms": 162
+  },
+  {
+    "country": "SG",
+    "host": "185.151.146.42",
+    "open": true,
+    "ms": 163
+  },
+  {
+    "country": "SG",
+    "host": "185.151.146.64",
+    "open": true,
+    "ms": 163
+  },
+  {
+    "country": "SG",
+    "host": "185.151.146.211",
+    "open": true,
+    "ms": 167
+  },
+  {
+    "country": "SG",
+    "host": "185.151.146.40",
+    "open": true,
+    "ms": 166
+  },
+  {
+    "country": "SG",
+    "host": "23.94.192.248",
+    "open": true,
+    "ms": 172
+  },
+  {
+    "country": "SG",
+    "host": "149.28.151.140",
+    "open": true,
+    "ms": 161
+  },
+  {
+    "country": "SG",
+    "host": "5.180.78.22",
+    "open": true,
+    "ms": 162
+  },
+  {
+    "country": "KR",
+    "host": "158.247.220.63",
+    "open": true,
+    "ms": 130
+  },
+  {
+    "country": "TW",
+    "host": "125.227.210.79",
+    "open": true,
+    "ms": 132
+  },
+  {
+    "country": "TW",
+    "host": "125.227.210.80",
+    "open": true,
+    "ms": 132
+  },
+  {
+    "country": "TW",
+    "host": "125.227.210.81",
+    "open": true,
+    "ms": 133
+  },
+  {
+    "country": "TW",
+    "host": "125.227.213.190",
+    "open": true,
+    "ms": 135
+  },
+  {
+    "country": "TW",
+    "host": "213.210.5.108",
+    "open": true,
+    "ms": 129
+  },
+  {
+    "country": "TW",
+    "host": "142.249.60.39",
+    "open": true,
+    "ms": 131
+  },
+  {
+    "country": "TW",
+    "host": "85.237.206.249",
+    "open": true,
+    "ms": 133
+  },
+  {
+    "country": "TW",
+    "host": "213.210.5.248",
+    "open": true,
+    "ms": 129
+  },
+  {
+    "country": "TW",
+    "host": "85.237.207.189",
+    "open": true,
+    "ms": 128
+  }
+]
