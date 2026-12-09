@@ -1,14 +1,14 @@
 {
   "pages": {
     "vpsfree": {
-      "state": "available(52)",
-      "checked_utc": "2026-12-08T12:35:19Z",
+      "state": "available(53)",
+      "checked_utc": "2026-12-09T00:27:27Z",
       "url": "https://vpsfree.io",
-      "slots": 52
+      "slots": 53
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-08T12:35:20Z",
+      "checked_utc": "2026-12-09T00:27:28Z",
       "url": "http://skeet.cc.cd"
     }
   },
@@ -115,6 +115,7 @@
     "gh/VoidedKN0X_MemoCtrl",
     "gh/VoidedKN0X_SynapseCtrl",
     "gh/VoidedKN0X_TrueCtrl",
+    "gh/Vystorm_VystormControl",
     "gh/WPPlugins_cowboy_mcp",
     "gh/XiaoLunTech_Awesome_VPS_CN",
     "gh/XuLi289_shortvideo_toolkit_mcp",
@@ -188,6 +189,7 @@
     "gh/eslxxx_vps",
     "gh/fev125_dstatus",
     "gh/ffroliva_gflow_cli",
+    "gh/fgq668_lab_solainook",
     "gh/fianbiasa_rayxo",
     "gh/fidemcheck_fidem_mcp",
     "gh/florune_anvil_mcp",
@@ -327,10 +329,13 @@
     "gh/spotpote_museture",
     "gh/stefanpejcic_Golub",
     "gh/strongthium_music_id",
+    "gh/studio001inc_studio001_agent_tools",
     "gh/sunnthaha_vps_novnc",
     "gh/swayvil_freebox_mcp_stack",
     "gh/teguhrianto_cepot_agent",
     "gh/thingery_thingery",
+    "gh/tidybytetools_doc2md_lite",
+    "gh/tidybytetools_pdf_table_pull_lite",
     "gh/tidybytetools_rsps_daily_rankings",
     "gh/tiepsomot_blip_vps_android",
     "gh/tiepsomot_blip_vps_novnc",
@@ -423,6 +428,7 @@
     "let/https_lowendtalk_com_discussion_222462_systemfreaks_s3_object_storage_100_gb_from_7_20_year_1_tb_from_6_month_free_unmetered_egress",
     "let/https_lowendtalk_com_discussion_222471_ks_1_b_2_x_4tb_paid_till_14th_feb_2028",
     "let/https_lowendtalk_com_discussion_222474_caliber_node_halloween_sale_7_days_of_cloud_apps_vps_byoh_deals_200_giveaway",
+    "let/https_lowendtalk_com_discussion_222521_budget_vps_15_year",
     "let/https_lowendtalk_com_discussion_222531_aapanel_update_announcement",
     "let/https_lowendtalk_com_discussion_222554_pulsedmedia_terminated_my_account_in_retaliation_for_seeking_support",
     "let/https_lowendtalk_com_discussion_222575_what_has_happened_to_uknode_co_uk",
@@ -435,7 +441,9 @@
     "let/https_lowendtalk_com_discussion_222844_racknerds_fall_giveaway_has_started_win_a_meta_quest_3_a_synology_nas_a_gaming_monitor_and_more",
     "let/https_lowendtalk_com_discussion_222865_purevoltage_pre_black_friday_CF_9F_nyc_dedicated_from_60_mo_CF_9F_free_double_bandwidth_giveaways",
     "let/https_lowendtalk_com_discussion_222883_deluxhost_net_pre_black_friday_x_series_back_from_6_yr_storage_vps_storage_boxes_nl",
+    "let/https_lowendtalk_com_discussion_222917_catbox_has_uploads_disabled",
     "let/https_lowendtalk_com_discussion_222924_royal_server_ro_free_web_hosting_for_life_1gb_nvme_cpanel_litespeed_imunify_free_ssl",
+    "let/https_lowendtalk_com_discussion_223019_request_looking_for_an_affordable_vps_physically_hosted_in_sri_lanka",
     "let/https_lowendtalk_com_discussion_223058_xeniahosting_com_optimized_network_new_guarantees_vps_up_to_25g_it",
     "let/https_lowendtalk_com_discussion_223062_netdynamics_llc_crazy_sales_dedicated_storage_servers_24_tb_up_to_168_tb_from_42_mo",
     "let/https_lowendtalk_com_discussion_223066_linceris_com_review_paid_vps_cancelled_without_notice_data_lost_and_slow_support",
@@ -811,6 +819,22 @@
     "let/https_lowendtalk_com_discussion_224721_zap_hosting_will_terminate_legacy_lifetime_plans_from_feb_1st",
     "let/https_lowendtalk_com_discussion_224724_vps_request",
     "let/https_lowendtalk_com_discussion_224726_novacloud_hosting_32gb_ram_120gb_nvme_storage_15eur_per_month_active_deal",
+    "let/https_lowendtalk_com_discussion_224727_request_1tb_storage_vps_nat_ok_eu_yearly_billing",
+    "let/https_lowendtalk_com_discussion_224728_wtb_ovh_ie_ks_6_ks_le_6_in_eu",
+    "let/https_lowendtalk_com_discussion_224729_smokyhosts_anniversary_special_deals_11_11_yr_flash_sales",
+    "let/https_lowendtalk_com_discussion_224731_vps_or_dedicated_server_for_mainland_china_players_with_solid_anti_ddos_does_such_a_thing_exist",
+    "let/https_lowendtalk_com_discussion_224733_looking_for_dedicated_dev_machine",
+    "let/https_lowendtalk_com_discussion_224734_looking_for_4u_colocation_west_coast_usa",
+    "let/https_lowendtalk_com_discussion_224735_looks_like_dmit_los_angeles_holiday_drops_are_getting_close",
+    "let/https_lowendtalk_com_discussion_224737_nyc_location_ryzen_9000_nvme_vps_50_off_sale_2gb_4_mo_4gb_8_mo_unmetered_bandwidth",
+    "let/https_lowendtalk_com_discussion_224738_i_vibed_a_vps_setup_script_after_black_friday",
+    "let/https_lowendtalk_com_discussion_224739_cloudflare_r2_price_go_up",
+    "let/https_lowendtalk_com_discussion_224740_lf_good_bero_host_deals",
+    "let/https_lowendtalk_com_discussion_224742_igpu_dedicated_server_intel",
+    "let/https_lowendtalk_com_discussion_224743_review_chunkserve_vps_offline_for_weeks_support_completely_dead_ticket_gee_401165",
+    "let/https_lowendtalk_com_discussion_224744_looking_for_vps_4_8_vcpu_16_32gb_ram_nvme_15_month_budget",
+    "let/https_lowendtalk_com_discussion_224745_was_cloudflare_hacked",
+    "let/https_lowendtalk_com_discussion_224746_hosthatch_south_korea_2c_4g_50g_1_5t_onidel_epyc_turin_singapore_2c_4g_40g_2t",
     "stock/vpsfree",
     "x/2125625627449704898",
     "x/2125999793877209207",
@@ -1172,35 +1196,35 @@
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-08T12:35:14Z",
+      "checked_utc": "2026-12-09T00:27:22Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-08T12:35:17Z",
-      "posts_seen": 32
+      "checked_utc": "2026-12-09T00:27:25Z",
+      "posts_seen": 39
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-08T12:35:18Z",
+      "checked_utc": "2026-12-09T00:27:25Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-08T12:35:18Z",
+      "checked_utc": "2026-12-09T00:27:26Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-08T12:35:18Z",
+      "checked_utc": "2026-12-09T00:27:26Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-08T12:35:20Z",
+      "checked_utc": "2026-12-09T00:27:28Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-08T12:35:20Z",
+  "last_checked_utc": "2026-12-09T00:27:28Z",
   "new_leads_this_run": 0
 }
