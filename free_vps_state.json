@@ -1,14 +1,14 @@
 {
   "pages": {
     "vpsfree": {
-      "state": "available(49)",
-      "checked_utc": "2026-12-09T13:56:13Z",
+      "state": "available(47)",
+      "checked_utc": "2026-12-10T04:50:34Z",
       "url": "https://vpsfree.io",
-      "slots": 49
+      "slots": 47
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-09T13:56:14Z",
+      "checked_utc": "2026-12-10T04:50:34Z",
       "url": "http://skeet.cc.cd"
     }
   },
@@ -25,6 +25,7 @@
     "gh/Absinthe_007_DK_Research_Bot",
     "gh/AdamBien_airails",
     "gh/Ahmadaj2000_elaf_access_studio_lite",
+    "gh/AminShokuhi_selectedservers",
     "gh/AnaaySampat_jarvis",
     "gh/AndrewAvery7_promptspend",
     "gh/AndrewGBest_Bilby",
@@ -50,6 +51,7 @@
     "gh/Doan00_vps_novnc",
     "gh/Dominic_Shirazi_Whisper_Unchained_Server",
     "gh/Egoistx61_ZeroLine",
+    "gh/Egor09390_Factory_Reset",
     "gh/Elthon_dev_llm_relay",
     "gh/Ex8_ca_hermes_crazycool",
     "gh/GTAI_1_vids_mcp",
@@ -74,7 +76,9 @@
     "gh/Link2theWorld_melorb_app",
     "gh/LodestonePanel_lodestone",
     "gh/LoneDragonII_snowpeak",
+    "gh/MadnessBubi_Claude_T3_free",
     "gh/MarkRosemaker_openapi_codegen",
+    "gh/Maurice_Kriisk_freeswitch_basic_setup",
     "gh/Maytrella007_protonlite",
     "gh/Meliorate_agency_vps_panel",
     "gh/MichaelZelbel_godspeed_crypto_bot",
@@ -100,6 +104,7 @@
     "gh/ShiftingKill_escape_from_tarkraft",
     "gh/Silentely_xserver_vps_renew",
     "gh/SingletonYe_cloudcost_radar",
+    "gh/SolanceLab_tertulia_ai_discord_engine",
     "gh/Sudip_Santra_cleenico_landing",
     "gh/Synapsr_sondine",
     "gh/TazeTeams2_free_proxy",
@@ -114,6 +119,7 @@
     "gh/VPSLabCloud_VPSLab_Free_Proxy_List",
     "gh/Vektor_Memory_Vorwatch",
     "gh/Viprasol_Tech_claude_ai_trading_agent_skills",
+    "gh/Visdenda_mcp_free_bridge",
     "gh/VoidedKN0X_ChatCtrl",
     "gh/VoidedKN0X_MemoCtrl",
     "gh/VoidedKN0X_SynapseCtrl",
@@ -129,6 +135,7 @@
     "gh/abordage_awesome_selfhosted",
     "gh/addlayer_io_dbine",
     "gh/aemrekadioglu_vps_bootstrap",
+    "gh/aerialcombat_agentvalley_examples",
     "gh/aeterna_nakara_oss",
     "gh/ahoracapzy_Qanat",
     "gh/ahssoe93_wq_khp_vpn_subscription",
@@ -272,6 +279,7 @@
     "gh/mimnets_open_source_print_server",
     "gh/minhnhat2901_vps_novnc",
     "gh/mirrorrepomagic_free_v2ray_public_list",
+    "gh/mitosban02_hub_FreeFireServer2022",
     "gh/mnasikin_nascp",
     "gh/movieclaw_MovieClaw",
     "gh/mrachny_oracle_machine",
@@ -402,6 +410,7 @@
     "let/https_lowendtalk_com_discussion_214282_high_performance_vps_hosting_from_6_99_mo_petrosky_france_na",
     "let/https_lowendtalk_com_discussion_214338_transfer_greencloud_vps_singapore_2222",
     "let/https_lowendtalk_com_discussion_214962_servarica_v3_slices_vds_with_320_more_performance_per_compared_to_last_offer_starting_at_4",
+    "let/https_lowendtalk_com_discussion_216357_rpiservers_2_0_3_14_always",
     "let/https_lowendtalk_com_discussion_216572_onidel_top_provider_thread_40_off_object_storage_30_off_onibox_bonus_for_existing_customers",
     "let/https_lowendtalk_com_discussion_217060_searching_storage_vps_in_the_us_or_eu_too",
     "let/https_lowendtalk_com_discussion_218436_advin_servers_6_month_4_vcpu_8gb_ram_amd_epyc_milan_vps_in_miami_kansas_4_tb_hdd_storage_vps",
@@ -426,6 +435,7 @@
     "let/https_lowendtalk_com_discussion_221564_new_amd_epyc_in_singapore_vault_storage_plans_a_100_cpu_option_and_our_popular_plans_are_back",
     "let/https_lowendtalk_com_discussion_221675_dmca_ignore_vps",
     "let/https_lowendtalk_com_discussion_221713_bero_host_10th_anniversary_deals_epyc_turin_ryzen_9950x_ipv6_only_vps",
+    "let/https_lowendtalk_com_discussion_221781_exit_scam_alert_scam_warning_v4vm_dot_com_avoid_takehost_dot_biz",
     "let/https_lowendtalk_com_discussion_221797_deluxhost_net_vps_restock_improved_storage_servers_z_t_q_highly_ddos_protected_nl",
     "let/https_lowendtalk_com_discussion_221872_giveaway_by_adminbolt_racknerd_100x_free_vps_for_a_year_20x_lifetime_licenses_let_039_s_talk",
     "let/https_lowendtalk_com_discussion_221872_giveaway_by_adminbolt_racknerd_100x_free_vps_for_a_year_20x_lifetime_licenses_lets_talk",
@@ -450,6 +460,7 @@
     "let/https_lowendtalk_com_discussion_222844_racknerd_039_s_fall_giveaway_has_started_win_a_meta_quest_3_a_synology_nas_a_gaming_monitor_and_more",
     "let/https_lowendtalk_com_discussion_222844_racknerds_fall_giveaway_has_started_win_a_meta_quest_3_a_synology_nas_a_gaming_monitor_and_more",
     "let/https_lowendtalk_com_discussion_222865_purevoltage_pre_black_friday_CF_9F_nyc_dedicated_from_60_mo_CF_9F_free_double_bandwidth_giveaways",
+    "let/https_lowendtalk_com_discussion_222871_godlike_host_kvm_vps_from_4_mo_50_off_your_first_payment_any_billing_term_epyc_75f3_ryzen_9",
     "let/https_lowendtalk_com_discussion_222883_deluxhost_net_pre_black_friday_x_series_back_from_6_yr_storage_vps_storage_boxes_nl",
     "let/https_lowendtalk_com_discussion_222917_catbox_has_uploads_disabled",
     "let/https_lowendtalk_com_discussion_222924_royal_server_ro_free_web_hosting_for_life_1gb_nvme_cpanel_litespeed_imunify_free_ssl",
@@ -865,6 +876,18 @@
     "let/https_lowendtalk_com_discussion_224775_successfully_charged_30_euros_automatically_by_chunkserve_chunkserve_pl_without_consent",
     "let/https_lowendtalk_com_discussion_224776_intel_xeon_e5_v3_v4_dedicated_servers_starting_at_183_month_free_trial_available",
     "let/https_lowendtalk_com_discussion_224778_looking_for_a_reliable_usa_vps_10_30_year_budget",
+    "let/https_lowendtalk_com_discussion_224780_cve_2026_142748_nemesiis_one_http_request_full_rce_on_iis",
+    "let/https_lowendtalk_com_discussion_224781_tencent_lighthouse_vs_leaseweb_vs_contabo_which_one_would_you_pick",
+    "let/https_lowendtalk_com_discussion_224783_request_looking_to_acquire_an_established_hosting_company_xx_xxx_budget",
+    "let/https_lowendtalk_com_discussion_224784_betterstack_moves_away_from_hetzner_and_makes_their_own_cloud",
+    "let/https_lowendtalk_com_discussion_224785_somehow_in_2026_people_are_still_using_http_and_md5_for_password",
+    "let/https_lowendtalk_com_discussion_224786_wtb_ovh_eu_ks_le_6",
+    "let/https_lowendtalk_com_discussion_224787_giveaway_infrawire_10x_free_nvme_vps_4gb_ram_25tb_new_canada_location_choose_yours",
+    "let/https_lowendtalk_com_discussion_224789_for_immediate_release_userscript_that_restores_legacy_let_ui",
+    "let/https_lowendtalk_com_discussion_224796_micro_ryzen_servers_29_99_m_spring_houston_texas",
+    "let/https_lowendtalk_com_discussion_224798_hostdzire_vps_suspended_without_prior_warning_requesting_a_second_chance_with_monitoring_evidence",
+    "let/https_lowendtalk_com_discussion_224800_seeking_authorized_api_capacity_for_claude_gpt_and_gemini",
+    "let/https_lowendtalk_com_discussion_224802_best_true_1gbps_vps",
     "stock/vpsfree",
     "x/2125625627449704898",
     "x/2125999793877209207",
@@ -1226,35 +1249,35 @@
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-09T13:56:10Z",
+      "checked_utc": "2026-12-10T04:50:30Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-09T13:56:12Z",
-      "posts_seen": 39
+      "checked_utc": "2026-12-10T04:50:32Z",
+      "posts_seen": 38
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-09T13:56:12Z",
-      "posts_seen": 100
+      "checked_utc": "2026-12-10T04:50:32Z",
+      "posts_seen": 99
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-09T13:56:13Z",
+      "checked_utc": "2026-12-10T04:50:33Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-09T13:56:13Z",
+      "checked_utc": "2026-12-10T04:50:33Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-09T13:56:14Z",
+      "checked_utc": "2026-12-10T04:50:34Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-09T13:56:14Z",
+  "last_checked_utc": "2026-12-10T04:50:34Z",
   "new_leads_this_run": 0
 }
