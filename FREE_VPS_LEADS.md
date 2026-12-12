@@ -6,7 +6,24 @@
 候选通过预检不等于手机实测能用 —— 仍以 Wang 手机实测为准。
 只有出现新候选时本文件才会更新；文件变化 = 有新线索。
 
-暂无新候选。
+## 2026-12-01 — stock/vpsfree
+
+- 来源：https://vpsfree.io
+- 官网：https://vpsfree.io
+- 预检：stock transition unknown -> 54 slots
+- 地区：non-Asia/unknown
+- 配置：1 vCPU / 192MB
+- 续期：10 days per run
+- 摘要：VPSFree.io free tier now shows 54 slots available (was: unknown).
+
+## 2026-12-12 — gh/everett7623_vps_recommendations_2026
+
+- 来源：https://github.com/everett7623/vps-recommendations-2026
+- 官网：https://www.vpsknow.com/vps-recommendations
+- 预检：pre-checked: anchor=免费VPS
+- 地区：Asia
+- 配置：? RAM CPU 1
+- 摘要：everett7623/vps-recommendations-2026 VPS 推荐清单（2026）：87 家服务商、亚洲优化/家宽ISP/低价年付/免费VPS 分类索引，数据每日同步自 VPSKnow
 
 ## 已知线索（已报过，不再重复提醒）
 
@@ -22,4 +39,5 @@
 - **Alwaysdata** — 已搭过，手机测 YouTube 太慢，不能用。
 - **skeet.cc.cd** — 免费 VPN 注册站，2026-12-01 仍挂着（Cloudflare 1033），等恢复。
 
-更新时间（UTC）：2026-12-01T09:00:00Z
+
+更新时间（UTC）：2026-12-12T21:15:41Z
