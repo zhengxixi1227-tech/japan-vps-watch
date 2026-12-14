@@ -25,6 +25,16 @@
 - 配置：? RAM CPU 1
 - 摘要：everett7623/vps-recommendations-2026 VPS 推荐清单（2026）：87 家服务商、亚洲优化/家宽ISP/低价年付/免费VPS 分类索引，数据每日同步自 VPSKnow
 
+## 2026-12-14 — gh/441777523_softsky_ai_free_radar
+
+- 来源：https://github.com/441777523/softsky-ai-free-radar
+- 官网：https://wool.softsky.site/?sort=new
+- 预检：pre-checked: anchor=免费 VPS
+- 地区：Asia
+- 配置：? RAM 
+- 注意：invite code、GitHub account age
+- 摘要：441777523/softsky-ai-free-radar SoftSky 全球 AI 羊毛网 · 全球 AI & 云全免费资源雷达 | 6172+ 免费大模型 API / 白嫖 AI / 免绑卡额度 / 免费生图生视频 / 永久免费 VPS & GPU，每 10 分钟自动巡检更新
+
 ## 已知线索（已报过，不再重复提醒）
 
 - **VPSFree.io** — https://vpsfree.io — 荷兰阿姆斯特丹，1 核 / 192MB，邮箱注册、无 KYC，10 天一续（看广告）。2026-12-01 正在注册。
@@ -40,4 +50,4 @@
 - **skeet.cc.cd** — 免费 VPN 注册站，2026-12-01 仍挂着（Cloudflare 1033），等恢复。
 
 
-更新时间（UTC）：2026-12-12T21:15:41Z
+更新时间（UTC）：2026-12-14T16:36:23Z
