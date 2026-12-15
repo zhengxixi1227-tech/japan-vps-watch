@@ -1,14 +1,14 @@
 {
   "pages": {
     "vpsfree": {
-      "state": "available(17)",
-      "checked_utc": "2026-12-14T16:36:22Z",
+      "state": "available(19)",
+      "checked_utc": "2026-12-15T13:35:32Z",
       "url": "https://vpsfree.io",
-      "slots": 17
+      "slots": 19
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-14T16:36:23Z",
+      "checked_utc": "2026-12-15T13:35:32Z",
       "error": "<urlopen error [Errno -5] No address associated with hostname>"
     }
   },
@@ -17,6 +17,7 @@
     "gh/0Tal_sitr",
     "gh/0x4007_oracle_free_arch_vps",
     "gh/0xAAcodeislaw_vps_tools",
+    "gh/0xkaka_Cfpilot_guide",
     "gh/0xkaka_vps_guide",
     "gh/1230wsh_ctrl_my_free_server",
     "gh/21xthSerenade_lumiaclip",
@@ -91,12 +92,14 @@
     "gh/MichaelZelbel_godspeed_crypto_bot",
     "gh/Milsimlabs_Mumble_Side_car_for_OpenMesh_Tak",
     "gh/MlkBlk_IT_MlkBlk_IT",
+    "gh/Nearzero_systems_nearzero",
     "gh/Nero_Engine_homeowner_pack_mcp",
     "gh/NhatBunnn_oracle_vps_bot",
     "gh/NiksSolutions_FreeLoop",
     "gh/Nischay_Pro_tandem",
     "gh/NotAisu_allyward",
     "gh/OSULZER_osulzer_mailbrain",
+    "gh/PacifAIst_postqpn",
     "gh/Pawdroid_Free_servers",
     "gh/Philongevity_phi_mcp_server",
     "gh/PhongGuy_dbento",
@@ -142,6 +145,7 @@
     "gh/WPPlugins_cowboy_mcp",
     "gh/XiaoLunTech_Awesome_VPS_CN",
     "gh/XuLi289_shortvideo_toolkit_mcp",
+    "gh/Zibin_git_ppt_training_video_quiz_mcp_plus",
     "gh/Zikmadol_trapline_ioc",
     "gh/Zinn_Digital_zinn_reseller_toolkit",
     "gh/a068864_crowd_vs_cash",
@@ -239,6 +243,7 @@
     "gh/gfpcom_free_proxy_list",
     "gh/greenythebeany_triptych",
     "gh/gureetk_overscan",
+    "gh/gwanhyeon5853_breath",
     "gh/hajidishu_whmpve",
     "gh/hamza_ansari_6515_My_Video_Player",
     "gh/hapis1703_wowcloud",
@@ -335,6 +340,7 @@
     "gh/open_defender_open_defender",
     "gh/oposs_cmk_oposs_freeradius",
     "gh/org_helix_almaex",
+    "gh/pasnya_vpn_panel_5x_uev",
     "gh/pental_io_report",
     "gh/polycoolapp_mcp_polymarket_mcp",
     "gh/postoncehq_sortviral_skills",
@@ -373,6 +379,7 @@
     "gh/smdg0974_hong_kong_vps_pricing",
     "gh/snakem982_proxypool",
     "gh/snapotter_hq_SnapOtter",
+    "gh/sohalp_AgentRCFECatalog",
     "gh/soloblog_soloblog",
     "gh/spotpote_museture",
     "gh/stefanpejcic_Golub",
@@ -418,6 +425,7 @@
     "gh/xmsu7m_art_sheep_ledger",
     "gh/xtdimt569_evoxt_vps_plans",
     "gh/yanstu_awesome_free_ai_cloud_deals",
+    "gh/yashhasan570_Universal_AI_Plugins_Skills_Connectors",
     "gh/yinyin99_hunter_resurgence",
     "gh/ykarapazar_fontes",
     "gh/yt2mp_yt2mp",
@@ -1497,35 +1505,35 @@
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-14T16:36:17Z",
+      "checked_utc": "2026-12-15T13:35:29Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-14T16:36:19Z",
-      "posts_seen": 36
+      "checked_utc": "2026-12-15T13:35:31Z",
+      "posts_seen": 33
     },
     "let-rss": {
-      "status": "ok",
-      "checked_utc": "2026-12-14T16:36:21Z",
-      "posts_seen": 100
+      "status": "unreachable",
+      "checked_utc": "2026-12-15T13:35:31Z",
+      "posts_seen": 0
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-14T16:36:21Z",
+      "checked_utc": "2026-12-15T13:35:31Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-14T16:36:21Z",
+      "checked_utc": "2026-12-15T13:35:31Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-14T16:36:23Z",
+      "checked_utc": "2026-12-15T13:35:32Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-14T16:36:23Z",
-  "new_leads_this_run": 1
+  "last_checked_utc": "2026-12-15T13:35:32Z",
+  "new_leads_this_run": 0
 }
