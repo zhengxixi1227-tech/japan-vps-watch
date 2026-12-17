@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(18)",
-      "checked_utc": "2026-12-16T18:33:29Z",
+      "checked_utc": "2026-12-17T01:14:48Z",
       "url": "https://vpsfree.io",
       "slots": 18
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-16T18:33:29Z",
+      "checked_utc": "2026-12-17T01:14:50Z",
       "error": "<urlopen error [Errno -5] No address associated with hostname>"
     }
   },
@@ -53,6 +53,7 @@
     "gh/Carton_epic_auto_claim",
     "gh/ChelseaKR_gtfs_scorecard",
     "gh/ChitLay118_NOVANEX_VPN_SERVER",
+    "gh/Cwander83_ai_field_guides",
     "gh/DamienDrash_404me",
     "gh/DennisPohlmann_openHLSW",
     "gh/DoCaoThuan_vps_novnc",
@@ -74,6 +75,7 @@
     "gh/ITerydh_gemini_free_vps",
     "gh/InfraRabbit_mcp",
     "gh/JasperRosales_tether",
+    "gh/JasperYubo_Fanqiang_Guide",
     "gh/John_J_ai_crosstool_guide",
     "gh/JustDashboard_Just_Dashboard",
     "gh/Just_Rice_perch",
@@ -86,6 +88,7 @@
     "gh/Link2theWorld_melorb_app",
     "gh/LodestonePanel_lodestone",
     "gh/LoneDragonII_snowpeak",
+    "gh/MHDLabs_Telegram_Bot_MCP",
     "gh/MaXiMo000_slidelore",
     "gh/MadnessBubi_Claude_T3_free",
     "gh/MarkRosemaker_openapi_codegen",
@@ -230,6 +233,7 @@
     "gh/fgq668_lab_solainook",
     "gh/fianbiasa_rayxo",
     "gh/fidemcheck_fidem_mcp",
+    "gh/finlynq_finlynq",
     "gh/florune_anvil_mcp",
     "gh/flovv_visual_storytelling_pptx",
     "gh/flyitalyadsb_adsb_api",
@@ -308,6 +312,7 @@
     "gh/m4stanuj_MAST",
     "gh/maegy2011_ba7s_mcp",
     "gh/maniaccy_cloud_maniac_engine",
+    "gh/manishter_vps_manager",
     "gh/markjizhi_claude_anti_ban_stable_use",
     "gh/matthewdonsemail_lab_log",
     "gh/mauricegift_free_proxies",
@@ -329,6 +334,7 @@
     "gh/muhamadfajar160299_ctrl_airdrop_workers",
     "gh/music_assistant_server",
     "gh/mutonby_openshorts",
+    "gh/mzeeshan42_ubaid_footy_alerts",
     "gh/nahteld_vps_novnc",
     "gh/nazirxz_freevps_test",
     "gh/neckfors_alert",
@@ -425,9 +431,11 @@
     "gh/vvvlladimir_Encrust",
     "gh/walkinginw_caibaoct",
     "gh/wangdada8208_finhot_mcp",
+    "gh/wapliss_wapliss",
     "gh/wck166_node_manager",
     "gh/weather_mcp_weather_mcp",
     "gh/webinstudio_plugins_webin_x402_mcp_gateway",
+    "gh/wilddoo_tahoe_mcp_connector",
     "gh/wobfiada_art_gcp_free_ai_landing_guide",
     "gh/wodeai956_ops_awesome_free_ai_resources",
     "gh/wodeai956_ops_free_ai_resources",
@@ -1111,6 +1119,7 @@
     "let/https_lowendtalk_com_discussion_225043_ava_hosting_10_off_christmas_discount_on_shared_hosting_vps_dedicated_servers_and_cloud_apps",
     "let/https_lowendtalk_com_discussion_225045_st_hosting_frankfurt_kvm_8_gb_ram_50_gb_nvme_49_yr_recurring_excl_vat_10_1_year_giveaway",
     "let/https_lowendtalk_com_discussion_225050_critical_cve_2026_138269_whmcs",
+    "let/https_lowendtalk_com_discussion_225057_offshore_vps_reseller_program_white_label_api_or_whmcs_module",
     "let/https_lowendtalk_com_discussion_225058_christmas_faivelo_unlimited_mailboxes_domains_25gb_15_yr_or_100gb_29_yr_price_locked",
     "let/https_lowendtalk_com_discussion_225062_so_this_is_where_all_our_ram_went",
     "let/https_lowendtalk_com_discussion_225063_anyone_got_a_decent_kvm_vps_for_around_12_year_christmas_deals_welcome",
@@ -1150,6 +1159,8 @@
     "let/https_lowendtalk_com_discussion_225120_help_send_a_one_time_email_invitation_to_29k_former_forum_members",
     "let/https_lowendtalk_com_discussion_225121_counting_outages_on_91_public_test_endpoints_across_30_hosts",
     "let/https_lowendtalk_com_discussion_225122_wtb_ovh_ks_le_6_ks_le_5_hybrid_or_similar_dedicated_server_eu",
+    "let/https_lowendtalk_com_discussion_225127_saragoldfarb_for_host_rep_tag",
+    "let/https_lowendtalk_com_discussion_225128_ovh_15_mo_1g_1g_bandwidth_e5_1650v3_6c12t_64gb_ram_4_2tb_hdd_swap_ks_le_6",
     "stock/vpsfree",
     "x/2085951546618253495",
     "x/2125625627449704898",
@@ -1164,9 +1175,12 @@
     "x/2128300102142083293",
     "x/2128300696491708757",
     "x/2128526047192952991",
+    "x/2131192284196856097",
     "x/2131437184326705444",
     "x/2132266865095483540",
+    "x/2132687094531162298",
     "x/2132845887357423626",
+    "x/2132854653281026058",
     "x/2133009763676172396",
     "x/2133174048645402655"
   ],
@@ -1584,40 +1598,48 @@
       "homepage": "https://t.co/GGQOX8RejE",
       "reason": "pre-check failed: no free tier found on homepage",
       "text": "🚨卧槽！！！免费 VPS 又来了 — 8GB 内存 128GB 硬盘，120 天 0 元，我刚下单成功，下面是全过程👇 https://t.co/GGQOX8RejE"
+    },
+    {
+      "id": "x/2131192284196856097",
+      "date": "2026-12-11",
+      "url": "https://x.com/jackluos3lpo/status/2131192284196856097",
+      "homepage": "https://t.co/AMUq3uY3gj",
+      "reason": "pre-check failed: no free tier found on homepage",
+      "text": "白嫖永久免费 VPS 又出新卷王了！\n\n刚挖到一个叫 Solare 的主机平台\n洛杉矶节点直接上了 AMD Ryzen 9 9950X\n给的还是带完整 Root 权限的正经 KVM 虚拟机\n\n零门槛起步，永久免费配置直接看：\n💻 处理器：100% CPU\n🧠 内存：5GB\n💾 硬盘：25GB 空间 + 2 个服务器实例\n🌐 网络：带公网 IPv4 端口映射 + 1 个额外端口\n🎁 加群白嫖：绑定官"
     }
   ],
   "sources": {
     "x": {
       "status": "ok",
-      "checked_utc": "2026-12-16T18:33:24Z",
-      "posts_seen": 9
+      "checked_utc": "2026-12-17T01:14:43Z",
+      "posts_seen": 7
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-16T18:33:27Z",
-      "posts_seen": 33
+      "checked_utc": "2026-12-17T01:14:45Z",
+      "posts_seen": 34
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-16T18:33:27Z",
+      "checked_utc": "2026-12-17T01:14:46Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-16T18:33:28Z",
+      "checked_utc": "2026-12-17T01:14:47Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-16T18:33:29Z",
+      "checked_utc": "2026-12-17T01:14:48Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-16T18:33:29Z",
+      "checked_utc": "2026-12-17T01:14:50Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-16T18:33:29Z",
+  "last_checked_utc": "2026-12-17T01:14:50Z",
   "new_leads_this_run": 0
 }
