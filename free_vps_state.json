@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(18)",
-      "checked_utc": "2026-12-18T07:37:09Z",
+      "checked_utc": "2026-12-18T14:31:53Z",
       "url": "https://vpsfree.io",
       "slots": 18
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-18T07:37:09Z",
+      "checked_utc": "2026-12-18T14:31:53Z",
       "error": "<urlopen error [Errno -5] No address associated with hostname>"
     }
   },
@@ -62,6 +62,7 @@
     "gh/DoCaoThuan_vps_novnc",
     "gh/Doan00_vps_novnc",
     "gh/Dominic_Shirazi_Whisper_Unchained_Server",
+    "gh/EduardoNeville_openoid_gateway",
     "gh/Egoistx61_ZeroLine",
     "gh/Egor09390_Factory_Reset",
     "gh/Elthon_dev_llm_relay",
@@ -184,6 +185,7 @@
     "gh/ankaboot_source_email_open_data",
     "gh/ansonlam23_DiscordDigest",
     "gh/anujkem_letsencrypt_ssl_iis_windows_server",
+    "gh/apiclawbiz_apiclaw_mcp",
     "gh/arctan303_FlareMail",
     "gh/armyv7v_vps_keepalive",
     "gh/arpitjindal97_onvif_server",
@@ -367,6 +369,7 @@
     "gh/nguyenmdang_vps_bore",
     "gh/nguyenmdang_vps_novnc",
     "gh/nhantran11325_netizen_vps_novnc",
+    "gh/nigcat11_oracle_amd_panel",
     "gh/nirholas_three_ws",
     "gh/nlwdp2025_cmyk_fvn_n1_http",
     "gh/nodemode_dev_formAT",
@@ -403,6 +406,7 @@
     "gh/robertefreeman_Streamflare",
     "gh/root_satyam_free_vps",
     "gh/rushabh05_SpaceSaver",
+    "gh/rustyardorg_rustyard",
     "gh/saikatnjm_chobi",
     "gh/saminnet_flarewatch",
     "gh/samli666_node_file_upload_endpoint",
@@ -1697,36 +1701,36 @@
   ],
   "sources": {
     "x": {
-      "status": "unreachable",
-      "checked_utc": "2026-12-18T07:37:04Z",
+      "status": "no_posts_parsed",
+      "checked_utc": "2026-12-18T14:31:50Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-18T07:37:06Z",
-      "posts_seen": 33
+      "checked_utc": "2026-12-18T14:31:52Z",
+      "posts_seen": 31
     },
     "let-rss": {
-      "status": "ok",
-      "checked_utc": "2026-12-18T07:37:07Z",
-      "posts_seen": 100
+      "status": "unreachable",
+      "checked_utc": "2026-12-18T14:31:52Z",
+      "posts_seen": 0
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-18T07:37:08Z",
+      "checked_utc": "2026-12-18T14:31:52Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-18T07:37:08Z",
+      "checked_utc": "2026-12-18T14:31:52Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-18T07:37:09Z",
+      "checked_utc": "2026-12-18T14:31:53Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-18T07:37:09Z",
+  "last_checked_utc": "2026-12-18T14:31:53Z",
   "new_leads_this_run": 0
 }
