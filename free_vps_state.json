@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(18)",
-      "checked_utc": "2026-12-19T00:59:50Z",
+      "checked_utc": "2026-12-19T07:13:14Z",
       "url": "https://vpsfree.io",
       "slots": 18
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-19T00:59:52Z",
+      "checked_utc": "2026-12-19T07:13:15Z",
       "error": "<urlopen error [Errno -5] No address associated with hostname>"
     }
   },
@@ -30,6 +30,7 @@
     "gh/Absinthe_007_DK_Research_Bot",
     "gh/AdamBien_airails",
     "gh/Ahmadaj2000_elaf_access_studio_lite",
+    "gh/AhndreWalters_eQuant",
     "gh/AminShokuhi_selectedservers",
     "gh/AnaaySampat_jarvis",
     "gh/AndrewAvery7_promptspend",
@@ -94,6 +95,7 @@
     "gh/Lightminedust_Kubo",
     "gh/LingCore_WinShun",
     "gh/Link2theWorld_melorb_app",
+    "gh/Lisood_ark_server_hub",
     "gh/LodestonePanel_lodestone",
     "gh/LoneDragonII_snowpeak",
     "gh/MHDLabs_Telegram_Bot_MCP",
@@ -271,6 +273,7 @@
     "gh/geolibrerian_gismap",
     "gh/getlemuri_lemuri",
     "gh/gfpcom_free_proxy_list",
+    "gh/gna1280072_LeePanel",
     "gh/govyn69_free_vps",
     "gh/greenythebeany_triptych",
     "gh/gureetk_overscan",
@@ -307,6 +310,7 @@
     "gh/kaspabrowser_kaspa_browser",
     "gh/kenzietann_freagram",
     "gh/kietrhjrjr_vps_ngrok",
+    "gh/kingyuri_ears_audio_qc_mcp",
     "gh/ko_biet_vps_novnc",
     "gh/koda_ai_studio_agent_bom",
     "gh/koelony_munia",
@@ -461,6 +465,7 @@
     "gh/tiendatmeow_source_vps_novnc",
     "gh/tiepsomot_blip_vps_android",
     "gh/tiepsomot_blip_vps_novnc",
+    "gh/titanicnopro_crypto_vps_bore",
     "gh/tonhowtf_omniget",
     "gh/toolcallsdev_tapedeck",
     "gh/trkiendz2011_max_vps_android",
@@ -1270,6 +1275,8 @@
     "let/https_lowendtalk_com_discussion_225207_maybe_it_is_a_good_idea_to_disable_ssh_ssh2shell",
     "let/https_lowendtalk_com_discussion_225208_wtb_dedicated_servers_high_ram_priced_vs_our_current_box_2x_e5_2699_v4_256_gb_100_mo",
     "let/https_lowendtalk_com_discussion_225209_need_dmca_ignored_vps",
+    "let/https_lowendtalk_com_discussion_225211_anyone_from_hetzner",
+    "let/https_lowendtalk_com_discussion_225212_dedione_vps_malicious_systemd_unit_written_offline_during_a_powered_off_window_on_reinstall_day_f",
     "stock/vpsfree",
     "x/2085951546618253495",
     "x/2125625627449704898",
@@ -1744,40 +1751,47 @@
       "url": "https://github.com/123456azngz-dot/free-vps-guide",
       "reason": "paper match but no homepage URL in post",
       "text": "123456azngz-dot/free-vps-guide 免费 VPS / 云服务器汇总（2026-12 核验）：永久免费、试用额度接力与避坑清单"
+    },
+    {
+      "id": "gh/titanicnopro_crypto_vps_bore",
+      "date": "2026-11-21",
+      "url": "https://github.com/titanicnopro-crypto/vps-bore",
+      "reason": "paper match but no homepage URL in post",
+      "text": "titanicnopro-crypto/vps-bore Free VPS via GitHub Actions (bore mode)"
     }
   ],
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-19T00:59:46Z",
+      "checked_utc": "2026-12-19T07:13:09Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-19T00:59:48Z",
-      "posts_seen": 35
+      "checked_utc": "2026-12-19T07:13:11Z",
+      "posts_seen": 36
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-19T00:59:48Z",
+      "checked_utc": "2026-12-19T07:13:11Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-19T00:59:49Z",
+      "checked_utc": "2026-12-19T07:13:13Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-19T00:59:49Z",
+      "checked_utc": "2026-12-19T07:13:13Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-19T00:59:52Z",
+      "checked_utc": "2026-12-19T07:13:15Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-19T00:59:52Z",
+  "last_checked_utc": "2026-12-19T07:13:15Z",
   "new_leads_this_run": 0
 }
