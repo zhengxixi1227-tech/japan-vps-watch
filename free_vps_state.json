@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(18)",
-      "checked_utc": "2026-12-19T13:43:51Z",
+      "checked_utc": "2026-12-19T18:00:07Z",
       "url": "https://vpsfree.io",
       "slots": 18
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-19T13:43:51Z",
+      "checked_utc": "2026-12-19T18:00:07Z",
       "error": "<urlopen error [Errno -5] No address associated with hostname>"
     }
   },
@@ -331,6 +331,7 @@
     "gh/lhausermann_checkmypqc",
     "gh/licheng527_Free_servers",
     "gh/limuyo_media_hub_lite",
+    "gh/linmondd_gcp_free_vps_kit",
     "gh/liquidmonks_silo_synology",
     "gh/liuhaoxxxy_ship_it_freebie_radar",
     "gh/lonelyasdjwasd_vps_novnc",
@@ -439,6 +440,7 @@
     "gh/schultz_dev0_dcs_mission_mcp",
     "gh/sebastienrousseau_rustlogs_github_io",
     "gh/selim163_reel_lens_mcp",
+    "gh/senchsus_SenchMP",
     "gh/sera1i_clean_metadata_extensions",
     "gh/serafinav_jiba_cu_ma",
     "gh/shamim0183_janala",
@@ -454,8 +456,10 @@
     "gh/soloblog_soloblog",
     "gh/spotpote_museture",
     "gh/stefanpejcic_Golub",
+    "gh/strelov1_freehire_mcp",
     "gh/strongthium_music_id",
     "gh/studio001inc_studio001_agent_tools",
+    "gh/suhanix07_order_book_engine",
     "gh/sunnthaha_vps_novnc",
     "gh/supercorp_ai_superci",
     "gh/swayvil_freebox_mcp_stack",
@@ -477,6 +481,7 @@
     "gh/toolcallsdev_tapedeck",
     "gh/trkiendz2011_max_vps_android",
     "gh/truongbang_social_content_mcp",
+    "gh/tymeksigma63_bit_VPS_DEPLOY_BOT_FREE",
     "gh/tymeksigma63_bit_free_vps",
     "gh/unredacted_ansible_role_freesocks",
     "gh/utkarshkabra_mangal_sarthi",
@@ -495,6 +500,7 @@
     "gh/wapliss_wapliss",
     "gh/wck166_node_manager",
     "gh/weather_mcp_weather_mcp",
+    "gh/web3coverage_crypto_data_mcp",
     "gh/webinstudio_plugins_webin_x402_mcp_gateway",
     "gh/wilddoo_tahoe_mcp_connector",
     "gh/wobfiada_art_gcp_free_ai_landing_guide",
@@ -1770,35 +1776,35 @@
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-19T13:43:48Z",
+      "checked_utc": "2026-12-19T18:00:02Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-19T13:43:50Z",
-      "posts_seen": 35
+      "checked_utc": "2026-12-19T18:00:05Z",
+      "posts_seen": 34
     },
     "let-rss": {
       "status": "unreachable",
-      "checked_utc": "2026-12-19T13:43:50Z",
+      "checked_utc": "2026-12-19T18:00:05Z",
       "posts_seen": 0
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-19T13:43:51Z",
+      "checked_utc": "2026-12-19T18:00:06Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-19T13:43:51Z",
+      "checked_utc": "2026-12-19T18:00:06Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-19T13:43:51Z",
+      "checked_utc": "2026-12-19T18:00:07Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-19T13:43:51Z",
+  "last_checked_utc": "2026-12-19T18:00:07Z",
   "new_leads_this_run": 0
 }
