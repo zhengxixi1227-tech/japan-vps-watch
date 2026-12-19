@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(18)",
-      "checked_utc": "2026-12-19T07:13:14Z",
+      "checked_utc": "2026-12-19T13:43:51Z",
       "url": "https://vpsfree.io",
       "slots": 18
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-19T07:13:15Z",
+      "checked_utc": "2026-12-19T13:43:51Z",
       "error": "<urlopen error [Errno -5] No address associated with hostname>"
     }
   },
@@ -133,6 +133,7 @@
     "gh/SensiCode99_the_well",
     "gh/ShatteredSovereign_sovereign_mcp_auditor",
     "gh/ShiftingKill_escape_from_tarkraft",
+    "gh/ShriyanshChandra_LowLag",
     "gh/Silentely_xserver_vps_renew",
     "gh/SingletonYe_cloudcost_radar",
     "gh/Skyrise_Off_disdev_ipl",
@@ -199,6 +200,7 @@
     "gh/arwidcool_BetterSPICE",
     "gh/atakanelik34_clawifi_mcp",
     "gh/audiala_mcp_server",
+    "gh/awdr74100_figwright",
     "gh/axufuris_VoraMediaServer",
     "gh/azoway_NetServiceRec",
     "gh/b08988368_maker_openwire",
@@ -213,6 +215,7 @@
     "gh/bloomgenai11_web_test_free_vps",
     "gh/bomeroianhchi_debug_vps_novnc",
     "gh/browser_grpc_grpc_over_datachannels",
+    "gh/btstevens1984az_BOMbshell",
     "gh/bwd47276_glitch_Game_boost",
     "gh/cadetman11_oasis",
     "gh/candyqueenjr_TrueStretch",
@@ -232,6 +235,8 @@
     "gh/ctasca_spechatch",
     "gh/dalisoft_awesome_hosting",
     "gh/dangvanhai2k222_cpu_magic_realms_server",
+    "gh/danialyermekov_careerflow",
+    "gh/danialyermekov_careerflow_cli",
     "gh/daoudandiaye98_alt_mare_liberum",
     "gh/darealKin_roblox_ping_region",
     "gh/darenn46_cloud_AntiBlock_IPv4_VPS_Free",
@@ -368,6 +373,7 @@
     "gh/museee572_freebies_collection",
     "gh/music_assistant_server",
     "gh/mutonby_openshorts",
+    "gh/myhandreading_palmistry_mcp",
     "gh/mzeeshan42_ubaid_footy_alerts",
     "gh/nagad814_sathyavathi_public",
     "gh/nahteld_vps_novnc",
@@ -406,6 +412,7 @@
     "gh/pplmx_orbix",
     "gh/pranav256_news_api",
     "gh/prashantyadavcode_mcp_nexus",
+    "gh/prejas3_Notible",
     "gh/rafaelperez_spec_despertador_oracle_vps",
     "gh/ramadityapu_freemilk_vps_shell",
     "gh/rameezimdad_RS_CRM",
@@ -1763,35 +1770,35 @@
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-19T07:13:09Z",
+      "checked_utc": "2026-12-19T13:43:48Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-19T07:13:11Z",
-      "posts_seen": 36
+      "checked_utc": "2026-12-19T13:43:50Z",
+      "posts_seen": 35
     },
     "let-rss": {
-      "status": "ok",
-      "checked_utc": "2026-12-19T07:13:11Z",
-      "posts_seen": 100
+      "status": "unreachable",
+      "checked_utc": "2026-12-19T13:43:50Z",
+      "posts_seen": 0
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-19T07:13:13Z",
+      "checked_utc": "2026-12-19T13:43:51Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-19T07:13:13Z",
+      "checked_utc": "2026-12-19T13:43:51Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-19T07:13:15Z",
+      "checked_utc": "2026-12-19T13:43:51Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-19T07:13:15Z",
+  "last_checked_utc": "2026-12-19T13:43:51Z",
   "new_leads_this_run": 0
 }
