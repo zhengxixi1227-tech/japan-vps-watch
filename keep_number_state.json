@@ -48,27 +48,27 @@
   "sources": {
     "tg:simcardshop01": {
       "status": "ok",
-      "checked_utc": "2026-12-19T11:51:23Z",
+      "checked_utc": "2026-12-19T16:54:09Z",
       "posts_seen": 18
     },
     "tg:CarterCarlChannel": {
       "status": "ok",
-      "checked_utc": "2026-12-19T11:51:24Z",
+      "checked_utc": "2026-12-19T16:54:10Z",
       "posts_seen": 9
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-19T11:51:25Z",
+      "checked_utc": "2026-12-19T16:54:10Z",
       "posts_seen": 0
     },
     "suda": {
       "status": "ok",
-      "checked_utc": "2026-12-19T11:51:26Z",
+      "checked_utc": "2026-12-19T16:54:11Z",
       "posts_seen": 5
     },
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-19T11:51:26Z",
+      "checked_utc": "2026-12-19T16:54:12Z",
       "posts_seen": 0
     }
   },
@@ -82,6 +82,6 @@
       "source": "telegram"
     }
   ],
-  "last_checked_utc": "2026-12-19T11:51:26Z",
+  "last_checked_utc": "2026-12-19T16:54:12Z",
   "new_leads_this_run": 0
 }
