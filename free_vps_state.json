@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(18)",
-      "checked_utc": "2026-12-18T20:15:57Z",
+      "checked_utc": "2026-12-19T00:59:50Z",
       "url": "https://vpsfree.io",
       "slots": 18
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-18T20:15:58Z",
+      "checked_utc": "2026-12-19T00:59:52Z",
       "error": "<urlopen error [Errno -5] No address associated with hostname>"
     }
   },
@@ -115,9 +115,11 @@
     "gh/OSULZER_osulzer_mailbrain",
     "gh/PacifAIst_postqpn",
     "gh/Pawdroid_Free_servers",
+    "gh/Perufitlife_postwire_mcp",
     "gh/Philongevity_phi_mcp_server",
     "gh/PhongGuy_dbento",
     "gh/Pogo_2_rust_http_server",
+    "gh/RPGForgeAI_iptrust",
     "gh/RanaGzzz_NetGate",
     "gh/ReARCLabs_clawifi_mcp",
     "gh/React_Consulting_SARL_AU_pupitre",
@@ -126,6 +128,7 @@
     "gh/Ricardodpalmeida_openclaw_mslearn_mcp",
     "gh/River_03_free_vps",
     "gh/Samyrrrrrr990_openleads",
+    "gh/SensiCode99_the_well",
     "gh/ShatteredSovereign_sovereign_mcp_auditor",
     "gh/ShiftingKill_escape_from_tarkraft",
     "gh/Silentely_xserver_vps_renew",
@@ -346,6 +349,7 @@
     "gh/megumisodotcom_server_info",
     "gh/mehran_tab_free_vps",
     "gh/mehran_tab_free_vps2",
+    "gh/mhrikram_globring_backend",
     "gh/mifsopo1_MifBlender",
     "gh/mimnets_open_source_print_server",
     "gh/minhnhat2901_vps_novnc",
@@ -505,6 +509,7 @@
     "gh/zie300_amazon_lightsail_vps_selection",
     "gh/zjp2198_zjp2198_github_io",
     "gh/zqtako8_sunserver_vps_tiers",
+    "gh/zsansan4_vps_china_routes_and_free_cloud",
     "gh/zzhpilot_wall_prediction_neural_ode_server",
     "let/https_lowendtalk_com_discussion_10_cloudflare_and_downtime_when_i_start_using_it",
     "let/https_lowendtalk_com_discussion_156440_nanokvm_free_nat_kvm_multiple_locations",
@@ -1263,6 +1268,8 @@
     "let/https_lowendtalk_com_discussion_225205_i_need_asian_vps_need_high_tb_monthly_as_i_will_be_streaming_any_help",
     "let/https_lowendtalk_com_discussion_225206_greetings_from_the_uk_building_lightweight_linux_go_tools_joining_the_community",
     "let/https_lowendtalk_com_discussion_225207_maybe_it_is_a_good_idea_to_disable_ssh_ssh2shell",
+    "let/https_lowendtalk_com_discussion_225208_wtb_dedicated_servers_high_ram_priced_vs_our_current_box_2x_e5_2699_v4_256_gb_100_mo",
+    "let/https_lowendtalk_com_discussion_225209_need_dmca_ignored_vps",
     "stock/vpsfree",
     "x/2085951546618253495",
     "x/2125625627449704898",
@@ -1742,35 +1749,35 @@
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-18T20:15:53Z",
+      "checked_utc": "2026-12-19T00:59:46Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-18T20:15:55Z",
-      "posts_seen": 33
+      "checked_utc": "2026-12-19T00:59:48Z",
+      "posts_seen": 35
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-18T20:15:55Z",
+      "checked_utc": "2026-12-19T00:59:48Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-18T20:15:56Z",
+      "checked_utc": "2026-12-19T00:59:49Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-18T20:15:57Z",
+      "checked_utc": "2026-12-19T00:59:49Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-18T20:15:58Z",
+      "checked_utc": "2026-12-19T00:59:52Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-18T20:15:58Z",
+  "last_checked_utc": "2026-12-19T00:59:52Z",
   "new_leads_this_run": 0
 }
