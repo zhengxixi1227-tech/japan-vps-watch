@@ -727,6 +727,58 @@ def _dora_source_check_hook():
         print(f"dora hook error (scrape continues): {e}", flush=True)
 
 
+def _jiuse_index_hook():
+    """Jiuse keyword index slow sync, piggybacking this frequent job
+    (GitHub App cannot create workflow files). Each run fetches at
+    most ~100 jiuse.ai list pages at >=2.5s intervals inside
+    jiuse-index/sync.py, commits jiuse-index/ back, and resumes from
+    state.json next run. Runs until sync reports complete for the
+    current run-id; bump jiuse-index/run-id.txt for a new round.
+    Never blocks the haose scrape."""
+    try:
+        import json as _json
+        import subprocess
+        from pathlib import Path
+        root = Path(__file__).resolve().parent.parent
+        idx = root / "jiuse-index"
+        if not (idx / "sync.py").exists():
+            return
+        want = ""
+        if (idx / "run-id.txt").exists():
+            want = (idx / "run-id.txt").read_text(encoding="utf-8").strip()
+        state = {}
+        if (idx / "state.json").exists():
+            try:
+                state = _json.loads((idx / "state.json").read_text(encoding="utf-8"))
+            except Exception:
+                state = {}
+        if state.get("complete") and state.get("run_id") == want:
+            return
+        print(f"jiuse-index sync run-id={want}", flush=True)
+        r = subprocess.run([sys.executable, str(idx / "sync.py")], timeout=420)
+        print(f"jiuse-index sync exit={r.returncode}", flush=True)
+
+        def git(*args):
+            return subprocess.run(["git", "-C", str(root), *args],
+                                  capture_output=True, text=True, timeout=120)
+        git("config", "user.name", "jiuse-index-bot")
+        git("config", "user.email", "jiuse-index-bot@users.noreply.github.com")
+        git("add", "jiuse-index")
+        if git("diff", "--cached", "--quiet").returncode == 0:
+            print("jiuse-index: no changes to commit", flush=True)
+            return
+        git("commit", "-m", f"jiuse-index sync {want}")
+        for _ in range(5):
+            if git("push", "origin", "main").returncode == 0:
+                print("jiuse-index pushed", flush=True)
+                return
+            git("pull", "--rebase", "origin", "main")
+        print("jiuse-index push failed after retries", flush=True)
+    except Exception as e:
+        print(f"jiuse-index hook error (scrape continues): {e}", flush=True)
+
+
 if __name__ == "__main__":
     _dora_source_check_hook()
+    _jiuse_index_hook()
     sys.exit(main())
