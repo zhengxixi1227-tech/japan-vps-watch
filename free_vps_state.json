@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(18)",
-      "checked_utc": "2026-12-20T18:07:05Z",
+      "checked_utc": "2026-12-20T22:59:10Z",
       "url": "https://vpsfree.io",
       "slots": 18
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-20T18:07:07Z",
+      "checked_utc": "2026-12-20T22:59:10Z",
       "error": "<urlopen error [Errno -5] No address associated with hostname>"
     }
   },
@@ -57,6 +57,7 @@
     "gh/Carton_epic_auto_claim",
     "gh/ChelseaKR_gtfs_scorecard",
     "gh/ChitLay118_NOVANEX_VPN_SERVER",
+    "gh/Codyte_Modbus_Studio",
     "gh/Cwander83_ai_field_guides",
     "gh/DamienDrash_404me",
     "gh/Danpiel_foreverdata",
@@ -177,6 +178,8 @@
     "gh/Zikmadol_trapline_ioc",
     "gh/Zinn_Digital_zinn_reseller_toolkit",
     "gh/a068864_crowd_vs_cash",
+    "gh/aartiq_nowaikit",
+    "gh/aartiq_servicenow_mcp",
     "gh/abhinav002_byte_Ping_Later_Whatsapp_and_SMS_message_scheduler",
     "gh/abordage_awesome_selfhosted",
     "gh/addlayer_io_dbine",
@@ -232,6 +235,7 @@
     "gh/chituqaq2_dotcom_free_vps_playbook",
     "gh/chopmob_cloud_algovoi_agent_trust_bench",
     "gh/chris4aker_OfflineDAoC_LivingServer",
+    "gh/claytoncybersecurity_claytoncyber_mcp",
     "gh/cmgfender_factrack_server",
     "gh/cmgqx478_blastvps_no_kyc_pricing",
     "gh/comelo625_freetier_atlas",
@@ -343,6 +347,7 @@
     "gh/lhausermann_checkmypqc",
     "gh/licheng527_Free_servers",
     "gh/limuyo_media_hub_lite",
+    "gh/linhchicot_catdev_free_checkers",
     "gh/linmondd_gcp_free_vps_kit",
     "gh/liquidmonks_silo_synology",
     "gh/liuhaoxxxy_ship_it_freebie_radar",
@@ -442,6 +447,7 @@
     "gh/riskibambela01_a11y_Scrpi_Server_Free_2",
     "gh/rmansi_llm_serving_lab",
     "gh/robertefreeman_Streamflare",
+    "gh/ronaldgoodchild_regteches_rc",
     "gh/root_satyam_free_vps",
     "gh/rushabh05_SpaceSaver",
     "gh/rustyardorg_rustyard",
@@ -690,6 +696,7 @@
     "let/https_lowendtalk_com_discussion_223487_looking_for_low_cost_cn_optimized_nat_vps",
     "let/https_lowendtalk_com_discussion_223555_99_9_uptime_high_powered_web_hosting_on_cloudvm",
     "let/https_lowendtalk_com_discussion_223558_racknerd_s_black_friday_takeover_new_deals_new_tech_adminbolt_hosting_hundreds_of_giveaways",
+    "let/https_lowendtalk_com_discussion_223569_ovh_ks_1_b_vint_hill_20_40_month",
     "let/https_lowendtalk_com_discussion_223575_directadmin_vs_no_panel_on_a_small_vps_is_the_panel_worth_it_for_a_few_wordpress_sites",
     "let/https_lowendtalk_com_discussion_223582_alexhost_com_blackfriday_deal_up_to_30_off_recurring_limited_vpn_offer",
     "let/https_lowendtalk_com_discussion_223599_deluxhost_is_the_most_outrageous_hosting_provider_i_039_ve_ever_encountered",
@@ -1343,6 +1350,12 @@
     "let/https_lowendtalk_com_discussion_225257_email_forwarding_aliases_or_many_accounts",
     "let/https_lowendtalk_com_discussion_225260_is_this_a_farce_about_high_risk_big_chicken",
     "let/https_lowendtalk_com_discussion_225262_thanks_serverhost_for_the_black_friday_macbook_prize",
+    "let/https_lowendtalk_com_discussion_225262_won_something_in_the_serverhost_giveaway",
+    "let/https_lowendtalk_com_discussion_225263_looking_for_a_big_storage_vps_with_unlimited_bandwidth",
+    "let/https_lowendtalk_com_discussion_225265_looking_for_the_cheapest_hong_kong_vps",
+    "let/https_lowendtalk_com_discussion_225266_prepaid_eu_game_servers_from_3_mo_3_21_minecraft_terraria_cs2_20_top_up_bonus",
+    "let/https_lowendtalk_com_discussion_225271_vds_germany_2_vcpus_8gb_ddr4_120gb_nvme_free_backup_1gbps_5_99eur_limited_qty",
+    "let/https_lowendtalk_com_discussion_225272_wtb_ovh_dedicated_server_transfers_3x_sys_stor_le_1_1x_sys_le_2_or_similar_nvme_server_eu_acc",
     "stock/vpsfree",
     "x/2085951546618253495",
     "x/2125625627449704898",
@@ -1836,35 +1849,35 @@
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-20T18:07:01Z",
+      "checked_utc": "2026-12-20T22:59:07Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-20T18:07:03Z",
-      "posts_seen": 30
+      "checked_utc": "2026-12-20T22:59:09Z",
+      "posts_seen": 32
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-20T18:07:03Z",
+      "checked_utc": "2026-12-20T22:59:09Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-20T18:07:04Z",
+      "checked_utc": "2026-12-20T22:59:10Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-20T18:07:04Z",
+      "checked_utc": "2026-12-20T22:59:10Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-20T18:07:07Z",
+      "checked_utc": "2026-12-20T22:59:10Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-20T18:07:07Z",
+  "last_checked_utc": "2026-12-20T22:59:10Z",
   "new_leads_this_run": 0
 }
