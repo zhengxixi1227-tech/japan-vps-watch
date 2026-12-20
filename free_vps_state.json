@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(18)",
-      "checked_utc": "2026-12-19T20:54:11Z",
+      "checked_utc": "2026-12-20T00:18:37Z",
       "url": "https://vpsfree.io",
       "slots": 18
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-19T20:54:13Z",
+      "checked_utc": "2026-12-20T00:18:37Z",
       "error": "<urlopen error [Errno -5] No address associated with hostname>"
     }
   },
@@ -77,6 +77,7 @@
     "gh/HANXIBU_openviking_mcp_client",
     "gh/Hansalrl2_clipforge_studio",
     "gh/Harsh_Raj_773_autovpn_live",
+    "gh/HarvielArcilla_commonplace",
     "gh/HengXin666_HX_CF_Drive",
     "gh/Henribro_banyan",
     "gh/Huythai311_vps_android",
@@ -207,6 +208,7 @@
     "gh/azoway_NetServiceRec",
     "gh/b08988368_maker_openwire",
     "gh/baby3847_prog_client_comm_assistant",
+    "gh/balesha9_lang_Ai_Auto_Deco",
     "gh/baofengweilan_webtools",
     "gh/bardo_ttrpg_bardo_cli",
     "gh/base_buzz_paystage",
@@ -232,6 +234,7 @@
     "gh/comelo625_freetier_atlas",
     "gh/connormatthewdouglas_agent_work_stack_deals",
     "gh/coolbress_owlfolio",
+    "gh/corkcli_cork",
     "gh/crayonxiaoxin_yangmao",
     "gh/crossxx_labs_free_proxy",
     "gh/cryptomarkets_cc_crypto_listings_api",
@@ -374,6 +377,7 @@
     "gh/morewebs_RMA",
     "gh/movieclaw_MovieClaw",
     "gh/mrachny_oracle_machine",
+    "gh/msrbuilds_elementor_mcp",
     "gh/muhamadfajar160299_ctrl_airdrop_workers",
     "gh/museee572_freebies_collection",
     "gh/music_assistant_server",
@@ -573,6 +577,7 @@
     "let/https_lowendtalk_com_discussion_216210_alternatives_to_the_hated_whmcs",
     "let/https_lowendtalk_com_discussion_216357_rpiservers_2_0_3_14_always",
     "let/https_lowendtalk_com_discussion_216572_onidel_top_provider_thread_40_off_object_storage_30_off_onibox_bonus_for_existing_customers",
+    "let/https_lowendtalk_com_discussion_217052_help_us_test_out_our_new_anti_spam_system_at_namecrane",
     "let/https_lowendtalk_com_discussion_217060_searching_storage_vps_in_the_us_or_eu_too",
     "let/https_lowendtalk_com_discussion_217248_looking_for_a_dmca_ignore_vps_dedicated_server",
     "let/https_lowendtalk_com_discussion_217659_looking_for_rtx_4090_gpu_servers_4x_or_8x_gpus",
@@ -1793,35 +1798,35 @@
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-19T20:54:08Z",
+      "checked_utc": "2026-12-20T00:18:31Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-19T20:54:09Z",
-      "posts_seen": 34
+      "checked_utc": "2026-12-20T00:18:34Z",
+      "posts_seen": 32
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-19T20:54:09Z",
+      "checked_utc": "2026-12-20T00:18:34Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-19T20:54:11Z",
+      "checked_utc": "2026-12-20T00:18:36Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-19T20:54:11Z",
+      "checked_utc": "2026-12-20T00:18:36Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-19T20:54:13Z",
+      "checked_utc": "2026-12-20T00:18:37Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-19T20:54:13Z",
+  "last_checked_utc": "2026-12-20T00:18:37Z",
   "new_leads_this_run": 0
 }
