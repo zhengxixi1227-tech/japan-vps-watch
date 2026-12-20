@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(18)",
-      "checked_utc": "2026-12-20T00:18:37Z",
+      "checked_utc": "2026-12-20T07:24:14Z",
       "url": "https://vpsfree.io",
       "slots": 18
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-20T00:18:37Z",
+      "checked_utc": "2026-12-20T07:24:15Z",
       "error": "<urlopen error [Errno -5] No address associated with hostname>"
     }
   },
@@ -110,6 +110,7 @@
     "gh/Milsimlabs_Mumble_Side_car_for_OpenMesh_Tak",
     "gh/MlkBlk_IT_MlkBlk_IT",
     "gh/MrFoxzer_knoxforge_free_starter_ui_icons",
+    "gh/MyNewWish_wishbox_mcp",
     "gh/Nearzero_systems_nearzero",
     "gh/Nero_Engine_homeowner_pack_mcp",
     "gh/NhatBunnn_oracle_vps_bot",
@@ -286,6 +287,7 @@
     "gh/gfpcom_free_proxy_list",
     "gh/gna1280072_LeePanel",
     "gh/govyn69_free_vps",
+    "gh/graphuofm_JennyDB",
     "gh/greenythebeany_triptych",
     "gh/gureetk_overscan",
     "gh/gwanhyeon5853_breath",
@@ -439,6 +441,7 @@
     "gh/rushabh05_SpaceSaver",
     "gh/rustyardorg_rustyard",
     "gh/saikatnjm_chobi",
+    "gh/sakandelidzedev_getsmartertools_dev_calculators",
     "gh/saminnet_flarewatch",
     "gh/samli666_node_file_upload_endpoint",
     "gh/sampple_korea_android_remote_control_mcp",
@@ -478,6 +481,7 @@
     "gh/techclin_unified_vps_panel_multi_language",
     "gh/techclin_vps_autoscript",
     "gh/teguhrianto_cepot_agent",
+    "gh/theantipopau_Forgeframe",
     "gh/themaire_oracle_cloud_free_vps_iac",
     "gh/thingery_thingery",
     "gh/tidybytetools_doc2md_lite",
@@ -536,6 +540,7 @@
     "gh/zhyf021_grok_freebie_radar",
     "gh/zie300_amazon_lightsail_vps_selection",
     "gh/zjp2198_zjp2198_github_io",
+    "gh/zkhqh251_milesweb_vps_signup",
     "gh/zqtako8_sunserver_vps_tiers",
     "gh/zsansan4_vps_china_routes_and_free_cloud",
     "gh/zzhpilot_wall_prediction_neural_ode_server",
@@ -641,6 +646,7 @@
     "let/https_lowendtalk_com_discussion_222844_racknerds_fall_giveaway_has_started_win_a_meta_quest_3_a_synology_nas_a_gaming_monitor_and_more",
     "let/https_lowendtalk_com_discussion_222865_purevoltage_pre_black_friday_CF_9F_nyc_dedicated_from_60_mo_CF_9F_free_double_bandwidth_giveaways",
     "let/https_lowendtalk_com_discussion_222871_godlike_host_kvm_vps_from_4_mo_50_off_your_first_payment_any_billing_term_epyc_75f3_ryzen_9",
+    "let/https_lowendtalk_com_discussion_222878_hardware_sale_supermicro_as_4124gq_tnmi_4x_amd_instinct_mi250_128gb_oam_gpu_server_73x_available",
     "let/https_lowendtalk_com_discussion_222883_deluxhost_net_pre_black_friday_x_series_back_from_6_yr_storage_vps_storage_boxes_nl",
     "let/https_lowendtalk_com_discussion_222917_catbox_has_uploads_disabled",
     "let/https_lowendtalk_com_discussion_222924_royal_server_ro_free_web_hosting_for_life_1gb_nvme_cpanel_litespeed_imunify_free_ssl",
@@ -708,6 +714,7 @@
     "let/https_lowendtalk_com_discussion_223877_wtb_16_gb_vps_plan_from_prepaidhost_or_berohostb_or_anything_stable_providers",
     "let/https_lowendtalk_com_discussion_223881_wanted_budget_linux_vps_in_tokyo_dublin_ashburn_or_frankfurt_4_vcpu_2_or_4_gb_ram_50_gb_sto",
     "let/https_lowendtalk_com_discussion_223883_hostodo_black_friday_tampa_nvme_vps_from_129_for_3_years_capacity_pools_150_credit_giveaway",
+    "let/https_lowendtalk_com_discussion_223888_inst_sh_panel_how_to_reinstall_vps_to_debian_yet_with_kasmvnc_chrome_x11_orchestrated_moreapps_too",
     "let/https_lowendtalk_com_discussion_223895_nolimithost_black_friday_giveaway_26_off_almost_everything_nvme_kvm_vps_freebie_de_chi_nl",
     "let/https_lowendtalk_com_discussion_223896_review_outage_deluxhost_x_3_offline_92_hours_after_nov_21_upgrade_vm_not_created_zero_repl",
     "let/https_lowendtalk_com_discussion_223901_any_black_friday_discounts_available_for_residential_ip_proxies",
@@ -1312,6 +1319,11 @@
     "let/https_lowendtalk_com_discussion_225225_greencloud_wtf_is_notifying_customers_about_a_security_breach_optional_now",
     "let/https_lowendtalk_com_discussion_225234_christmas_transfer_thread_get_yourself_a_present",
     "let/https_lowendtalk_com_discussion_225235_looking_for_4_6tb_storage_server_high_bandwidth",
+    "let/https_lowendtalk_com_discussion_225236_looking_for_hetzner_ax102",
+    "let/https_lowendtalk_com_discussion_225237_dartnode_kc_ssd_1_disk_i_o_stuck_at_3_9_mb_s_4k_42_mb_s_1m_for_5_days_any_update_on_case_247",
+    "let/https_lowendtalk_com_discussion_225238_wtb_amd_vps_high_ram_5gbps_port_20tb_bw_jp_sg_us_nl_uk_30_mo",
+    "let/https_lowendtalk_com_discussion_225240_wts_ovh_sys_game_1_ryzen_5_3600x_32gb_ecc_2x512gb_nvme_hillsboro_paid_to_oct_2027",
+    "let/https_lowendtalk_com_discussion_225243_looking_for_100x_ks_le_6_from_ovh",
     "stock/vpsfree",
     "x/2085951546618253495",
     "x/2125625627449704898",
@@ -1798,35 +1810,35 @@
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-20T00:18:31Z",
+      "checked_utc": "2026-12-20T07:24:10Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-20T00:18:34Z",
-      "posts_seen": 32
+      "checked_utc": "2026-12-20T07:24:12Z",
+      "posts_seen": 33
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-20T00:18:34Z",
+      "checked_utc": "2026-12-20T07:24:13Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-20T00:18:36Z",
+      "checked_utc": "2026-12-20T07:24:13Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-20T00:18:36Z",
+      "checked_utc": "2026-12-20T07:24:14Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-20T00:18:37Z",
+      "checked_utc": "2026-12-20T07:24:15Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-20T00:18:37Z",
+  "last_checked_utc": "2026-12-20T07:24:15Z",
   "new_leads_this_run": 0
 }
