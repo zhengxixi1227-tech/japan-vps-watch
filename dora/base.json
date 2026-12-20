@@ -1,0 +1,10 @@
+{
+ "multiThreadDomainRules": "*.doppiocdn.com,*.stripchat.com=10,256",
+ "shellProxyEnabled": false,
+ "shellProxyRules": "",
+ "shellProxyUrl": "socks5://127.0.0.1:7890",
+ "ads": [
+  "static-mozai.4gtv.tv"
+ ],
+ "wallpaper": "https://tv.nxog.top/m/t/"
+}
