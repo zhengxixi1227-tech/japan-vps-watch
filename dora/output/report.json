@@ -1,0 +1,1171 @@
+{
+ "source": "https://445569.pages.dev/https://raw.githubusercontent.com/wliqi495-create/jaychou123/refs/heads/main/yingshi/test1.json",
+ "source_sites": 678,
+ "deduped": 672,
+ "kept": 641,
+ "alive": 441,
+ "uncertain_kept": 200,
+ "green": 517,
+ "yellow": 124,
+ "removed": 31,
+ "sane": true,
+ "removed_sites": [
+  {
+   "name": "💥1ko4💥",
+   "color": "green",
+   "detail": "confirmed x2: upstreams dead: https://mjs.5ntg79qy.com:51999->DNS [Errno -5] No address associated with hostname; https://mjs.w5i4ygkl.com:52000->DNS [Errno -5] No address associated with hostname; https://cns7.da625gu4.com:51666->HTTP 404"
+  },
+  {
+   "name": "💥河马影视💥",
+   "color": "green",
+   "detail": "confirmed x2: upstreams dead: https://hemyin.com->DNS [Errno -5] No address associated with hostname"
+  },
+  {
+   "name": "💥123av1💥",
+   "color": "yellow",
+   "detail": "confirmed x2: upstreams dead: https://123av.fun->DNS [Errno -3] Temporary failure in name resolution"
+  },
+  {
+   "name": "💥爆款片库💥",
+   "color": "green",
+   "detail": "confirmed x2: upstreams dead: https://bkpk82.baokuanpk.cc->HTTP 404"
+  },
+  {
+   "name": "💥八天电影💥",
+   "color": "green",
+   "detail": "confirmed x2: upstreams dead: https://dy.8ttv.cn->refused [Errno 111] Connection refused"
+  },
+  {
+   "name": "💥FullHD33💥",
+   "color": "yellow",
+   "detail": "confirmed x2: upstreams dead: https://www.fullhd.xxx/zh->HTTP 404"
+  },
+  {
+   "name": "💥VIP┃电影💥",
+   "color": "green",
+   "detail": "confirmed x2: upstreams dead: https://www.vipdy.vip/s/{cateId}-{area}--{class}-----{catePg}---{year}->HTTP 404"
+  },
+  {
+   "name": "💥线上看女优💥",
+   "color": "green",
+   "detail": "confirmed x2: upstreams dead: https://tv-skyairav.cc/cn->DNS [Errno -2] Name or service not known; https://tv-skyairav.cc/cn/actor?id={cateId}&idx={catePg}&sort={by};;z->DNS [Errno -2] Name or service not known"
+  },
+  {
+   "name": "💥韩圈💥",
+   "color": "green",
+   "detail": "confirmed x2: ext -> DNS [Errno -2] Name or service not known"
+  },
+  {
+   "name": "💥嘶哩动漫💥",
+   "color": "green",
+   "detail": "confirmed x2: upstreams dead: https://cos.ap-shanghai.domain.com/xxx/xxx.txt->DNS [Errno -5] No address associated with hostname"
+  },
+  {
+   "name": "🔞伦理",
+   "color": "yellow",
+   "detail": "confirmed x2: ext.分类url -> DNS [Errno -2] Name or service not known"
+  },
+  {
+   "name": "包子短剧",
+   "color": "green",
+   "detail": "confirmed x2: upstreams dead: https://baoziduanju.com->DNS [Errno -2] Name or service not known; https://baoziduanju.com/category/{cateId}/page/{catePg}.html->DNS [Errno -2] Name or service not known; https://baoziduanju.com/api/videos/search?q={wd}&page={pg}&limit=20->DNS [Errno -2] Name or service not known"
+  },
+  {
+   "name": "狐狸君",
+   "color": "green",
+   "detail": "confirmed x2: upstreams dead: https://www.foxjun.com/s/?q={wd}->HTTP 404; https://www.foxjun.com/channel/{cateId}.html?apage1={catepg}->HTTP 404"
+  },
+  {
+   "name": "💥123AV💥",
+   "color": "yellow",
+   "detail": "confirmed x2: upstreams dead: https://123av.fun->DNS [Errno -3] Temporary failure in name resolution"
+  },
+  {
+   "name": "💥哔哩哔哩2💥",
+   "color": "green",
+   "detail": "confirmed x2: ext.json -> HTTP 404"
+  },
+  {
+   "name": "🙀嗷呜动漫",
+   "color": "green",
+   "detail": "confirmed x2: upstreams dead: https://www.aowu.tv->DNS [Errno -2] Name or service not known; https://www.aowu.tv/index.php/ds_api/vod?type={cateId}&class=&area=&ye->DNS [Errno -2] Name or service not known; https://www.aowu.tv/search/{wd}----------{SearchPg}---.html->DNS [Errno -2] Name or service not known"
+  },
+  {
+   "name": "💥麦游💥",
+   "color": "green",
+   "detail": "confirmed x2: upstreams dead: http://api.maiyoux.com:81/mf->HTTP 404"
+  },
+  {
+   "name": "👭性爱大师👭",
+   "color": "green",
+   "detail": "confirmed x2: upstreams dead: https://2dt0.xxaaddss.top->DNS [Errno -2] Name or service not known"
+  },
+  {
+   "name": "💞红楼影视💞",
+   "color": "green",
+   "detail": "confirmed x2: cms ac=list DNS [Errno -2] Name or service not known; ac=videolist&pg=1 DNS [Errno -2] Name or service not known"
+  },
+  {
+   "name": "👭剧屋影视👭",
+   "color": "green",
+   "detail": "confirmed x2: cms ac=list DNS [Errno -2] Name or service not known; ac=videolist&pg=1 DNS [Errno -2] Name or service not known"
+  },
+  {
+   "name": "💞fullhd💞",
+   "color": "yellow",
+   "detail": "confirmed x2: upstreams dead: https://www.fullhd.xxx/zh->HTTP 404"
+  },
+  {
+   "name": "💞枫叶音乐💞",
+   "color": "green",
+   "detail": "confirmed x2: upstreams dead: https://fy-musicbox-api.mu-jie.cc->DNS [Errno -2] Name or service not known; https://mu-jie.cc->DNS [Errno -5] No address associated with hostname"
+  },
+  {
+   "name": "💥夕云影视💥",
+   "color": "green",
+   "detail": "confirmed x2: upstreams dead: https://www.xyxy.live->DNS [Errno -5] No address associated with hostname"
+  },
+  {
+   "name": "💥西饭短剧💥",
+   "color": "green",
+   "detail": "confirmed x2: upstreams dead: https://xifan-api-cn.youlishipin.com->HTTP 404"
+  },
+  {
+   "name": "💥凤凰fm💥",
+   "color": "green",
+   "detail": "confirmed x2: upstreams dead: https://s.fm.renbenai.com->DNS [Errno -2] Name or service not known"
+  },
+  {
+   "name": "💥ss直播💥",
+   "color": "green",
+   "detail": "confirmed x2: upstreams dead: http://api.hclyz.com:81/mf->HTTP 404"
+  },
+  {
+   "name": "💥51爆料💥",
+   "color": "yellow",
+   "detail": "confirmed x2: upstreams dead: https://carry.wlmrpodg.cc->DNS [Errno -2] Name or service not known; https://analyze.wlmrpodg.cc->DNS [Errno -2] Name or service not known"
+  },
+  {
+   "name": "🎼枫叶丨音乐🎼",
+   "color": "green",
+   "detail": "confirmed x2: upstreams dead: https://fy-musicbox-api.mu-jie.cc->DNS [Errno -2] Name or service not known; https://mu-jie.cc->DNS [Errno -5] No address associated with hostname"
+  },
+  {
+   "name": "👭玩偶聚合👭",
+   "color": "green",
+   "detail": "confirmed x2: cms ac=list refused [Errno 111] Connection refused; ac=videolist&pg=1 refused [Errno 111] Connection refused"
+  },
+  {
+   "name": "👭home_video👭",
+   "color": "green",
+   "detail": "confirmed x2: cms ac=list DNS [Errno -2] Name or service not known; ac=videolist&pg=1 DNS [Errno -2] Name or service not known"
+  },
+  {
+   "name": "👭音乐在线1👭",
+   "color": "green",
+   "detail": "confirmed x2: cms ac=list empty class/list; ac=videolist&pg=1 empty class/list"
+  }
+ ],
+ "uncertain_sites": [
+  {
+   "name": "💥豆瓣💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥ptt影院💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://ptt01.com->HTTP 500 (server up, egress may be blocked); https://x99dh.cc->HTTP 500 (server up, egress may be blocked); https://x99dh.one->HTTP 500 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥pornhub163💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://cn.pornhub163.net->HTTP 500 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥missav免翻全分类版💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://www.thisav.my->HTTP 500 (server up, egress may be blocked); https://x99dh.cc->HTTP 500 (server up, egress may be blocked); https://x99dh.one->HTTP 500 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥avjoy9877💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://cn.avjoy.ws->HTTP 500 (server up, egress may be blocked); https://www.avjoy.ws->HTTP 500 (server up, egress may be blocked); https://avjoy.ws->HTTP 500 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥酷6网6💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.ku6.com->RemoteDisconnected: Remote end closed connection without response; https://news-stream.lsttnews.com/topic/recommend/vinfo?vid=->HTTP 504 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥FourKAV💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://4k-av.com->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥ptt01💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://ptt01.com->HTTP 500 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥1madou8_domestic💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://madou8.pw->HTTP 500 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥madou8💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://madou8.pw->HTTP 500 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥懂片帝💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://dongpian1.com->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥321av💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://321av.net->HTTP 500 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥HDmoli000💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.hdmoli.me->timeout The read operation timed out; https://hd.ticktockwow.com/smartplay-cache/api/webvideo_ty.php->HTTP 504 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥18av000💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://18av01.cc->HTTP 500 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥591av💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://591av.sbs->HTTP 500 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥Jable11💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://jable.my->HTTP 500 (server up, egress may be blocked); https://jable.sbs->HTTP 500 (server up, egress may be blocked); https://91jable.sbs->HTTP 500 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥dage💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://dage.one->HTTP 500 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥lissav💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://lissav.my->HTTP 500 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥凤梨音乐💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.flmp3.pro->RemoteDisconnected: Remote end closed connection without response"
+  },
+  {
+   "name": "💥novipnoad💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.novipnoad.net->HTTP 403 (server up, egress may be blocked); https://player.novipnoad.net->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥童趣77💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.boosj.com->timeout timed out; https://search.boosj.com/m_ajax->timeout timed out; https://gslb.boosj.com/ipv2.json->timeout timed out"
+  },
+  {
+   "name": "💥avjoy555💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://cn.avjoy.ws->HTTP 500 (server up, egress may be blocked); https://www.avjoy.ws->HTTP 500 (server up, egress may be blocked); https://avjoy.ws->HTTP 500 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥四川卫视💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.sctv.com->timeout timed out"
+  },
+  {
+   "name": "💥爱壹帆💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.yfsp.lv->HTTP 523 (server up, egress may be blocked); https://www.iyf.lv->HTTP 523 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥韩小圈💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://hxqapi.hiyun.tv->HTTP 404; https://api.xiawen.tv->HTTP 404; https://hanxiaoquan.com->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥看度新闻💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.cditv.cn->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥Pexels视频💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.pexels.com->HTTP 403 (server up, egress may be blocked); https://api.pexels.com/v1/videos->HTTP 404; https://api.pexels.com/videos->HTTP 404"
+  },
+  {
+   "name": "💥哔哩影视1💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥Ncat💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.ncat25.com->HTTP 850 (server up, egress may be blocked); https://www.ncat1.app->HTTP 850 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥人妻偷情💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://rqtq.mom->timeout The read operation timed out"
+  },
+  {
+   "name": "💥推特55APP💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥剧下饭4K💥",
+   "color": "green",
+   "detail": "upstreams unproven: http://manian.juxiafan.com->timeout timed out; http://jugaoqing.com->timeout timed out; http://jumianfei.com->timeout timed out"
+  },
+  {
+   "name": "💥国色天香💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://VwLYxvSnvzcai.wckz813.vip:8801->HTTP 403 (server up, egress may be blocked); https://2tcW6DEkfnvzcai.wckz813.vip:8801->HTTP 403 (server up, egress may be blocked); https://QXxadAnnvzcai.wckz813.vip:8801->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥淫兽穴院💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://xn--b4w04e.ysxysp.buzz->HTTP 503 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥成人文化馆💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://xn--8o6a.crwhg.buzz->HTTP 503 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥橘子资源💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://82729mka.jzac401.vip:8751->HTTP 403 (server up, egress may be blocked); https://wstgpic.bdpsjp.com->DNS [Errno -2] Name or service not known"
+  },
+  {
+   "name": "💥lmlgdjr💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.lmlgdjr.com:2087->HTTP 888 (server up, egress may be blocked); https://ji17df5a.xn--7jw54o.net/static/images/avatar->DNS [Errno -2] Name or service not known"
+  },
+  {
+   "name": "💥厂长资源💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://czzytv77.com->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥笔盒💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://bh3009.top->TLS [SSL: TLSV1_UNRECOGNIZED_NAME] tlsv1 unrecognized name (_ssl.c:1011)"
+  },
+  {
+   "name": "💥百花影院💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.balidwipa.com->RemoteDisconnected: Remote end closed connection without response"
+  },
+  {
+   "name": "💥骚女档案馆💥",
+   "color": "yellow",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥青蛙视频💥",
+   "color": "green",
+   "detail": "upstreams unproven: http://www.hff552.com->ConnectionResetError: [Errno 104] Connection reset by peer; http://www.dbb557.com->ConnectionResetError: [Errno 104] Connection reset by peer"
+  },
+  {
+   "name": "💥七色谷💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://u3v4w5x6.qisegu52.cc->TLS [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1011)"
+  },
+  {
+   "name": "💥一牛影视💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥共和国动漫💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.ghgdm.com->HTTP 520 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥yd影视💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://y23xxa23duo12.xyz->RemoteDisconnected: Remote end closed connection without response"
+  },
+  {
+   "name": "💥hqvod💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://hqvod.com->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥色吧资源💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://www.shangbanke.shop->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥小涩界💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://se.xiaosejie73.xyz->HTTP 520 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥口爆大全AV💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://knm111.top->timeout timed out"
+  },
+  {
+   "name": "💥智者玩水💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.zhizhewanshui.shop->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥京东淫联💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://k7l8m9n0.djyz51.cc->TLS [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1011)"
+  },
+  {
+   "name": "💥成人乐园💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://c9d0e1f2.crly52.buzz->TLS [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1011)"
+  },
+  {
+   "name": "💥missav9💥",
+   "color": "yellow",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥Jable_new💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://jable.sbs->HTTP 500 (server up, egress may be blocked); https://jable.tv->HTTP 403 (server up, egress may be blocked); https://imgcdn18.piccdn1.cfd/assets-cdn.jable.tv/contents/categories/1->HTTP 404"
+  },
+  {
+   "name": "💥真狼影视💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://zlys9.top->timeout timed out"
+  },
+  {
+   "name": "💥房中密术💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://fzms12.cc->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥动漫巴士💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://dm845.com->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥一起草💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.jibcmjp.com:2087->HTTP 888 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥auu💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥fulleroticmovies怀旧经典💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥袋鼠影视​2💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://dsystv.com->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥catemby_spider💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://jdforrepam.com/api->HTTP 404; https://catembylegacy.fastcdn.dpdns.org->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥肉视频💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://rou07.net->HTTP 500 (server up, egress may be blocked); https://rou07.com->HTTP 500 (server up, egress may be blocked); https://rou06.net->HTTP 500 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥麻豆天堂💥",
+   "color": "yellow",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥8X8X💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥蝶卡影视💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.diekawang.com->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥枝枝影视💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://zzoc.cc->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥神马影视💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.china-eae.com->timeout timed out"
+  },
+  {
+   "name": "💥百度短剧💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥456电影网💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.webstar.cn->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥枫叶影院22💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.cd-zj.com->refused [Errno 111] Connection refused; https://zzrs.mfdyvip.com/player/mplayer.php->HTTP 403 (server up, egress may be blocked); https://fgsrg.hzqingshan.com/player/mplayer.php->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥爱壹帆💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.iyf.lv->HTTP 523 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥光鸭社区💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://gy.lubao2.de5.net->DNS [Errno -2] Name or service not known; https://houhvngggkkcqcjmzafx.supabase.co->DNS [Errno -2] Name or service not known; https://api.tmdb.org->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥星河影视💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://xhkan.top->timeout timed out"
+  },
+  {
+   "name": "💥热播影院22💥",
+   "color": "green",
+   "detail": "upstreams unproven: http://v.rbotv.cn->RemoteDisconnected: Remote end closed connection without response"
+  },
+  {
+   "name": "💥短剧┃在线2💥",
+   "color": "green",
+   "detail": "ext.分类url -> RemoteDisconnected: Remote end closed connection without response"
+  },
+  {
+   "name": "💥人人┃影视💥",
+   "color": "green",
+   "detail": "ext.分类url -> timeout The read operation timed out"
+  },
+  {
+   "name": "歪比巴卜2",
+   "color": "green",
+   "detail": "ext.分类url -> HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥剧迷┃4K💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥极影┃K版💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥映像┃星球💥",
+   "color": "green",
+   "detail": "ext.分类url -> timeout The read operation timed out"
+  },
+  {
+   "name": "💥免费 11| 影视💥",
+   "color": "green",
+   "detail": "ext.分类url -> HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥聚搜影视💥",
+   "color": "green",
+   "detail": "upstreams unproven: http://domain.com->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥极影💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥永乐视频修复💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.59v.net->HTTP 523 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥新韩剧网5555💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.jennyhow.com->RemoteDisconnected: Remote end closed connection without response"
+  },
+  {
+   "name": "💥网飞猫💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.fjszjm.com->HTTP 403 (server up, egress may be blocked); https://www.fjszjm.com/wfmwusw/fyfilter.html->HTTP 403 (server up, egress may be blocked); http://www.hemayes.com/ccernr/fyid.html->HTTP 404"
+  },
+  {
+   "name": "️💥围观短剧💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://api.drama.9ddm.com->timeout _ssl.c:994: The handshake operation timed out"
+  },
+  {
+   "name": "️💥抖音短剧网💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.985djw.com->timeout timed out; https://www.985djw.com/vodshow/douyinduanju-----------2025->timeout timed out"
+  },
+  {
+   "name": "️💥Acfun5555💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.acfun.cn->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥1905电影2💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.1905.com/vod/cctv6/lst->HTTP 403 (server up, egress may be blocked); https://www.1905.com/vod/list/{0}{2}{1}.html->HTTP 403 (server up, egress may be blocked); https://www.1905.com/api/content/?callback=&m=Vod&a=getVodSidebar&id={->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "🔞逍遥",
+   "color": "yellow",
+   "detail": "ext.分类url -> RemoteDisconnected: Remote end closed connection without response"
+  },
+  {
+   "name": "💥威士💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥金牌44444💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://api.nn.ci/ocr/b64/text->timeout The read operation timed out"
+  },
+  {
+   "name": "💥老鹰111💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://api.nn.ci/ocr/b64/text->timeout The read operation timed out"
+  },
+  {
+   "name": "💥蓝鹰11💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://api.nn.ci/ocr/b64/text->timeout The read operation timed out"
+  },
+  {
+   "name": "💥猎豹11💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://api.nn.ci/ocr/b64/text->timeout The read operation timed out"
+  },
+  {
+   "name": "💥王子💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://api.nn.ci/ocr/b64/text->timeout The read operation timed out"
+  },
+  {
+   "name": "💥灵虎💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://api.nn.ci/ocr/b64/text->timeout The read operation timed out"
+  },
+  {
+   "name": "💥番薯💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://api.nn.ci/ocr/b64/text->timeout The read operation timed out"
+  },
+  {
+   "name": "💥曼波💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://api.nn.ci/ocr/b64/text->timeout The read operation timed out"
+  },
+  {
+   "name": "💥咕咕💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://api.nn.ci/ocr/b64/text->timeout The read operation timed out"
+  },
+  {
+   "name": "💥冠建影视💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥臻彩专线💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥华夏恐怖电影💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥快映💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥采集网盘💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥四叶草💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://dmku.hls.one/?ac=dm&url=->timeout The read operation timed out; https://api.nn.ci/ocr/b64/text->timeout The read operation timed out"
+  },
+  {
+   "name": "💥人人ttt💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥爱剧💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥双星💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://1.star2.cn->RemoteDisconnected: Remote end closed connection without response; https://1.star2.cn/fyclass->timeout timed out; https://1.star2.cn/search/?keyword=**->timeout timed out"
+  },
+  {
+   "name": "💥童趣2💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.boosj.com->timeout timed out; https://search.boosj.com/m_ajax?q=**&p=fypage&typeId=3362->timeout timed out; https://gslb.boosj.com/ipv2.json->timeout timed out"
+  },
+  {
+   "name": "💥贝乐虎💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "农民┃在线",
+   "color": "green",
+   "detail": "upstreams unproven: https://vip.wwgz.cn:5200->timeout timed out; https://vip.wwgz.cn:5200/vod-list-id-{cateId}-pg-{catePg}-order--by-{b->timeout timed out; https://api.nmvod.me:520/player/?url=->DNS [Errno -2] Name or service not known"
+  },
+  {
+   "name": "天鹅┃影视",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "爱看┃影院",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "果果┃短剧",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "短剧┃在线",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "华视影视",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.lzbza.com->HTTP 403 (server up, egress may be blocked); https://www.lzbza.com/lzbzsw/{cateId}-{area}-{by}-{class}-{lang}-{lett->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "剧迷2k",
+   "color": "green",
+   "detail": "upstreams unproven: https://gimytv.ai/type/1/area/{area}/by/{by}/class/{class}/id/{cateId}->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "面包┃在线",
+   "color": "green",
+   "detail": "upstreams unproven: https://v.aiwule.com/vodshow/{cateId}-{area}-{by}-{class}-{lang}-{lett->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥直播ddd💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥布布💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://bubutv.top->timeout timed out"
+  },
+  {
+   "name": "💥茫茫2💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://api.nn.ci/ocr/b64/text->timeout The read operation timed out; https://ghproxy.net/https://raw.githubusercontent.com/hjdhnx/dr_py/mai->timeout The read operation timed out"
+  },
+  {
+   "name": "💥视界2💥",
+   "color": "green",
+   "detail": "ext.分类url -> HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥首播影院💥",
+   "color": "green",
+   "detail": "ext.分类url -> HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥鹊桥💥",
+   "color": "green",
+   "detail": "ext.分类url -> RemoteDisconnected: Remote end closed connection without response"
+  },
+  {
+   "name": "💥芒果3💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "永乐┃在线",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.ylys.tv/vodshow/{cateId}-{area}-{by}-{class}-{lang}-{lette->HTTP 523 (server up, egress may be blocked)"
+  },
+  {
+   "name": "全网看",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.qkw1.com/qkwshow/{cateId}-{area}--{class}-----{catePg}---{->RemoteDisconnected: Remote end closed connection without response"
+  },
+  {
+   "name": "白嫖1",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.6699z.cn/vodshow/{cateId}-{area}-{by}-{class}-{lang}-{lett->timeout The read operation timed out"
+  },
+  {
+   "name": "💥养生💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥看剧💥",
+   "color": "green",
+   "detail": "upstreams unproven: http://domain.com->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥农民影视💥",
+   "color": "green",
+   "detail": "ext -> timeout timed out"
+  },
+  {
+   "name": "👶🏻播视童趣",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.boosj.com/baby->timeout timed out; https://www.boosj.com/search_res_3362__{cateId}_{catePg}_.html->timeout timed out"
+  },
+  {
+   "name": "🔥骚火电影",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://saohuo.tv->HTTP 522 (server up, egress may be blocked); https://saohuo.tv/list/{cateId}-{catePg}.html[firstPage=https://saohuo->HTTP 522 (server up, egress may be blocked); https://saohuo.tv/s-{wd}---------{SearchPg}.html->HTTP 522 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥1905｜影视💥",
+   "color": "green",
+   "detail": "no testable URL (kept)"
+  },
+  {
+   "name": "💡移动｜影视",
+   "color": "green",
+   "detail": "no testable URL (kept)"
+  },
+  {
+   "name": "💥月光影视💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.dzwhs.com->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "👭Twojav👭",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://twojav.com/cn->timeout The read operation timed out; https://twojav.com/cn/{tid}?page={pg}->timeout The read operation timed out; https://twojav.com/cn/{tid}/{pg}->timeout The read operation timed out"
+  },
+  {
+   "name": "👭猫头鹰👭",
+   "color": "green",
+   "detail": "upstreams unproven: https://dmku.hls.one/?ac=dm&url=->timeout The read operation timed out; https://api.nn.ci/ocr/b64/text->timeout The read operation timed out"
+  },
+  {
+   "name": "👭漫堂👭",
+   "color": "green",
+   "detail": "upstreams unproven: https://dmku.hls.one/?ac=dm&url=->timeout The read operation timed out; https://api.nn.ci/ocr/b64/text->timeout The read operation timed out"
+  },
+  {
+   "name": "👭葫芦👭",
+   "color": "green",
+   "detail": "upstreams unproven: https://dmku.hls.one/?ac=dm&url=->timeout The read operation timed out; https://api.nn.ci/ocr/b64/text->timeout The read operation timed out"
+  },
+  {
+   "name": "👭幸运👭",
+   "color": "green",
+   "detail": "upstreams unproven: https://dmku.hls.one/?ac=dm&url=->timeout The read operation timed out; https://api.nn.ci/ocr/b64/text->timeout The read operation timed out"
+  },
+  {
+   "name": "👭雄鹰👭",
+   "color": "green",
+   "detail": "upstreams unproven: https://dmku.hls.one/?ac=dm&url=->timeout The read operation timed out; https://api.nn.ci/ocr/b64/text->timeout The read operation timed out"
+  },
+  {
+   "name": "👭浪酷👭",
+   "color": "green",
+   "detail": "upstreams unproven: http://domain.com->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "👭月光影视36👭",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.dzwhs.com->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "👭推特APP👭",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥端木💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💞小师妹💞",
+   "color": "green",
+   "detail": "cms ac=list TLS [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011); ac=videolist&pg=1 TLS [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)"
+  },
+  {
+   "name": "💥星芽短剧💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://app.whjzjx.cn->HTTP 503 (server up, egress may be blocked); https://u.shytkjgs.com/user/v3/account/login->HTTP 404; https://fs-im-kefu.7moor-fs1.com/ly/4d2c3f00-7d4c-11e5-af15-41bf63ae4e->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💞DSYS💞",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://api.230110.xyz->HTTP 403 (server up, egress may be blocked); https://cdn.230110.xyz->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💞boyfriend💞",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://zh.boyfriend.show->HTTP 403 (server up, egress may be blocked); https://img.doppiocdn.org/thumbs/{vod[->HTTP 404; https://img.doppiocdn.org/thumbs/{user[->HTTP 404"
+  },
+  {
+   "name": "💥低端影视💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.ddys24.com->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💞永乐视频💞",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.ylys.tv->HTTP 523 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥新闪雷💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥678💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥Anime1💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://anime1.me->timeout timed out; https://v.anime1.me/api->DNS [Errno -2] Name or service not known; https://d1zquzjgwo9yb.cloudfront.net/?_=->DNS [Errno -5] No address associated with hostname"
+  },
+  {
+   "name": "💥酷6网💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.ku6.com->RemoteDisconnected: Remote end closed connection without response; https://news-stream.lsttnews.com/topic/recommend/vinfo?vid=->HTTP 504 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥去看吧💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://qkan8.com->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💞91电视💞",
+   "color": "yellow",
+   "detail": "upstreams unproven: http://sj.91kds.cn->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💞七星短剧💞",
+   "color": "green",
+   "detail": "upstreams unproven: https://app.whjzjx.cn->HTTP 503 (server up, egress may be blocked); https://u.shytkjgs.com/user/v3/account/login->HTTP 404; https://fs-im-kefu.7moor-fs1.com/ly/4d2c3f00-7d4c-11e5-af15-41bf63ae4e->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥小鸡暴走💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.minijj.com->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥ayf555💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.iyf.lv->HTTP 523 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥七味[集]💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.pcmp4.com->HTTP 403 (server up, egress may be blocked); https://www.qwnull.com->HTTP 403 (server up, egress may be blocked); https://www.qwmkv.com->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥妲己💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://3642.7rnr.com/web/index.html->timeout timed out"
+  },
+  {
+   "name": "💥stripchat💥",
+   "color": "yellow",
+   "detail": "upstreams unproven: https://zh.stripchat.com->HTTP 403 (server up, egress may be blocked); https://img.doppiocdn.net/thumbs/{vod[->HTTP 404; https://img.doppiocdn.net/thumbs/{user[->HTTP 404"
+  },
+  {
+   "name": "💥飞牛影视💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.ntmsxy.com->HTTP 403 (server up, egress may be blocked); https://www.ntmsxy.com/ntmsxysc/**----------fypage---.html->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥有声绘本网[听]💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.youshenghuiben.com->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥播客[听]💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥酷我听书💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥博看听书💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥火云💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://bubutv.top->timeout timed out"
+  },
+  {
+   "name": "💥我的哔哩[官]💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥泥泥视频💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.nivod.vip->HTTP 523 (server up, egress may be blocked); https://www.nivod.vip/k/fyfilter->HTTP 523 (server up, egress may be blocked); https://www.nivod.vip/nivod/fyid->HTTP 523 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥落落影视💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥大米影视💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "🐶旺旺┃影视",
+   "color": "green",
+   "detail": "upstreams unproven: https://vip.wwgz.cn:5200->timeout timed out; https://vip.wwgz.cn:5200/vod-list-id-{cateId}-pg-{catePg}-order--by-{b->timeout timed out; https://api.nmvod.me:520/player/?url=->DNS [Errno -2] Name or service not known"
+  },
+  {
+   "name": "🍩VS┃影视",
+   "color": "green",
+   "detail": "upstreams unproven: https://t.xy-zg.com->HTTP 403 (server up, egress may be blocked); https://t.xy-zg.com/type/{cateId}-{catePg}.html;;mrc->HTTP 403 (server up, egress may be blocked); https://t.xy-zg.com/search.php?page={pg}&searchword={wd}&searchtype=->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "深港┃音乐汇",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.45hk.com/singerlist/index/index/index/index.html->HTTP 403 (server up, egress may be blocked); https://www.45hk.com/singerlist/{cateId}/index/index/{letter}/{catePg}->HTTP 403 (server up, egress may be blocked); https://www.45hk.com/so/{wd}/{pg}.html->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "深港┃音乐汇(歌单)",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.45hk.com/playtype/index.html->HTTP 403 (server up, egress may be blocked); https://www.45hk.com/playtype/{cateId}/{catePg}.html->HTTP 403 (server up, egress may be blocked); https://www.45hk.com/so/{wd}/{pg}.html->HTTP 403 (server up, egress may be blocked)"
+  },
+  {
+   "name": "💥555影视💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥HDmoli💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.hdmoli.org->timeout The read operation timed out"
+  },
+  {
+   "name": "💥樱花视频💥",
+   "color": "green",
+   "detail": "script fetched, no upstream parsed (kept)"
+  },
+  {
+   "name": "💥星辰影院💥",
+   "color": "green",
+   "detail": "upstreams unproven: https://www.xcyycn.com->RemoteDisconnected: Remote end closed connection without response"
+  },
+  {
+   "name": "💥热播影视💥",
+   "color": "green",
+   "detail": "upstreams unproven: http://v.rbotv.cn->RemoteDisconnected: Remote end closed connection without response"
+  },
+  {
+   "name": "👭py聚合👭",
+   "color": "green",
+   "detail": "cms ac=list timeout timed out; ac=videolist&pg=1 timeout timed out"
+  },
+  {
+   "name": "👭旺旺短剧👭",
+   "color": "green",
+   "detail": "cms ac=list timeout timed out; ac=videolist&pg=1 timeout timed out"
+  },
+  {
+   "name": "👭香蕉资源👭",
+   "color": "green",
+   "detail": "cms ac=list HTTP200 unparsable 5664B kind=; ac=videolist&pg=1 HTTP200 unparsable 5674B kind="
+  },
+  {
+   "name": "👭飘零资源👭",
+   "color": "green",
+   "detail": "cms ac=list HTTP 403; ac=videolist&pg=1 HTTP 403"
+  },
+  {
+   "name": "👭荐片33333👭",
+   "color": "green",
+   "detail": "cms ac=list timeout timed out; ac=videolist&pg=1 timeout timed out"
+  },
+  {
+   "name": "👭js聚合👭",
+   "color": "green",
+   "detail": "cms ac=list timeout timed out; ac=videolist&pg=1 timeout timed out"
+  },
+  {
+   "name": "👭PHP聚合👭",
+   "color": "green",
+   "detail": "cms ac=list timeout timed out; ac=videolist&pg=1 timeout timed out"
+  },
+  {
+   "name": "👭采集集合👭",
+   "color": "green",
+   "detail": "cms ac=list timeout timed out; ac=videolist&pg=1 timeout timed out"
+  },
+  {
+   "name": "👭克隆👭",
+   "color": "green",
+   "detail": "cms ac=list timeout timed out; ac=videolist&pg=1 timeout timed out"
+  },
+  {
+   "name": "👭98资源👭",
+   "color": "green",
+   "detail": "cms ac=list timeout The read operation timed out; ac=videolist&pg=1 timeout The read operation timed out"
+  },
+  {
+   "name": "👭歪比影视👭",
+   "color": "green",
+   "detail": "cms ac=list HTTP 502; ac=videolist&pg=1 HTTP 502"
+  },
+  {
+   "name": "👭豆豆资源👭",
+   "color": "green",
+   "detail": "cms ac=list timeout _ssl.c:994: The handshake operation timed out; ac=videolist&pg=1 HTTP200 unparsable 3105B kind="
+  },
+  {
+   "name": "👭赤铜👭",
+   "color": "green",
+   "detail": "cms ac=list HTTP200 unparsable 138B kind=; ac=videolist&pg=1 HTTP200 unparsable 138B kind="
+  }
+ ]
+}
