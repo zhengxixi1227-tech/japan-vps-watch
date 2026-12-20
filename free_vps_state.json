@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(18)",
-      "checked_utc": "2026-12-20T13:58:33Z",
+      "checked_utc": "2026-12-20T18:07:05Z",
       "url": "https://vpsfree.io",
       "slots": 18
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-20T13:58:34Z",
+      "checked_utc": "2026-12-20T18:07:07Z",
       "error": "<urlopen error [Errno -5] No address associated with hostname>"
     }
   },
@@ -69,6 +69,7 @@
     "gh/Egor09390_Factory_Reset",
     "gh/Elthon_dev_llm_relay",
     "gh/Ex8_ca_hermes_crazycool",
+    "gh/GD266_Rivizone_Clipped",
     "gh/GPBK_STUY_treasury_mcp_os",
     "gh/GTAI_1_vids_mcp",
     "gh/GeminiGeorge22_agent_arena",
@@ -575,6 +576,7 @@
     "let/https_lowendtalk_com_discussion_211640_trending_now_racknerd_s_black_friday_new_deals_new_locations_new_hardware_100_s_of_giveaways",
     "let/https_lowendtalk_com_discussion_212070_hostbrr_bf2025_deals_amd_threadripper_vps_15_year_1_tb_storage_just_1_month_more_inside",
     "let/https_lowendtalk_com_discussion_212227_in_black_friday_sale_exclusive_offers_on_shared_reseller_vps_75_off_mega_deals_free_giveaway",
+    "let/https_lowendtalk_com_discussion_212274_cranemail_black_friday_lifetime_deals_now_with_more_domains_reseller_plan_discounts",
     "let/https_lowendtalk_com_discussion_212538_aapanel_blackfriday_98_year_399_lifetime_get_200_extra_1_year_sub_accounts_last_24_hours",
     "let/https_lowendtalk_com_discussion_212624_winter_sale_15_year_7950x3d_vps",
     "let/https_lowendtalk_com_discussion_213583_linveo_com_intel_kvm_vps_with_4gb_ram_and_nvme_disk_from_2_85_month_ohio_texas_arizona",
@@ -1336,6 +1338,11 @@
     "let/https_lowendtalk_com_discussion_225251_anyone_here_tried_training_a_small_ai_model_on_a_cheap_vps",
     "let/https_lowendtalk_com_discussion_225252_pm_long_term_10g_ssd_seedbox_0_5tb_bonus_paid_to_15_nov_2029_75_renews_at_3_35_mo_or_36_48_y",
     "let/https_lowendtalk_com_discussion_225253_wtb_bero_host_anniversary_l_epyc_turin_20gb_200gb_nvme",
+    "let/https_lowendtalk_com_discussion_225254_prohosting24_raises_its_prices_again",
+    "let/https_lowendtalk_com_discussion_225255_liveterminal_ai_12_months_free_trial_2vcpu_4gb_new_year_offer",
+    "let/https_lowendtalk_com_discussion_225257_email_forwarding_aliases_or_many_accounts",
+    "let/https_lowendtalk_com_discussion_225260_is_this_a_farce_about_high_risk_big_chicken",
+    "let/https_lowendtalk_com_discussion_225262_thanks_serverhost_for_the_black_friday_macbook_prize",
     "stock/vpsfree",
     "x/2085951546618253495",
     "x/2125625627449704898",
@@ -1829,35 +1836,35 @@
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-20T13:58:29Z",
+      "checked_utc": "2026-12-20T18:07:01Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-20T13:58:31Z",
-      "posts_seen": 32
+      "checked_utc": "2026-12-20T18:07:03Z",
+      "posts_seen": 30
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-20T13:58:32Z",
+      "checked_utc": "2026-12-20T18:07:03Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-20T13:58:32Z",
+      "checked_utc": "2026-12-20T18:07:04Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-20T13:58:32Z",
+      "checked_utc": "2026-12-20T18:07:04Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-20T13:58:34Z",
+      "checked_utc": "2026-12-20T18:07:07Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-20T13:58:34Z",
+  "last_checked_utc": "2026-12-20T18:07:07Z",
   "new_leads_this_run": 0
 }
