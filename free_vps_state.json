@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(18)",
-      "checked_utc": "2026-12-21T03:05:38Z",
+      "checked_utc": "2026-12-21T11:23:44Z",
       "url": "https://vpsfree.io",
       "slots": 18
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-21T03:05:39Z",
+      "checked_utc": "2026-12-21T11:23:45Z",
       "error": "<urlopen error [Errno -5] No address associated with hostname>"
     }
   },
@@ -24,6 +24,7 @@
     "gh/1982savamorozov_Astra_Server",
     "gh/21xthSerenade_lumiaclip",
     "gh/441777523_softsky_ai_free_radar",
+    "gh/666break_vps_unit_cost_calculator",
     "gh/AIcivilization_dsh_model",
     "gh/Aaron_Lzb_vps_proxy_toolkit",
     "gh/Abhirup_Sahoo_youtube_free_tools",
@@ -126,6 +127,7 @@
     "gh/Philongevity_phi_mcp_server",
     "gh/PhongGuy_dbento",
     "gh/Pogo_2_rust_http_server",
+    "gh/ProAnima_nearspan",
     "gh/RPGForgeAI_iptrust",
     "gh/RanaGzzz_NetGate",
     "gh/Rare_Works_game_assets",
@@ -246,6 +248,7 @@
     "gh/connormatthewdouglas_agent_work_stack_deals",
     "gh/coolbress_owlfolio",
     "gh/corkcli_cork",
+    "gh/cranbeldor_kr_apt_school_mcp",
     "gh/crayonxiaoxin_yangmao",
     "gh/crossxx_labs_free_proxy",
     "gh/cryptomarkets_cc_crypto_listings_api",
@@ -289,6 +292,7 @@
     "gh/freediamodns_claim_free_vps_bot",
     "gh/freefiredongdoiem710_lang_vps_android",
     "gh/freefiredongdoiem710_lang_vps_novnc",
+    "gh/freerjury4i_freerjury4i_20261221_181142_563830",
     "gh/frostyyyy1_Roblox_Freedom_Distribution_Servers",
     "gh/ftsdg232_vps_free_trial_refund",
     "gh/furyteamtop_fury_antidetect_browser",
@@ -338,6 +342,7 @@
     "gh/kingyuri_ears_audio_qc_mcp",
     "gh/ko_biet_vps_novnc",
     "gh/koda_ai_studio_agent_bom",
+    "gh/kodsgn_sextanta_aso_mcp",
     "gh/koelony_munia",
     "gh/konka0812_altare_free_vps_tutorial",
     "gh/kumar_miskin_tools",
@@ -378,6 +383,7 @@
     "gh/mauricegift_free_proxies",
     "gh/mayagurutech_tallyguru",
     "gh/mcodersir_dicodePing",
+    "gh/mdsalium82_art_text_to_voice",
     "gh/meghajainn0011_droid_smartcomp",
     "gh/megumisodotcom_server_info",
     "gh/mehran_tab_free_vps",
@@ -421,6 +427,7 @@
     "gh/noderings_raycast_noderings",
     "gh/northkeellabs_diskdelta",
     "gh/ntlinhkana_pdfcraft_pascal",
+    "gh/nuhmanpk_awesome_web_hosting",
     "gh/offx366_parseshelf_mcp",
     "gh/oij718_vps_snapshot_policies",
     "gh/olkot_project_olkot",
@@ -485,6 +492,7 @@
     "gh/sohalp_AgentRCFECatalog",
     "gh/soloblog_soloblog",
     "gh/spotpote_museture",
+    "gh/stallyons_stack_scout",
     "gh/stefanpejcic_Golub",
     "gh/strelov1_freehire",
     "gh/strelov1_freehire_mcp",
@@ -1366,6 +1374,10 @@
     "let/https_lowendtalk_com_discussion_225272_wtb_ovh_dedicated_server_transfers_3x_sys_stor_le_1_1x_sys_le_2_or_similar_nvme_server_eu_acc",
     "let/https_lowendtalk_com_discussion_225274_digirdp_review_2_years_2_5_tickets_50_idle_50_offline",
     "let/https_lowendtalk_com_discussion_225277_request_us_east_va_ny_fl_16_32gb_ram_200gb_nvme_vps_vds_modern_ryzen_epyc_up_to_60_mo",
+    "let/https_lowendtalk_com_discussion_225283_i_just_want_to_know_why_dartnode_039_s_ticket_processing_is_so_slow",
+    "let/https_lowendtalk_com_discussion_225285_akilecloud_pulling_a_charityhost_ran_a_content_scan_inside_vps_via_qemu_guest",
+    "let/https_lowendtalk_com_discussion_225286_active_server_review_and_your_opinion",
+    "let/https_lowendtalk_com_discussion_225290_request_for_free_vps_sponsorship_niko_mining_network",
     "stock/vpsfree",
     "x/2085951546618253495",
     "x/2125625627449704898",
@@ -1854,40 +1866,47 @@
       "url": "https://lowendtalk.com/discussion/208497/new-free-vps-location-alexhost-chisinau-moldova-via-fossvps",
       "reason": "paper match but no homepage URL in post",
       "text": "New Free VPS Location! Alexhost, Chisinau, Moldova via FOSSVPS!"
+    },
+    {
+      "id": "let/https_lowendtalk_com_discussion_225290_request_for_free_vps_sponsorship_niko_mining_network",
+      "date": "2026-12-21",
+      "url": "https://lowendtalk.com/discussion/225290/request-for-free-vps-sponsorship-niko-mining-network",
+      "reason": "paper match but no homepage URL in post",
+      "text": "Request for Free VPS Sponsorship – NIKO Mining Network"
     }
   ],
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-21T03:05:34Z",
+      "checked_utc": "2026-12-21T11:23:41Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-21T03:05:36Z",
+      "checked_utc": "2026-12-21T11:23:43Z",
       "posts_seen": 36
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-21T03:05:37Z",
+      "checked_utc": "2026-12-21T11:23:43Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-21T03:05:37Z",
+      "checked_utc": "2026-12-21T11:23:44Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-21T03:05:37Z",
+      "checked_utc": "2026-12-21T11:23:44Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-21T03:05:39Z",
+      "checked_utc": "2026-12-21T11:23:45Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-21T03:05:39Z",
+  "last_checked_utc": "2026-12-21T11:23:45Z",
   "new_leads_this_run": 0
 }
