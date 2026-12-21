@@ -77,6 +77,10 @@ class RateLimited(Exception):
     pass
 
 
+class NotFound(Exception):
+    pass
+
+
 _last_fetch = [0.0]
 
 
@@ -94,6 +98,8 @@ def fetch(path):
     except urllib.error.HTTPError as e:
         if e.code in (403, 429, 503):
             raise RateLimited(f"HTTP {e.code} {path}")
+        if e.code == 404:
+            raise NotFound(path)
         raise
     if status != 200 or len(body) < 2000 or re.search(
             r"Attention Required|Just a moment|cf-challenge", body, re.I):
@@ -167,7 +173,12 @@ def main():
                         path = f"/search?keywords={q}&sort=new&views=1000&page={pg}"
                     else:
                         path = f"/search?keywords={q}&sort={kind}&page={pg}"
-                    body = fetch(path)
+                    try:
+                        body = fetch(path)
+                    except NotFound:
+                        print(f"slice {kind} p{pg}: 404, slice done", flush=True)
+                        state["slice_done"][kind] = True
+                        break
                     fetched += 1
                     cards = parse_cards(body)
                     absorb(cards)
@@ -206,7 +217,14 @@ def main():
                 path = "/author/" + urllib.parse.quote(author)
                 if pg > 1:
                     path += f"/{pg}"
-                body = fetch(path)
+                try:
+                    body = fetch(path)
+                except NotFound:
+                    print(f"author {author} p{pg}: 404, author done", flush=True)
+                    done_set.add(author)
+                    state["authors_done"] = sorted(done_set)
+                    state["author_current"] = None
+                    continue
                 fetched += 1
                 cards = parse_cards(body)
                 before = len(items)
