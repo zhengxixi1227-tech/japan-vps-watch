@@ -35,7 +35,10 @@ ROOT = Path(__file__).resolve().parent
 SRC = "https://jiuse.ai"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
-KEYWORD = os.environ.get("JIUSE_KEYWORD", "熟女")
+KEYWORDS = [("熟女", "shunu"), ("肥熟", "feishu"),
+            ("坦克", "tanke"), ("熟妇", "shufu")]
+KEYWORD = KEYWORDS[0][0]
+KW_ROOT = ROOT
 DELAY = float(os.environ.get("JIUSE_DELAY", "2.5"))          # sec/request
 PAGE_BUDGET = int(os.environ.get("JIUSE_PAGE_BUDGET", "100"))  # pages/run
 TIME_BUDGET = int(os.environ.get("JIUSE_TIME_BUDGET", "300"))  # sec/run
@@ -108,7 +111,7 @@ def fetch(path):
 
 
 def load_json(name, default):
-    p = ROOT / name
+    p = KW_ROOT / name
     if p.exists():
         try:
             return json.loads(p.read_text(encoding="utf-8"))
@@ -118,14 +121,14 @@ def load_json(name, default):
 
 
 def save_json(name, data):
-    p = ROOT / name
+    p = KW_ROOT / name
     tmp = p.with_suffix(p.suffix + ".tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False,
                               separators=(",", ":")), encoding="utf-8")
     tmp.replace(p)
 
 
-def main():
+def run_one():
     t0 = time.time()
     run_id = ""
     if (ROOT / "run-id.txt").exists():
@@ -275,6 +278,57 @@ def main():
     print("jiuse-index summary:", json.dumps(summary, ensure_ascii=False),
           f"this run fetched={fetched} added={added} "
           f"{time.time()-t0:.0f}s", flush=True)
+    return 0
+
+
+def main():
+    """Round-robin one keyword per run; total budget unchanged.
+
+    Order per cycle: 熟女 (author expansion) -> 肥熟 -> 坦克 -> 熟妇,
+    each run <=100 pages at >=2.5s/request, so source load is identical
+    to the single-keyword setup. Completed keywords are skipped.
+    Legacy root state/index/summary migrate into shunu/ on first run.
+    """
+    global KEYWORD, KW_ROOT
+    import shutil
+    legacy = ROOT / "state.json"
+    shunu = ROOT / KEYWORDS[0][1]
+    if legacy.exists() and not (shunu / "state.json").exists():
+        shunu.mkdir(exist_ok=True)
+        for name in ("state.json", "index.json", "summary.json"):
+            src = ROOT / name
+            if src.exists():
+                shutil.move(str(src), str(shunu / name))
+        print("jiuse-index: migrated legacy files to shunu/", flush=True)
+    rot_path = ROOT / "rotation.json"
+    rot = {}
+    if rot_path.exists():
+        try:
+            rot = json.loads(rot_path.read_text(encoding="utf-8"))
+        except Exception:
+            rot = {}
+    start = int(rot.get("next", 0)) % len(KEYWORDS)
+    for i in range(len(KEYWORDS)):
+        kw, slug = KEYWORDS[(start + i) % len(KEYWORDS)]
+        KW_ROOT = ROOT / slug
+        KW_ROOT.mkdir(exist_ok=True)
+        st = {}
+        sp = KW_ROOT / "state.json"
+        if sp.exists():
+            try:
+                st = json.loads(sp.read_text(encoding="utf-8"))
+            except Exception:
+                st = {}
+        if st.get("complete"):
+            continue
+        KEYWORD = kw
+        rot["next"] = (start + i + 1) % len(KEYWORDS)
+        rot["last"] = kw
+        rot_path.write_text(json.dumps(rot, ensure_ascii=False),
+                            encoding="utf-8")
+        print(f"jiuse-index: this run keyword={kw} dir={slug}", flush=True)
+        return run_one()
+    print("jiuse-index: all keywords complete", flush=True)
     return 0
 
 
