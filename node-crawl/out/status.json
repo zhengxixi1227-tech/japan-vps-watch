@@ -1,1 +1,133 @@
-{"updated_utc":"2026-01-01T00:00:00+00:00"}
+{
+ "updated_utc": "2026-12-23T08:43:10.601874+00:00",
+ "channels_tried": [
+  "MsV2ray",
+  "DailyV2RY",
+  "FreakConfig",
+  "ServerNett",
+  "proxystore11",
+  "v2rayng_org",
+  "V2rayNGvpni",
+  "FreeVlessVpn",
+  "ShadowsocksM",
+  "VmessProtocol",
+  "Easy_Free_VPN",
+  "V2RAY_VMESS_free",
+  "v2ray_for_free",
+  "FreeV2rays",
+  "DigiV2ray",
+  "v2RayChannel",
+  "config_v2ray",
+  "FreeNet1500",
+  "V2RayOxygen",
+  "God_CONFIG",
+  "forwardv2ray",
+  "VlessConfig",
+  "V2pedia",
+  "PrivateVPNs",
+  "DirectVPN",
+  "freekankan",
+  "baipiaoqun"
+ ],
+ "channels_with_nodes": [
+  "FreakConfig",
+  "proxystore11",
+  "VmessProtocol",
+  "Easy_Free_VPN",
+  "v2ray_for_free",
+  "FreeV2rays",
+  "VlessConfig",
+  "PrivateVPNs",
+  "DirectVPN"
+ ],
+ "found": 209,
+ "parsed": 205,
+ "alive": 119,
+ "tested": "mihomo-real-proxy",
+ "real_alive": 20,
+ "mihomo_error": null,
+ "kept": 20,
+ "kept_detail": [
+  {
+   "ms": 116,
+   "proto": "vmess"
+  },
+  {
+   "ms": 236,
+   "proto": "vmess"
+  },
+  {
+   "ms": 459,
+   "proto": "vmess"
+  },
+  {
+   "ms": 467,
+   "proto": "vmess"
+  },
+  {
+   "ms": 24,
+   "proto": "ss"
+  },
+  {
+   "ms": 71,
+   "proto": "ss"
+  },
+  {
+   "ms": 71,
+   "proto": "vmess"
+  },
+  {
+   "ms": 76,
+   "proto": "ss"
+  },
+  {
+   "ms": 77,
+   "proto": "vmess"
+  },
+  {
+   "ms": 77,
+   "proto": "ss"
+  },
+  {
+   "ms": 92,
+   "proto": "ss"
+  },
+  {
+   "ms": 115,
+   "proto": "vmess"
+  },
+  {
+   "ms": 154,
+   "proto": "ss"
+  },
+  {
+   "ms": 180,
+   "proto": "ss"
+  },
+  {
+   "ms": 313,
+   "proto": "ss"
+  },
+  {
+   "ms": 337,
+   "proto": "ss"
+  },
+  {
+   "ms": 337,
+   "proto": "ss"
+  },
+  {
+   "ms": 378,
+   "proto": "ss"
+  },
+  {
+   "ms": 651,
+   "proto": "vless"
+  },
+  {
+   "ms": 1753,
+   "proto": "vmess"
+  }
+ ],
+ "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
+}
