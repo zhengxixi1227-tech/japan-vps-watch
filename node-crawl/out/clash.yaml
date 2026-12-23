@@ -1,206 +1,36 @@
 proxies:
-  - name: "爬节点01-vmess-116ms"
-    type: vmess
-    server: 38.91.107.49
-    port: 18000
-    uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: false
-    servername: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
-    network: tcp
-  - name: "爬节点02-vmess-236ms"
-    type: vmess
-    server: 84.17.41.2
-    port: 18000
-    uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: false
-    servername: bj1aa2zyjxyamyuk.v.3dns.vip
-    network: tcp
-  - name: "爬节点03-vmess-459ms"
-    type: vmess
-    server: 82.153.62.105
-    port: 11371
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: xmfhlpy.com
-    network: tcp
-  - name: "爬节点04-vmess-467ms"
-    type: vmess
-    server: 217.216.242.6
-    port: 11371
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: xmfhlpy.com
-    network: tcp
-  - name: "爬节点05-ss-24ms"
-    type: ss
-    server: 216.106.178.221
-    port: 19999
-    cipher: aes-256-gcm
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "爬节点06-ss-71ms"
-    type: ss
-    server: 216.106.176.197
-    port: 19999
-    cipher: aes-256-gcm
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "爬节点07-vmess-71ms"
-    type: vmess
-    server: 67.220.95.3
-    port: 18000
-    uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: false
-    servername: www.searchationwidecareerchangehelperandguidancetoday.com
-    network: tcp
-  - name: "爬节点08-ss-76ms"
-    type: ss
-    server: 178.93.212.207
-    port: 19999
-    cipher: aes-256-gcm
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "爬节点09-vmess-77ms"
-    type: vmess
-    server: 23.162.200.198
-    port: 18000
-    uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: false
-    servername: 23.162.200.198
-    network: tcp
-  - name: "爬节点10-ss-77ms"
-    type: ss
-    server: 66.163.122.94
-    port: 19999
-    cipher: aes-256-gcm
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "爬节点11-ss-92ms"
-    type: ss
-    server: 185.215.132.18
-    port: 19999
-    cipher: aes-256-gcm
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "爬节点12-vmess-115ms"
-    type: vmess
-    server: 38.91.107.49
-    port: 18000
-    uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: false
-    servername: 38.91.107.49
-    network: tcp
-  - name: "爬节点13-ss-154ms"
-    type: ss
-    server: 198.98.53.130
-    port: 443
-    cipher: chacha20-ietf-poly1305
-    password: "eDfN7SODQceIOmIAbtJJtK"
-    udp: true
-  - name: "爬节点14-ss-180ms"
-    type: ss
-    server: 176.116.34.18
-    port: 19999
-    cipher: aes-256-gcm
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "爬节点15-ss-313ms"
-    type: ss
-    server: 64.204.147.225
-    port: 19999
-    cipher: aes-256-gcm
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "爬节点16-ss-337ms"
-    type: ss
-    server: 188.191.111.19
-    port: 19999
-    cipher: aes-256-gcm
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "爬节点17-ss-337ms"
-    type: ss
-    server: 82.153.62.154
-    port: 19999
-    cipher: aes-256-gcm
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "爬节点18-ss-378ms"
-    type: ss
-    server: 217.217.212.27
-    port: 19999
-    cipher: aes-256-gcm
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "爬节点19-vless-651ms"
+  - name: "爬节点01-vless-317ms"
     type: vless
-    server: 188.114.99.137
-    port: 2083
-    uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+    server: lfk45ky1.zibayeman.com
+    port: 8443
+    uuid: 75689fde-9424-4005-aece-5718bb202b8a
     udp: true
     tls: true
-    servername: site.check-looks.space
+    servername: lfk45ky1.zibayeman.com
     network: ws
     ws-opts:
-      path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+      path: /
       headers:
-        Host: site.check-looks.space
-  - name: "爬节点20-vmess-1753ms"
-    type: vmess
-    server: 38.110.1.246
-    port: 18000
-    uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-    alterId: 0
-    cipher: auto
+        Host: lfk45ky1.zibayeman.com
+  - name: "爬节点02-vless-4579ms"
+    type: vless
+    server: api2.safebridge.ir
+    port: 8443
+    uuid: 9955847f-fa71-4179-8123-1a30c275f51a
     udp: true
-    tls: false
-    servername: 38.110.1.246
-    network: tcp
+    tls: true
+    servername: uk.safebridge.ir
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: uk.safebridge.ir
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vmess-116ms"
-      - "爬节点02-vmess-236ms"
-      - "爬节点03-vmess-459ms"
-      - "爬节点04-vmess-467ms"
-      - "爬节点05-ss-24ms"
-      - "爬节点06-ss-71ms"
-      - "爬节点07-vmess-71ms"
-      - "爬节点08-ss-76ms"
-      - "爬节点09-vmess-77ms"
-      - "爬节点10-ss-77ms"
-      - "爬节点11-ss-92ms"
-      - "爬节点12-vmess-115ms"
-      - "爬节点13-ss-154ms"
-      - "爬节点14-ss-180ms"
-      - "爬节点15-ss-313ms"
-      - "爬节点16-ss-337ms"
-      - "爬节点17-ss-337ms"
-      - "爬节点18-ss-378ms"
-      - "爬节点19-vless-651ms"
-      - "爬节点20-vmess-1753ms"
+      - "爬节点01-vless-317ms"
+      - "爬节点02-vless-4579ms"
       - DIRECT
 rules:
   - MATCH,PROXY
