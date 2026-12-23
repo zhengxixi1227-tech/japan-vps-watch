@@ -15,6 +15,9 @@ CHANNELS = [
     "v2RayChannel","config_v2ray","FreeNet1500","V2RayOxygen","God_CONFIG",
     "forwardv2ray","VlessConfig","V2pedia","PrivateVPNs","DirectVPN",
     "freekankan","baipiaoqun",
+    # extra CDN / Asia-leaning sources (dead ones just return empty)
+    "FreeV2rayNG","ConfigV2rayNG","ShadowProxy66","V2rayNG_Matsuri",
+    "vmessk","FreeVless","vless_vmess","trojan_vpn","Hy2Config",
 ]
 LINK_RE = re.compile(r'(?:vless|vmess|trojan|ss|hysteria2|hy2|tuic)://[^\s<>"\'\)\]]+')
 ASIA = re.compile(r'hong\s*kong|hk|japan|tokyo|osaka|singapore|korea|seoul|taiwan|taipei|香港|日本|新加坡|韩国|台湾', re.I)
@@ -41,6 +44,54 @@ def parse_hostport(link):
         return u.hostname, u.port
     except Exception:
         return None, None
+
+IP_RE = re.compile(r'^\d{1,3}(\.\d{1,3}){3}$|^\[?[0-9a-fA-F]*:[0-9a-fA-F:]+\]?$')
+WEST = re.compile(r'united states|usa|america|united kingdom|london|germany|frankfurt|netherlands|france|canada|australia|美国|英国|德国|荷兰|法国|加拿大', re.I)
+
+def china_ok(link):
+    """Wang field test 2026-12-23: 20 kept, only 1 worked in China
+    (vless+ws+tls via CDN, 249ms); bare ss/vmess US/EU direct all timed
+    out. Datacenter-alive != China-reachable. Keep only what plausibly
+    connects from China: vless/vmess ws+tls (CDN), trojan+tls on a
+    domain, hysteria2. Drop bare ss, bare vmess/vless, direct-IP nodes.
+    Returns (keep, asia_score) asia_score 0=Asia-named first."""
+    try:
+        proto = link.split("://")[0].lower()
+        name = urllib.parse.unquote(link.split("#", 1)[1]) if "#" in link else ""
+        asia = 0 if ASIA.search(name) else 1
+        if proto in ("ss", "tuic"):
+            return False, asia
+        if proto == "vmess":
+            raw = link[8:].split("#")[0]
+            raw += "=" * (-len(raw) % 4)
+            d = json.loads(base64.b64decode(raw))
+            host = str(d.get("add", ""))
+            if d.get("net") in ("ws", "grpc") and d.get("tls") == "tls" \
+                    and not IP_RE.match(host):
+                return True, asia
+            return False, asia
+        u = urllib.parse.urlparse(link)
+        q = dict(urllib.parse.parse_qsl(u.query))
+        host = u.hostname or ""
+        if proto in ("vless",):
+            if q.get("type") in ("ws", "grpc") \
+                    and q.get("security") in ("tls", "reality") \
+                    and not IP_RE.match(host):
+                return True, asia
+            # reality over tcp on a domain also often survives
+            if q.get("security") == "reality" and not IP_RE.match(host):
+                return True, asia
+            return False, asia
+        if proto == "trojan":
+            return (not IP_RE.match(host)), asia
+        if proto in ("hysteria2", "hy2"):
+            # UDP direct: only Asia-named or domain hosts, no west IPs
+            if IP_RE.match(host) and (asia or WEST.search(name)):
+                return False, asia
+            return True, asia
+        return False, asia
+    except Exception:
+        return False, 1
 
 def tcp_test(item):
     link, host, port = item
@@ -226,8 +277,12 @@ def main():
             for l in found:
                 l = l.rstrip(".,;")
                 links.setdefault(l, ch)
-    items = []
+    items, dropped = [], 0
     for l in links:
+        keep, _ = china_ok(l)
+        if not keep:
+            dropped += 1
+            continue
         h, p = parse_hostport(l)
         if h and p:
             items.append((l, h, p))
@@ -236,11 +291,12 @@ def main():
         for r in ex.map(tcp_test, items):
             if r:
                 alive.append(r)
-    # Asia-named first, then latency; real-proxy test top 60 via mihomo
-    alive.sort(key=lambda x: (0 if ASIA.search(urllib.parse.unquote(x[1])) else 1, x[0]))
-    real = mihomo_test(alive[:60])
+    # Asia-named first, then latency; real-proxy test top 120 via mihomo.
+    # Fewer than 20 is fine: 5 that work in China beat 20 dead ones.
+    alive.sort(key=lambda x: (china_ok(x[1])[1], x[0]))
+    real = mihomo_test(alive[:120])
     if real:
-        real.sort(key=lambda x: (0 if ASIA.search(urllib.parse.unquote(x[1])) else 1, x[0]))
+        real.sort(key=lambda x: (china_ok(x[1])[1], x[0]))
         top, tested = real[:20], "mihomo-real-proxy"
     else:
         top, tested = alive[:20], "tcp-only-fallback"
@@ -264,10 +320,15 @@ def main():
         "updated_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "channels_tried": CHANNELS, "channels_with_nodes": chan_ok,
         "found": len(links), "parsed": len(items), "alive": len(alive),
+        "dropped_not_china_ok": dropped,
+        "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
         "tested": tested, "real_alive": len(real) if real else None,
         "mihomo_error": getattr(mihomo_test, "last_error", None),
         "kept": len(named),
-        "kept_detail": [{"ms": ms, "proto": l.split("://")[0]} for ms, l in top],
+        "kept_detail": [{"ms": ms, "proto": l.split("://")[0],
+                         "asia": china_ok(l)[1] == 0,
+                         "name": urllib.parse.unquote(l.split("#", 1)[1])[:60] if "#" in l else ""}
+                        for ms, l in top],
         "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ.",
     }
     open(os.path.join(OUT, "status.json"), "w").write(json.dumps(status, ensure_ascii=False, indent=1))
