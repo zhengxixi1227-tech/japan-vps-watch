@@ -166,6 +166,10 @@ def mihomo_test(candidates):
         cfg += ["rules:", "  - MATCH,PROXY"]
         cfgp = os.path.join(tmp, "config.yaml")
         open(cfgp, "w").write("\n".join(cfg) + "\n")
+        t = subprocess.run([exe, "-d", tmp, "-f", cfgp, "-t"],
+                           capture_output=True, text=True, timeout=30)
+        if t.returncode != 0:
+            raise RuntimeError("mihomo config test: " + (t.stdout + t.stderr)[-500:])
         proc = subprocess.Popen([exe, "-d", tmp, "-f", cfgp],
                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
@@ -194,6 +198,7 @@ def mihomo_test(candidates):
             proc.terminate()
     except Exception as e:
         print("mihomo test unavailable:", e)
+        mihomo_test.last_error=str(e)[:500]
         return None
 
 def main():
@@ -245,6 +250,7 @@ def main():
         "channels_tried": CHANNELS, "channels_with_nodes": chan_ok,
         "found": len(links), "parsed": len(items), "alive": len(alive),
         "tested": tested, "real_alive": len(real) if real else None,
+        "mihomo_error": getattr(mihomo_test, "last_error", None),
         "kept": len(named),
         "kept_detail": [{"ms": ms, "proto": l.split("://")[0]} for ms, l in top],
         "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ.",
