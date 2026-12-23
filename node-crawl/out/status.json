@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-23T08:49:55.972149+00:00",
+ "updated_utc": "2026-12-23T08:51:46.819225+00:00",
  "channels_tried": [
   "MsV2ray",
   "DailyV2RY",
@@ -63,13 +63,13 @@
  "kept": 2,
  "kept_detail": [
   {
-   "ms": 317,
+   "ms": 378,
    "proto": "vless",
    "asia": false,
    "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 4579,
+   "ms": 3498,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
