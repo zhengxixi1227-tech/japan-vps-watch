@@ -1,1 +1,133 @@
-{"updated_utc":"2026-01-01T00:00:00+00:00"}
+{
+ "updated_utc": "2026-12-23T08:36:30.377251+00:00",
+ "channels_tried": [
+  "MsV2ray",
+  "DailyV2RY",
+  "FreakConfig",
+  "ServerNett",
+  "proxystore11",
+  "v2rayng_org",
+  "V2rayNGvpni",
+  "FreeVlessVpn",
+  "ShadowsocksM",
+  "VmessProtocol",
+  "Easy_Free_VPN",
+  "V2RAY_VMESS_free",
+  "v2ray_for_free",
+  "FreeV2rays",
+  "DigiV2ray",
+  "v2RayChannel",
+  "config_v2ray",
+  "FreeNet1500",
+  "V2RayOxygen",
+  "God_CONFIG",
+  "forwardv2ray",
+  "VlessConfig",
+  "V2pedia",
+  "PrivateVPNs",
+  "DirectVPN",
+  "freekankan",
+  "baipiaoqun"
+ ],
+ "channels_with_nodes": [
+  "FreakConfig",
+  "proxystore11",
+  "VmessProtocol",
+  "Easy_Free_VPN",
+  "v2ray_for_free",
+  "FreeV2rays",
+  "VlessConfig",
+  "PrivateVPNs",
+  "DirectVPN"
+ ],
+ "found": 209,
+ "parsed": 205,
+ "alive": 116,
+ "tested": "tcp-only-fallback",
+ "real_alive": null,
+ "mihomo_error": "mihomo config test: time=\"2026-12-23T08:36:30.374832173Z\" level=info msg=\"Start initial configuration in progress\"\ntime=\"2026-12-23T08:36:30.375968858Z\" level=error msg=\"proxy 30: cannot parse 'port' as int: strconv.ParseInt: parsing \\\"19999?udp=1\\\": invalid syntax\"\nconfiguration file /tmp/tmph979j_3q/config.yaml test failed\n",
+ "kept": 20,
+ "kept_detail": [
+  {
+   "ms": 7,
+   "proto": "vmess"
+  },
+  {
+   "ms": 81,
+   "proto": "vmess"
+  },
+  {
+   "ms": 157,
+   "proto": "vmess"
+  },
+  {
+   "ms": 157,
+   "proto": "vmess"
+  },
+  {
+   "ms": 5,
+   "proto": "vmess"
+  },
+  {
+   "ms": 5,
+   "proto": "vmess"
+  },
+  {
+   "ms": 5,
+   "proto": "vmess"
+  },
+  {
+   "ms": 5,
+   "proto": "vmess"
+  },
+  {
+   "ms": 6,
+   "proto": "vmess"
+  },
+  {
+   "ms": 6,
+   "proto": "vless"
+  },
+  {
+   "ms": 6,
+   "proto": "vless"
+  },
+  {
+   "ms": 6,
+   "proto": "vless"
+  },
+  {
+   "ms": 6,
+   "proto": "trojan"
+  },
+  {
+   "ms": 6,
+   "proto": "vless"
+  },
+  {
+   "ms": 6,
+   "proto": "vless"
+  },
+  {
+   "ms": 6,
+   "proto": "vless"
+  },
+  {
+   "ms": 6,
+   "proto": "vless"
+  },
+  {
+   "ms": 6,
+   "proto": "vless"
+  },
+  {
+   "ms": 6,
+   "proto": "vless"
+  },
+  {
+   "ms": 7,
+   "proto": "vless"
+  }
+ ],
+ "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
+}

@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-vmess-56ms"
+  - name: "爬节点01-vmess-7ms"
     type: vmess
     server: 84.17.41.2
     port: 18000
@@ -10,7 +10,7 @@ proxies:
     tls: false
     servername: bj1aa2zyjxyamyuk.v.3dns.vip
     network: tcp
-  - name: "爬节点02-vmess-74ms"
+  - name: "爬节点02-vmess-81ms"
     type: vmess
     server: 38.91.107.49
     port: 18000
@@ -21,18 +21,7 @@ proxies:
     tls: false
     servername: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     network: tcp
-  - name: "爬节点03-vmess-149ms"
-    type: vmess
-    server: 82.153.62.105
-    port: 11371
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: xmfhlpy.com
-    network: tcp
-  - name: "爬节点04-vmess-152ms"
+  - name: "爬节点03-vmess-157ms"
     type: vmess
     server: 217.216.242.6
     port: 11371
@@ -43,7 +32,18 @@ proxies:
     tls: true
     servername: xmfhlpy.com
     network: tcp
-  - name: "爬节点05-vmess-4ms"
+  - name: "爬节点04-vmess-157ms"
+    type: vmess
+    server: 82.153.62.105
+    port: 11371
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: xmfhlpy.com
+    network: tcp
+  - name: "爬节点05-vmess-5ms"
     type: vmess
     server: 188.114.96.2
     port: 443
@@ -58,7 +58,7 @@ proxies:
       path: /truth
       headers:
         Host: www.windowsmsidownloads.com
-  - name: "爬节点06-vmess-4ms"
+  - name: "爬节点06-vmess-5ms"
     type: vmess
     server: 172.67.198.187
     port: 443
@@ -75,142 +75,6 @@ proxies:
         Host: xmivideo.cfd
   - name: "爬节点07-vmess-5ms"
     type: vmess
-    server: 104.21.3.99
-    port: 443
-    uuid: 80be2deb-3b27-4775-9bd1-7f2a2b9c261b
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: www.windowsmsidownloads.com
-    network: ws
-    ws-opts:
-      path: /truth
-      headers:
-        Host: www.windowsmsidownloads.com
-  - name: "爬节点08-vless-5ms"
-    type: vless
-    server: 104.19.229.21
-    port: 2095
-    uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
-    udp: true
-    tls: false
-    servername: render.com
-    network: httpupgrade
-  - name: "爬节点09-vless-5ms"
-    type: vless
-    server: 199.232.239.239
-    port: 443
-    uuid: 79f3da36-cf1b-47a8-d60a-2e124cbb1739
-    udp: true
-    tls: true
-    servername: firefox.com
-    network: ws
-    ws-opts:
-      path: /@CloudVPNchannel/@CloudVPNchannel/@CloudVPNchannel/@CloudVPNchannel/@CloudVPNchannel/@CloudVPNchannel?ed
-      headers:
-        Host: mpkoe7ypcibr80p102020123.global.ssl.fastly.net
-  - name: "爬节点10-vless-5ms"
-    type: vless
-    server: 199.232.78.160
-    port: 443
-    uuid: f9a9aa1f-75fb-4490-9155-85567af7a0ff
-    udp: true
-    tls: true
-    servername: firefox.com
-    network: ws
-    ws-opts:
-      path: /?Telegram---DailyConfigs---DailyConfigs---DailyConfigs---DailyConfigs
-      headers:
-        Host: copy_az_channel_NUFiLTER_10i.global.ssl.fastly.net.
-  - name: "爬节点11-trojan-5ms"
-    type: trojan
-    server: 185.18.250.252
-    port: 443
-    password: "humanity"
-    sni: www.calmlunch.com
-    udp: true
-    skip-cert-verify: true
-  - name: "爬节点12-vless-5ms"
-    type: vless
-    server: 104.26.14.111
-    port: 8443
-    uuid: 75689fde-9424-4005-aece-5718bb202b8a
-    udp: true
-    tls: true
-    servername: lfk45ky1.zibayeman.com
-    network: ws
-    ws-opts:
-      path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-      headers:
-        Host: lfk45ky1.zibayeman.com
-  - name: "爬节点13-vless-5ms"
-    type: vless
-    server: 188.114.99.137
-    port: 2083
-    uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-    udp: true
-    tls: true
-    servername: site.check-looks.space
-    network: ws
-    ws-opts:
-      path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-      headers:
-        Host: site.check-looks.space
-  - name: "爬节点14-vless-5ms"
-    type: vless
-    server: 104.17.147.22
-    port: 80
-    uuid: 53fa8faf-ba4b-4322-9c69-a3e5b1555049
-    udp: true
-    tls: false
-    servername: 104.17.147.22
-    network: ws
-    ws-opts:
-      path: /Telegram@V2ray_Alpha/?ed=2560
-      headers:
-        Host: redfree8mahsang6.redfree8.ir
-  - name: "爬节点15-vless-5ms"
-    type: vless
-    server: 151.101.0.155
-    port: 80
-    uuid: 424c2031-1add-4063-8fc0-d57dc8358b21
-    udp: true
-    tls: false
-    servername: 151.101.0.155
-    network: ws
-    ws-opts:
-      path: /de?ed=1048
-      headers:
-        Host: Yghbshup.com
-  - name: "爬节点16-vless-5ms"
-    type: vless
-    server: 172.66.40.99
-    port: 8880
-    uuid: 1b766abe-05da-46fa-973c-0d06d9605736
-    udp: true
-    tls: false
-    servername: 172.66.40.99
-    network: ws
-    ws-opts:
-      path: /Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420?ed=2080
-      headers:
-        Host: zZz.ZzZ.zZz.snap-Iranian-ali.dai.sub420-mohamad.onlinE.
-  - name: "爬节点17-vless-5ms"
-    type: vless
-    server: 172.66.40.99
-    port: 443
-    uuid: 5879d109-8c92-448a-801b-3f3989019934
-    udp: true
-    tls: true
-    servername: pages.dev
-    network: ws
-    ws-opts:
-      path: /Telegram-XV2ray---Telegram-XV2ray---Telegram-XV2ray---Telegram-XV2ray---Telegram-XV2ray---Telegram-XV2ray---Telegram-XV2ray---Telegram-XV2ray---Telegram-XV2ray---Telegram-XV2ray---Telegram-XV2ray---Telegram-XV2ray---Telegram-XV2ray?ed=2048
-      headers:
-        Host: hrtfwe.pages.dev
-  - name: "爬节点18-vmess-5ms"
-    type: vmess
     server: 104.17.137.127
     port: 443
     uuid: 47eab0de-97f9-49be-f2f3-2e4eb17268e6
@@ -224,7 +88,7 @@ proxies:
       path: /aa
       headers:
         Host: hk.niskakowski.ggff.net
-  - name: "爬节点19-vmess-5ms"
+  - name: "爬节点08-vmess-5ms"
     type: vmess
     server: 104.19.32.0
     port: 443
@@ -239,37 +103,179 @@ proxies:
       path: /linkws
       headers:
         Host: xmivideo.cfd
-  - name: "爬节点20-ss-29ms"
-    type: ss
-    server: 176.116.34.18
-    port: 19999
-    cipher: aes-256-gcm
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "爬节点09-vmess-6ms"
+    type: vmess
+    server: 104.21.3.99
+    port: 443
+    uuid: 80be2deb-3b27-4775-9bd1-7f2a2b9c261b
+    alterId: 0
+    cipher: auto
     udp: true
+    tls: true
+    servername: www.windowsmsidownloads.com
+    network: ws
+    ws-opts:
+      path: /truth
+      headers:
+        Host: www.windowsmsidownloads.com
+  - name: "爬节点10-vless-6ms"
+    type: vless
+    server: 104.19.229.21
+    port: 2095
+    uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
+    udp: true
+    tls: false
+    servername: render.com
+    network: httpupgrade
+  - name: "爬节点11-vless-6ms"
+    type: vless
+    server: 199.232.239.239
+    port: 443
+    uuid: 79f3da36-cf1b-47a8-d60a-2e124cbb1739
+    udp: true
+    tls: true
+    servername: firefox.com
+    network: ws
+    ws-opts:
+      path: /@CloudVPNchannel/@CloudVPNchannel/@CloudVPNchannel/@CloudVPNchannel/@CloudVPNchannel/@CloudVPNchannel?ed
+      headers:
+        Host: mpkoe7ypcibr80p102020123.global.ssl.fastly.net
+  - name: "爬节点12-vless-6ms"
+    type: vless
+    server: 199.232.78.160
+    port: 443
+    uuid: f9a9aa1f-75fb-4490-9155-85567af7a0ff
+    udp: true
+    tls: true
+    servername: firefox.com
+    network: ws
+    ws-opts:
+      path: /?Telegram---DailyConfigs---DailyConfigs---DailyConfigs---DailyConfigs
+      headers:
+        Host: copy_az_channel_NUFiLTER_10i.global.ssl.fastly.net.
+  - name: "爬节点13-trojan-6ms"
+    type: trojan
+    server: 185.18.250.252
+    port: 443
+    password: "humanity"
+    sni: www.calmlunch.com
+    udp: true
+    skip-cert-verify: true
+  - name: "爬节点14-vless-6ms"
+    type: vless
+    server: 104.26.14.111
+    port: 8443
+    uuid: 75689fde-9424-4005-aece-5718bb202b8a
+    udp: true
+    tls: true
+    servername: lfk45ky1.zibayeman.com
+    network: ws
+    ws-opts:
+      path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+      headers:
+        Host: lfk45ky1.zibayeman.com
+  - name: "爬节点15-vless-6ms"
+    type: vless
+    server: 188.114.99.137
+    port: 2083
+    uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+    udp: true
+    tls: true
+    servername: site.check-looks.space
+    network: ws
+    ws-opts:
+      path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+      headers:
+        Host: site.check-looks.space
+  - name: "爬节点16-vless-6ms"
+    type: vless
+    server: 104.17.147.22
+    port: 80
+    uuid: 53fa8faf-ba4b-4322-9c69-a3e5b1555049
+    udp: true
+    tls: false
+    servername: 104.17.147.22
+    network: ws
+    ws-opts:
+      path: /Telegram@V2ray_Alpha/?ed=2560
+      headers:
+        Host: redfree8mahsang6.redfree8.ir
+  - name: "爬节点17-vless-6ms"
+    type: vless
+    server: 151.101.0.155
+    port: 80
+    uuid: 424c2031-1add-4063-8fc0-d57dc8358b21
+    udp: true
+    tls: false
+    servername: 151.101.0.155
+    network: ws
+    ws-opts:
+      path: /de?ed=1048
+      headers:
+        Host: Yghbshup.com
+  - name: "爬节点18-vless-6ms"
+    type: vless
+    server: 172.66.40.99
+    port: 8880
+    uuid: 1b766abe-05da-46fa-973c-0d06d9605736
+    udp: true
+    tls: false
+    servername: 172.66.40.99
+    network: ws
+    ws-opts:
+      path: /Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420/Telegram,@EXPRESSVPN_420?ed=2080
+      headers:
+        Host: zZz.ZzZ.zZz.snap-Iranian-ali.dai.sub420-mohamad.onlinE.
+  - name: "爬节点19-vless-6ms"
+    type: vless
+    server: 172.66.40.99
+    port: 443
+    uuid: 5879d109-8c92-448a-801b-3f3989019934
+    udp: true
+    tls: true
+    servername: pages.dev
+    network: ws
+    ws-opts:
+      path: /Telegram-XV2ray---Telegram-XV2ray---Telegram-XV2ray---Telegram-XV2ray---Telegram-XV2ray---Telegram-XV2ray---Telegram-XV2ray---Telegram-XV2ray---Telegram-XV2ray---Telegram-XV2ray---Telegram-XV2ray---Telegram-XV2ray---Telegram-XV2ray?ed=2048
+      headers:
+        Host: hrtfwe.pages.dev
+  - name: "爬节点20-vless-7ms"
+    type: vless
+    server: biography.com
+    port: 80
+    uuid: bc52c632-5549-4f23-9037-27d7d8c2cec6
+    udp: true
+    tls: false
+    servername: biography.com
+    network: ws
+    ws-opts:
+      path: /download
+      headers:
+        Host: melovy.ir
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vmess-56ms"
-      - "爬节点02-vmess-74ms"
-      - "爬节点03-vmess-149ms"
-      - "爬节点04-vmess-152ms"
-      - "爬节点05-vmess-4ms"
-      - "爬节点06-vmess-4ms"
+      - "爬节点01-vmess-7ms"
+      - "爬节点02-vmess-81ms"
+      - "爬节点03-vmess-157ms"
+      - "爬节点04-vmess-157ms"
+      - "爬节点05-vmess-5ms"
+      - "爬节点06-vmess-5ms"
       - "爬节点07-vmess-5ms"
-      - "爬节点08-vless-5ms"
-      - "爬节点09-vless-5ms"
-      - "爬节点10-vless-5ms"
-      - "爬节点11-trojan-5ms"
-      - "爬节点12-vless-5ms"
-      - "爬节点13-vless-5ms"
-      - "爬节点14-vless-5ms"
-      - "爬节点15-vless-5ms"
-      - "爬节点16-vless-5ms"
-      - "爬节点17-vless-5ms"
-      - "爬节点18-vmess-5ms"
-      - "爬节点19-vmess-5ms"
-      - "爬节点20-ss-29ms"
+      - "爬节点08-vmess-5ms"
+      - "爬节点09-vmess-6ms"
+      - "爬节点10-vless-6ms"
+      - "爬节点11-vless-6ms"
+      - "爬节点12-vless-6ms"
+      - "爬节点13-trojan-6ms"
+      - "爬节点14-vless-6ms"
+      - "爬节点15-vless-6ms"
+      - "爬节点16-vless-6ms"
+      - "爬节点17-vless-6ms"
+      - "爬节点18-vless-6ms"
+      - "爬节点19-vless-6ms"
+      - "爬节点20-vless-7ms"
       - DIRECT
 rules:
   - MATCH,PROXY
