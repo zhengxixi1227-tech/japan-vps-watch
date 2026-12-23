@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-23T17:56:30.032948+00:00",
+ "updated_utc": "2026-12-23T18:23:26.419824+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -58,73 +58,73 @@
  ],
  "found": 941,
  "parsed": 114,
- "alive": 83,
+ "alive": 84,
  "dropped_not_china_ok": 827,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 11,
+ "real_alive": 12,
  "mihomo_error": null,
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 586,
+   "ms": 662,
    "proto": "trojan",
    "asia": true,
    "name": "🇯🇵 日本 08"
   },
   {
-   "ms": 458,
-   "proto": "vless",
-   "asia": false,
-   "name": "NL荷兰(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 477,
+   "ms": 386,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 583,
+   "ms": 436,
+   "proto": "vless",
+   "asia": false,
+   "name": "NL荷兰(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 470,
    "proto": "vless",
    "asia": false,
    "name": "美国(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 584,
+   "ms": 472,
    "proto": "vless",
    "asia": false,
    "name": "荷兰(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 586,
+   "ms": 492,
    "proto": "vless",
    "asia": false,
    "name": "荷兰(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 3037,
-   "proto": "vless",
-   "asia": false,
-   "name": "荷兰(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 3054,
-   "proto": "vless",
-   "asia": false,
-   "name": "荷兰(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 3091,
-   "proto": "vless",
-   "asia": false,
-   "name": "荷兰(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 3339,
+   "ms": 1404,
    "proto": "vless",
    "asia": false,
    "name": "NL荷兰(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 2390,
+   "proto": "vless",
+   "asia": false,
+   "name": "荷兰(yudou99.com 玉豆分享)"
+  },
+  {
+   "ms": 2426,
+   "proto": "vless",
+   "asia": false,
+   "name": "荷兰(yudou99.com 玉豆分享)"
+  },
+  {
+   "ms": 2465,
+   "proto": "vless",
+   "asia": false,
+   "name": "荷兰(yudou99.com 玉豆分享)"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
