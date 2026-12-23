@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(14)",
-      "checked_utc": "2026-12-23T08:07:37Z",
+      "checked_utc": "2026-12-23T15:39:33Z",
       "url": "https://vpsfree.io",
       "slots": 14
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-23T08:07:37Z",
+      "checked_utc": "2026-12-23T15:39:33Z",
       "error": "<urlopen error [Errno -5] No address associated with hostname>"
     }
   },
@@ -210,6 +210,7 @@
     "gh/alaahesham1989_dev_oracle_arm_bot",
     "gh/albertleooonardi_L_E_O",
     "gh/alexmrgit_clipcloud_mcp",
+    "gh/amardeeplakshkar_awesome_free_hosting",
     "gh/amro_alkhatib_shazili_books_stg_1",
     "gh/anabrous1_blockchainiq_mcp",
     "gh/andrerrp13_animasi_studio",
@@ -253,6 +254,10 @@
     "gh/cephyrixzyth_Oneirodex",
     "gh/chaishpish_free_server_v2ray",
     "gh/chaska_dev_Markflare",
+    "gh/chenhunghan_finna_mcp_app",
+    "gh/chenhunghan_hsl_mcp_app",
+    "gh/chenhunghan_posti_mcp_app",
+    "gh/chenhunghan_wilma_mcp_app",
     "gh/chituqaq2_dotcom_free_vps_playbook",
     "gh/chopmob_cloud_algovoi_agent_trust_bench",
     "gh/chris4aker_OfflineDAoC_LivingServer",
@@ -347,6 +352,7 @@
     "gh/jammaru_sakutto",
     "gh/janhesters_remixcn",
     "gh/jiguang132_jiguang132",
+    "gh/jmontoya24_jonathan_davinci_mcp",
     "gh/josecruzchavez_gdw_vault",
     "gh/jqoxli_sunservers_coupon_vps_pricing",
     "gh/juanlumc1988_webhmi_arm_rt",
@@ -461,6 +467,7 @@
     "gh/opentw_server_opentw",
     "gh/oposs_cmk_oposs_freeradius",
     "gh/org_helix_almaex",
+    "gh/otabbakha_P_Lumen_PL",
     "gh/pasnya_vpn_panel_5x_uev",
     "gh/pental_io_report",
     "gh/pleidesania_vps_free_1",
@@ -518,6 +525,7 @@
     "gh/snapotter_hq_SnapOtter",
     "gh/sohalp_AgentRCFECatalog",
     "gh/soloblog_soloblog",
+    "gh/solvezilla_solvezilla_mcp",
     "gh/spotpote_museture",
     "gh/stallyons_stack_scout",
     "gh/stefanpejcic_Golub",
@@ -545,11 +553,13 @@
     "gh/tiepsomot_blip_vps_novnc",
     "gh/time_forge_TimeOps",
     "gh/titanicnopro_crypto_vps_bore",
+    "gh/to6xs_XServer_VPS",
     "gh/tonhowtf_omniget",
     "gh/toolcallsdev_tapedeck",
     "gh/trkiendz2011_max_vps_android",
     "gh/truongbang_social_content_mcp",
     "gh/tuhinxmirza_BROWSER_VPS",
+    "gh/tulkun001_Sing_Box_Pro",
     "gh/tymeksigma63_bit_VPS_DEPLOY_BOT_FREE",
     "gh/tymeksigma63_bit_free_vps",
     "gh/unredacted_ansible_role_freesocks",
@@ -1993,40 +2003,47 @@
       "url": "https://github.com/vusoloveing-jpg/vps-novnc",
       "reason": "paper match but no homepage URL in post",
       "text": "vusoloveing-jpg/vps-novnc Free VPS via GitHub Actions (vnc mode)"
+    },
+    {
+      "id": "gh/to6xs_XServer_VPS",
+      "date": "2026-12-23",
+      "url": "https://github.com/to6xs/XServer-VPS",
+      "reason": "paper match but no homepage URL in post",
+      "text": "to6xs/XServer-VPS XServer 免费 VPS 自动续期（公库：仅 workflow）"
     }
   ],
   "sources": {
     "x": {
-      "status": "unreachable",
-      "checked_utc": "2026-12-23T08:07:34Z",
+      "status": "no_posts_parsed",
+      "checked_utc": "2026-12-23T15:39:30Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-23T08:07:36Z",
-      "posts_seen": 29
+      "checked_utc": "2026-12-23T15:39:32Z",
+      "posts_seen": 34
     },
     "let-rss": {
-      "status": "ok",
-      "checked_utc": "2026-12-23T08:07:36Z",
-      "posts_seen": 100
+      "status": "unreachable",
+      "checked_utc": "2026-12-23T15:39:32Z",
+      "posts_seen": 0
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-23T08:07:36Z",
+      "checked_utc": "2026-12-23T15:39:32Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-23T08:07:36Z",
+      "checked_utc": "2026-12-23T15:39:32Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-23T08:07:37Z",
+      "checked_utc": "2026-12-23T15:39:33Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-23T08:07:37Z",
+  "last_checked_utc": "2026-12-23T15:39:33Z",
   "new_leads_this_run": 0
 }
