@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-23T12:30:20.841308+00:00",
+ "updated_utc": "2026-12-23T12:57:19.404990+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -59,7 +59,7 @@
  ],
  "found": 1339,
  "parsed": 108,
- "alive": 78,
+ "alive": 81,
  "dropped_not_china_ok": 1231,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
@@ -68,61 +68,61 @@
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 364,
+   "ms": 120,
+   "proto": "vless",
+   "asia": false,
+   "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
+  },
+  {
+   "ms": 420,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 373,
+   "ms": 423,
    "proto": "vless",
    "asia": false,
    "name": "NL荷兰(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 381,
-   "proto": "vless",
-   "asia": false,
-   "name": "NL荷兰(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 469,
-   "proto": "vless",
-   "asia": false,
-   "name": "荷兰(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 470,
+   "ms": 425,
    "proto": "vless",
    "asia": false,
    "name": "美国(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 470,
-   "proto": "vless",
-   "asia": false,
-   "name": "荷兰(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 3539,
+   "ms": 442,
    "proto": "vless",
    "asia": false,
    "name": "NL荷兰(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 3549,
-   "proto": "vless",
-   "asia": false,
-   "name": "NL荷兰(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 3630,
+   "ms": 443,
    "proto": "vless",
    "asia": false,
    "name": "荷兰(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 3636,
+   "ms": 453,
+   "proto": "vless",
+   "asia": false,
+   "name": "荷兰(yudou99.com 玉豆分享)"
+  },
+  {
+   "ms": 3545,
+   "proto": "vless",
+   "asia": false,
+   "name": "荷兰(yudou99.com 玉豆分享)"
+  },
+  {
+   "ms": 3553,
+   "proto": "vless",
+   "asia": false,
+   "name": "NL荷兰(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 3554,
    "proto": "vless",
    "asia": false,
    "name": "荷兰(yudou99.com 玉豆分享)"
