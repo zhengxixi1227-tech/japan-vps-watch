@@ -1,274 +1,148 @@
 proxies:
-  - name: "爬节点01-vmess-12ms"
-    type: vmess
-    server: time.is
-    port: 443
-    uuid: b526926d-1474-4f41-985e-8b877cb840cd
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: time.is
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: shs111.kejixiaoqi666.store
-  - name: "爬节点02-vless-21ms"
+  - name: "爬节点01-vless-211ms"
     type: vless
-    server: www.speedtest.net
+    server: lfk45ky1.zibayeman.com
     port: 8443
-    uuid: ccbe6b7c-9264-40c4-8bc1-ef8f6205d7a4
+    uuid: 75689fde-9424-4005-aece-5718bb202b8a
     udp: true
     tls: true
-    servername: hetzner-4.access.name.ng
+    servername: lfk45ky1.zibayeman.com
     network: ws
     ws-opts:
       path: /
       headers:
-        Host: hetzner-4.access.name.ng
-  - name: "爬节点03-trojan-32ms"
-    type: trojan
-    server: proxy.csctvawtfagent.com
-    port: 443
-    password: "SvCfTrojanbcdd0a945ddc"
-    sni: proxy.csctvawtfagent.com
-    udp: true
-    skip-cert-verify: true
-  - name: "爬节点04-trojan-32ms"
-    type: trojan
-    server: proxy.csctvawtfagent.com
-    port: 443
-    password: "SvCfTrojanbcdd0a945ddc"
-    sni: proxy.csctvawtfagent.com
-    udp: true
-    skip-cert-verify: true
-  - name: "爬节点05-trojan-36ms"
-    type: trojan
-    server: proxy.csctvawtfagent.com
-    port: 443
-    password: "SvCfTrojanbcdd0a945ddc"
-    sni: proxy.csctvawtfagent.com
-    udp: true
-    skip-cert-verify: true
-  - name: "爬节点06-vless-54ms"
+        Host: lfk45ky1.zibayeman.com
+  - name: "爬节点02-vless-489ms"
     type: vless
-    server: www.visa.com.sg
-    port: 2087
-    uuid: 90c7ad5e-cd15-4314-b39b-aeabd397d592
-    udp: true
-    tls: true
-    servername: vl.hongkong6.qzz.io
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: vl.hongkong6.qzz.io
-  - name: "爬节点07-vmess-63ms"
-    type: vmess
-    server: wwww.speedtest.org
+    server: 5d0319t.nl7.h1clayd.click
     port: 443
-    uuid: 80be2deb-3b27-4775-9bd1-7f2a2b9c261b
-    alterId: 0
-    cipher: auto
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
     udp: true
     tls: true
-    servername: www.windowsmsidownloads.com
-    network: ws
-    ws-opts:
-      path: /truth
-      headers:
-        Host: www.windowsmsidownloads.com
-  - name: "爬节点08-vless-70ms"
-    type: vless
-    server: hostelers-vocatives.freevideochats.org
-    port: 443
-    uuid: 6075a465-3bbf-4b05-9cbc-e5af884bc4ea
-    udp: true
-    tls: true
-    servername: play.google.com
+    servername: 5d0319t.nl7.h1clayd.click
     network: tcp
     reality-opts:
-      public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
-      short-id: 
+      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+      short-id: 361d0dd59c70516f
     client-fingerprint: chrome
-  - name: "爬节点09-vmess-71ms"
-    type: vmess
-    server: xcf037.facai2024.com
+  - name: "爬节点03-vless-494ms"
+    type: vless
+    server: 5d0319t.nl7.h1clayd.click
     port: 443
-    uuid: d9863037-0463-4615-e972-36ba9662d1e9
-    alterId: 0
-    cipher: auto
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
     udp: true
     tls: true
-    servername: xcf037.facai2024.com
-    network: ws
-    ws-opts:
-      path: /d9863037
-      headers:
-        Host: xcf037.facai2024.com
-  - name: "爬节点10-vless-211ms"
-    type: vless
-    server: tajomk.co.uk
-    port: 2083
-    uuid: b56a7590-d6fc-461f-8bbf-bbaa02e33747
-    udp: true
-    tls: true
-    servername: tajomk.co.uk
+    servername: 5d0319t.nl7.h1clayd.click
     network: tcp
     reality-opts:
-      public-key: 5vA8j4TqM3oC_Y0ot3ZM5ZtvGAm2y6xWKtwgFi7fhXU
-      short-id: 8f1672adae6b9a11
-    client-fingerprint: chrome
-  - name: "爬节点11-trojan-222ms"
-    type: trojan
-    server: nexia.gocoffee2.com
-    port: 8585
-    password: "tESuGy0yX3CpeQkpiLtswLsyZOJM0ZuO60MImYbnSfk="
-    sni: android.com
-    udp: true
-    skip-cert-verify: true
-  - name: "爬节点12-vless-222ms"
-    type: vless
-    server: cdn76.whitenetwork.cloud
-    port: 7452
-    uuid: 7914b0c4-dbef-437c-8034-13f45ea204ea
-    udp: true
-    tls: true
-    servername: passport.yandex.ru
-    network: tcp
-    reality-opts:
-      public-key: 0w339GBhpDiYwa9Wgqu3z3epu8dHAzeYUFXPtvzK8To
-      short-id: 190c27ae5f2e4d2c
+      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+      short-id: 361d0dd59c70516f
     client-fingerprint: firefox
-  - name: "爬节点13-vless-223ms"
+  - name: "爬节点04-vless-497ms"
     type: vless
-    server: sawyers-debrief.sports-streams.org
+    server: 5d0319t.nl7.h1clayd.click
     port: 443
-    uuid: 6075a465-3bbf-4b05-9cbc-e5af884bc4ea
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
     udp: true
     tls: true
-    servername: www.samsung.com
+    servername: 5d0319t.nl7.h1clayd.click
     network: tcp
     reality-opts:
-      public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
-      short-id: 
-    client-fingerprint: chrome
-  - name: "爬节点14-vless-229ms"
-    type: vless
-    server: ggggoods.brand-netprime.com
-    port: 2087
-    uuid: 16571fd5-5c8a-44ae-99fa-a354565e500b
-    udp: true
-    tls: true
-    servername: b5.dl-netprime.com
-    network: ws
-    ws-opts:
-      path: /ws-tls
-      headers:
-        Host: b5.dl-netprime.com
-  - name: "爬节点15-vless-231ms"
-    type: vless
-    server: cdn76.whitenetwork.cloud
-    port: 7452
-    uuid: 7914b0c4-dbef-437c-8034-13f45ea204ea
-    udp: true
-    tls: true
-    servername: passport.yandex.ru
-    network: tcp
-    reality-opts:
-      public-key: 0w339GBhpDiYwa9Wgqu3z3epu8dHAzeYUFXPtvzK8To
-      short-id: 190c27ae5f2e4d2c
+      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+      short-id: 361d0dd59c70516f
     client-fingerprint: firefox
-  - name: "爬节点16-vless-233ms"
+  - name: "爬节点05-vless-509ms"
     type: vless
-    server: sg.075661.xyz
-    port: 47776
-    uuid: 7d4a8e01-a063-4745-a791-e24233a14a5d
+    server: 5d0319t.nl7.h1clayd.click
+    port: 443
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
     udp: true
     tls: true
-    servername: yahoo.com
+    servername: 5d0319t.nl7.h1clayd.click
     network: tcp
     reality-opts:
-      public-key: -8GJDHMZABoH7QVKF0nCGx8_C8skEX7px9EHgnjn8wM
-      short-id: d819a4be9016
+      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+      short-id: 361d0dd59c70516f
+    client-fingerprint: chrome
+  - name: "爬节点06-vless-532ms"
+    type: vless
+    server: 5d0319t.nl7.h1clayd.click
+    port: 443
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+    udp: true
+    tls: true
+    servername: 5d0319t.nl7.h1clayd.click
+    network: tcp
+    reality-opts:
+      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+      short-id: 361d0dd59c70516f
+    client-fingerprint: chrome
+  - name: "爬节点07-vless-579ms"
+    type: vless
+    server: 5d0319t.nl7.h1clayd.click
+    port: 443
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+    udp: true
+    tls: true
+    servername: 5d0319t.nl7.h1clayd.click
+    network: tcp
+    reality-opts:
+      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+      short-id: 361d0dd59c70516f
+    client-fingerprint: chrome
+  - name: "爬节点08-vless-3890ms"
+    type: vless
+    server: 76574ct.nl8.h1clayd.click
+    port: 443
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+    udp: true
+    tls: true
+    servername: 76574ct.nl8.h1clayd.click
+    network: tcp
+    reality-opts:
+      public-key: 9zW5lTDbs9svY-lzlPp-pq0j2Sr6g031SY0E-3xSHDc
+      short-id: 2ca59bdc5121f921
     client-fingerprint: random
-  - name: "爬节点17-vless-235ms"
+  - name: "爬节点09-vless-3913ms"
     type: vless
-    server: cdn76.whitenetwork.cloud
-    port: 7452
-    uuid: 7914b0c4-dbef-437c-8034-13f45ea204ea
-    udp: true
-    tls: true
-    servername: passport.yandex.ru
-    network: tcp
-    reality-opts:
-      public-key: 0w339GBhpDiYwa9Wgqu3z3epu8dHAzeYUFXPtvzK8To
-      short-id: 190c27ae5f2e4d2c
-    client-fingerprint: firefox
-  - name: "爬节点18-vless-249ms"
-    type: vless
-    server: saas.sin.fan
+    server: 76574ct.nl8.h1clayd.click
     port: 443
-    uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
     udp: true
     tls: true
-    servername: vp22.1145678.xyz
-    network: ws
-    ws-opts:
-      path: /playlist
-      headers:
-        Host: vp22.1145678.xyz
-  - name: "爬节点19-vless-337ms"
-    type: vless
-    server: svizra.gramstar.online
-    port: 443
-    uuid: 43d8b366-89bd-4083-b3f1-9f29987e152f
-    udp: true
-    tls: true
-    servername: svizra.gramstar.online
+    servername: 76574ct.nl8.h1clayd.click
     network: tcp
     reality-opts:
-      public-key: tuzlORmoxMM_5ROLQhXmkVNKKW2lJOJqP4Djb6dMKTc
-      short-id: a7dd3ce39657fe47
+      public-key: 9zW5lTDbs9svY-lzlPp-pq0j2Sr6g031SY0E-3xSHDc
+      short-id: 2ca59bdc5121f921
     client-fingerprint: firefox
-  - name: "爬节点20-vless-455ms"
+  - name: "爬节点10-vless-3936ms"
     type: vless
-    server: zibanabz.jonsonvip.ir
-    port: 3939
-    uuid: 09f985f1-ce18-4aca-b524-9ec55f089e04
+    server: 76574ct.nl8.h1clayd.click
+    port: 443
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
     udp: true
     tls: true
-    servername: ai.android
+    servername: 76574ct.nl8.h1clayd.click
     network: tcp
     reality-opts:
-      public-key: dnnN66V_xqEbGoG5P8E_Zqk3TaZt2lM4SI9N7Ana7FA
-      short-id: d9a2600fdecd7be2
-    client-fingerprint: chrome
+      public-key: 9zW5lTDbs9svY-lzlPp-pq0j2Sr6g031SY0E-3xSHDc
+      short-id: 2ca59bdc5121f921
+    client-fingerprint: safari
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vmess-12ms"
-      - "爬节点02-vless-21ms"
-      - "爬节点03-trojan-32ms"
-      - "爬节点04-trojan-32ms"
-      - "爬节点05-trojan-36ms"
-      - "爬节点06-vless-54ms"
-      - "爬节点07-vmess-63ms"
-      - "爬节点08-vless-70ms"
-      - "爬节点09-vmess-71ms"
-      - "爬节点10-vless-211ms"
-      - "爬节点11-trojan-222ms"
-      - "爬节点12-vless-222ms"
-      - "爬节点13-vless-223ms"
-      - "爬节点14-vless-229ms"
-      - "爬节点15-vless-231ms"
-      - "爬节点16-vless-233ms"
-      - "爬节点17-vless-235ms"
-      - "爬节点18-vless-249ms"
-      - "爬节点19-vless-337ms"
-      - "爬节点20-vless-455ms"
+      - "爬节点01-vless-211ms"
+      - "爬节点02-vless-489ms"
+      - "爬节点03-vless-494ms"
+      - "爬节点04-vless-497ms"
+      - "爬节点05-vless-509ms"
+      - "爬节点06-vless-532ms"
+      - "爬节点07-vless-579ms"
+      - "爬节点08-vless-3890ms"
+      - "爬节点09-vless-3913ms"
+      - "爬节点10-vless-3936ms"
       - DIRECT
 rules:
   - MATCH,PROXY
