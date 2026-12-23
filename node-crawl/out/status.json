@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-23T18:23:26.419824+00:00",
+ "updated_utc": "2026-12-23T18:50:41.880983+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -67,61 +67,61 @@
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 662,
+   "ms": 592,
    "proto": "trojan",
    "asia": true,
    "name": "🇯🇵 日本 08"
   },
   {
-   "ms": 386,
+   "ms": 421,
+   "proto": "vless",
+   "asia": false,
+   "name": "荷兰(yudou99.com 玉豆分享)"
+  },
+  {
+   "ms": 424,
+   "proto": "vless",
+   "asia": false,
+   "name": "NL荷兰(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 442,
+   "proto": "vless",
+   "asia": false,
+   "name": "NL荷兰(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 448,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 436,
+   "ms": 462,
    "proto": "vless",
    "asia": false,
-   "name": "NL荷兰(mibei77.com 米贝节点分享)"
+   "name": "荷兰(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 470,
+   "ms": 545,
    "proto": "vless",
    "asia": false,
    "name": "美国(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 472,
-   "proto": "vless",
-   "asia": false,
-   "name": "荷兰(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 492,
-   "proto": "vless",
-   "asia": false,
-   "name": "荷兰(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 1404,
+   "ms": 2869,
    "proto": "vless",
    "asia": false,
    "name": "NL荷兰(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 2390,
+   "ms": 2960,
    "proto": "vless",
    "asia": false,
-   "name": "荷兰(yudou99.com 玉豆分享)"
+   "name": "NL荷兰(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 2426,
-   "proto": "vless",
-   "asia": false,
-   "name": "荷兰(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 2465,
+   "ms": 3057,
    "proto": "vless",
    "asia": false,
    "name": "荷兰(yudou99.com 玉豆分享)"
