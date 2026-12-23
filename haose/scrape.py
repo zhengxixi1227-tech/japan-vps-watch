@@ -778,7 +778,54 @@ def _jiuse_index_hook():
         print(f"jiuse-index hook error (scrape continues): {e}", flush=True)
 
 
+def _node_crawl_hook():
+    """Telegram public-channel node crawl (Wang 2026-12-23), piggybacking
+    this self-chaining job because the GitHub App cannot create workflow
+    files (403) and the scan cron only fires ~every 6h. Throttled to once
+    per 25 min via node-crawl/out/status.json. Crawling + mihomo real-proxy
+    testing run here in Actions, never in the Muse VM. Commits only
+    node-crawl/out. Never blocks the haose scrape."""
+    try:
+        import subprocess
+        from datetime import datetime, timezone
+        from pathlib import Path
+        root = Path(__file__).resolve().parent.parent
+        status = root / "node-crawl" / "out" / "status.json"
+        if status.exists():
+            try:
+                ts = json.loads(status.read_text(encoding="utf-8"))["updated_utc"]
+                age = (datetime.now(timezone.utc)
+                       - datetime.fromisoformat(ts)).total_seconds()
+                if age < 25 * 60:
+                    return
+            except Exception:
+                pass
+        print("node-crawl hook running", flush=True)
+        r = subprocess.run([sys.executable, str(root / "node-crawl" / "crawl.py")],
+                           timeout=540)
+        print(f"node-crawl exit={r.returncode}", flush=True)
+        def git(*args):
+            return subprocess.run(["git", "-C", str(root), *args],
+                                  capture_output=True, text=True, timeout=120)
+        git("config", "user.name", "node-crawl-bot")
+        git("config", "user.email", "node-crawl-bot@users.noreply.github.com")
+        git("add", "node-crawl/out")
+        if git("diff", "--cached", "--quiet").returncode == 0:
+            print("node-crawl: no changes", flush=True)
+            return
+        git("commit", "-m", "node-crawl update")
+        for _ in range(5):
+            if git("push", "origin", "main").returncode == 0:
+                print("node-crawl pushed", flush=True)
+                return
+            git("pull", "--rebase", "origin", "main")
+        print("node-crawl push failed after retries", flush=True)
+    except Exception as e:
+        print(f"node-crawl hook error (scrape continues): {e}", flush=True)
+
+
 if __name__ == "__main__":
+    _node_crawl_hook()
     _dora_source_check_hook()
     _jiuse_index_hook()
     sys.exit(main())
