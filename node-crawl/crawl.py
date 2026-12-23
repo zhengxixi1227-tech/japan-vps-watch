@@ -8,6 +8,17 @@ TCP-alive on a datacenter runner != fast on Wang's home Telecom Wi-Fi.
 import base64, concurrent.futures, html, json, re, socket, time
 import urllib.request, urllib.parse, os, datetime
 
+# Chinese aggregator subscriptions first: these pool airport-shared /
+# Chinese-site nodes aimed at China users (haiwanai claims local test,
+# HDYOU has a domestic cn_allowlist probe). Iranian/global Telegram
+# channels below pool nodes for Iran censorship -- datacenter-alive
+# there timed out in China (Wang test 2026-12-23: 1/20, then 0/2).
+SUB_SOURCES = [
+    "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.txt",
+    "https://raw.githubusercontent.com/HDYOU/porxy/main/combine.base64",
+    "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub",
+    "https://raw.githubusercontent.com/DaBao-Lee/V2RayN-NodeShare/main/base64",
+]
 CHANNELS = [
     "MsV2ray","DailyV2RY","FreakConfig","ServerNett","proxystore11",
     "v2rayng_org","V2rayNGvpni","FreeVlessVpn","ShadowsocksM","VmessProtocol",
@@ -59,8 +70,14 @@ def china_ok(link):
         proto = link.split("://")[0].lower()
         name = urllib.parse.unquote(link.split("#", 1)[1]) if "#" in link else ""
         asia = 0 if ASIA.search(name) else 1
-        if proto in ("ss", "tuic"):
+        if proto == "tuic":
             return False, asia
+        if proto == "ss":
+            # Airport Asia ss on a domain often works in China; bare
+            # west ss does not. Keep Asia-named domain ss only.
+            u = urllib.parse.urlparse(link)
+            host = u.hostname or ""
+            return (asia == 0 and bool(host) and not IP_RE.match(host)), asia
         if proto == "vmess":
             raw = link[8:].split("#")[0]
             raw += "=" * (-len(raw) % 4)
@@ -277,6 +294,25 @@ def main():
             for l in found:
                 l = l.rstrip(".,;")
                 links.setdefault(l, ch)
+    # merge Chinese aggregator subs (base64 or plain link lists)
+    sub_ok = []
+    for url in SUB_SOURCES:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            body = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore").strip()
+            try:
+                dec = base64.b64decode(body + "=" * (-len(body) % 4)).decode("utf-8", "ignore")
+                if "://" in dec:
+                    body = dec
+            except Exception:
+                pass
+            found = LINK_RE.findall(html.unescape(body))
+            if found:
+                sub_ok.append(url.split("/")[3])
+            for l in found:
+                links.setdefault(l.rstrip(".,;"), "cn-sub")
+        except Exception as e:
+            print("sub source fail", url, e)
     items, dropped = [], 0
     for l in links:
         keep, _ = china_ok(l)
@@ -297,9 +333,9 @@ def main():
     real = mihomo_test(alive[:120])
     if real:
         real.sort(key=lambda x: (china_ok(x[1])[1], x[0]))
-        top, tested = real[:20], "mihomo-real-proxy"
+        top, tested = real[:10], "mihomo-real-proxy"
     else:
-        top, tested = alive[:20], "tcp-only-fallback"
+        top, tested = alive[:10], "tcp-only-fallback"
     named, clash = [], []
     for i, (ms, link) in enumerate(top, 1):
         proto = link.split("://")[0]
@@ -318,7 +354,7 @@ def main():
     open(os.path.join(OUT, "clash.yaml"), "w").write("\n".join(y) + "\n")
     status = {
         "updated_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "channels_tried": CHANNELS, "channels_with_nodes": chan_ok,
+        "sub_sources_ok": sub_ok, "channels_tried": CHANNELS, "channels_with_nodes": chan_ok,
         "found": len(links), "parsed": len(items), "alive": len(alive),
         "dropped_not_china_ok": dropped,
         "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
