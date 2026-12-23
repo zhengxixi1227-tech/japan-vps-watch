@@ -69,7 +69,7 @@ def clash_entry(link, name):
     """Best-effort Clash proxy dict as yaml lines; None if unsupported."""
     try:
         if link.startswith("ss://"):
-            body = link[5:].split("#")[0]
+            body = link[5:].split("#")[0].split("?")[0]
             if "@" in body:
                 cred, hp = body.rsplit("@", 1)
                 try:
@@ -166,10 +166,25 @@ def mihomo_test(candidates):
         cfg += ["rules:", "  - MATCH,PROXY"]
         cfgp = os.path.join(tmp, "config.yaml")
         open(cfgp, "w").write("\n".join(cfg) + "\n")
-        t = subprocess.run([exe, "-d", tmp, "-f", cfgp, "-t"],
-                           capture_output=True, text=True, timeout=30)
-        if t.returncode != 0:
-            raise RuntimeError("mihomo config test: " + (t.stdout + t.stderr)[-500:])
+        for _ in range(20):
+            t = subprocess.run([exe, "-d", tmp, "-f", cfgp, "-t"],
+                               capture_output=True, text=True, timeout=30)
+            if t.returncode == 0:
+                break
+            m = re.search(r"proxy (\d+):", t.stdout + t.stderr)
+            if not m or int(m.group(1)) >= len(entries):
+                raise RuntimeError("mihomo config test: " + (t.stdout + t.stderr)[-500:])
+            entries.pop(int(m.group(1)))
+            cfg = ["mixed-port: 17890", "external-controller: 127.0.0.1:19090",
+                   "mode: global", "log-level: silent", "proxies:"]
+            for _, e in entries:
+                cfg += e
+            cfg += ["proxy-groups:", "  - name: PROXY", "    type: select", "    proxies:"]
+            cfg += [f'      - "t{i}"' for i, _ in entries]
+            cfg += ["rules:", "  - MATCH,PROXY"]
+            open(cfgp, "w").write("\n".join(cfg) + "\n")
+        else:
+            raise RuntimeError("mihomo config test: too many bad proxies")
         proc = subprocess.Popen([exe, "-d", tmp, "-f", cfgp],
                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
