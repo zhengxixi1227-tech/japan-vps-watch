@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-23T21:06:21.712338+00:00",
+ "updated_utc": "2026-12-23T21:33:21.899394+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -59,70 +59,70 @@
  ],
  "found": 1009,
  "parsed": 118,
- "alive": 87,
+ "alive": 86,
  "dropped_not_china_ok": 891,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 15,
+ "real_alive": 13,
  "mihomo_error": null,
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 666,
+   "ms": 420,
    "proto": "trojan",
    "asia": true,
    "name": "🇯🇵 日本 08"
   },
   {
-   "ms": 380,
-   "proto": "vless",
-   "asia": false,
-   "name": "美国(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 395,
-   "proto": "vless",
-   "asia": false,
-   "name": "NL荷兰(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 398,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 410,
-   "proto": "vless",
-   "asia": false,
-   "name": "NL荷兰(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 480,
+   "ms": 593,
    "proto": "vless",
    "asia": false,
    "name": "荷兰(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 605,
+   "ms": 608,
+   "proto": "vless",
+   "asia": false,
+   "name": "NL荷兰(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 611,
+   "proto": "vless",
+   "asia": false,
+   "name": "NL荷兰(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 628,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 1549,
-   "proto": "vless",
-   "asia": false,
-   "name": "美国(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 1559,
+   "ms": 685,
    "proto": "vless",
    "asia": false,
    "name": "荷兰(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 1663,
+   "ms": 796,
+   "proto": "vless",
+   "asia": false,
+   "name": "NL荷兰(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 814,
+   "proto": "vless",
+   "asia": false,
+   "name": "NL荷兰(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 827,
+   "proto": "vless",
+   "asia": false,
+   "name": "荷兰(yudou99.com 玉豆分享)"
+  },
+  {
+   "ms": 829,
    "proto": "vless",
    "asia": false,
    "name": "荷兰(yudou99.com 玉豆分享)"

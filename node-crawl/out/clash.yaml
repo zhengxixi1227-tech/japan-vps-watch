@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-trojan-666ms"
+  - name: "爬节点01-trojan-420ms"
     type: trojan
     server: logical-kodiak.otter826.click
     port: 443
@@ -7,46 +7,7 @@ proxies:
     sni: logical-kodiak.otter826.click
     udp: true
     skip-cert-verify: true
-  - name: "爬节点02-vless-380ms"
-    type: vless
-    server: relieved-alexia-voice-google-7eb68f94.koyeb.app
-    port: 443
-    uuid: 640943ce-18c9-4136-bc26-edd525292e1a
-    udp: true
-    tls: true
-    servername: relieved-alexia-voice-google-7eb68f94.koyeb.app
-    network: ws
-    ws-opts:
-      path: /vless
-      headers:
-        Host: relieved-alexia-voice-google-7eb68f94.koyeb.app
-  - name: "爬节点03-vless-395ms"
-    type: vless
-    server: 5d0319t.nl7.h1clayd.click
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 5d0319t.nl7.h1clayd.click
-    network: tcp
-    reality-opts:
-      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-      short-id: 361d0dd59c70516f
-    client-fingerprint: chrome
-  - name: "爬节点04-vless-398ms"
-    type: vless
-    server: 5d0319t.nl7.h1clayd.click
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 5d0319t.nl7.h1clayd.click
-    network: tcp
-    reality-opts:
-      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-      short-id: 361d0dd59c70516f
-    client-fingerprint: chrome
-  - name: "爬节点05-vless-410ms"
+  - name: "爬节点02-vless-593ms"
     type: vless
     server: 5d0319t.nl7.h1clayd.click
     port: 443
@@ -59,46 +20,7 @@ proxies:
       public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
       short-id: 361d0dd59c70516f
     client-fingerprint: firefox
-  - name: "爬节点06-vless-480ms"
-    type: vless
-    server: 5d0319t.nl7.h1clayd.click
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 5d0319t.nl7.h1clayd.click
-    network: tcp
-    reality-opts:
-      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-      short-id: 361d0dd59c70516f
-    client-fingerprint: chrome
-  - name: "爬节点07-vless-605ms"
-    type: vless
-    server: relieved-alexia-voice-google-7eb68f94.koyeb.app
-    port: 443
-    uuid: 640943ce-18c9-4136-bc26-edd525292e1a
-    udp: true
-    tls: true
-    servername: relieved-alexia-voice-google-7eb68f94.koyeb.app
-    network: ws
-    ws-opts:
-      path: /vless
-      headers:
-        Host: relieved-alexia-voice-google-7eb68f94.koyeb.app
-  - name: "爬节点08-vless-1549ms"
-    type: vless
-    server: 5d0319t.nl7.h1clayd.click
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 5d0319t.nl7.h1clayd.click
-    network: tcp
-    reality-opts:
-      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-      short-id: 361d0dd59c70516f
-    client-fingerprint: chrome
-  - name: "爬节点09-vless-1559ms"
+  - name: "爬节点03-vless-608ms"
     type: vless
     server: 5d0319t.nl7.h1clayd.click
     port: 443
@@ -111,7 +33,59 @@ proxies:
       public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
       short-id: 361d0dd59c70516f
     client-fingerprint: firefox
-  - name: "爬节点10-vless-1663ms"
+  - name: "爬节点04-vless-611ms"
+    type: vless
+    server: 5d0319t.nl7.h1clayd.click
+    port: 443
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+    udp: true
+    tls: true
+    servername: 5d0319t.nl7.h1clayd.click
+    network: tcp
+    reality-opts:
+      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+      short-id: 361d0dd59c70516f
+    client-fingerprint: chrome
+  - name: "爬节点05-vless-628ms"
+    type: vless
+    server: 5d0319t.nl7.h1clayd.click
+    port: 443
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+    udp: true
+    tls: true
+    servername: 5d0319t.nl7.h1clayd.click
+    network: tcp
+    reality-opts:
+      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+      short-id: 361d0dd59c70516f
+    client-fingerprint: chrome
+  - name: "爬节点06-vless-685ms"
+    type: vless
+    server: 5d0319t.nl7.h1clayd.click
+    port: 443
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+    udp: true
+    tls: true
+    servername: 5d0319t.nl7.h1clayd.click
+    network: tcp
+    reality-opts:
+      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+      short-id: 361d0dd59c70516f
+    client-fingerprint: chrome
+  - name: "爬节点07-vless-796ms"
+    type: vless
+    server: 76574ct.nl8.h1clayd.click
+    port: 443
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+    udp: true
+    tls: true
+    servername: 76574ct.nl8.h1clayd.click
+    network: tcp
+    reality-opts:
+      public-key: 9zW5lTDbs9svY-lzlPp-pq0j2Sr6g031SY0E-3xSHDc
+      short-id: 2ca59bdc5121f921
+    client-fingerprint: random
+  - name: "爬节点08-vless-814ms"
     type: vless
     server: 76574ct.nl8.h1clayd.click
     port: 443
@@ -124,20 +98,46 @@ proxies:
       public-key: 9zW5lTDbs9svY-lzlPp-pq0j2Sr6g031SY0E-3xSHDc
       short-id: 2ca59bdc5121f921
     client-fingerprint: safari
+  - name: "爬节点09-vless-827ms"
+    type: vless
+    server: 76574ct.nl8.h1clayd.click
+    port: 443
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+    udp: true
+    tls: true
+    servername: 76574ct.nl8.h1clayd.click
+    network: tcp
+    reality-opts:
+      public-key: 9zW5lTDbs9svY-lzlPp-pq0j2Sr6g031SY0E-3xSHDc
+      short-id: 2ca59bdc5121f921
+    client-fingerprint: safari
+  - name: "爬节点10-vless-829ms"
+    type: vless
+    server: 76574ct.nl8.h1clayd.click
+    port: 443
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+    udp: true
+    tls: true
+    servername: 76574ct.nl8.h1clayd.click
+    network: tcp
+    reality-opts:
+      public-key: 9zW5lTDbs9svY-lzlPp-pq0j2Sr6g031SY0E-3xSHDc
+      short-id: 2ca59bdc5121f921
+    client-fingerprint: firefox
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-trojan-666ms"
-      - "爬节点02-vless-380ms"
-      - "爬节点03-vless-395ms"
-      - "爬节点04-vless-398ms"
-      - "爬节点05-vless-410ms"
-      - "爬节点06-vless-480ms"
-      - "爬节点07-vless-605ms"
-      - "爬节点08-vless-1549ms"
-      - "爬节点09-vless-1559ms"
-      - "爬节点10-vless-1663ms"
+      - "爬节点01-trojan-420ms"
+      - "爬节点02-vless-593ms"
+      - "爬节点03-vless-608ms"
+      - "爬节点04-vless-611ms"
+      - "爬节点05-vless-628ms"
+      - "爬节点06-vless-685ms"
+      - "爬节点07-vless-796ms"
+      - "爬节点08-vless-814ms"
+      - "爬节点09-vless-827ms"
+      - "爬节点10-vless-829ms"
       - DIRECT
 rules:
   - MATCH,PROXY
