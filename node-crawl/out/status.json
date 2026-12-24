@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-24T19:48:07.187691+00:00",
+ "updated_utc": "2026-12-24T20:14:58.410021+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -58,10 +58,10 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 848,
+ "found": 842,
  "parsed": 83,
  "alive": 55,
- "dropped_not_china_ok": 765,
+ "dropped_not_china_ok": 759,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
  "real_alive": 4,
@@ -69,25 +69,25 @@
  "kept": 4,
  "kept_detail": [
   {
-   "ms": 289,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇺🇸 美国 10"
-  },
-  {
-   "ms": 289,
+   "ms": 139,
    "proto": "vless",
    "asia": false,
    "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 300,
+   "ms": 204,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇺🇸 美国 10"
+  },
+  {
+   "ms": 456,
    "proto": "vless",
    "asia": false,
    "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 314,
+   "ms": 463,
    "proto": "vless",
    "asia": false,
    "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
