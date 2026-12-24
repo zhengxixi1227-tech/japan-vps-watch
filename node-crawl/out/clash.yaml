@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-trojan-438ms"
+  - name: "爬节点01-trojan-628ms"
     type: trojan
     server: logical-kodiak.otter826.click
     port: 443
@@ -7,7 +7,7 @@ proxies:
     sni: logical-kodiak.otter826.click
     udp: true
     skip-cert-verify: true
-  - name: "爬节点02-vless-88ms"
+  - name: "爬节点02-vless-101ms"
     type: vless
     server: cf.3666888.xyz
     port: 443
@@ -20,46 +20,7 @@ proxies:
       path: /fp=chrome
       headers:
         Host: cf-1rm.pages.dev
-  - name: "爬节点03-vless-90ms"
-    type: vless
-    server: cf.3666888.xyz
-    port: 443
-    uuid: 5e610f80-fc6a-479d-8621-b672355b96a1
-    udp: true
-    tls: true
-    servername: cf-1rm.pages.dev
-    network: ws
-    ws-opts:
-      path: /fp=chrome
-      headers:
-        Host: cf-1rm.pages.dev
-  - name: "爬节点04-vless-93ms"
-    type: vless
-    server: nuclear.us.kg
-    port: 443
-    uuid: 2bcfbfba-b446-4ad5-93ad-72af9e008f61
-    udp: true
-    tls: true
-    servername: nuclear.us.kg
-    network: ws
-    ws-opts:
-      path: /free/1.226.227.169:50001
-      headers:
-        Host: nuclear.us.kg
-  - name: "爬节点05-vless-98ms"
-    type: vless
-    server: nuclear.us.kg
-    port: 443
-    uuid: 2bcfbfba-b446-4ad5-93ad-72af9e008f61
-    udp: true
-    tls: true
-    servername: nuclear.us.kg
-    network: ws
-    ws-opts:
-      path: /free/1.226.227.169:50001
-      headers:
-        Host: nuclear.us.kg
-  - name: "爬节点06-vless-104ms"
+  - name: "爬节点03-vless-102ms"
     type: vless
     server: kclx.eu.org
     port: 443
@@ -72,20 +33,7 @@ proxies:
       path: /154.16.10.34-8080
       headers:
         Host: kclx.eu.org
-  - name: "爬节点07-vless-105ms"
-    type: vless
-    server: ld.235231.xyz
-    port: 443
-    uuid: 65d3f9b3-d289-4a8e-9c87-90bba156de30
-    udp: true
-    tls: true
-    servername: ld.235231.xyz
-    network: ws
-    ws-opts:
-      path: /fp=chrome
-      headers:
-        Host: ld.235231.xyz
-  - name: "爬节点08-vless-119ms"
+  - name: "爬节点04-vless-108ms"
     type: vless
     server: stf839dvvyog9d2qa4-b8z6ahgn7b7qi.pages.dev
     port: 443
@@ -98,7 +46,20 @@ proxies:
       path: //
       headers:
         Host: stf839dvvyog9d2qa4-b8z6ahgn7b7qi.pages.dev
-  - name: "爬节点09-vless-132ms"
+  - name: "爬节点05-vless-116ms"
+    type: vless
+    server: nuclear.us.kg
+    port: 443
+    uuid: 2bcfbfba-b446-4ad5-93ad-72af9e008f61
+    udp: true
+    tls: true
+    servername: nuclear.us.kg
+    network: ws
+    ws-opts:
+      path: /free/1.226.227.169:50001
+      headers:
+        Host: nuclear.us.kg
+  - name: "爬节点06-vless-118ms"
     type: vless
     server: web-tomcat.pages.dev
     port: 443
@@ -111,7 +72,7 @@ proxies:
       path: /
       headers:
         Host: web-tomcat.pages.dev
-  - name: "爬节点10-vless-138ms"
+  - name: "爬节点07-vless-137ms"
     type: vless
     server: web-tomcat.pages.dev
     port: 443
@@ -124,20 +85,59 @@ proxies:
       path: /
       headers:
         Host: web-tomcat.pages.dev
+  - name: "爬节点08-vless-145ms"
+    type: vless
+    server: lfk45ky1.zibayeman.com
+    port: 8443
+    uuid: 75689fde-9424-4005-aece-5718bb202b8a
+    udp: true
+    tls: true
+    servername: lfk45ky1.zibayeman.com
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: lfk45ky1.zibayeman.com
+  - name: "爬节点09-vless-155ms"
+    type: vless
+    server: cf.3666888.xyz
+    port: 443
+    uuid: 5e610f80-fc6a-479d-8621-b672355b96a1
+    udp: true
+    tls: true
+    servername: cf-1rm.pages.dev
+    network: ws
+    ws-opts:
+      path: /fp=chrome
+      headers:
+        Host: cf-1rm.pages.dev
+  - name: "爬节点10-vless-163ms"
+    type: vless
+    server: www.xiaoshuofen.com
+    port: 443
+    uuid: f0d6aa7c-0b34-4b68-9af8-1ea5e0b39bdc
+    udp: true
+    tls: true
+    servername: ssj-wkg.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: ssj-wkg.pages.dev
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-trojan-438ms"
-      - "爬节点02-vless-88ms"
-      - "爬节点03-vless-90ms"
-      - "爬节点04-vless-93ms"
-      - "爬节点05-vless-98ms"
-      - "爬节点06-vless-104ms"
-      - "爬节点07-vless-105ms"
-      - "爬节点08-vless-119ms"
-      - "爬节点09-vless-132ms"
-      - "爬节点10-vless-138ms"
+      - "爬节点01-trojan-628ms"
+      - "爬节点02-vless-101ms"
+      - "爬节点03-vless-102ms"
+      - "爬节点04-vless-108ms"
+      - "爬节点05-vless-116ms"
+      - "爬节点06-vless-118ms"
+      - "爬节点07-vless-137ms"
+      - "爬节点08-vless-145ms"
+      - "爬节点09-vless-155ms"
+      - "爬节点10-vless-163ms"
       - DIRECT
 rules:
   - MATCH,PROXY
