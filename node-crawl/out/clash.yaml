@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-trojan-440ms"
+  - name: "爬节点01-trojan-194ms"
     type: trojan
     server: logical-kodiak.otter826.click
     port: 443
@@ -7,85 +7,74 @@ proxies:
     sni: logical-kodiak.otter826.click
     udp: true
     skip-cert-verify: true
-  - name: "爬节点02-vless-100ms"
+  - name: "爬节点02-vless-212ms"
     type: vless
-    server: nuclear.us.kg
+    server: leviko-sg4106.shopingggg.ir
     port: 443
-    uuid: 2bcfbfba-b446-4ad5-93ad-72af9e008f61
+    uuid: f40009f7-6cd8-41a7-86cd-d7f59509c05e
     udp: true
     tls: true
-    servername: nuclear.us.kg
+    servername: bsay.de
     network: ws
     ws-opts:
-      path: /free/1.226.227.169:50001
+      path: /ss
       headers:
-        Host: nuclear.us.kg
-  - name: "爬节点03-vless-105ms"
-    type: vless
-    server: kclx.eu.org
+        Host: botw.ircloud.space
+  - name: "爬节点03-trojan-215ms"
+    type: trojan
+    server: zhilegelian444.bpca2026.top
     port: 443
-    uuid: 0575005f-0ba9-4d6d-85e0-4a6a8cbafc1b
+    password: "918cca0d-641f-4160-b3d2-1e48c15d1dd0"
+    sni: zhilegelian444.bpca2026.top
+    udp: true
+    skip-cert-verify: true
+  - name: "爬节点04-ss-450ms"
+    type: ss
+    server: v75.zongse001.top
+    port: 48037
+    cipher: 2022-blake3-aes-128-gcm
+    password: "MzBkOWFjNGEyNGQ1MzJiNg==:NTMwYjZjZGYtNGUyMS00MQ=="
+    udp: true
+  - name: "爬节点05-vless-1252ms"
+    type: vless
+    server: cf.3666888.xyz
+    port: 443
+    uuid: 5e610f80-fc6a-479d-8621-b672355b96a1
     udp: true
     tls: true
-    servername: kclx.eu.org
-    network: ws
-    ws-opts:
-      path: /154.16.10.34-8080
-      headers:
-        Host: kclx.eu.org
-  - name: "爬节点04-vless-119ms"
-    type: vless
-    server: nuclear.us.kg
-    port: 443
-    uuid: 2bcfbfba-b446-4ad5-93ad-72af9e008f61
-    udp: true
-    tls: true
-    servername: nuclear.us.kg
-    network: ws
-    ws-opts:
-      path: /free/1.226.227.169:50001
-      headers:
-        Host: nuclear.us.kg
-  - name: "爬节点05-vless-122ms"
-    type: vless
-    server: ld.235231.xyz
-    port: 443
-    uuid: 65d3f9b3-d289-4a8e-9c87-90bba156de30
-    udp: true
-    tls: true
-    servername: ld.235231.xyz
-    network: ws
-    ws-opts:
-      path: /fp=chrome
-      headers:
-        Host: ld.235231.xyz
-  - name: "爬节点06-vless-130ms"
-    type: vless
-    server: fool.com
-    port: 443
-    uuid: e818a20d-9bcd-4744-9061-ca51b9c8aeea
-    udp: true
-    tls: true
-    servername: wallweb-4ez.pages.dev
+    servername: cf-1rm.pages.dev
     network: ws
     ws-opts:
       path: /
       headers:
-        Host: wallweb-4ez.pages.dev
-  - name: "爬节点07-vless-132ms"
+        Host: cf.3666888.xyz
+  - name: "爬节点06-vless-1362ms"
     type: vless
-    server: saas.sin.fan
+    server: cf.3666888.xyz
     port: 443
-    uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
+    uuid: 5e610f80-fc6a-479d-8621-b672355b96a1
     udp: true
     tls: true
-    servername: vp22.1145678.xyz
+    servername: cf-1rm.pages.dev
     network: ws
     ws-opts:
-      path: /playlist
+      path: /
       headers:
-        Host: vp22.1145678.xyz
-  - name: "爬节点08-vless-251ms"
+        Host: cf.3666888.xyz
+  - name: "爬节点07-vless-6ms"
+    type: vless
+    server: relieved-alexia-voice-google-7eb68f94.koyeb.app
+    port: 443
+    uuid: 640943ce-18c9-4136-bc26-edd525292e1a
+    udp: true
+    tls: true
+    servername: relieved-alexia-voice-google-7eb68f94.koyeb.app
+    network: ws
+    ws-opts:
+      path: /vless
+      headers:
+        Host: relieved-alexia-voice-google-7eb68f94.koyeb.app
+  - name: "爬节点08-vless-7ms"
     type: vless
     server: www.shopify.com
     port: 2083
@@ -98,46 +87,41 @@ proxies:
       path: /
       headers:
         Host: v2-eh2.pages.dev
-  - name: "爬节点09-vless-274ms"
+  - name: "爬节点09-vless-7ms"
     type: vless
-    server: www.xiaoshuofen.com
+    server: relieved-alexia-voice-google-7eb68f94.koyeb.app
     port: 443
-    uuid: f0d6aa7c-0b34-4b68-9af8-1ea5e0b39bdc
+    uuid: 640943ce-18c9-4136-bc26-edd525292e1a
     udp: true
     tls: true
-    servername: ssj-wkg.pages.dev
+    servername: relieved-alexia-voice-google-7eb68f94.koyeb.app
     network: ws
     ws-opts:
-      path: /
+      path: /vless
       headers:
-        Host: ssj-wkg.pages.dev
-  - name: "爬节点10-vless-361ms"
-    type: vless
-    server: lfk45ky1.zibayeman.com
+        Host: relieved-alexia-voice-google-7eb68f94.koyeb.app
+  - name: "爬节点10-trojan-21ms"
+    type: trojan
+    server: www.wto.org
     port: 8443
-    uuid: 75689fde-9424-4005-aece-5718bb202b8a
+    password: "ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f"
+    sni: jiangjc.pages.dev
     udp: true
-    tls: true
-    servername: lfk45ky1.zibayeman.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: lfk45ky1.zibayeman.com
+    skip-cert-verify: true
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-trojan-440ms"
-      - "爬节点02-vless-100ms"
-      - "爬节点03-vless-105ms"
-      - "爬节点04-vless-119ms"
-      - "爬节点05-vless-122ms"
-      - "爬节点06-vless-130ms"
-      - "爬节点07-vless-132ms"
-      - "爬节点08-vless-251ms"
-      - "爬节点09-vless-274ms"
-      - "爬节点10-vless-361ms"
+      - "爬节点01-trojan-194ms"
+      - "爬节点02-vless-212ms"
+      - "爬节点03-trojan-215ms"
+      - "爬节点04-ss-450ms"
+      - "爬节点05-vless-1252ms"
+      - "爬节点06-vless-1362ms"
+      - "爬节点07-vless-6ms"
+      - "爬节点08-vless-7ms"
+      - "爬节点09-vless-7ms"
+      - "爬节点10-trojan-21ms"
       - DIRECT
 rules:
   - MATCH,PROXY
