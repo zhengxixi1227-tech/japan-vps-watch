@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-175ms"
+  - name: "爬节点01-vless-185ms"
     type: vless
     server: lfk45ky1.zibayeman.com
     port: 8443
@@ -12,25 +12,25 @@ proxies:
       path: /
       headers:
         Host: lfk45ky1.zibayeman.com
-  - name: "爬节点02-vless-659ms"
+  - name: "爬节点02-vless-382ms"
     type: vless
-    server: lay-prairie-corporation-lines.trycloudflare.com
+    server: relieved-alexia-voice-google-7eb68f94.koyeb.app
     port: 443
-    uuid: 73cb2e66-0fe3-463d-96b5-ddc2ffbb7050
+    uuid: 640943ce-18c9-4136-bc26-edd525292e1a
     udp: true
     tls: true
-    servername: lay-prairie-corporation-lines.trycloudflare.com
+    servername: relieved-alexia-voice-google-7eb68f94.koyeb.app
     network: ws
     ws-opts:
-      path: /AXiiovrXQp
+      path: /vless
       headers:
-        Host: lay-prairie-corporation-lines.trycloudflare.com
+        Host: relieved-alexia-voice-google-7eb68f94.koyeb.app
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-175ms"
-      - "爬节点02-vless-659ms"
+      - "爬节点01-vless-185ms"
+      - "爬节点02-vless-382ms"
       - DIRECT
 rules:
   - MATCH,PROXY
