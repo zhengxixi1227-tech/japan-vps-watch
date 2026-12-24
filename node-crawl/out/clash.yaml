@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-trojan-595ms"
+  - name: "爬节点01-trojan-438ms"
     type: trojan
     server: logical-kodiak.otter826.click
     port: 443
@@ -7,137 +7,137 @@ proxies:
     sni: logical-kodiak.otter826.click
     udp: true
     skip-cert-verify: true
-  - name: "爬节点02-vless-224ms"
+  - name: "爬节点02-vless-88ms"
     type: vless
-    server: lfk45ky1.zibayeman.com
-    port: 8443
-    uuid: 75689fde-9424-4005-aece-5718bb202b8a
+    server: cf.3666888.xyz
+    port: 443
+    uuid: 5e610f80-fc6a-479d-8621-b672355b96a1
     udp: true
     tls: true
-    servername: lfk45ky1.zibayeman.com
+    servername: cf-1rm.pages.dev
+    network: ws
+    ws-opts:
+      path: /fp=chrome
+      headers:
+        Host: cf-1rm.pages.dev
+  - name: "爬节点03-vless-90ms"
+    type: vless
+    server: cf.3666888.xyz
+    port: 443
+    uuid: 5e610f80-fc6a-479d-8621-b672355b96a1
+    udp: true
+    tls: true
+    servername: cf-1rm.pages.dev
+    network: ws
+    ws-opts:
+      path: /fp=chrome
+      headers:
+        Host: cf-1rm.pages.dev
+  - name: "爬节点04-vless-93ms"
+    type: vless
+    server: nuclear.us.kg
+    port: 443
+    uuid: 2bcfbfba-b446-4ad5-93ad-72af9e008f61
+    udp: true
+    tls: true
+    servername: nuclear.us.kg
+    network: ws
+    ws-opts:
+      path: /free/1.226.227.169:50001
+      headers:
+        Host: nuclear.us.kg
+  - name: "爬节点05-vless-98ms"
+    type: vless
+    server: nuclear.us.kg
+    port: 443
+    uuid: 2bcfbfba-b446-4ad5-93ad-72af9e008f61
+    udp: true
+    tls: true
+    servername: nuclear.us.kg
+    network: ws
+    ws-opts:
+      path: /free/1.226.227.169:50001
+      headers:
+        Host: nuclear.us.kg
+  - name: "爬节点06-vless-104ms"
+    type: vless
+    server: kclx.eu.org
+    port: 443
+    uuid: 0575005f-0ba9-4d6d-85e0-4a6a8cbafc1b
+    udp: true
+    tls: true
+    servername: kclx.eu.org
+    network: ws
+    ws-opts:
+      path: /154.16.10.34-8080
+      headers:
+        Host: kclx.eu.org
+  - name: "爬节点07-vless-105ms"
+    type: vless
+    server: ld.235231.xyz
+    port: 443
+    uuid: 65d3f9b3-d289-4a8e-9c87-90bba156de30
+    udp: true
+    tls: true
+    servername: ld.235231.xyz
+    network: ws
+    ws-opts:
+      path: /fp=chrome
+      headers:
+        Host: ld.235231.xyz
+  - name: "爬节点08-vless-119ms"
+    type: vless
+    server: stf839dvvyog9d2qa4-b8z6ahgn7b7qi.pages.dev
+    port: 443
+    uuid: b2f2f9f2-1864-48ea-839b-22815faff1f1
+    udp: true
+    tls: true
+    servername: stf839dvvyog9d2qa4-b8z6ahgn7b7qi.pages.dev
+    network: ws
+    ws-opts:
+      path: //
+      headers:
+        Host: stf839dvvyog9d2qa4-b8z6ahgn7b7qi.pages.dev
+  - name: "爬节点09-vless-132ms"
+    type: vless
+    server: web-tomcat.pages.dev
+    port: 443
+    uuid: 2cf94f4d-9d5b-49ca-81a3-ddc0529a2dac
+    udp: true
+    tls: true
+    servername: web-tomcat.pages.dev
     network: ws
     ws-opts:
       path: /
       headers:
-        Host: lfk45ky1.zibayeman.com
-  - name: "爬节点03-vless-417ms"
+        Host: web-tomcat.pages.dev
+  - name: "爬节点10-vless-138ms"
     type: vless
-    server: 5d0319t.nl7.h1clayd.click
+    server: web-tomcat.pages.dev
     port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+    uuid: 2cf94f4d-9d5b-49ca-81a3-ddc0529a2dac
     udp: true
     tls: true
-    servername: 5d0319t.nl7.h1clayd.click
-    network: tcp
-    reality-opts:
-      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-      short-id: 361d0dd59c70516f
-    client-fingerprint: firefox
-  - name: "爬节点04-vless-418ms"
-    type: vless
-    server: 5d0319t.nl7.h1clayd.click
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 5d0319t.nl7.h1clayd.click
-    network: tcp
-    reality-opts:
-      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-      short-id: 361d0dd59c70516f
-    client-fingerprint: chrome
-  - name: "爬节点05-vless-419ms"
-    type: vless
-    server: 5d0319t.nl7.h1clayd.click
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 5d0319t.nl7.h1clayd.click
-    network: tcp
-    reality-opts:
-      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-      short-id: 361d0dd59c70516f
-    client-fingerprint: firefox
-  - name: "爬节点06-vless-419ms"
-    type: vless
-    server: 5d0319t.nl7.h1clayd.click
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 5d0319t.nl7.h1clayd.click
-    network: tcp
-    reality-opts:
-      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-      short-id: 361d0dd59c70516f
-    client-fingerprint: chrome
-  - name: "爬节点07-vless-432ms"
-    type: vless
-    server: 5d0319t.nl7.h1clayd.click
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 5d0319t.nl7.h1clayd.click
-    network: tcp
-    reality-opts:
-      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-      short-id: 361d0dd59c70516f
-    client-fingerprint: chrome
-  - name: "爬节点08-vless-518ms"
-    type: vless
-    server: 5d0319t.nl7.h1clayd.click
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 5d0319t.nl7.h1clayd.click
-    network: tcp
-    reality-opts:
-      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-      short-id: 361d0dd59c70516f
-    client-fingerprint: chrome
-  - name: "爬节点09-vless-2813ms"
-    type: vless
-    server: 76574ct.nl8.h1clayd.click
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 76574ct.nl8.h1clayd.click
-    network: tcp
-    reality-opts:
-      public-key: 9zW5lTDbs9svY-lzlPp-pq0j2Sr6g031SY0E-3xSHDc
-      short-id: 2ca59bdc5121f921
-    client-fingerprint: safari
-  - name: "爬节点10-vless-2877ms"
-    type: vless
-    server: 76574ct.nl8.h1clayd.click
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 76574ct.nl8.h1clayd.click
-    network: tcp
-    reality-opts:
-      public-key: 9zW5lTDbs9svY-lzlPp-pq0j2Sr6g031SY0E-3xSHDc
-      short-id: 2ca59bdc5121f921
-    client-fingerprint: random
+    servername: web-tomcat.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: web-tomcat.pages.dev
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-trojan-595ms"
-      - "爬节点02-vless-224ms"
-      - "爬节点03-vless-417ms"
-      - "爬节点04-vless-418ms"
-      - "爬节点05-vless-419ms"
-      - "爬节点06-vless-419ms"
-      - "爬节点07-vless-432ms"
-      - "爬节点08-vless-518ms"
-      - "爬节点09-vless-2813ms"
-      - "爬节点10-vless-2877ms"
+      - "爬节点01-trojan-438ms"
+      - "爬节点02-vless-88ms"
+      - "爬节点03-vless-90ms"
+      - "爬节点04-vless-93ms"
+      - "爬节点05-vless-98ms"
+      - "爬节点06-vless-104ms"
+      - "爬节点07-vless-105ms"
+      - "爬节点08-vless-119ms"
+      - "爬节点09-vless-132ms"
+      - "爬节点10-vless-138ms"
       - DIRECT
 rules:
   - MATCH,PROXY
