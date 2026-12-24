@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-24T17:08:37.466681+00:00",
+ "updated_utc": "2026-12-24T17:35:05.896554+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -46,6 +46,7 @@
  "channels_with_nodes": [
   "FreakConfig",
   "proxystore11",
+  "ShadowsocksM",
   "VmessProtocol",
   "Easy_Free_VPN",
   "v2ray_for_free",
@@ -57,42 +58,36 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 803,
+ "found": 843,
  "parsed": 82,
- "alive": 53,
- "dropped_not_china_ok": 721,
+ "alive": 54,
+ "dropped_not_china_ok": 761,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 5,
+ "real_alive": 4,
  "mihomo_error": null,
- "kept": 5,
+ "kept": 4,
  "kept_detail": [
   {
-   "ms": 284,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
-  },
-  {
-   "ms": 287,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
-  },
-  {
-   "ms": 409,
+   "ms": 271,
    "proto": "vless",
    "asia": false,
    "name": "🇺🇸 美国 10"
   },
   {
-   "ms": 1119,
+   "ms": 321,
    "proto": "vless",
    "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
+   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 1417,
+   "ms": 362,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
+  },
+  {
+   "ms": 1330,
    "proto": "vless",
    "asia": false,
    "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
