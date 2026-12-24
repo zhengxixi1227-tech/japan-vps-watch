@@ -1,7 +1,8 @@
 {
- "updated_utc": "2026-12-24T21:07:58.737704+00:00",
+ "updated_utc": "2026-12-24T21:34:21.789470+00:00",
  "sub_sources_ok": [
   "haiwanai",
+  "ripaojiedian",
   "DaBao-Lee"
  ],
  "channels_tried": [
@@ -57,10 +58,10 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 824,
- "parsed": 82,
- "alive": 54,
- "dropped_not_china_ok": 742,
+ "found": 842,
+ "parsed": 83,
+ "alive": 55,
+ "dropped_not_china_ok": 759,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
  "real_alive": 4,
@@ -68,25 +69,25 @@
  "kept": 4,
  "kept_detail": [
   {
-   "ms": 263,
+   "ms": 164,
    "proto": "vless",
    "asia": false,
    "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 272,
+   "ms": 168,
    "proto": "vless",
    "asia": false,
    "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 362,
+   "ms": 356,
    "proto": "vless",
    "asia": false,
    "name": "🇺🇸 美国 10"
   },
   {
-   "ms": 414,
+   "ms": 2385,
    "proto": "vless",
    "asia": false,
    "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
