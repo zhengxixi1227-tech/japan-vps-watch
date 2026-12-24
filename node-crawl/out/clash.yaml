@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-trojan-194ms"
+  - name: "爬节点01-trojan-500ms"
     type: trojan
     server: logical-kodiak.otter826.click
     port: 443
@@ -7,121 +7,137 @@ proxies:
     sni: logical-kodiak.otter826.click
     udp: true
     skip-cert-verify: true
-  - name: "爬节点02-vless-212ms"
+  - name: "爬节点02-vless-114ms"
     type: vless
-    server: leviko-sg4106.shopingggg.ir
+    server: kclx.eu.org
     port: 443
-    uuid: f40009f7-6cd8-41a7-86cd-d7f59509c05e
+    uuid: 0575005f-0ba9-4d6d-85e0-4a6a8cbafc1b
     udp: true
     tls: true
-    servername: bsay.de
+    servername: kclx.eu.org
     network: ws
     ws-opts:
-      path: /ss
+      path: /154.16.10.34-8080
       headers:
-        Host: botw.ircloud.space
-  - name: "爬节点03-trojan-215ms"
-    type: trojan
-    server: zhilegelian444.bpca2026.top
-    port: 443
-    password: "918cca0d-641f-4160-b3d2-1e48c15d1dd0"
-    sni: zhilegelian444.bpca2026.top
-    udp: true
-    skip-cert-verify: true
-  - name: "爬节点04-ss-450ms"
-    type: ss
-    server: v75.zongse001.top
-    port: 48037
-    cipher: 2022-blake3-aes-128-gcm
-    password: "MzBkOWFjNGEyNGQ1MzJiNg==:NTMwYjZjZGYtNGUyMS00MQ=="
-    udp: true
-  - name: "爬节点05-vless-1252ms"
+        Host: kclx.eu.org
+  - name: "爬节点03-vless-414ms"
     type: vless
-    server: cf.3666888.xyz
-    port: 443
-    uuid: 5e610f80-fc6a-479d-8621-b672355b96a1
-    udp: true
-    tls: true
-    servername: cf-1rm.pages.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: cf.3666888.xyz
-  - name: "爬节点06-vless-1362ms"
-    type: vless
-    server: cf.3666888.xyz
-    port: 443
-    uuid: 5e610f80-fc6a-479d-8621-b672355b96a1
-    udp: true
-    tls: true
-    servername: cf-1rm.pages.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: cf.3666888.xyz
-  - name: "爬节点07-vless-6ms"
-    type: vless
-    server: relieved-alexia-voice-google-7eb68f94.koyeb.app
-    port: 443
-    uuid: 640943ce-18c9-4136-bc26-edd525292e1a
-    udp: true
-    tls: true
-    servername: relieved-alexia-voice-google-7eb68f94.koyeb.app
-    network: ws
-    ws-opts:
-      path: /vless
-      headers:
-        Host: relieved-alexia-voice-google-7eb68f94.koyeb.app
-  - name: "爬节点08-vless-7ms"
-    type: vless
-    server: www.shopify.com
-    port: 2083
-    uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
-    udp: true
-    tls: true
-    servername: v2-eh2.pages.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: v2-eh2.pages.dev
-  - name: "爬节点09-vless-7ms"
-    type: vless
-    server: relieved-alexia-voice-google-7eb68f94.koyeb.app
-    port: 443
-    uuid: 640943ce-18c9-4136-bc26-edd525292e1a
-    udp: true
-    tls: true
-    servername: relieved-alexia-voice-google-7eb68f94.koyeb.app
-    network: ws
-    ws-opts:
-      path: /vless
-      headers:
-        Host: relieved-alexia-voice-google-7eb68f94.koyeb.app
-  - name: "爬节点10-trojan-21ms"
-    type: trojan
-    server: www.wto.org
+    server: lfk45ky1.zibayeman.com
     port: 8443
-    password: "ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f"
-    sni: jiangjc.pages.dev
+    uuid: 75689fde-9424-4005-aece-5718bb202b8a
     udp: true
-    skip-cert-verify: true
+    tls: true
+    servername: lfk45ky1.zibayeman.com
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: lfk45ky1.zibayeman.com
+  - name: "爬节点04-vless-553ms"
+    type: vless
+    server: 5d0319t.nl7.h1clayd.click
+    port: 443
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+    udp: true
+    tls: true
+    servername: 5d0319t.nl7.h1clayd.click
+    network: tcp
+    reality-opts:
+      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+      short-id: 361d0dd59c70516f
+    client-fingerprint: firefox
+  - name: "爬节点05-vless-582ms"
+    type: vless
+    server: 5d0319t.nl7.h1clayd.click
+    port: 443
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+    udp: true
+    tls: true
+    servername: 5d0319t.nl7.h1clayd.click
+    network: tcp
+    reality-opts:
+      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+      short-id: 361d0dd59c70516f
+    client-fingerprint: chrome
+  - name: "爬节点06-vless-590ms"
+    type: vless
+    server: 5d0319t.nl7.h1clayd.click
+    port: 443
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+    udp: true
+    tls: true
+    servername: 5d0319t.nl7.h1clayd.click
+    network: tcp
+    reality-opts:
+      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+      short-id: 361d0dd59c70516f
+    client-fingerprint: chrome
+  - name: "爬节点07-vless-656ms"
+    type: vless
+    server: 5d0319t.nl7.h1clayd.click
+    port: 443
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+    udp: true
+    tls: true
+    servername: 5d0319t.nl7.h1clayd.click
+    network: tcp
+    reality-opts:
+      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+      short-id: 361d0dd59c70516f
+    client-fingerprint: chrome
+  - name: "爬节点08-vless-681ms"
+    type: vless
+    server: 5d0319t.nl7.h1clayd.click
+    port: 443
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+    udp: true
+    tls: true
+    servername: 5d0319t.nl7.h1clayd.click
+    network: tcp
+    reality-opts:
+      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+      short-id: 361d0dd59c70516f
+    client-fingerprint: chrome
+  - name: "爬节点09-vless-687ms"
+    type: vless
+    server: 5d0319t.nl7.h1clayd.click
+    port: 443
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+    udp: true
+    tls: true
+    servername: 5d0319t.nl7.h1clayd.click
+    network: tcp
+    reality-opts:
+      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+      short-id: 361d0dd59c70516f
+    client-fingerprint: firefox
+  - name: "爬节点10-vless-889ms"
+    type: vless
+    server: lay-prairie-corporation-lines.trycloudflare.com
+    port: 443
+    uuid: 73cb2e66-0fe3-463d-96b5-ddc2ffbb7050
+    udp: true
+    tls: true
+    servername: lay-prairie-corporation-lines.trycloudflare.com
+    network: ws
+    ws-opts:
+      path: /AXiiovrXQp
+      headers:
+        Host: lay-prairie-corporation-lines.trycloudflare.com
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-trojan-194ms"
-      - "爬节点02-vless-212ms"
-      - "爬节点03-trojan-215ms"
-      - "爬节点04-ss-450ms"
-      - "爬节点05-vless-1252ms"
-      - "爬节点06-vless-1362ms"
-      - "爬节点07-vless-6ms"
-      - "爬节点08-vless-7ms"
-      - "爬节点09-vless-7ms"
-      - "爬节点10-trojan-21ms"
+      - "爬节点01-trojan-500ms"
+      - "爬节点02-vless-114ms"
+      - "爬节点03-vless-414ms"
+      - "爬节点04-vless-553ms"
+      - "爬节点05-vless-582ms"
+      - "爬节点06-vless-590ms"
+      - "爬节点07-vless-656ms"
+      - "爬节点08-vless-681ms"
+      - "爬节点09-vless-687ms"
+      - "爬节点10-vless-889ms"
       - DIRECT
 rules:
   - MATCH,PROXY
