@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-377ms"
+  - name: "爬节点01-vless-123ms"
     type: vless
     server: lfk45ky1.zibayeman.com
     port: 8443
@@ -12,11 +12,20 @@ proxies:
       path: /
       headers:
         Host: lfk45ky1.zibayeman.com
+  - name: "爬节点02-trojan-599ms"
+    type: trojan
+    server: 477947b25dceb583477947b25dceb583477947b25dceb583.valfena.ir
+    port: 4075
+    password: "mI7wiFfe88IJluAcsjrTeA"
+    sni: 6e777d2b43907513.valfena.ir
+    udp: true
+    skip-cert-verify: true
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-377ms"
+      - "爬节点01-vless-123ms"
+      - "爬节点02-trojan-599ms"
       - DIRECT
 rules:
   - MATCH,PROXY
