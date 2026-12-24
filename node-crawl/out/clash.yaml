@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-trojan-474ms"
+  - name: "爬节点01-trojan-635ms"
     type: trojan
     server: logical-kodiak.otter826.click
     port: 443
@@ -7,33 +7,7 @@ proxies:
     sni: logical-kodiak.otter826.click
     udp: true
     skip-cert-verify: true
-  - name: "爬节点02-vless-92ms"
-    type: vless
-    server: nuclear.us.kg
-    port: 443
-    uuid: 2bcfbfba-b446-4ad5-93ad-72af9e008f61
-    udp: true
-    tls: true
-    servername: nuclear.us.kg
-    network: ws
-    ws-opts:
-      path: /free/1.226.227.169:50001
-      headers:
-        Host: nuclear.us.kg
-  - name: "爬节点03-vless-108ms"
-    type: vless
-    server: kclx.eu.org
-    port: 443
-    uuid: 0575005f-0ba9-4d6d-85e0-4a6a8cbafc1b
-    udp: true
-    tls: true
-    servername: kclx.eu.org
-    network: ws
-    ws-opts:
-      path: /154.16.10.34-8080
-      headers:
-        Host: kclx.eu.org
-  - name: "爬节点04-vless-109ms"
+  - name: "爬节点02-vless-116ms"
     type: vless
     server: stf839dvvyog9d2qa4-b8z6ahgn7b7qi.pages.dev
     port: 443
@@ -46,46 +20,7 @@ proxies:
       path: //
       headers:
         Host: stf839dvvyog9d2qa4-b8z6ahgn7b7qi.pages.dev
-  - name: "爬节点05-vless-112ms"
-    type: vless
-    server: saas.sin.fan
-    port: 443
-    uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
-    udp: true
-    tls: true
-    servername: vp22.1145678.xyz
-    network: ws
-    ws-opts:
-      path: /playlist
-      headers:
-        Host: vp22.1145678.xyz
-  - name: "爬节点06-vless-123ms"
-    type: vless
-    server: nuclear.us.kg
-    port: 443
-    uuid: 2bcfbfba-b446-4ad5-93ad-72af9e008f61
-    udp: true
-    tls: true
-    servername: nuclear.us.kg
-    network: ws
-    ws-opts:
-      path: /free/1.226.227.169:50001
-      headers:
-        Host: nuclear.us.kg
-  - name: "爬节点07-vless-129ms"
-    type: vless
-    server: www.shopify.com
-    port: 2083
-    uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
-    udp: true
-    tls: true
-    servername: v2-eh2.pages.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: v2-eh2.pages.dev
-  - name: "爬节点08-vless-135ms"
+  - name: "爬节点03-vless-133ms"
     type: vless
     server: fool.com
     port: 443
@@ -98,20 +33,7 @@ proxies:
       path: /
       headers:
         Host: wallweb-4ez.pages.dev
-  - name: "爬节点09-vless-162ms"
-    type: vless
-    server: www.xiaoshuofen.com
-    port: 443
-    uuid: f0d6aa7c-0b34-4b68-9af8-1ea5e0b39bdc
-    udp: true
-    tls: true
-    servername: ssj-wkg.pages.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: ssj-wkg.pages.dev
-  - name: "爬节点10-vless-181ms"
+  - name: "爬节点04-vless-145ms"
     type: vless
     server: web-tomcat.pages.dev
     port: 443
@@ -124,20 +46,98 @@ proxies:
       path: /
       headers:
         Host: web-tomcat.pages.dev
+  - name: "爬节点05-vless-147ms"
+    type: vless
+    server: ld.235231.xyz
+    port: 443
+    uuid: 65d3f9b3-d289-4a8e-9c87-90bba156de30
+    udp: true
+    tls: true
+    servername: ld.235231.xyz
+    network: ws
+    ws-opts:
+      path: /fp=chrome
+      headers:
+        Host: ld.235231.xyz
+  - name: "爬节点06-vless-156ms"
+    type: vless
+    server: saas.sin.fan
+    port: 443
+    uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
+    udp: true
+    tls: true
+    servername: vp22.1145678.xyz
+    network: ws
+    ws-opts:
+      path: /playlist
+      headers:
+        Host: vp22.1145678.xyz
+  - name: "爬节点07-vless-157ms"
+    type: vless
+    server: lfk45ky1.zibayeman.com
+    port: 8443
+    uuid: 75689fde-9424-4005-aece-5718bb202b8a
+    udp: true
+    tls: true
+    servername: lfk45ky1.zibayeman.com
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: lfk45ky1.zibayeman.com
+  - name: "爬节点08-vless-163ms"
+    type: vless
+    server: nuclear.us.kg
+    port: 443
+    uuid: 2bcfbfba-b446-4ad5-93ad-72af9e008f61
+    udp: true
+    tls: true
+    servername: nuclear.us.kg
+    network: ws
+    ws-opts:
+      path: /free/1.226.227.169:50001
+      headers:
+        Host: nuclear.us.kg
+  - name: "爬节点09-vless-176ms"
+    type: vless
+    server: web-tomcat.pages.dev
+    port: 443
+    uuid: 2cf94f4d-9d5b-49ca-81a3-ddc0529a2dac
+    udp: true
+    tls: true
+    servername: web-tomcat.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: web-tomcat.pages.dev
+  - name: "爬节点10-vless-183ms"
+    type: vless
+    server: kclx.eu.org
+    port: 443
+    uuid: 0575005f-0ba9-4d6d-85e0-4a6a8cbafc1b
+    udp: true
+    tls: true
+    servername: kclx.eu.org
+    network: ws
+    ws-opts:
+      path: /154.16.10.34-8080
+      headers:
+        Host: kclx.eu.org
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-trojan-474ms"
-      - "爬节点02-vless-92ms"
-      - "爬节点03-vless-108ms"
-      - "爬节点04-vless-109ms"
-      - "爬节点05-vless-112ms"
-      - "爬节点06-vless-123ms"
-      - "爬节点07-vless-129ms"
-      - "爬节点08-vless-135ms"
-      - "爬节点09-vless-162ms"
-      - "爬节点10-vless-181ms"
+      - "爬节点01-trojan-635ms"
+      - "爬节点02-vless-116ms"
+      - "爬节点03-vless-133ms"
+      - "爬节点04-vless-145ms"
+      - "爬节点05-vless-147ms"
+      - "爬节点06-vless-156ms"
+      - "爬节点07-vless-157ms"
+      - "爬节点08-vless-163ms"
+      - "爬节点09-vless-176ms"
+      - "爬节点10-vless-183ms"
       - DIRECT
 rules:
   - MATCH,PROXY
