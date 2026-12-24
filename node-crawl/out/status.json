@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-24T03:49:43.216703+00:00",
+ "updated_utc": "2026-12-24T04:16:46.136178+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -68,64 +68,64 @@
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 634,
+   "ms": 682,
    "proto": "trojan",
    "asia": true,
    "name": "🇯🇵 日本 08"
   },
   {
-   "ms": 95,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 97,
+   "ms": 66,
    "proto": "vless",
    "asia": false,
    "name": "美国(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 103,
+   "ms": 69,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 108,
+   "ms": 75,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 84,
    "proto": "vless",
    "asia": false,
    "name": "芬兰(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 110,
+   "ms": 84,
    "proto": "vless",
    "asia": false,
-   "name": "@ConfigV2RayNG"
+   "name": "芬兰(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 120,
+   "ms": 99,
    "proto": "vless",
    "asia": false,
-   "name": "NL荷兰(mibei77.com 米贝节点分享)"
+   "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 123,
+   "ms": 114,
    "proto": "vless",
    "asia": false,
    "name": "FR法国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 125,
+   "ms": 119,
    "proto": "vless",
    "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
+   "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
    "ms": 131,
    "proto": "vless",
    "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
+   "name": "美国(yudou99.com 玉豆分享)"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
