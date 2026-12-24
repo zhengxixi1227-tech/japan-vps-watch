@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-139ms"
+  - name: "爬节点01-vless-146ms"
     type: vless
     server: lfk45ky1.zibayeman.com
     port: 8443
@@ -12,7 +12,7 @@ proxies:
       path: /
       headers:
         Host: lfk45ky1.zibayeman.com
-  - name: "爬节点02-vless-204ms"
+  - name: "爬节点02-vless-168ms"
     type: vless
     server: aws16-beee.ir-learn.com
     port: 443
@@ -25,20 +25,20 @@ proxies:
       path: /Cpanel/Api/Logs/key=j5y3isv065cz6h8lyfhtqk5dsfianl9dilnlatetn8bx1mre0tahl7gc6z3zszve
       headers:
         Host: aws16-beee.ir-learn.com
-  - name: "爬节点03-vless-456ms"
+  - name: "爬节点03-vless-335ms"
     type: vless
-    server: aws18-b40e.ir-learn.com
+    server: relieved-alexia-voice-google-7eb68f94.koyeb.app
     port: 443
-    uuid: 1966b41c-2b1d-4377-96b4-be1fcf9d7adf
+    uuid: 640943ce-18c9-4136-bc26-edd525292e1a
     udp: true
     tls: true
-    servername: aws18-b40e.ir-learn.com
+    servername: relieved-alexia-voice-google-7eb68f94.koyeb.app
     network: ws
     ws-opts:
-      path: /Cpanel/Api/Logs/key=0i1g2k5967pft1o6e2822fmv7edbdlr5y41ikxu3f0abqebej5xweuvlntkf1g22
+      path: /vless
       headers:
-        Host: aws18-b40e.ir-learn.com
-  - name: "爬节点04-vless-463ms"
+        Host: relieved-alexia-voice-google-7eb68f94.koyeb.app
+  - name: "爬节点04-vless-459ms"
     type: vless
     server: aws36-dec3.ir-learn.com
     port: 443
@@ -51,14 +51,28 @@ proxies:
       path: /Cpanel/Api/Logs/key=ai6vmhp33s654tgkqkt6iswsb1v3p4my2ootmzy8tpuo7wuxc5j18t30a5aldjud
       headers:
         Host: aws36-dec3.ir-learn.com
+  - name: "爬节点05-vless-472ms"
+    type: vless
+    server: aws18-b40e.ir-learn.com
+    port: 443
+    uuid: 1966b41c-2b1d-4377-96b4-be1fcf9d7adf
+    udp: true
+    tls: true
+    servername: aws18-b40e.ir-learn.com
+    network: ws
+    ws-opts:
+      path: /Cpanel/Api/Logs/key=0i1g2k5967pft1o6e2822fmv7edbdlr5y41ikxu3f0abqebej5xweuvlntkf1g22
+      headers:
+        Host: aws18-b40e.ir-learn.com
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-139ms"
-      - "爬节点02-vless-204ms"
-      - "爬节点03-vless-456ms"
-      - "爬节点04-vless-463ms"
+      - "爬节点01-vless-146ms"
+      - "爬节点02-vless-168ms"
+      - "爬节点03-vless-335ms"
+      - "爬节点04-vless-459ms"
+      - "爬节点05-vless-472ms"
       - DIRECT
 rules:
   - MATCH,PROXY
