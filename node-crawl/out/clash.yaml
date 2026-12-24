@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-trojan-580ms"
+  - name: "爬节点01-trojan-582ms"
     type: trojan
     server: logical-kodiak.otter826.click
     port: 443
@@ -7,7 +7,7 @@ proxies:
     sni: logical-kodiak.otter826.click
     udp: true
     skip-cert-verify: true
-  - name: "爬节点02-vless-179ms"
+  - name: "爬节点02-vless-206ms"
     type: vless
     server: lfk45ky1.zibayeman.com
     port: 8443
@@ -20,26 +20,12 @@ proxies:
       path: /
       headers:
         Host: lfk45ky1.zibayeman.com
-  - name: "爬节点03-vless-2251ms"
-    type: vless
-    server: relieved-alexia-voice-google-7eb68f94.koyeb.app
-    port: 443
-    uuid: 640943ce-18c9-4136-bc26-edd525292e1a
-    udp: true
-    tls: true
-    servername: relieved-alexia-voice-google-7eb68f94.koyeb.app
-    network: ws
-    ws-opts:
-      path: /vless
-      headers:
-        Host: relieved-alexia-voice-google-7eb68f94.koyeb.app
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-trojan-580ms"
-      - "爬节点02-vless-179ms"
-      - "爬节点03-vless-2251ms"
+      - "爬节点01-trojan-582ms"
+      - "爬节点02-vless-206ms"
       - DIRECT
 rules:
   - MATCH,PROXY
