@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-333ms"
+  - name: "爬节点01-vless-180ms"
     type: vless
     server: lfk45ky1.zibayeman.com
     port: 8443
@@ -12,11 +12,25 @@ proxies:
       path: /
       headers:
         Host: lfk45ky1.zibayeman.com
+  - name: "爬节点02-vless-777ms"
+    type: vless
+    server: lay-prairie-corporation-lines.trycloudflare.com
+    port: 443
+    uuid: 73cb2e66-0fe3-463d-96b5-ddc2ffbb7050
+    udp: true
+    tls: true
+    servername: lay-prairie-corporation-lines.trycloudflare.com
+    network: ws
+    ws-opts:
+      path: /AXiiovrXQp
+      headers:
+        Host: lay-prairie-corporation-lines.trycloudflare.com
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-333ms"
+      - "爬节点01-vless-180ms"
+      - "爬节点02-vless-777ms"
       - DIRECT
 rules:
   - MATCH,PROXY
