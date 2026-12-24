@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-24T05:35:48.024533+00:00",
+ "updated_utc": "2026-12-24T06:02:08.155386+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -57,75 +57,27 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 1004,
- "parsed": 118,
- "alive": 91,
- "dropped_not_china_ok": 886,
+ "found": 795,
+ "parsed": 78,
+ "alive": 52,
+ "dropped_not_china_ok": 717,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 15,
+ "real_alive": 2,
  "mihomo_error": null,
- "kept": 10,
+ "kept": 2,
  "kept_detail": [
   {
-   "ms": 500,
+   "ms": 532,
    "proto": "trojan",
    "asia": true,
    "name": "🇯🇵 日本 08"
   },
   {
-   "ms": 114,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 414,
+   "ms": 338,
    "proto": "vless",
    "asia": false,
    "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
-  },
-  {
-   "ms": 553,
-   "proto": "vless",
-   "asia": false,
-   "name": "NL荷兰(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 582,
-   "proto": "vless",
-   "asia": false,
-   "name": "NL荷兰(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 590,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 656,
-   "proto": "vless",
-   "asia": false,
-   "name": "荷兰(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 681,
-   "proto": "vless",
-   "asia": false,
-   "name": "美国(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 687,
-   "proto": "vless",
-   "asia": false,
-   "name": "荷兰(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 889,
-   "proto": "vless",
-   "asia": false,
-   "name": "@ConfigV2RayNG"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."

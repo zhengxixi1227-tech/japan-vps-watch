@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-trojan-500ms"
+  - name: "爬节点01-trojan-532ms"
     type: trojan
     server: logical-kodiak.otter826.click
     port: 443
@@ -7,20 +7,7 @@ proxies:
     sni: logical-kodiak.otter826.click
     udp: true
     skip-cert-verify: true
-  - name: "爬节点02-vless-114ms"
-    type: vless
-    server: kclx.eu.org
-    port: 443
-    uuid: 0575005f-0ba9-4d6d-85e0-4a6a8cbafc1b
-    udp: true
-    tls: true
-    servername: kclx.eu.org
-    network: ws
-    ws-opts:
-      path: /154.16.10.34-8080
-      headers:
-        Host: kclx.eu.org
-  - name: "爬节点03-vless-414ms"
+  - name: "爬节点02-vless-338ms"
     type: vless
     server: lfk45ky1.zibayeman.com
     port: 8443
@@ -33,111 +20,12 @@ proxies:
       path: /
       headers:
         Host: lfk45ky1.zibayeman.com
-  - name: "爬节点04-vless-553ms"
-    type: vless
-    server: 5d0319t.nl7.h1clayd.click
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 5d0319t.nl7.h1clayd.click
-    network: tcp
-    reality-opts:
-      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-      short-id: 361d0dd59c70516f
-    client-fingerprint: firefox
-  - name: "爬节点05-vless-582ms"
-    type: vless
-    server: 5d0319t.nl7.h1clayd.click
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 5d0319t.nl7.h1clayd.click
-    network: tcp
-    reality-opts:
-      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-      short-id: 361d0dd59c70516f
-    client-fingerprint: chrome
-  - name: "爬节点06-vless-590ms"
-    type: vless
-    server: 5d0319t.nl7.h1clayd.click
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 5d0319t.nl7.h1clayd.click
-    network: tcp
-    reality-opts:
-      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-      short-id: 361d0dd59c70516f
-    client-fingerprint: chrome
-  - name: "爬节点07-vless-656ms"
-    type: vless
-    server: 5d0319t.nl7.h1clayd.click
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 5d0319t.nl7.h1clayd.click
-    network: tcp
-    reality-opts:
-      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-      short-id: 361d0dd59c70516f
-    client-fingerprint: chrome
-  - name: "爬节点08-vless-681ms"
-    type: vless
-    server: 5d0319t.nl7.h1clayd.click
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 5d0319t.nl7.h1clayd.click
-    network: tcp
-    reality-opts:
-      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-      short-id: 361d0dd59c70516f
-    client-fingerprint: chrome
-  - name: "爬节点09-vless-687ms"
-    type: vless
-    server: 5d0319t.nl7.h1clayd.click
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 5d0319t.nl7.h1clayd.click
-    network: tcp
-    reality-opts:
-      public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-      short-id: 361d0dd59c70516f
-    client-fingerprint: firefox
-  - name: "爬节点10-vless-889ms"
-    type: vless
-    server: lay-prairie-corporation-lines.trycloudflare.com
-    port: 443
-    uuid: 73cb2e66-0fe3-463d-96b5-ddc2ffbb7050
-    udp: true
-    tls: true
-    servername: lay-prairie-corporation-lines.trycloudflare.com
-    network: ws
-    ws-opts:
-      path: /AXiiovrXQp
-      headers:
-        Host: lay-prairie-corporation-lines.trycloudflare.com
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-trojan-500ms"
-      - "爬节点02-vless-114ms"
-      - "爬节点03-vless-414ms"
-      - "爬节点04-vless-553ms"
-      - "爬节点05-vless-582ms"
-      - "爬节点06-vless-590ms"
-      - "爬节点07-vless-656ms"
-      - "爬节点08-vless-681ms"
-      - "爬节点09-vless-687ms"
-      - "爬节点10-vless-889ms"
+      - "爬节点01-trojan-532ms"
+      - "爬节点02-vless-338ms"
       - DIRECT
 rules:
   - MATCH,PROXY
