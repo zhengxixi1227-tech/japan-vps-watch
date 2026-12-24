@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-24T04:16:46.136178+00:00",
+ "updated_utc": "2026-12-24T04:43:08.775003+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -59,73 +59,73 @@
  ],
  "found": 1010,
  "parsed": 119,
- "alive": 88,
+ "alive": 87,
  "dropped_not_china_ok": 891,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 24,
+ "real_alive": 22,
  "mihomo_error": null,
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 682,
+   "ms": 440,
    "proto": "trojan",
    "asia": true,
    "name": "🇯🇵 日本 08"
   },
   {
-   "ms": 66,
-   "proto": "vless",
-   "asia": false,
-   "name": "美国(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 69,
+   "ms": 100,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 75,
+   "ms": 105,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 84,
-   "proto": "vless",
-   "asia": false,
-   "name": "芬兰(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 84,
-   "proto": "vless",
-   "asia": false,
-   "name": "芬兰(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 99,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 114,
-   "proto": "vless",
-   "asia": false,
-   "name": "FR法国(mibei77.com 米贝节点分享)"
   },
   {
    "ms": 119,
    "proto": "vless",
    "asia": false,
-   "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
+   "name": "美国(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 131,
+   "ms": 122,
+   "proto": "vless",
+   "asia": false,
+   "name": "FR法国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 130,
    "proto": "vless",
    "asia": false,
    "name": "美国(yudou99.com 玉豆分享)"
+  },
+  {
+   "ms": 132,
+   "proto": "vless",
+   "asia": false,
+   "name": "@ConfigV2RayNG"
+  },
+  {
+   "ms": 251,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 274,
+   "proto": "vless",
+   "asia": false,
+   "name": "NL荷兰(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 361,
+   "proto": "vless",
+   "asia": false,
+   "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
