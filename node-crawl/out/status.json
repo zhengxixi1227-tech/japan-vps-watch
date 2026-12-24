@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-24T12:14:55.561371+00:00",
+ "updated_utc": "2026-12-24T12:41:43.340351+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -57,27 +57,33 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 767,
- "parsed": 79,
- "alive": 54,
- "dropped_not_china_ok": 688,
+ "found": 768,
+ "parsed": 82,
+ "alive": 56,
+ "dropped_not_china_ok": 686,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 2,
+ "real_alive": 3,
  "mihomo_error": null,
- "kept": 2,
+ "kept": 3,
  "kept_detail": [
   {
-   "ms": 123,
+   "ms": 193,
    "proto": "vless",
    "asia": false,
    "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 599,
-   "proto": "trojan",
+   "ms": 317,
+   "proto": "vless",
    "asia": false,
-   "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
+   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
+  },
+  {
+   "ms": 325,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
