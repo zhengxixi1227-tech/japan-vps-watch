@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-24T07:21:40.985277+00:00",
+ "updated_utc": "2026-12-24T07:48:05.684442+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -59,7 +59,7 @@
  ],
  "found": 795,
  "parsed": 78,
- "alive": 52,
+ "alive": 51,
  "dropped_not_china_ok": 717,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
@@ -68,13 +68,13 @@
  "kept": 2,
  "kept_detail": [
   {
-   "ms": 582,
+   "ms": 651,
    "proto": "trojan",
    "asia": true,
    "name": "🇯🇵 日本 08"
   },
   {
-   "ms": 206,
+   "ms": 1243,
    "proto": "vless",
    "asia": false,
    "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
