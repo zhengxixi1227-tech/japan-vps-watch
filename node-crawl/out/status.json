@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-24T02:55:48.833259+00:00",
+ "updated_utc": "2026-12-24T03:23:04.023586+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -57,69 +57,69 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 1009,
- "parsed": 118,
- "alive": 87,
+ "found": 1010,
+ "parsed": 119,
+ "alive": 88,
  "dropped_not_china_ok": 891,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 23,
+ "real_alive": 25,
  "mihomo_error": null,
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 422,
+   "ms": 488,
    "proto": "trojan",
    "asia": true,
    "name": "🇯🇵 日本 08"
   },
   {
-   "ms": 86,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 97,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 108,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 110,
-   "proto": "vless",
-   "asia": false,
-   "name": "芬兰(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 131,
+   "ms": 98,
    "proto": "vless",
    "asia": false,
    "name": "美国(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 134,
+   "ms": 109,
    "proto": "vless",
    "asia": false,
    "name": "芬兰(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 163,
+   "ms": 111,
+   "proto": "vless",
+   "asia": false,
+   "name": "芬兰(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 111,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 114,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 118,
+   "proto": "vless",
+   "asia": false,
+   "name": "美国(yudou99.com 玉豆分享)"
+  },
+  {
+   "ms": 133,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 169,
+   "ms": 154,
    "proto": "vless",
    "asia": false,
-   "name": "美国(yudou99.com 玉豆分享)"
+   "name": "NL荷兰(mibei77.com 米贝节点分享)"
   },
   {
    "ms": 222,
