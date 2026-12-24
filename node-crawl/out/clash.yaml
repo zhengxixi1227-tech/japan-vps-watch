@@ -1,18 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-316ms"
-    type: vless
-    server: aws36-dec3.ir-learn.com
-    port: 443
-    uuid: 9015c509-fcfe-46b9-b417-cebac4a0273b
-    udp: true
-    tls: true
-    servername: aws36-dec3.ir-learn.com
-    network: ws
-    ws-opts:
-      path: /Cpanel/Api/Logs/key=ai6vmhp33s654tgkqkt6iswsb1v3p4my2ootmzy8tpuo7wuxc5j18t30a5aldjud
-      headers:
-        Host: aws36-dec3.ir-learn.com
-  - name: "爬节点02-vless-322ms"
+  - name: "爬节点01-vless-308ms"
     type: vless
     server: aws18-b40e.ir-learn.com
     port: 443
@@ -25,7 +12,33 @@ proxies:
       path: /Cpanel/Api/Logs/key=0i1g2k5967pft1o6e2822fmv7edbdlr5y41ikxu3f0abqebej5xweuvlntkf1g22
       headers:
         Host: aws18-b40e.ir-learn.com
-  - name: "爬节点03-vless-2170ms"
+  - name: "爬节点02-vless-354ms"
+    type: vless
+    server: aws36-dec3.ir-learn.com
+    port: 443
+    uuid: 9015c509-fcfe-46b9-b417-cebac4a0273b
+    udp: true
+    tls: true
+    servername: aws36-dec3.ir-learn.com
+    network: ws
+    ws-opts:
+      path: /Cpanel/Api/Logs/key=ai6vmhp33s654tgkqkt6iswsb1v3p4my2ootmzy8tpuo7wuxc5j18t30a5aldjud
+      headers:
+        Host: aws36-dec3.ir-learn.com
+  - name: "爬节点03-vless-783ms"
+    type: vless
+    server: lay-prairie-corporation-lines.trycloudflare.com
+    port: 443
+    uuid: 73cb2e66-0fe3-463d-96b5-ddc2ffbb7050
+    udp: true
+    tls: true
+    servername: lay-prairie-corporation-lines.trycloudflare.com
+    network: ws
+    ws-opts:
+      path: /AXiiovrXQp
+      headers:
+        Host: lay-prairie-corporation-lines.trycloudflare.com
+  - name: "爬节点04-vless-1391ms"
     type: vless
     server: lfk45ky1.zibayeman.com
     port: 8443
@@ -42,9 +55,10 @@ proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-316ms"
-      - "爬节点02-vless-322ms"
-      - "爬节点03-vless-2170ms"
+      - "爬节点01-vless-308ms"
+      - "爬节点02-vless-354ms"
+      - "爬节点03-vless-783ms"
+      - "爬节点04-vless-1391ms"
       - DIRECT
 rules:
   - MATCH,PROXY
