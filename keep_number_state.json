@@ -33,6 +33,7 @@
     "suda/https_blog_sudashui_online_2026_11_15_E6_B5_B7_E5_A4_96_E6_89_8B_E6_9C_BA_E5_8F_B7_E6_94_B6_E7_A0_81_E4_B8_8E_E9_95_BF_E6_9C_9FESIM_E4_BF_9D_E5_8F_B7_E5_AE_9E_E6_B5_8B_E6_96_B9_E6_A1_88_E8_AE_B0_E5_BD_95_",
     "suda/https_blog_sudashui_online_2026_11_16_Github_E9_A1_B9_E7_9B_AE_E6_94_B6_E8_97_8F_",
     "suda/https_blog_sudashui_online_archives_2026_",
+    "x/1794669711013433534",
     "x/2118646030900326577",
     "x/2124054296131998131",
     "x/2127581438958854251",
@@ -50,33 +51,34 @@
     "x/2134209877668987329",
     "x/2134523513897947416",
     "x/2135282237201604892",
-    "x/2135363223520219259"
+    "x/2135363223520219259",
+    "x/2135865536345161830"
   ],
   "sources": {
     "tg:simcardshop01": {
       "status": "ok",
-      "checked_utc": "2026-12-23T22:48:41Z",
+      "checked_utc": "2026-12-24T05:48:33Z",
       "posts_seen": 18
     },
     "tg:CarterCarlChannel": {
       "status": "ok",
-      "checked_utc": "2026-12-23T22:48:42Z",
+      "checked_utc": "2026-12-24T05:48:34Z",
       "posts_seen": 9
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-23T22:48:42Z",
+      "checked_utc": "2026-12-24T05:48:34Z",
       "posts_seen": 0
     },
     "suda": {
       "status": "ok",
-      "checked_utc": "2026-12-23T22:48:42Z",
+      "checked_utc": "2026-12-24T05:48:35Z",
       "posts_seen": 5
     },
     "x": {
-      "status": "no_posts_parsed",
-      "checked_utc": "2026-12-23T22:48:43Z",
-      "posts_seen": 0
+      "status": "ok",
+      "checked_utc": "2026-12-24T05:49:04Z",
+      "posts_seen": 9
     }
   },
   "leads": [
@@ -103,8 +105,16 @@
       "url": "https://x.com/mashu_games/status/2135363223520219259",
       "reason": "anchor=保号,接码,收验证码 price=免费",
       "source": "x"
+    },
+    {
+      "id": "x/2135865536345161830",
+      "date": "2026-12-23",
+      "text": "太炸裂了！全额退款，还能白嫖一个英国手机号？\n\n之前上车 CTExcel 英国电信 £4.1 年包的兄弟们，赶紧看看自己的卡！\n\n前两天大叔收到官方邮件，给出的处理方案是：\n\n1、£4.1 全额原路退款\n2、已激活的号码预计 3 个工作日内恢复服务\n3、额外赠送专属五折套餐优惠码\n\n目前大叔实测，手机号码已经恢复，正常接收验证码！\n\n后续搭配之前的最低成本保号脚本，应该能实现低成本保号。",
+      "url": "https://x.com/Wangdaso/status/2135865536345161830",
+      "reason": "anchor=保号,收验证码 price=£",
+      "source": "x"
     }
   ],
-  "last_checked_utc": "2026-12-23T22:48:43Z",
-  "new_leads_this_run": 0
+  "last_checked_utc": "2026-12-24T05:49:04Z",
+  "new_leads_this_run": 1
 }
