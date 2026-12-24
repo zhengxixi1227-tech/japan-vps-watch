@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-trojan-651ms"
+  - name: "爬节点01-trojan-414ms"
     type: trojan
     server: logical-kodiak.otter826.click
     port: 443
@@ -7,7 +7,7 @@ proxies:
     sni: logical-kodiak.otter826.click
     udp: true
     skip-cert-verify: true
-  - name: "爬节点02-vless-1243ms"
+  - name: "爬节点02-vless-338ms"
     type: vless
     server: lfk45ky1.zibayeman.com
     port: 8443
@@ -20,12 +20,26 @@ proxies:
       path: /
       headers:
         Host: lfk45ky1.zibayeman.com
+  - name: "爬节点03-vless-848ms"
+    type: vless
+    server: lay-prairie-corporation-lines.trycloudflare.com
+    port: 443
+    uuid: 73cb2e66-0fe3-463d-96b5-ddc2ffbb7050
+    udp: true
+    tls: true
+    servername: lay-prairie-corporation-lines.trycloudflare.com
+    network: ws
+    ws-opts:
+      path: /AXiiovrXQp
+      headers:
+        Host: lay-prairie-corporation-lines.trycloudflare.com
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-trojan-651ms"
-      - "爬节点02-vless-1243ms"
+      - "爬节点01-trojan-414ms"
+      - "爬节点02-vless-338ms"
+      - "爬节点03-vless-848ms"
       - DIRECT
 rules:
   - MATCH,PROXY
