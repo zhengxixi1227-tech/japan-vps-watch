@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-24T10:28:38.360144+00:00",
+ "updated_utc": "2026-12-24T10:55:05.420499+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -68,16 +68,16 @@
  "kept": 2,
  "kept_detail": [
   {
-   "ms": 1298,
-   "proto": "trojan",
+   "ms": 175,
+   "proto": "vless",
    "asia": false,
    "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 2262,
+   "ms": 659,
    "proto": "vless",
    "asia": false,
-   "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
+   "name": "@ConfigV2RayNG"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
