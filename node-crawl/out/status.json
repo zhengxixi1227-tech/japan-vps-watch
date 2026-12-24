@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-24T14:28:08.288515+00:00",
+ "updated_utc": "2026-12-24T14:54:40.203639+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -68,19 +68,19 @@
  "kept": 3,
  "kept_detail": [
   {
-   "ms": 257,
+   "ms": 41,
    "proto": "vless",
    "asia": false,
    "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 317,
+   "ms": 41,
    "proto": "vless",
    "asia": false,
    "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 435,
+   "ms": 329,
    "proto": "vless",
    "asia": false,
    "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
