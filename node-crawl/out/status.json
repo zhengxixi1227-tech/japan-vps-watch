@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-24T10:01:59.566724+00:00",
+ "updated_utc": "2026-12-24T10:28:38.360144+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -59,7 +59,7 @@
  ],
  "found": 766,
  "parsed": 78,
- "alive": 52,
+ "alive": 53,
  "dropped_not_china_ok": 688,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
@@ -68,16 +68,16 @@
  "kept": 2,
  "kept_detail": [
   {
-   "ms": 180,
-   "proto": "vless",
+   "ms": 1298,
+   "proto": "trojan",
    "asia": false,
    "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 777,
+   "ms": 2262,
    "proto": "vless",
    "asia": false,
-   "name": "@ConfigV2RayNG"
+   "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
