@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(16)",
-      "checked_utc": "2026-12-25T18:05:23Z",
+      "checked_utc": "2026-12-25T23:40:13Z",
       "url": "https://vpsfree.io",
       "slots": 16
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-25T18:05:24Z",
+      "checked_utc": "2026-12-25T23:40:14Z",
       "error": "<urlopen error [Errno -5] No address associated with hostname>"
     }
   },
@@ -56,6 +56,7 @@
     "gh/Banditzx_grimhook_vpn_plasma",
     "gh/BaseDatum_tunzip",
     "gh/BigG2222_airside_mcp",
+    "gh/Billionnerre_radarhit_mcp",
     "gh/Blooniverse_Blyss",
     "gh/BloxSolana_vps_android",
     "gh/Borbur14_ticketwhistle_mcp",
@@ -234,6 +235,7 @@
     "gh/aronezhang_waveweaver_mcp",
     "gh/arpitjindal97_onvif_server",
     "gh/artvepa80_Agents_Hefesto",
+    "gh/arul_alexander_chesscadence_mcp",
     "gh/arwidcool_BetterSPICE",
     "gh/atakanelik34_clawifi_mcp",
     "gh/atsp_protocol_x402_conformance",
@@ -255,6 +257,7 @@
     "gh/blackdragoon26_Myprod",
     "gh/bloomgenai11_web_test_free_vps",
     "gh/bomeroianhchi_debug_vps_novnc",
+    "gh/botikaolife_cubora",
     "gh/browser_grpc_grpc_over_datachannels",
     "gh/btstevens1984az_BOMbshell",
     "gh/bwd47276_glitch_Game_boost",
@@ -272,6 +275,7 @@
     "gh/chituqaq2_dotcom_free_vps_playbook",
     "gh/chopmob_cloud_algovoi_agent_trust_bench",
     "gh/chris4aker_OfflineDAoC_LivingServer",
+    "gh/cipheroute_clowder_ssh",
     "gh/claytoncybersecurity_claytoncyber_mcp",
     "gh/cmgfender_factrack_server",
     "gh/cmgqx478_blastvps_no_kyc_pricing",
@@ -299,6 +303,7 @@
     "gh/dqxi42_buyvm_anycast_ip",
     "gh/dragonkin_aiworkhard_free_resources",
     "gh/dragonkin_aiworkhard_free_servers",
+    "gh/droidactor_droidactor_github_io",
     "gh/drslid_FirstBoot",
     "gh/druid123_quasar",
     "gh/dunamismax_fileferry",
@@ -1612,6 +1617,16 @@
     "let/https_lowendtalk_com_discussion_225539_pulsedmedia_servers_compromised",
     "let/https_lowendtalk_com_discussion_225540_santa_got_you_socks_again_purevoltage_has_you_covered_win_an_apple_watch_se_3",
     "let/https_lowendtalk_com_discussion_225541_christmas_special_80_off_on_kvm_nvme_vps_hostsailor",
+    "let/https_lowendtalk_com_discussion_225542_looking_for_free_vps_sponsorship_for_an_open_source_ai_research_project_8gb_ram_200gb_ssd",
+    "let/https_lowendtalk_com_discussion_225543_transfer_netcup_rs400_g12_32gb_1tb_12cpu_nuremberg",
+    "let/https_lowendtalk_com_discussion_225544_skrime_25_off_amd_ryzen_5950x_9950x_kvm_vps_from_5_24_mo_eygelshoven_nl",
+    "let/https_lowendtalk_com_discussion_225545_inet_ws_kvm_vps_14_locations_usa_ca_eu_from_3_mo_25_off_3_months_paris_new",
+    "let/https_lowendtalk_com_discussion_225546_turning_a_networking_hobby_into_a_career_where_should_i_start",
+    "let/https_lowendtalk_com_discussion_225549_looking_for_a_ryzen_based_kvm_vps_for_a_small_minecraft_server",
+    "let/https_lowendtalk_com_discussion_225550_free_servers_from_ai",
+    "let/https_lowendtalk_com_discussion_225552_wtb_hostsailor_black_friday_12_12_nvme_vps_transfers_seaman_4c_4g_lieutenant_6c_6g_captain_8",
+    "let/https_lowendtalk_com_discussion_225553_looking_for_us_eu_dedi_partner_up_to_30_boxes_mo_50_150_1g_unmetered_byoasn_ipmi",
+    "let/https_lowendtalk_com_discussion_225555_christmas_sale_enderhost_ny_kvm_vps_4gb_29_38_yr_59_2_off_recurring_free_offsite_backups",
     "stock/vpsfree",
     "x/2085951546618253495",
     "x/2125625627449704898",
@@ -2128,40 +2143,47 @@
       "url": "https://github.com/zjh012600/laobing-homeip-windows",
       "reason": "paper match but no homepage URL in post",
       "text": "zjh012600/laobing-homeip-windows 云上老兵·家宽版 Windows：没服务器免费用纯净家宽，有免费VPS电脑切出口国家"
+    },
+    {
+      "id": "let/https_lowendtalk_com_discussion_225542_looking_for_free_vps_sponsorship_for_an_open_source_ai_research_project_8gb_ram_200gb_ssd",
+      "date": "2026-12-25",
+      "url": "https://lowendtalk.com/discussion/225542/looking-for-free-vps-sponsorship-for-an-open-source-ai-research-project-8gb-ram-200gb-ssd",
+      "reason": "paper match but no homepage URL in post",
+      "text": "Looking for Free VPS Sponsorship for an Open-Source AI Research Project (8GB RAM / 200GB SSD)"
     }
   ],
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-25T18:05:20Z",
+      "checked_utc": "2026-12-25T23:40:10Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-25T18:05:22Z",
-      "posts_seen": 37
+      "checked_utc": "2026-12-25T23:40:12Z",
+      "posts_seen": 30
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-25T18:05:22Z",
+      "checked_utc": "2026-12-25T23:40:12Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-25T18:05:23Z",
+      "checked_utc": "2026-12-25T23:40:12Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-25T18:05:23Z",
+      "checked_utc": "2026-12-25T23:40:13Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-25T18:05:24Z",
+      "checked_utc": "2026-12-25T23:40:14Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-25T18:05:24Z",
+  "last_checked_utc": "2026-12-25T23:40:14Z",
   "new_leads_this_run": 0
 }
