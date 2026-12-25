@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-25T07:17:20.795019+00:00",
+ "updated_utc": "2026-12-25T07:48:38.600943+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -59,71 +59,59 @@
   "vless_vmess"
  ],
  "found": 890,
- "parsed": 84,
- "alive": 54,
- "dropped_not_china_ok": 806,
+ "parsed": 85,
+ "alive": 55,
+ "dropped_not_china_ok": 805,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
- "tested": "tcp-only-fallback",
- "real_alive": null,
- "mihomo_error": "HTTP Error 504: Gateway Timeout",
- "kept": 10,
+ "tested": "mihomo-real-proxy",
+ "real_alive": 8,
+ "mihomo_error": null,
+ "kept": 8,
  "kept_detail": [
   {
-   "ms": 248,
-   "proto": "trojan",
-   "asia": true,
-   "name": "🇹🇼 台湾 01"
-  },
-  {
-   "ms": 248,
-   "proto": "trojan",
-   "asia": true,
-   "name": "台湾1|@ripaojiedian"
-  },
-  {
-   "ms": 1175,
-   "proto": "vless",
-   "asia": true,
-   "name": "HK香港(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 12,
+   "ms": 139,
    "proto": "vless",
    "asia": false,
-   "name": "NL荷兰(mibei77.com 米贝节点分享)"
+   "name": "🇺🇸 美国 10"
   },
   {
-   "ms": 13,
+   "ms": 171,
    "proto": "vless",
    "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
+   "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 14,
-   "proto": "vmess",
+   "ms": 176,
+   "proto": "vless",
    "asia": false,
-   "name": ""
+   "name": "✅@vmessprotocol"
   },
   {
-   "ms": 14,
+   "ms": 421,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
+  },
+  {
+   "ms": 450,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
+  },
+  {
+   "ms": 507,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 16,
+   "ms": 593,
    "proto": "vless",
    "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
+   "name": "✅@vmessprotocol"
   },
   {
-   "ms": 17,
-   "proto": "vless",
-   "asia": false,
-   "name": "CA加拿大(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 18,
+   "ms": 1086,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
