@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-25T08:15:08.576477+00:00",
+ "updated_utc": "2026-12-25T08:41:50.167532+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -60,70 +60,70 @@
  ],
  "found": 890,
  "parsed": 85,
- "alive": 55,
+ "alive": 54,
  "dropped_not_china_ok": 805,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 11,
+ "real_alive": 10,
  "mihomo_error": null,
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 201,
+   "ms": 246,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 263,
    "proto": "vless",
    "asia": false,
    "name": "🇺🇸 美国 10"
   },
   {
-   "ms": 203,
+   "ms": 302,
+   "proto": "vless",
+   "asia": false,
+   "name": "✅@vmessprotocol"
+  },
+  {
+   "ms": 302,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
+  },
+  {
+   "ms": 308,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
+  },
+  {
+   "ms": 332,
    "proto": "vless",
    "asia": false,
    "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 262,
+   "ms": 726,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 756,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 309,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
-  },
-  {
-   "ms": 367,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
-  },
-  {
-   "ms": 647,
+   "ms": 1164,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 652,
-   "proto": "vless",
-   "asia": false,
-   "name": "✅@vmessprotocol"
-  },
-  {
-   "ms": 715,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 846,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 892,
+   "ms": 1475,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
