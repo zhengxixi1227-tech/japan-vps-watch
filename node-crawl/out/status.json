@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-25T09:35:01.957202+00:00",
+ "updated_utc": "2026-12-25T10:01:24.244229+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -58,63 +58,75 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 882,
- "parsed": 83,
- "alive": 55,
- "dropped_not_china_ok": 799,
+ "found": 884,
+ "parsed": 90,
+ "alive": 62,
+ "dropped_not_china_ok": 794,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 8,
+ "real_alive": 15,
  "mihomo_error": null,
- "kept": 8,
+ "kept": 10,
  "kept_detail": [
   {
-   "ms": 115,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
-  },
-  {
-   "ms": 150,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
-  },
-  {
-   "ms": 245,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 246,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 336,
+   "ms": 204,
    "proto": "vless",
    "asia": false,
    "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 368,
+   "ms": 209,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇺🇸 美国 07"
+  },
+  {
+   "ms": 275,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 442,
+   "ms": 333,
    "proto": "vless",
    "asia": false,
-   "name": "🇺🇸 美国 10"
+   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 905,
+   "ms": 338,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
+  },
+  {
+   "ms": 372,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇺🇸 美国 19"
+  },
+  {
+   "ms": 446,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 684,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 726,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
+  },
+  {
+   "ms": 874,
+   "proto": "trojan",
+   "asia": false,
+   "name": "🇩🇪 德国 16"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
