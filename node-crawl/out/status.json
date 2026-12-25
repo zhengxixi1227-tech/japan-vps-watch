@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-25T14:02:24.159683+00:00",
+ "updated_utc": "2026-12-25T14:28:49.321587+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -69,64 +69,64 @@
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 202,
+   "ms": 40,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
+  },
+  {
+   "ms": 48,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
+  },
+  {
+   "ms": 314,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇺🇸 美国 19"
+  },
+  {
+   "ms": 334,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 315,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
-  },
-  {
-   "ms": 320,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
-  },
-  {
-   "ms": 378,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇳🇱 荷兰 14"
-  },
-  {
-   "ms": 401,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇩🇪 德国 07"
-  },
-  {
-   "ms": 414,
+   "ms": 367,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 754,
+   "ms": 813,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 843,
+   "ms": 909,
    "proto": "trojan",
    "asia": false,
    "name": "🇩🇪 德国 16"
   },
   {
-   "ms": 928,
+   "ms": 924,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇳🇱 荷兰 14"
+  },
+  {
+   "ms": 930,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇩🇪 德国 07"
+  },
+  {
+   "ms": 933,
    "proto": "vless",
    "asia": false,
    "name": "🇩🇪 德国 01"
-  },
-  {
-   "ms": 1090,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."

@@ -1,31 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-202ms"
-    type: vless
-    server: aws21-d83b.ir-learn.com
-    port: 443
-    uuid: f08dd7d5-13d4-4bfa-9796-248feb4d1796
-    udp: true
-    tls: true
-    servername: aws21-d83b.ir-learn.com
-    network: ws
-    ws-opts:
-      path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
-      headers:
-        Host: aws21-d83b.ir-learn.com
-  - name: "爬节点02-vless-315ms"
-    type: vless
-    server: aws36-dec3.ir-learn.com
-    port: 443
-    uuid: 9015c509-fcfe-46b9-b417-cebac4a0273b
-    udp: true
-    tls: true
-    servername: aws36-dec3.ir-learn.com
-    network: ws
-    ws-opts:
-      path: /Cpanel/Api/Logs/key=ai6vmhp33s654tgkqkt6iswsb1v3p4my2ootmzy8tpuo7wuxc5j18t30a5aldjud
-      headers:
-        Host: aws36-dec3.ir-learn.com
-  - name: "爬节点03-vless-320ms"
+  - name: "爬节点01-vless-40ms"
     type: vless
     server: aws18-b40e.ir-learn.com
     port: 443
@@ -38,9 +12,22 @@ proxies:
       path: /Cpanel/Api/Logs/key=0i1g2k5967pft1o6e2822fmv7edbdlr5y41ikxu3f0abqebej5xweuvlntkf1g22
       headers:
         Host: aws18-b40e.ir-learn.com
-  - name: "爬节点04-vless-378ms"
+  - name: "爬节点02-vless-48ms"
     type: vless
-    server: cf.0sm.com
+    server: aws36-dec3.ir-learn.com
+    port: 443
+    uuid: 9015c509-fcfe-46b9-b417-cebac4a0273b
+    udp: true
+    tls: true
+    servername: aws36-dec3.ir-learn.com
+    network: ws
+    ws-opts:
+      path: /Cpanel/Api/Logs/key=ai6vmhp33s654tgkqkt6iswsb1v3p4my2ootmzy8tpuo7wuxc5j18t30a5aldjud
+      headers:
+        Host: aws36-dec3.ir-learn.com
+  - name: "爬节点03-vless-314ms"
+    type: vless
+    server: bestcf.030101.xyz
     port: 443
     uuid: 54a84681-99f5-4cff-b42a-832746b0877d
     udp: true
@@ -51,20 +38,20 @@ proxies:
       path: /
       headers:
         Host: xx.jimobenpao.com
-  - name: "爬节点05-vless-401ms"
+  - name: "爬节点04-vless-334ms"
     type: vless
-    server: time.is
+    server: aws21-d83b.ir-learn.com
     port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+    uuid: f08dd7d5-13d4-4bfa-9796-248feb4d1796
     udp: true
     tls: true
-    servername: xx.jimobenpao.com
+    servername: aws21-d83b.ir-learn.com
     network: ws
     ws-opts:
-      path: /
+      path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
       headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点06-vless-414ms"
+        Host: aws21-d83b.ir-learn.com
+  - name: "爬节点05-vless-367ms"
     type: vless
     server: www.fiverr.com
     port: 443
@@ -77,7 +64,7 @@ proxies:
       path: /
       headers:
         Host: xx.jimobenpao.com
-  - name: "爬节点07-vless-754ms"
+  - name: "爬节点06-vless-813ms"
     type: vless
     server: aws29-7363.ir-learn.com
     port: 443
@@ -90,7 +77,7 @@ proxies:
       path: /Cpanel/Api/Logs/key=a9sfbeve1qauyw5o24ckz57l5yfy7g37fgtyhmr416m7jpuk7154e8759o01elo4
       headers:
         Host: aws29-7363.ir-learn.com
-  - name: "爬节点08-trojan-843ms"
+  - name: "爬节点07-trojan-909ms"
     type: trojan
     server: sclass-c2.catcat321.com
     port: 20003
@@ -98,9 +85,9 @@ proxies:
     sni: hk.catxstar.com
     udp: true
     skip-cert-verify: true
-  - name: "爬节点09-vless-928ms"
+  - name: "爬节点08-vless-924ms"
     type: vless
-    server: www.musinsa.com
+    server: cf.0sm.com
     port: 443
     uuid: 54a84681-99f5-4cff-b42a-832746b0877d
     udp: true
@@ -111,9 +98,22 @@ proxies:
       path: /
       headers:
         Host: xx.jimobenpao.com
-  - name: "爬节点10-vless-1090ms"
+  - name: "爬节点09-vless-930ms"
     type: vless
-    server: www.fiverr.com
+    server: time.is
+    port: 443
+    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+    udp: true
+    tls: true
+    servername: xx.jimobenpao.com
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: xx.jimobenpao.com
+  - name: "爬节点10-vless-933ms"
+    type: vless
+    server: www.musinsa.com
     port: 443
     uuid: 54a84681-99f5-4cff-b42a-832746b0877d
     udp: true
@@ -128,16 +128,16 @@ proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-202ms"
-      - "爬节点02-vless-315ms"
-      - "爬节点03-vless-320ms"
-      - "爬节点04-vless-378ms"
-      - "爬节点05-vless-401ms"
-      - "爬节点06-vless-414ms"
-      - "爬节点07-vless-754ms"
-      - "爬节点08-trojan-843ms"
-      - "爬节点09-vless-928ms"
-      - "爬节点10-vless-1090ms"
+      - "爬节点01-vless-40ms"
+      - "爬节点02-vless-48ms"
+      - "爬节点03-vless-314ms"
+      - "爬节点04-vless-334ms"
+      - "爬节点05-vless-367ms"
+      - "爬节点06-vless-813ms"
+      - "爬节点07-trojan-909ms"
+      - "爬节点08-vless-924ms"
+      - "爬节点09-vless-930ms"
+      - "爬节点10-vless-933ms"
       - DIRECT
 rules:
   - MATCH,PROXY
