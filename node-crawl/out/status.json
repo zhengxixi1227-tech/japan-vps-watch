@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-25T05:57:21.402372+00:00",
+ "updated_utc": "2026-12-25T06:23:54.268324+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -69,49 +69,49 @@
  "kept": 8,
  "kept_detail": [
   {
-   "ms": 132,
-   "proto": "vless",
-   "asia": false,
-   "name": "✅@vmessprotocol"
-  },
-  {
-   "ms": 142,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇺🇸 美国 10"
-  },
-  {
-   "ms": 170,
+   "ms": 279,
    "proto": "vless",
    "asia": false,
    "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 442,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 446,
+   "ms": 281,
    "proto": "vless",
    "asia": false,
    "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 466,
+   "ms": 302,
    "proto": "vless",
    "asia": false,
    "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 468,
+   "ms": 306,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇺🇸 美国 10"
+  },
+  {
+   "ms": 332,
+   "proto": "vless",
+   "asia": false,
+   "name": "✅@vmessprotocol"
+  },
+  {
+   "ms": 392,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 518,
+   "ms": 895,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 920,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
