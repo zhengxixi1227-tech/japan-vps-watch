@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-25T14:28:49.321587+00:00",
+ "updated_utc": "2026-12-25T14:55:07.859077+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -64,69 +64,69 @@
  "dropped_not_china_ok": 792,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 16,
+ "real_alive": 18,
  "mihomo_error": null,
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 40,
+   "ms": 131,
+   "proto": "vless",
+   "asia": false,
+   "name": "✅@vmessprotocol"
+  },
+  {
+   "ms": 423,
    "proto": "vless",
    "asia": false,
    "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 48,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
-  },
-  {
-   "ms": 314,
+   "ms": 438,
    "proto": "vless",
    "asia": false,
    "name": "🇺🇸 美国 19"
   },
   {
-   "ms": 334,
+   "ms": 457,
    "proto": "vless",
    "asia": false,
-   "name": "✅@vmessprotocol"
+   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 367,
+   "ms": 615,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 813,
+   "ms": 622,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 640,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 909,
+   "ms": 669,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇩🇪 德国 01"
+  },
+  {
+   "ms": 977,
    "proto": "trojan",
    "asia": false,
    "name": "🇩🇪 德国 16"
   },
   {
-   "ms": 924,
+   "ms": 1007,
    "proto": "vless",
    "asia": false,
-   "name": "🇳🇱 荷兰 14"
-  },
-  {
-   "ms": 930,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇩🇪 德国 07"
-  },
-  {
-   "ms": 933,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇩🇪 德国 01"
+   "name": "US美国(mibei77.com 米贝节点分享)"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
