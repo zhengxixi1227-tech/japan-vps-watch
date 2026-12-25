@@ -1,18 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-205ms"
-    type: vless
-    server: aws21-d83b.ir-learn.com
-    port: 443
-    uuid: f08dd7d5-13d4-4bfa-9796-248feb4d1796
-    udp: true
-    tls: true
-    servername: aws21-d83b.ir-learn.com
-    network: ws
-    ws-opts:
-      path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
-      headers:
-        Host: aws21-d83b.ir-learn.com
-  - name: "爬节点02-vless-334ms"
+  - name: "爬节点01-vless-154ms"
     type: vless
     server: www.fiverr.com
     port: 443
@@ -25,7 +12,7 @@ proxies:
       path: /
       headers:
         Host: xx.jimobenpao.com
-  - name: "爬节点03-vless-436ms"
+  - name: "爬节点02-vless-252ms"
     type: vless
     server: aws18-b40e.ir-learn.com
     port: 443
@@ -38,7 +25,7 @@ proxies:
       path: /Cpanel/Api/Logs/key=0i1g2k5967pft1o6e2822fmv7edbdlr5y41ikxu3f0abqebej5xweuvlntkf1g22
       headers:
         Host: aws18-b40e.ir-learn.com
-  - name: "爬节点04-vless-460ms"
+  - name: "爬节点03-vless-288ms"
     type: vless
     server: aws36-dec3.ir-learn.com
     port: 443
@@ -51,7 +38,20 @@ proxies:
       path: /Cpanel/Api/Logs/key=ai6vmhp33s654tgkqkt6iswsb1v3p4my2ootmzy8tpuo7wuxc5j18t30a5aldjud
       headers:
         Host: aws36-dec3.ir-learn.com
-  - name: "爬节点05-vless-616ms"
+  - name: "爬节点04-vless-414ms"
+    type: vless
+    server: aws21-d83b.ir-learn.com
+    port: 443
+    uuid: f08dd7d5-13d4-4bfa-9796-248feb4d1796
+    udp: true
+    tls: true
+    servername: aws21-d83b.ir-learn.com
+    network: ws
+    ws-opts:
+      path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
+      headers:
+        Host: aws21-d83b.ir-learn.com
+  - name: "爬节点05-vless-785ms"
     type: vless
     server: aws29-7363.ir-learn.com
     port: 443
@@ -64,20 +64,7 @@ proxies:
       path: /Cpanel/Api/Logs/key=a9sfbeve1qauyw5o24ckz57l5yfy7g37fgtyhmr416m7jpuk7154e8759o01elo4
       headers:
         Host: aws29-7363.ir-learn.com
-  - name: "爬节点06-vless-1221ms"
-    type: vless
-    server: icook.hk
-    port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-    udp: true
-    tls: true
-    servername: xx.jimobenpao.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点07-vless-1238ms"
+  - name: "爬节点06-vless-3744ms"
     type: vless
     server: www.fiverr.com
     port: 443
@@ -94,13 +81,12 @@ proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-205ms"
-      - "爬节点02-vless-334ms"
-      - "爬节点03-vless-436ms"
-      - "爬节点04-vless-460ms"
-      - "爬节点05-vless-616ms"
-      - "爬节点06-vless-1221ms"
-      - "爬节点07-vless-1238ms"
+      - "爬节点01-vless-154ms"
+      - "爬节点02-vless-252ms"
+      - "爬节点03-vless-288ms"
+      - "爬节点04-vless-414ms"
+      - "爬节点05-vless-785ms"
+      - "爬节点06-vless-3744ms"
       - DIRECT
 rules:
   - MATCH,PROXY
