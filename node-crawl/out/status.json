@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-25T06:50:35.228260+00:00",
+ "updated_utc": "2026-12-25T07:17:20.795019+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -63,55 +63,67 @@
  "alive": 54,
  "dropped_not_china_ok": 806,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
- "tested": "mihomo-real-proxy",
- "real_alive": 8,
- "mihomo_error": null,
- "kept": 8,
+ "tested": "tcp-only-fallback",
+ "real_alive": null,
+ "mihomo_error": "HTTP Error 504: Gateway Timeout",
+ "kept": 10,
  "kept_detail": [
   {
-   "ms": 158,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
+   "ms": 248,
+   "proto": "trojan",
+   "asia": true,
+   "name": "🇹🇼 台湾 01"
   },
   {
-   "ms": 165,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
+   "ms": 248,
+   "proto": "trojan",
+   "asia": true,
+   "name": "台湾1|@ripaojiedian"
   },
   {
-   "ms": 288,
+   "ms": 1175,
    "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
+   "asia": true,
+   "name": "HK香港(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 366,
+   "ms": 12,
    "proto": "vless",
    "asia": false,
-   "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
+   "name": "NL荷兰(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 373,
-   "proto": "vless",
-   "asia": false,
-   "name": "✅@vmessprotocol"
-  },
-  {
-   "ms": 428,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇺🇸 美国 10"
-  },
-  {
-   "ms": 826,
+   "ms": 13,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 1028,
+   "ms": 14,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
+  },
+  {
+   "ms": 14,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 16,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 17,
+   "proto": "vless",
+   "asia": false,
+   "name": "CA加拿大(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 18,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
