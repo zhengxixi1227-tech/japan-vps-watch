@@ -1,18 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-149ms"
-    type: vless
-    server: nuclear.us.kg
-    port: 443
-    uuid: 2bcfbfba-b446-4ad5-93ad-72af9e008f61
-    udp: true
-    tls: true
-    servername: nuclear.us.kg
-    network: ws
-    ws-opts:
-      path: /free/1.226.227.169:50001
-      headers:
-        Host: nuclear.us.kg
-  - name: "爬节点02-vless-175ms"
+  - name: "爬节点01-vless-196ms"
     type: vless
     server: aws16-beee.ir-learn.com
     port: 443
@@ -25,33 +12,7 @@ proxies:
       path: /Cpanel/Api/Logs/key=j5y3isv065cz6h8lyfhtqk5dsfianl9dilnlatetn8bx1mre0tahl7gc6z3zszve
       headers:
         Host: aws16-beee.ir-learn.com
-  - name: "爬节点03-vless-211ms"
-    type: vless
-    server: lfk45ky1.zibayeman.com
-    port: 8443
-    uuid: 75689fde-9424-4005-aece-5718bb202b8a
-    udp: true
-    tls: true
-    servername: lfk45ky1.zibayeman.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: lfk45ky1.zibayeman.com
-  - name: "爬节点04-vless-219ms"
-    type: vless
-    server: www.shopify.com
-    port: 2083
-    uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
-    udp: true
-    tls: true
-    servername: v2-eh2.pages.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: v2-eh2.pages.dev
-  - name: "爬节点05-vless-226ms"
+  - name: "爬节点02-vless-200ms"
     type: vless
     server: aws21-d83b.ir-learn.com
     port: 443
@@ -64,7 +25,33 @@ proxies:
       path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
       headers:
         Host: aws21-d83b.ir-learn.com
-  - name: "爬节点06-vless-319ms"
+  - name: "爬节点03-vless-219ms"
+    type: vless
+    server: www.shopify.com
+    port: 2083
+    uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
+    udp: true
+    tls: true
+    servername: v2-eh2.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: v2-eh2.pages.dev
+  - name: "爬节点04-vless-248ms"
+    type: vless
+    server: lfk45ky1.zibayeman.com
+    port: 8443
+    uuid: 75689fde-9424-4005-aece-5718bb202b8a
+    udp: true
+    tls: true
+    servername: lfk45ky1.zibayeman.com
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: lfk45ky1.zibayeman.com
+  - name: "爬节点05-vless-331ms"
     type: vless
     server: aws18-b40e.ir-learn.com
     port: 443
@@ -77,7 +64,7 @@ proxies:
       path: /Cpanel/Api/Logs/key=0i1g2k5967pft1o6e2822fmv7edbdlr5y41ikxu3f0abqebej5xweuvlntkf1g22
       headers:
         Host: aws18-b40e.ir-learn.com
-  - name: "爬节点07-vless-377ms"
+  - name: "爬节点06-vless-333ms"
     type: vless
     server: aws36-dec3.ir-learn.com
     port: 443
@@ -90,7 +77,7 @@ proxies:
       path: /Cpanel/Api/Logs/key=ai6vmhp33s654tgkqkt6iswsb1v3p4my2ootmzy8tpuo7wuxc5j18t30a5aldjud
       headers:
         Host: aws36-dec3.ir-learn.com
-  - name: "爬节点08-vless-928ms"
+  - name: "爬节点07-vless-427ms"
     type: vless
     server: icook.hk
     port: 443
@@ -103,7 +90,7 @@ proxies:
       path: /
       headers:
         Host: xx.jimobenpao.com
-  - name: "爬节点09-vless-944ms"
+  - name: "爬节点08-vless-1226ms"
     type: vless
     server: www.fiverr.com
     port: 443
@@ -116,7 +103,7 @@ proxies:
       path: /
       headers:
         Host: xx.jimobenpao.com
-  - name: "爬节点10-vless-1196ms"
+  - name: "爬节点09-vless-1273ms"
     type: vless
     server: www.fiverr.com
     port: 443
@@ -129,20 +116,33 @@ proxies:
       path: /
       headers:
         Host: xx.jimobenpao.com
+  - name: "爬节点10-vless-3354ms"
+    type: vless
+    server: relieved-alexia-voice-google-7eb68f94.koyeb.app
+    port: 443
+    uuid: 640943ce-18c9-4136-bc26-edd525292e1a
+    udp: true
+    tls: true
+    servername: relieved-alexia-voice-google-7eb68f94.koyeb.app
+    network: ws
+    ws-opts:
+      path: /vless
+      headers:
+        Host: relieved-alexia-voice-google-7eb68f94.koyeb.app
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-149ms"
-      - "爬节点02-vless-175ms"
-      - "爬节点03-vless-211ms"
-      - "爬节点04-vless-219ms"
-      - "爬节点05-vless-226ms"
-      - "爬节点06-vless-319ms"
-      - "爬节点07-vless-377ms"
-      - "爬节点08-vless-928ms"
-      - "爬节点09-vless-944ms"
-      - "爬节点10-vless-1196ms"
+      - "爬节点01-vless-196ms"
+      - "爬节点02-vless-200ms"
+      - "爬节点03-vless-219ms"
+      - "爬节点04-vless-248ms"
+      - "爬节点05-vless-331ms"
+      - "爬节点06-vless-333ms"
+      - "爬节点07-vless-427ms"
+      - "爬节点08-vless-1226ms"
+      - "爬节点09-vless-1273ms"
+      - "爬节点10-vless-3354ms"
       - DIRECT
 rules:
   - MATCH,PROXY
