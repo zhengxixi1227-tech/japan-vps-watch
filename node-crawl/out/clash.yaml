@@ -1,31 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-204ms"
-    type: vless
-    server: lfk45ky1.zibayeman.com
-    port: 8443
-    uuid: 75689fde-9424-4005-aece-5718bb202b8a
-    udp: true
-    tls: true
-    servername: lfk45ky1.zibayeman.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: lfk45ky1.zibayeman.com
-  - name: "爬节点02-vless-209ms"
-    type: vless
-    server: www.pcmag.com
-    port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-    udp: true
-    tls: true
-    servername: xx.jimobenpao.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点03-vless-275ms"
+  - name: "爬节点01-vless-157ms"
     type: vless
     server: aws21-d83b.ir-learn.com
     port: 443
@@ -38,35 +12,9 @@ proxies:
       path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
       headers:
         Host: aws21-d83b.ir-learn.com
-  - name: "爬节点04-vless-333ms"
+  - name: "爬节点02-vless-311ms"
     type: vless
-    server: aws18-b40e.ir-learn.com
-    port: 443
-    uuid: 1966b41c-2b1d-4377-96b4-be1fcf9d7adf
-    udp: true
-    tls: true
-    servername: aws18-b40e.ir-learn.com
-    network: ws
-    ws-opts:
-      path: /Cpanel/Api/Logs/key=0i1g2k5967pft1o6e2822fmv7edbdlr5y41ikxu3f0abqebej5xweuvlntkf1g22
-      headers:
-        Host: aws18-b40e.ir-learn.com
-  - name: "爬节点05-vless-338ms"
-    type: vless
-    server: aws36-dec3.ir-learn.com
-    port: 443
-    uuid: 9015c509-fcfe-46b9-b417-cebac4a0273b
-    udp: true
-    tls: true
-    servername: aws36-dec3.ir-learn.com
-    network: ws
-    ws-opts:
-      path: /Cpanel/Api/Logs/key=ai6vmhp33s654tgkqkt6iswsb1v3p4my2ootmzy8tpuo7wuxc5j18t30a5aldjud
-      headers:
-        Host: aws36-dec3.ir-learn.com
-  - name: "爬节点06-vless-372ms"
-    type: vless
-    server: bestcf.030101.xyz
+    server: www.musinsa.com
     port: 443
     uuid: 54a84681-99f5-4cff-b42a-832746b0877d
     udp: true
@@ -77,20 +25,7 @@ proxies:
       path: /
       headers:
         Host: xx.jimobenpao.com
-  - name: "爬节点07-vless-446ms"
-    type: vless
-    server: www.fiverr.com
-    port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-    udp: true
-    tls: true
-    servername: xx.jimobenpao.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点08-vless-684ms"
+  - name: "爬节点03-vless-407ms"
     type: vless
     server: icook.hk
     port: 443
@@ -103,7 +38,33 @@ proxies:
       path: /
       headers:
         Host: xx.jimobenpao.com
-  - name: "爬节点09-vless-726ms"
+  - name: "爬节点04-vless-414ms"
+    type: vless
+    server: aws18-b40e.ir-learn.com
+    port: 443
+    uuid: 1966b41c-2b1d-4377-96b4-be1fcf9d7adf
+    udp: true
+    tls: true
+    servername: aws18-b40e.ir-learn.com
+    network: ws
+    ws-opts:
+      path: /Cpanel/Api/Logs/key=0i1g2k5967pft1o6e2822fmv7edbdlr5y41ikxu3f0abqebej5xweuvlntkf1g22
+      headers:
+        Host: aws18-b40e.ir-learn.com
+  - name: "爬节点05-vless-453ms"
+    type: vless
+    server: aws36-dec3.ir-learn.com
+    port: 443
+    uuid: 9015c509-fcfe-46b9-b417-cebac4a0273b
+    udp: true
+    tls: true
+    servername: aws36-dec3.ir-learn.com
+    network: ws
+    ws-opts:
+      path: /Cpanel/Api/Logs/key=ai6vmhp33s654tgkqkt6iswsb1v3p4my2ootmzy8tpuo7wuxc5j18t30a5aldjud
+      headers:
+        Host: aws36-dec3.ir-learn.com
+  - name: "爬节点06-vless-589ms"
     type: vless
     server: aws29-7363.ir-learn.com
     port: 443
@@ -116,7 +77,46 @@ proxies:
       path: /Cpanel/Api/Logs/key=a9sfbeve1qauyw5o24ckz57l5yfy7g37fgtyhmr416m7jpuk7154e8759o01elo4
       headers:
         Host: aws29-7363.ir-learn.com
-  - name: "爬节点10-trojan-874ms"
+  - name: "爬节点07-vless-746ms"
+    type: vless
+    server: www.pcmag.com
+    port: 443
+    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+    udp: true
+    tls: true
+    servername: xx.jimobenpao.com
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: xx.jimobenpao.com
+  - name: "爬节点08-vless-903ms"
+    type: vless
+    server: www.price.com.hk
+    port: 443
+    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+    udp: true
+    tls: true
+    servername: xx.jimobenpao.com
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: xx.jimobenpao.com
+  - name: "爬节点09-vless-953ms"
+    type: vless
+    server: www.fiverr.com
+    port: 443
+    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+    udp: true
+    tls: true
+    servername: xx.jimobenpao.com
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: xx.jimobenpao.com
+  - name: "爬节点10-trojan-985ms"
     type: trojan
     server: sclass-c2.catcat321.com
     port: 20003
@@ -128,16 +128,16 @@ proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-204ms"
-      - "爬节点02-vless-209ms"
-      - "爬节点03-vless-275ms"
-      - "爬节点04-vless-333ms"
-      - "爬节点05-vless-338ms"
-      - "爬节点06-vless-372ms"
-      - "爬节点07-vless-446ms"
-      - "爬节点08-vless-684ms"
-      - "爬节点09-vless-726ms"
-      - "爬节点10-trojan-874ms"
+      - "爬节点01-vless-157ms"
+      - "爬节点02-vless-311ms"
+      - "爬节点03-vless-407ms"
+      - "爬节点04-vless-414ms"
+      - "爬节点05-vless-453ms"
+      - "爬节点06-vless-589ms"
+      - "爬节点07-vless-746ms"
+      - "爬节点08-vless-903ms"
+      - "爬节点09-vless-953ms"
+      - "爬节点10-trojan-985ms"
       - DIRECT
 rules:
   - MATCH,PROXY
