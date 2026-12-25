@@ -1,68 +1,57 @@
 proxies:
-  - name: "爬节点01-trojan-213ms"
-    type: trojan
-    server: zhilegelian444.bpca2026.top
-    port: 443
-    password: "918cca0d-641f-4160-b3d2-1e48c15d1dd0"
-    sni: zhilegelian444.bpca2026.top
-    udp: true
-    skip-cert-verify: true
-  - name: "爬节点02-trojan-215ms"
-    type: trojan
-    server: zhilegelian444.bpca2026.top
-    port: 443
-    password: "918cca0d-641f-4160-b3d2-1e48c15d1dd0"
-    sni: zhilegelian444.bpca2026.top
-    udp: true
-    skip-cert-verify: true
-  - name: "爬节点03-vless-527ms"
+  - name: "爬节点01-vless-134ms"
     type: vless
-    server: cf.3666888.xyz
+    server: aws21-d83b.ir-learn.com
     port: 443
-    uuid: 5e610f80-fc6a-479d-8621-b672355b96a1
+    uuid: f08dd7d5-13d4-4bfa-9796-248feb4d1796
     udp: true
     tls: true
-    servername: cf-1rm.pages.dev
+    servername: aws21-d83b.ir-learn.com
     network: ws
     ws-opts:
-      path: /
+      path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
       headers:
-        Host: cf.3666888.xyz
-  - name: "爬节点04-vless-3ms"
+        Host: aws21-d83b.ir-learn.com
+  - name: "爬节点02-vless-425ms"
     type: vless
-    server: www.fiverr.com
+    server: aws36-dec3.ir-learn.com
     port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+    uuid: 9015c509-fcfe-46b9-b417-cebac4a0273b
     udp: true
     tls: true
-    servername: xx.jimobenpao.com
+    servername: aws36-dec3.ir-learn.com
     network: ws
     ws-opts:
-      path: /
+      path: /Cpanel/Api/Logs/key=ai6vmhp33s654tgkqkt6iswsb1v3p4my2ootmzy8tpuo7wuxc5j18t30a5aldjud
       headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点05-trojan-4ms"
-    type: trojan
-    server: www.wto.org
-    port: 8443
-    password: "ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f"
-    sni: jiangjc.pages.dev
-    udp: true
-    skip-cert-verify: true
-  - name: "爬节点06-vless-4ms"
+        Host: aws36-dec3.ir-learn.com
+  - name: "爬节点03-vless-426ms"
     type: vless
-    server: www.shopify.com
-    port: 2083
-    uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
+    server: aws18-b40e.ir-learn.com
+    port: 443
+    uuid: 1966b41c-2b1d-4377-96b4-be1fcf9d7adf
     udp: true
     tls: true
-    servername: v2-eh2.pages.dev
+    servername: aws18-b40e.ir-learn.com
     network: ws
     ws-opts:
-      path: /
+      path: /Cpanel/Api/Logs/key=0i1g2k5967pft1o6e2822fmv7edbdlr5y41ikxu3f0abqebej5xweuvlntkf1g22
       headers:
-        Host: v2-eh2.pages.dev
-  - name: "爬节点07-vless-4ms"
+        Host: aws18-b40e.ir-learn.com
+  - name: "爬节点04-vless-601ms"
+    type: vless
+    server: aws29-7363.ir-learn.com
+    port: 443
+    uuid: 83c0cc10-b3d8-4480-9800-4de3cdffa8fa
+    udp: true
+    tls: true
+    servername: aws29-7363.ir-learn.com
+    network: ws
+    ws-opts:
+      path: /Cpanel/Api/Logs/key=a9sfbeve1qauyw5o24ckz57l5yfy7g37fgtyhmr416m7jpuk7154e8759o01elo4
+      headers:
+        Host: aws29-7363.ir-learn.com
+  - name: "爬节点05-vless-880ms"
     type: vless
     server: www.fiverr.com
     port: 443
@@ -75,61 +64,29 @@ proxies:
       path: /
       headers:
         Host: xx.jimobenpao.com
-  - name: "爬节点08-vmess-6ms"
-    type: vmess
-    server: time.is
+  - name: "爬节点06-vless-1227ms"
+    type: vless
+    server: www.fiverr.com
     port: 443
-    uuid: b526926d-1474-4f41-985e-8b877cb840cd
-    alterId: 0
-    cipher: auto
+    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
     udp: true
     tls: true
-    servername: time.is
+    servername: xx.jimobenpao.com
     network: ws
     ws-opts:
       path: /
       headers:
-        Host: shs111.kejixiaoqi666.store
-  - name: "爬节点09-vless-6ms"
-    type: vless
-    server: www.speedtest.net
-    port: 8443
-    uuid: ccbe6b7c-9264-40c4-8bc1-ef8f6205d7a4
-    udp: true
-    tls: true
-    servername: hetzner-4.access.name.ng
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: hetzner-4.access.name.ng
-  - name: "爬节点10-vless-7ms"
-    type: vless
-    server: saas.sin.fan
-    port: 443
-    uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
-    udp: true
-    tls: true
-    servername: v1-24z.pages.dev
-    network: ws
-    ws-opts:
-      path: /fp=chrome
-      headers:
-        Host: v1-24z.pages.dev
+        Host: xx.jimobenpao.com
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-trojan-213ms"
-      - "爬节点02-trojan-215ms"
-      - "爬节点03-vless-527ms"
-      - "爬节点04-vless-3ms"
-      - "爬节点05-trojan-4ms"
-      - "爬节点06-vless-4ms"
-      - "爬节点07-vless-4ms"
-      - "爬节点08-vmess-6ms"
-      - "爬节点09-vless-6ms"
-      - "爬节点10-vless-7ms"
+      - "爬节点01-vless-134ms"
+      - "爬节点02-vless-425ms"
+      - "爬节点03-vless-426ms"
+      - "爬节点04-vless-601ms"
+      - "爬节点05-vless-880ms"
+      - "爬节点06-vless-1227ms"
       - DIRECT
 rules:
   - MATCH,PROXY
