@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-26T07:16:52.252003+00:00",
+ "updated_utc": "2026-12-26T07:43:18.555856+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -59,38 +59,38 @@
   "vless_vmess"
  ],
  "found": 897,
- "parsed": 83,
- "alive": 57,
- "dropped_not_china_ok": 814,
+ "parsed": 84,
+ "alive": 58,
+ "dropped_not_china_ok": 813,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 9,
+ "real_alive": 8,
  "mihomo_error": null,
- "kept": 9,
+ "kept": 8,
  "kept_detail": [
   {
-   "ms": 117,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
-  },
-  {
-   "ms": 125,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
-  },
-  {
-   "ms": 365,
-   "proto": "vless",
-   "asia": false,
-   "name": "✅@vmessprotocol"
-  },
-  {
-   "ms": 398,
+   "ms": 149,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 169,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 244,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
+  },
+  {
+   "ms": 248,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
    "ms": 409,
@@ -99,13 +99,13 @@
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 618,
+   "ms": 411,
    "proto": "vless",
    "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
+   "name": "✅@vmessprotocol"
   },
   {
-   "ms": 726,
+   "ms": 701,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
@@ -115,12 +115,6 @@
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
-  },
-  {
-   "ms": 1142,
-   "proto": "vless",
-   "asia": false,
-   "name": "@ConfigV2RayNG"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
