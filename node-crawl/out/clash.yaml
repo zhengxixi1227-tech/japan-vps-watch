@@ -1,31 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-231ms"
-    type: vless
-    server: www.fiverr.com
-    port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-    udp: true
-    tls: true
-    servername: xx.jimobenpao.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点02-vless-268ms"
-    type: vless
-    server: icook.hk
-    port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-    udp: true
-    tls: true
-    servername: xx.jimobenpao.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点03-vless-305ms"
+  - name: "爬节点01-vless-119ms"
     type: vless
     server: aws52-f20e.ir-learn.com
     port: 443
@@ -38,7 +12,7 @@ proxies:
       path: /Cpanel/Api/Logs/key=ia27a37ly3zhw4mimwjrbihd380fq704xnto3kdu6g4xk1d4gm5fe8e82k41me1q
       headers:
         Host: aws52-f20e.ir-learn.com
-  - name: "爬节点04-vless-331ms"
+  - name: "爬节点02-vless-174ms"
     type: vless
     server: aws21-d83b.ir-learn.com
     port: 443
@@ -51,9 +25,9 @@ proxies:
       path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
       headers:
         Host: aws21-d83b.ir-learn.com
-  - name: "爬节点05-vless-334ms"
+  - name: "爬节点03-vless-273ms"
     type: vless
-    server: www.npmjs.com
+    server: www.fiverr.com
     port: 443
     uuid: 54a84681-99f5-4cff-b42a-832746b0877d
     udp: true
@@ -64,15 +38,7 @@ proxies:
       path: /
       headers:
         Host: xx.jimobenpao.com
-  - name: "爬节点06-trojan-763ms"
-    type: trojan
-    server: sclass-c2.catcat321.com
-    port: 20003
-    password: "ca71cf46-cebd-42f1-8c1f-42f60dac6246"
-    sni: sclass-c2.catcat321.com
-    udp: true
-    skip-cert-verify: true
-  - name: "爬节点07-vless-778ms"
+  - name: "爬节点04-vless-305ms"
     type: vless
     server: icook.hk
     port: 443
@@ -85,20 +51,7 @@ proxies:
       path: /
       headers:
         Host: xx.jimobenpao.com
-  - name: "爬节点08-vless-784ms"
-    type: vless
-    server: b555a3t.de17.dunmore.icu
-    port: 443
-    uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
-    udp: true
-    tls: true
-    servername: b555a3t.de17.dunmore.icu
-    network: tcp
-    reality-opts:
-      public-key: IVZ-JmJkXnYqO7wRyaQC-fia2pP0Y9gwVbcuuEc7tnA
-      short-id: d27691e9594ce748
-    client-fingerprint: firefox
-  - name: "爬节点09-vless-819ms"
+  - name: "爬节点05-vless-685ms"
     type: vless
     server: aws29-7363.ir-learn.com
     port: 443
@@ -111,33 +64,80 @@ proxies:
       path: /Cpanel/Api/Logs/key=a9sfbeve1qauyw5o24ckz57l5yfy7g37fgtyhmr416m7jpuk7154e8759o01elo4
       headers:
         Host: aws29-7363.ir-learn.com
-  - name: "爬节点10-vless-1089ms"
+  - name: "爬节点06-trojan-905ms"
+    type: trojan
+    server: sclass-c2.catcat321.com
+    port: 20003
+    password: "ca71cf46-cebd-42f1-8c1f-42f60dac6246"
+    sni: sclass-c2.catcat321.com
+    udp: true
+    skip-cert-verify: true
+  - name: "爬节点07-vless-2244ms"
     type: vless
-    server: c3c488t.de27.hopnode.icu
+    server: icook.hk
     port: 443
-    uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
     udp: true
     tls: true
-    servername: c3c488t.de27.hopnode.icu
+    servername: xx.jimobenpao.com
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: xx.jimobenpao.com
+  - name: "爬节点08-vless-3136ms"
+    type: vless
+    server: b555a3t.de17.dunmore.icu
+    port: 443
+    uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
+    udp: true
+    tls: true
+    servername: b555a3t.de17.dunmore.icu
     network: tcp
     reality-opts:
-      public-key: Zk12GHYB5_2cNFgJuHRQCN_VGIZfO7qhBuPsRlabalg
-      short-id: 755b0495328ac861
-    client-fingerprint: chrome
+      public-key: IVZ-JmJkXnYqO7wRyaQC-fia2pP0Y9gwVbcuuEc7tnA
+      short-id: d27691e9594ce748
+    client-fingerprint: firefox
+  - name: "爬节点09-vless-3437ms"
+    type: vless
+    server: cdn.playremote.stream
+    port: 443
+    uuid: 00000000-0000-0001-0000-000000000000
+    udp: true
+    tls: true
+    servername: cdn.playremote.stream
+    network: ws
+    ws-opts:
+      path: /session-ws
+      headers:
+        Host: cdn.playremote.stream
+  - name: "爬节点10-vless-4847ms"
+    type: vless
+    server: news.zoom.us
+    port: 2096
+    uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
+    udp: true
+    tls: true
+    servername: specialforces.asia
+    network: ws
+    ws-opts:
+      path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
+      headers:
+        Host: specialforces.asia
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-231ms"
-      - "爬节点02-vless-268ms"
-      - "爬节点03-vless-305ms"
-      - "爬节点04-vless-331ms"
-      - "爬节点05-vless-334ms"
-      - "爬节点06-trojan-763ms"
-      - "爬节点07-vless-778ms"
-      - "爬节点08-vless-784ms"
-      - "爬节点09-vless-819ms"
-      - "爬节点10-vless-1089ms"
+      - "爬节点01-vless-119ms"
+      - "爬节点02-vless-174ms"
+      - "爬节点03-vless-273ms"
+      - "爬节点04-vless-305ms"
+      - "爬节点05-vless-685ms"
+      - "爬节点06-trojan-905ms"
+      - "爬节点07-vless-2244ms"
+      - "爬节点08-vless-3136ms"
+      - "爬节点09-vless-3437ms"
+      - "爬节点10-vless-4847ms"
       - DIRECT
 rules:
   - MATCH,PROXY
