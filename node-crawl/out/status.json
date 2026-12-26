@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-26T04:09:35.246070+00:00",
+ "updated_utc": "2026-12-26T04:36:04.478359+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -64,22 +64,10 @@
  "dropped_not_china_ok": 814,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 15,
+ "real_alive": 9,
  "mihomo_error": null,
- "kept": 10,
+ "kept": 9,
  "kept_detail": [
-  {
-   "ms": 88,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 110,
-   "proto": "vless",
-   "asia": false,
-   "name": "✅@vmessprotocol"
-  },
   {
    "ms": 113,
    "proto": "vless",
@@ -87,46 +75,52 @@
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 178,
+   "ms": 138,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
+  },
+  {
+   "ms": 148,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
+  },
+  {
+   "ms": 309,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 217,
+   "ms": 376,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 308,
+   "ms": 416,
+   "proto": "vless",
+   "asia": false,
+   "name": "✅@vmessprotocol"
+  },
+  {
+   "ms": 652,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 346,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
-  },
-  {
-   "ms": 347,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
-  },
-  {
-   "ms": 467,
+   "ms": 744,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 482,
+   "ms": 847,
    "proto": "vless",
    "asia": false,
-   "name": "@ConfigV2RayNG"
+   "name": "✅@vmessprotocol"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
