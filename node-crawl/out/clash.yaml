@@ -1,83 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-130ms"
-    type: vless
-    server: www.digitalocean.com
-    port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-    udp: true
-    tls: true
-    servername: xx.jimobenpao.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点02-vless-143ms"
-    type: vless
-    server: icook.hk
-    port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-    udp: true
-    tls: true
-    servername: xx.jimobenpao.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点03-vless-175ms"
-    type: vless
-    server: www.fiverr.com
-    port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-    udp: true
-    tls: true
-    servername: xx.jimobenpao.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点04-vless-221ms"
-    type: vless
-    server: www.fiverr.com
-    port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-    udp: true
-    tls: true
-    servername: xx.jimobenpao.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点05-vless-237ms"
-    type: vless
-    server: www.npmjs.com
-    port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-    udp: true
-    tls: true
-    servername: xx.jimobenpao.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点06-vless-249ms"
-    type: vless
-    server: www.fiverr.com
-    port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-    udp: true
-    tls: true
-    servername: xx.jimobenpao.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点07-vless-340ms"
+  - name: "爬节点01-vless-151ms"
     type: vless
     server: aws52-f20e.ir-learn.com
     port: 443
@@ -90,7 +12,7 @@ proxies:
       path: /Cpanel/Api/Logs/key=ia27a37ly3zhw4mimwjrbihd380fq704xnto3kdu6g4xk1d4gm5fe8e82k41me1q
       headers:
         Host: aws52-f20e.ir-learn.com
-  - name: "爬节点08-vless-413ms"
+  - name: "爬节点02-vless-185ms"
     type: vless
     server: aws21-d83b.ir-learn.com
     port: 443
@@ -103,15 +25,7 @@ proxies:
       path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
       headers:
         Host: aws21-d83b.ir-learn.com
-  - name: "爬节点09-trojan-756ms"
-    type: trojan
-    server: sclass-c2.catcat321.com
-    port: 20003
-    password: "ca71cf46-cebd-42f1-8c1f-42f60dac6246"
-    sni: sclass-c2.catcat321.com
-    udp: true
-    skip-cert-verify: true
-  - name: "爬节点10-vless-866ms"
+  - name: "爬节点03-vless-650ms"
     type: vless
     server: aws29-7363.ir-learn.com
     port: 443
@@ -124,20 +38,64 @@ proxies:
       path: /Cpanel/Api/Logs/key=a9sfbeve1qauyw5o24ckz57l5yfy7g37fgtyhmr416m7jpuk7154e8759o01elo4
       headers:
         Host: aws29-7363.ir-learn.com
+  - name: "爬节点04-vless-737ms"
+    type: vless
+    server: relieved-alexia-voice-google-7eb68f94.koyeb.app
+    port: 443
+    uuid: 640943ce-18c9-4136-bc26-edd525292e1a
+    udp: true
+    tls: true
+    servername: relieved-alexia-voice-google-7eb68f94.koyeb.app
+    network: ws
+    ws-opts:
+      path: /vless
+      headers:
+        Host: relieved-alexia-voice-google-7eb68f94.koyeb.app
+  - name: "爬节点05-trojan-864ms"
+    type: trojan
+    server: sclass-c2.catcat321.com
+    port: 20003
+    password: "ca71cf46-cebd-42f1-8c1f-42f60dac6246"
+    sni: sclass-c2.catcat321.com
+    udp: true
+    skip-cert-verify: true
+  - name: "爬节点06-vless-2066ms"
+    type: vless
+    server: cdn.playremote.stream
+    port: 443
+    uuid: 00000000-0000-0001-0000-000000000000
+    udp: true
+    tls: true
+    servername: cdn.playremote.stream
+    network: ws
+    ws-opts:
+      path: /session-ws
+      headers:
+        Host: cdn.playremote.stream
+  - name: "爬节点07-vless-3365ms"
+    type: vless
+    server: www.digitalocean.com
+    port: 443
+    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+    udp: true
+    tls: true
+    servername: xx.jimobenpao.com
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: xx.jimobenpao.com
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-130ms"
-      - "爬节点02-vless-143ms"
-      - "爬节点03-vless-175ms"
-      - "爬节点04-vless-221ms"
-      - "爬节点05-vless-237ms"
-      - "爬节点06-vless-249ms"
-      - "爬节点07-vless-340ms"
-      - "爬节点08-vless-413ms"
-      - "爬节点09-trojan-756ms"
-      - "爬节点10-vless-866ms"
+      - "爬节点01-vless-151ms"
+      - "爬节点02-vless-185ms"
+      - "爬节点03-vless-650ms"
+      - "爬节点04-vless-737ms"
+      - "爬节点05-trojan-864ms"
+      - "爬节点06-vless-2066ms"
+      - "爬节点07-vless-3365ms"
       - DIRECT
 rules:
   - MATCH,PROXY
