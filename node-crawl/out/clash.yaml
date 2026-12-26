@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-129ms"
+  - name: "爬节点01-vless-286ms"
     type: vless
     server: www.fiverr.com
     port: 443
@@ -12,20 +12,7 @@ proxies:
       path: /
       headers:
         Host: xx.jimobenpao.com
-  - name: "爬节点02-vless-154ms"
-    type: vless
-    server: icook.hk
-    port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-    udp: true
-    tls: true
-    servername: xx.jimobenpao.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点03-vless-158ms"
+  - name: "爬节点02-vless-313ms"
     type: vless
     server: quasarzone.com
     port: 443
@@ -38,33 +25,7 @@ proxies:
       path: /
       headers:
         Host: xx.jimobenpao.com
-  - name: "爬节点04-vless-161ms"
-    type: vless
-    server: www.fiverr.com
-    port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-    udp: true
-    tls: true
-    servername: xx.jimobenpao.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点05-vless-217ms"
-    type: vless
-    server: www.price.com.hk
-    port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-    udp: true
-    tls: true
-    servername: xx.jimobenpao.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点06-vless-358ms"
+  - name: "爬节点03-vless-397ms"
     type: vless
     server: aws52-f20e.ir-learn.com
     port: 443
@@ -77,7 +38,7 @@ proxies:
       path: /Cpanel/Api/Logs/key=ia27a37ly3zhw4mimwjrbihd380fq704xnto3kdu6g4xk1d4gm5fe8e82k41me1q
       headers:
         Host: aws52-f20e.ir-learn.com
-  - name: "爬节点07-vless-368ms"
+  - name: "爬节点04-vless-405ms"
     type: vless
     server: aws21-d83b.ir-learn.com
     port: 443
@@ -90,7 +51,7 @@ proxies:
       path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
       headers:
         Host: aws21-d83b.ir-learn.com
-  - name: "爬节点08-trojan-700ms"
+  - name: "爬节点05-trojan-863ms"
     type: trojan
     server: sclass-c2.catcat321.com
     port: 20003
@@ -98,7 +59,7 @@ proxies:
     sni: sclass-c2.catcat321.com
     udp: true
     skip-cert-verify: true
-  - name: "爬节点09-vless-823ms"
+  - name: "爬节点06-vless-907ms"
     type: vless
     server: aws29-7363.ir-learn.com
     port: 443
@@ -111,33 +72,72 @@ proxies:
       path: /Cpanel/Api/Logs/key=a9sfbeve1qauyw5o24ckz57l5yfy7g37fgtyhmr416m7jpuk7154e8759o01elo4
       headers:
         Host: aws29-7363.ir-learn.com
-  - name: "爬节点10-vless-1084ms"
+  - name: "爬节点07-vless-1054ms"
     type: vless
-    server: c3c488t.de27.hopnode.icu
+    server: www.digitalocean.com
     port: 443
-    uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
     udp: true
     tls: true
-    servername: c3c488t.de27.hopnode.icu
-    network: tcp
-    reality-opts:
-      public-key: Zk12GHYB5_2cNFgJuHRQCN_VGIZfO7qhBuPsRlabalg
-      short-id: 755b0495328ac861
-    client-fingerprint: chrome
+    servername: xx.jimobenpao.com
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: xx.jimobenpao.com
+  - name: "爬节点08-vless-1097ms"
+    type: vless
+    server: www.fiverr.com
+    port: 443
+    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+    udp: true
+    tls: true
+    servername: xx.jimobenpao.com
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: xx.jimobenpao.com
+  - name: "爬节点09-vless-1265ms"
+    type: vless
+    server: cdn.playremote.stream
+    port: 443
+    uuid: 00000000-0000-0001-0000-000000000000
+    udp: true
+    tls: true
+    servername: cdn.playremote.stream
+    network: ws
+    ws-opts:
+      path: /session-ws
+      headers:
+        Host: cdn.playremote.stream
+  - name: "爬节点10-vless-2539ms"
+    type: vless
+    server: www.price.com.hk
+    port: 443
+    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+    udp: true
+    tls: true
+    servername: xx.jimobenpao.com
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: xx.jimobenpao.com
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-129ms"
-      - "爬节点02-vless-154ms"
-      - "爬节点03-vless-158ms"
-      - "爬节点04-vless-161ms"
-      - "爬节点05-vless-217ms"
-      - "爬节点06-vless-358ms"
-      - "爬节点07-vless-368ms"
-      - "爬节点08-trojan-700ms"
-      - "爬节点09-vless-823ms"
-      - "爬节点10-vless-1084ms"
+      - "爬节点01-vless-286ms"
+      - "爬节点02-vless-313ms"
+      - "爬节点03-vless-397ms"
+      - "爬节点04-vless-405ms"
+      - "爬节点05-trojan-863ms"
+      - "爬节点06-vless-907ms"
+      - "爬节点07-vless-1054ms"
+      - "爬节点08-vless-1097ms"
+      - "爬节点09-vless-1265ms"
+      - "爬节点10-vless-2539ms"
       - DIRECT
 rules:
   - MATCH,PROXY

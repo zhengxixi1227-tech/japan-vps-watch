@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-26T12:33:57.923654+00:00",
+ "updated_utc": "2026-12-26T12:59:52.778806+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -64,69 +64,69 @@
  "dropped_not_china_ok": 971,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 18,
+ "real_alive": 14,
  "mihomo_error": null,
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 129,
+   "ms": 286,
    "proto": "vless",
    "asia": false,
    "name": "美国(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 154,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 158,
+   "ms": 313,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 161,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 217,
-   "proto": "vless",
-   "asia": false,
-   "name": "美国(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 358,
+   "ms": 397,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 368,
+   "ms": 405,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 700,
+   "ms": 863,
    "proto": "trojan",
    "asia": false,
    "name": "🌐 其他 01"
   },
   {
-   "ms": 823,
+   "ms": 907,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 1084,
+   "ms": 1054,
    "proto": "vless",
    "asia": false,
-   "name": "荷兰(yudou99.com 玉豆分享)"
+   "name": "美国(yudou99.com 玉豆分享)"
+  },
+  {
+   "ms": 1097,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 1265,
+   "proto": "vless",
+   "asia": false,
+   "name": "俄罗斯(yudou99.com 玉豆分享)"
+  },
+  {
+   "ms": 2539,
+   "proto": "vless",
+   "asia": false,
+   "name": "美国(yudou99.com 玉豆分享)"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
