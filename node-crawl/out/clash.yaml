@@ -1,47 +1,44 @@
 proxies:
-  - name: "爬节点01-trojan-238ms"
-    type: trojan
-    server: zhilegelian444.bpca2026.top
-    port: 443
-    password: "918cca0d-641f-4160-b3d2-1e48c15d1dd0"
-    sni: zhilegelian444.bpca2026.top
-    udp: true
-    skip-cert-verify: true
-  - name: "爬节点02-trojan-253ms"
-    type: trojan
-    server: zhilegelian444.bpca2026.top
-    port: 443
-    password: "918cca0d-641f-4160-b3d2-1e48c15d1dd0"
-    sni: zhilegelian444.bpca2026.top
-    udp: true
-    skip-cert-verify: true
-  - name: "爬节点03-vless-563ms"
+  - name: "爬节点01-vless-117ms"
     type: vless
-    server: cf.3666888.xyz
+    server: aws36-dec3.ir-learn.com
     port: 443
-    uuid: 5e610f80-fc6a-479d-8621-b672355b96a1
+    uuid: 9015c509-fcfe-46b9-b417-cebac4a0273b
     udp: true
     tls: true
-    servername: cf-1rm.pages.dev
+    servername: aws36-dec3.ir-learn.com
     network: ws
     ws-opts:
-      path: /
+      path: /Cpanel/Api/Logs/key=ai6vmhp33s654tgkqkt6iswsb1v3p4my2ootmzy8tpuo7wuxc5j18t30a5aldjud
       headers:
-        Host: cf.3666888.xyz
-  - name: "爬节点04-vless-5ms"
+        Host: aws36-dec3.ir-learn.com
+  - name: "爬节点02-vless-125ms"
     type: vless
-    server: www.shopify.com
-    port: 2083
-    uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
+    server: aws18-b40e.ir-learn.com
+    port: 443
+    uuid: 1966b41c-2b1d-4377-96b4-be1fcf9d7adf
     udp: true
     tls: true
-    servername: v2-eh2.pages.dev
+    servername: aws18-b40e.ir-learn.com
     network: ws
     ws-opts:
-      path: /
+      path: /Cpanel/Api/Logs/key=0i1g2k5967pft1o6e2822fmv7edbdlr5y41ikxu3f0abqebej5xweuvlntkf1g22
       headers:
-        Host: v2-eh2.pages.dev
-  - name: "爬节点05-vless-8ms"
+        Host: aws18-b40e.ir-learn.com
+  - name: "爬节点03-vless-365ms"
+    type: vless
+    server: aws52-f20e.ir-learn.com
+    port: 443
+    uuid: 2818bf9f-edde-4fe2-aeb0-dd76ab33abb5
+    udp: true
+    tls: true
+    servername: aws52-f20e.ir-learn.com
+    network: ws
+    ws-opts:
+      path: /Cpanel/Api/Logs/key=ia27a37ly3zhw4mimwjrbihd380fq704xnto3kdu6g4xk1d4gm5fe8e82k41me1q
+      headers:
+        Host: aws52-f20e.ir-learn.com
+  - name: "爬节点04-vless-398ms"
     type: vless
     server: www.fiverr.com
     port: 443
@@ -54,9 +51,22 @@ proxies:
       path: /
       headers:
         Host: xx.jimobenpao.com
-  - name: "爬节点06-vless-11ms"
+  - name: "爬节点05-vless-409ms"
     type: vless
-    server: www.fiverr.com
+    server: aws21-d83b.ir-learn.com
+    port: 443
+    uuid: f08dd7d5-13d4-4bfa-9796-248feb4d1796
+    udp: true
+    tls: true
+    servername: aws21-d83b.ir-learn.com
+    network: ws
+    ws-opts:
+      path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
+      headers:
+        Host: aws21-d83b.ir-learn.com
+  - name: "爬节点06-vless-618ms"
+    type: vless
+    server: icook.hk
     port: 443
     uuid: 54a84681-99f5-4cff-b42a-832746b0877d
     udp: true
@@ -67,9 +77,9 @@ proxies:
       path: /
       headers:
         Host: xx.jimobenpao.com
-  - name: "爬节点07-vless-12ms"
+  - name: "爬节点07-vless-726ms"
     type: vless
-    server: www.npmjs.com
+    server: quasarzone.com
     port: 443
     uuid: 54a84681-99f5-4cff-b42a-832746b0877d
     udp: true
@@ -80,61 +90,45 @@ proxies:
       path: /
       headers:
         Host: xx.jimobenpao.com
-  - name: "爬节点08-vmess-13ms"
-    type: vmess
-    server: time.is
-    port: 443
-    uuid: b526926d-1474-4f41-985e-8b877cb840cd
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: time.is
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: shs111.kejixiaoqi666.store
-  - name: "爬节点09-vless-13ms"
+  - name: "爬节点08-vless-840ms"
     type: vless
-    server: epam.com
+    server: aws29-7363.ir-learn.com
     port: 443
-    uuid: cced2d3b-9840-4579-a6b3-5de365f3bf50
+    uuid: 83c0cc10-b3d8-4480-9800-4de3cdffa8fa
     udp: true
     tls: true
-    servername: wallweb6.pages.dev
+    servername: aws29-7363.ir-learn.com
     network: ws
     ws-opts:
-      path: /
+      path: /Cpanel/Api/Logs/key=a9sfbeve1qauyw5o24ckz57l5yfy7g37fgtyhmr416m7jpuk7154e8759o01elo4
       headers:
-        Host: wallweb6.pages.dev
-  - name: "爬节点10-vless-14ms"
+        Host: aws29-7363.ir-learn.com
+  - name: "爬节点09-vless-1142ms"
     type: vless
-    server: www.shopify.com
-    port: 2083
-    uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
+    server: b555a3t.de17.dunmore.icu
+    port: 443
+    uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
     udp: true
     tls: true
-    servername: v2-eh2.pages.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: www.shopify.com
+    servername: b555a3t.de17.dunmore.icu
+    network: tcp
+    reality-opts:
+      public-key: IVZ-JmJkXnYqO7wRyaQC-fia2pP0Y9gwVbcuuEc7tnA
+      short-id: d27691e9594ce748
+    client-fingerprint: firefox
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-trojan-238ms"
-      - "爬节点02-trojan-253ms"
-      - "爬节点03-vless-563ms"
-      - "爬节点04-vless-5ms"
-      - "爬节点05-vless-8ms"
-      - "爬节点06-vless-11ms"
-      - "爬节点07-vless-12ms"
-      - "爬节点08-vmess-13ms"
-      - "爬节点09-vless-13ms"
-      - "爬节点10-vless-14ms"
+      - "爬节点01-vless-117ms"
+      - "爬节点02-vless-125ms"
+      - "爬节点03-vless-365ms"
+      - "爬节点04-vless-398ms"
+      - "爬节点05-vless-409ms"
+      - "爬节点06-vless-618ms"
+      - "爬节点07-vless-726ms"
+      - "爬节点08-vless-840ms"
+      - "爬节点09-vless-1142ms"
       - DIRECT
 rules:
   - MATCH,PROXY
