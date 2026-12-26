@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-151ms"
+  - name: "爬节点01-vless-201ms"
     type: vless
     server: aws52-f20e.ir-learn.com
     port: 443
@@ -12,7 +12,7 @@ proxies:
       path: /Cpanel/Api/Logs/key=ia27a37ly3zhw4mimwjrbihd380fq704xnto3kdu6g4xk1d4gm5fe8e82k41me1q
       headers:
         Host: aws52-f20e.ir-learn.com
-  - name: "爬节点02-vless-185ms"
+  - name: "爬节点02-vless-243ms"
     type: vless
     server: aws21-d83b.ir-learn.com
     port: 443
@@ -25,7 +25,20 @@ proxies:
       path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
       headers:
         Host: aws21-d83b.ir-learn.com
-  - name: "爬节点03-vless-650ms"
+  - name: "爬节点03-vless-508ms"
+    type: vless
+    server: icook.hk
+    port: 443
+    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+    udp: true
+    tls: true
+    servername: xx.jimobenpao.com
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: xx.jimobenpao.com
+  - name: "爬节点04-vless-745ms"
     type: vless
     server: aws29-7363.ir-learn.com
     port: 443
@@ -38,41 +51,7 @@ proxies:
       path: /Cpanel/Api/Logs/key=a9sfbeve1qauyw5o24ckz57l5yfy7g37fgtyhmr416m7jpuk7154e8759o01elo4
       headers:
         Host: aws29-7363.ir-learn.com
-  - name: "爬节点04-vless-737ms"
-    type: vless
-    server: relieved-alexia-voice-google-7eb68f94.koyeb.app
-    port: 443
-    uuid: 640943ce-18c9-4136-bc26-edd525292e1a
-    udp: true
-    tls: true
-    servername: relieved-alexia-voice-google-7eb68f94.koyeb.app
-    network: ws
-    ws-opts:
-      path: /vless
-      headers:
-        Host: relieved-alexia-voice-google-7eb68f94.koyeb.app
-  - name: "爬节点05-trojan-864ms"
-    type: trojan
-    server: sclass-c2.catcat321.com
-    port: 20003
-    password: "ca71cf46-cebd-42f1-8c1f-42f60dac6246"
-    sni: sclass-c2.catcat321.com
-    udp: true
-    skip-cert-verify: true
-  - name: "爬节点06-vless-2066ms"
-    type: vless
-    server: cdn.playremote.stream
-    port: 443
-    uuid: 00000000-0000-0001-0000-000000000000
-    udp: true
-    tls: true
-    servername: cdn.playremote.stream
-    network: ws
-    ws-opts:
-      path: /session-ws
-      headers:
-        Host: cdn.playremote.stream
-  - name: "爬节点07-vless-3365ms"
+  - name: "爬节点05-vless-787ms"
     type: vless
     server: www.digitalocean.com
     port: 443
@@ -85,17 +64,66 @@ proxies:
       path: /
       headers:
         Host: xx.jimobenpao.com
+  - name: "爬节点06-trojan-879ms"
+    type: trojan
+    server: sclass-c2.catcat321.com
+    port: 20003
+    password: "ca71cf46-cebd-42f1-8c1f-42f60dac6246"
+    sni: sclass-c2.catcat321.com
+    udp: true
+    skip-cert-verify: true
+  - name: "爬节点07-vless-1062ms"
+    type: vless
+    server: cdn.playremote.stream
+    port: 443
+    uuid: 00000000-0000-0001-0000-000000000000
+    udp: true
+    tls: true
+    servername: cdn.playremote.stream
+    network: ws
+    ws-opts:
+      path: /session-ws
+      headers:
+        Host: cdn.playremote.stream
+  - name: "爬节点08-vless-1171ms"
+    type: vless
+    server: www.price.com.hk
+    port: 443
+    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+    udp: true
+    tls: true
+    servername: xx.jimobenpao.com
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: xx.jimobenpao.com
+  - name: "爬节点09-vless-3645ms"
+    type: vless
+    server: news.zoom.us
+    port: 2096
+    uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
+    udp: true
+    tls: true
+    servername: specialforces.asia
+    network: ws
+    ws-opts:
+      path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
+      headers:
+        Host: specialforces.asia
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-151ms"
-      - "爬节点02-vless-185ms"
-      - "爬节点03-vless-650ms"
-      - "爬节点04-vless-737ms"
-      - "爬节点05-trojan-864ms"
-      - "爬节点06-vless-2066ms"
-      - "爬节点07-vless-3365ms"
+      - "爬节点01-vless-201ms"
+      - "爬节点02-vless-243ms"
+      - "爬节点03-vless-508ms"
+      - "爬节点04-vless-745ms"
+      - "爬节点05-vless-787ms"
+      - "爬节点06-trojan-879ms"
+      - "爬节点07-vless-1062ms"
+      - "爬节点08-vless-1171ms"
+      - "爬节点09-vless-3645ms"
       - DIRECT
 rules:
   - MATCH,PROXY
