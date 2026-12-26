@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(16)",
-      "checked_utc": "2026-12-26T10:46:57Z",
+      "checked_utc": "2026-12-26T17:09:10Z",
       "url": "https://vpsfree.io",
       "slots": 16
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-26T10:46:58Z",
+      "checked_utc": "2026-12-26T17:09:11Z",
       "error": "<urlopen error [Errno -5] No address associated with hostname>"
     }
   },
@@ -38,6 +38,7 @@
     "gh/AnaaySampat_jarvis",
     "gh/AndrewAvery7_promptspend",
     "gh/AndrewGBest_Bilby",
+    "gh/AppaYiipYiip_encore_public_staging",
     "gh/Aqalaton_kaspa_browser",
     "gh/Aqalaton_kasweave_browser",
     "gh/ArchAngelAries_tesl_forge",
@@ -139,6 +140,8 @@
     "gh/NotAisu_allyward",
     "gh/OSULZER_osulzer_mailbrain",
     "gh/OmKardile_gpt4free_server",
+    "gh/OmiShift121_free_macos_vps",
+    "gh/OpenRootdev_toolindex",
     "gh/PacifAIst_postqpn",
     "gh/Pawdroid_Free_servers",
     "gh/Perkybeet_noust",
@@ -357,6 +360,7 @@
     "gh/hamza_ansari_6515_My_Video_Player",
     "gh/hapis1703_wowcloud",
     "gh/harryin09_labs_oracle_a1_always_free_provisioner",
+    "gh/hasakinek_vps_novnc",
     "gh/heliousio_helious_mcp",
     "gh/hi_godot_godot_ai",
     "gh/highsoul_studio_function_fever_music",
@@ -397,6 +401,7 @@
     "gh/konka0812_altare_free_vps_tutorial",
     "gh/kumar_miskin_tools",
     "gh/kusanagi_ventures_taoswap_sdk",
+    "gh/langtutocdai_botops_lab_lead_magnets",
     "gh/launchwren_launchwren_mcp",
     "gh/laurensiusjonathan_ID_Nara_Clipper",
     "gh/lavkeshdwivedi_geo_pulse",
@@ -442,6 +447,7 @@
     "gh/mehandi_gtm_n8n_self_hosting_free",
     "gh/mehran_tab_free_vps",
     "gh/mehran_tab_free_vps2",
+    "gh/merlhn_ehliyet",
     "gh/mhrikram_globring_backend",
     "gh/mifsopo1_MifBlender",
     "gh/mimnets_open_source_print_server",
@@ -573,6 +579,7 @@
     "gh/suhanix07_order_book_engine",
     "gh/sunnthaha_vps_novnc",
     "gh/supercorp_ai_superci",
+    "gh/supremeinferno_earthlapse",
     "gh/svandam1988_ordinex_mcp",
     "gh/swayvil_freebox_mcp_stack",
     "gh/syedayeshulhassanbukhari_FLEX_MCP",
@@ -581,6 +588,7 @@
     "gh/techclin_unified_vps_panel_multi_language",
     "gh/techclin_vps_autoscript",
     "gh/teguhrianto_cepot_agent",
+    "gh/tghasemi1389_maker_FreeVps",
     "gh/theantipopau_Forgeframe",
     "gh/thekannen_worldmap_mcp",
     "gh/themaire_oracle_cloud_free_vps_iac",
@@ -598,6 +606,7 @@
     "gh/tonhowtf_omniget",
     "gh/toolcallsdev_tapedeck",
     "gh/trkiendz2011_max_vps_android",
+    "gh/trranvankhoi_TrainAI",
     "gh/truongbang_social_content_mcp",
     "gh/tuhinxmirza_BROWSER_VPS",
     "gh/tulkun001_Sing_Box_Pro",
@@ -1648,6 +1657,14 @@
     "let/https_lowendtalk_com_discussion_225565_looking_for_a_10_month_dedicated_server",
     "let/https_lowendtalk_com_discussion_225567_wtb_colocrossing_ccs_i7_6700k_32g_2_2tb_ssd_40tb_la_150_year",
     "let/https_lowendtalk_com_discussion_225568_has_anyone_039_s_dartnode_vps_i_o_issue_been_resolved_yet",
+    "let/https_lowendtalk_com_discussion_225573_hostq_free_open_source_hosting_panel_for_1_gb_vpses_agpl_beta_looking_for_feedback",
+    "let/https_lowendtalk_com_discussion_225574_looking_cheep_small_hosters_with_bandwidth_10gb_and_1gb_traffic_budget_7",
+    "let/https_lowendtalk_com_discussion_225575_small_french_host_here_what_would_stop_you_from_trying_us",
+    "let/https_lowendtalk_com_discussion_225577_sybil_free_until_jan_1_new_accounts_face_3_day_api_cooldown",
+    "let/https_lowendtalk_com_discussion_225579_free_vps_give_away",
+    "let/https_lowendtalk_com_discussion_225580_cheap_quarterly_vps_1_tb_storage_montreal_u_s_east_coast",
+    "let/https_lowendtalk_com_discussion_225581_feedback_wanted_upgrading_our_budget_vps_lineup_to_amd_epyc_enterprise_nvme_los_angeles_expans",
+    "let/https_lowendtalk_com_discussion_225582_wanted_vps_with_ipv4_from_46_245_0_0_16_europe_ripe_region",
     "stock/vpsfree",
     "x/2085951546618253495",
     "x/2125625627449704898",
@@ -2171,40 +2188,54 @@
       "url": "https://lowendtalk.com/discussion/225542/looking-for-free-vps-sponsorship-for-an-open-source-ai-research-project-8gb-ram-200gb-ssd",
       "reason": "paper match but no homepage URL in post",
       "text": "Looking for Free VPS Sponsorship for an Open-Source AI Research Project (8GB RAM / 200GB SSD)"
+    },
+    {
+      "id": "gh/trranvankhoi_TrainAI",
+      "date": "2026-12-26",
+      "url": "https://github.com/trranvankhoi/TrainAI",
+      "reason": "paper match but no homepage URL in post",
+      "text": "trranvankhoi/TrainAI Free VPS via GitHub Actions (bore mode)"
+    },
+    {
+      "id": "gh/hasakinek_vps_novnc",
+      "date": "2026-12-26",
+      "url": "https://github.com/hasakinek/vps-novnc",
+      "reason": "paper match but no homepage URL in post",
+      "text": "hasakinek/vps-novnc Free VPS via GitHub Actions (vnc mode)"
     }
   ],
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-26T10:46:54Z",
+      "checked_utc": "2026-12-26T17:09:06Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-26T10:46:56Z",
-      "posts_seen": 35
+      "checked_utc": "2026-12-26T17:09:09Z",
+      "posts_seen": 36
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-26T10:46:56Z",
+      "checked_utc": "2026-12-26T17:09:09Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-26T10:46:57Z",
+      "checked_utc": "2026-12-26T17:09:09Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-26T10:46:57Z",
+      "checked_utc": "2026-12-26T17:09:09Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-26T10:46:58Z",
+      "checked_utc": "2026-12-26T17:09:11Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-26T10:46:58Z",
+  "last_checked_utc": "2026-12-26T17:09:11Z",
   "new_leads_this_run": 0
 }
