@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-25T23:41:57.341700+00:00",
+ "updated_utc": "2026-12-26T00:08:48.126957+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -63,46 +63,70 @@
  "alive": 54,
  "dropped_not_china_ok": 811,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
- "tested": "mihomo-real-proxy",
- "real_alive": 6,
- "mihomo_error": null,
- "kept": 6,
+ "tested": "tcp-only-fallback",
+ "real_alive": null,
+ "mihomo_error": "HTTP Error 403: rate limit exceeded",
+ "kept": 10,
  "kept_detail": [
   {
-   "ms": 145,
+   "ms": 239,
+   "proto": "trojan",
+   "asia": true,
+   "name": "🇹🇼 台湾 01"
+  },
+  {
+   "ms": 244,
+   "proto": "trojan",
+   "asia": true,
+   "name": "台湾1|@ripaojiedian"
+  },
+  {
+   "ms": 573,
+   "proto": "vless",
+   "asia": true,
+   "name": "HK香港(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 6,
+   "proto": "trojan",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 6,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 223,
-   "proto": "vless",
+   "ms": 7,
+   "proto": "vmess",
    "asia": false,
-   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
+   "name": ""
   },
   {
-   "ms": 260,
+   "ms": 8,
    "proto": "vless",
    "asia": false,
-   "name": "🇨🇵کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
+   "name": "✅🍷@vless_vmess x | همه اپراتورها"
   },
   {
-   "ms": 379,
+   "ms": 12,
    "proto": "vless",
    "asia": false,
-   "name": "✅@vmessprotocol"
+   "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 399,
+   "ms": 12,
    "proto": "vless",
    "asia": false,
-   "name": "✅@vmessprotocol"
+   "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 835,
-   "proto": "vless",
+   "ms": 13,
+   "proto": "trojan",
    "asia": false,
-   "name": "✅@vmessprotocol"
+   "name": "CA加拿大(mibei77.com 米贝节点分享)"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
