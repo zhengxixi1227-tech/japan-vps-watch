@@ -1,9 +1,7 @@
 {
- "updated_utc": "2026-12-26T15:38:14.094743+00:00",
+ "updated_utc": "2026-12-26T16:05:02.318629+00:00",
  "sub_sources_ok": [
-  "haiwanai",
-  "ripaojiedian",
-  "DaBao-Lee"
+  "ripaojiedian"
  ],
  "channels_tried": [
   "MsV2ray",
@@ -58,75 +56,57 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 1080,
- "parsed": 111,
- "alive": 85,
- "dropped_not_china_ok": 969,
+ "found": 507,
+ "parsed": 50,
+ "alive": 29,
+ "dropped_not_china_ok": 457,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 15,
+ "real_alive": 7,
  "mihomo_error": null,
- "kept": 10,
+ "kept": 7,
  "kept_detail": [
   {
-   "ms": 270,
+   "ms": 148,
+   "proto": "vless",
+   "asia": false,
+   "name": "@ConfigV2RayNG"
+  },
+  {
+   "ms": 150,
+   "proto": "vless",
+   "asia": false,
+   "name": "@ConfigV2RayNG"
+  },
+  {
+   "ms": 370,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 293,
+   "ms": 377,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 423,
-   "proto": "vless",
-   "asia": false,
-   "name": "美国(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 797,
+   "ms": 838,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 837,
+   "ms": 1741,
    "proto": "vless",
    "asia": false,
-   "name": "荷兰(yudou99.com 玉豆分享)"
+   "name": "✅@vmessprotocol"
   },
   {
-   "ms": 843,
-   "proto": "trojan",
-   "asia": false,
-   "name": "🌐 其他 01"
-  },
-  {
-   "ms": 894,
+   "ms": 2334,
    "proto": "vless",
    "asia": false,
-   "name": "荷兰(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 1193,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 1425,
-   "proto": "vless",
-   "asia": false,
-   "name": "俄罗斯(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 1653,
-   "proto": "vless",
-   "asia": false,
-   "name": "荷兰(yudou99.com 玉豆分享)"
+   "name": "@ConfigV2RayNG"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
