@@ -35,6 +35,16 @@
 - 注意：invite code、GitHub account age
 - 摘要：441777523/softsky-ai-free-radar SoftSky 全球 AI 羊毛网 · 全球 AI & 云全免费资源雷达 | 6172+ 免费大模型 API / 白嫖 AI / 免绑卡额度 / 免费生图生视频 / 永久免费 VPS & GPU，每 10 分钟自动巡检更新
 
+## 2026-12-26 — gh/terminal_rty_vps_hunter
+
+- 来源：https://github.com/terminal-rty/vps-hunter
+- 官网：https://vps-hunter.ehsanrtyqwer0.workers.dev
+- 预检：pre-checked: anchor=free VPS,free vps,Free VPS
+- 地区：non-Asia/unknown
+- 配置：? RAM 
+- 注意：GitHub account age
+- 摘要：terminal-rty/vps-hunter Free VPS Hunter — live search and curated directory of free/cheap VPS and cloud providers
+
 ## 已知线索（已报过，不再重复提醒）
 
 - **VPSFree.io** — https://vpsfree.io — 荷兰阿姆斯特丹，1 核 / 192MB，邮箱注册、无 KYC，10 天一续（看广告）。2026-12-01 正在注册。
@@ -50,4 +60,4 @@
 - **skeet.cc.cd** — 免费 VPN 注册站，2026-12-01 仍挂着（Cloudflare 1033），等恢复。
 
 
-更新时间（UTC）：2026-12-14T16:36:23Z
+更新时间（UTC）：2026-12-26T21:16:23Z

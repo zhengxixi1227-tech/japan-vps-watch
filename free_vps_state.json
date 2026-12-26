@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(16)",
-      "checked_utc": "2026-12-26T17:09:10Z",
+      "checked_utc": "2026-12-26T21:16:22Z",
       "url": "https://vpsfree.io",
       "slots": 16
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-26T17:09:11Z",
+      "checked_utc": "2026-12-26T21:16:23Z",
       "error": "<urlopen error [Errno -5] No address associated with hostname>"
     }
   },
@@ -25,6 +25,7 @@
     "gh/1837620622_free_vps",
     "gh/1982savamorozov_Astra_Server",
     "gh/21xthSerenade_lumiaclip",
+    "gh/3bet_crawl_crawlhub_mcp",
     "gh/441777523_softsky_ai_free_radar",
     "gh/666break_vps_unit_cost_calculator",
     "gh/AIcivilization_dsh_model",
@@ -142,6 +143,7 @@
     "gh/OmKardile_gpt4free_server",
     "gh/OmiShift121_free_macos_vps",
     "gh/OpenRootdev_toolindex",
+    "gh/OstrichHatchet_mod_free_minecraft",
     "gh/PacifAIst_postqpn",
     "gh/Pawdroid_Free_servers",
     "gh/Perkybeet_noust",
@@ -182,6 +184,7 @@
     "gh/TeacherPinpoint_LocalSend",
     "gh/TeeScape_vps_guard",
     "gh/Terrich_hash_serverlab_web",
+    "gh/Thornclamemorialize_doors_script_auto_lockpick",
     "gh/TinkerHost_upptime_free_hosting_central_servers",
     "gh/TinkerHost_upptime_free_hosting_servers",
     "gh/Tomas_Platero_PiCode",
@@ -283,6 +286,7 @@
     "gh/chopmob_cloud_algovoi_agent_trust_bench",
     "gh/chris4aker_OfflineDAoC_LivingServer",
     "gh/cipheroute_clowder_ssh",
+    "gh/classactionhero_mcp_server",
     "gh/claytoncybersecurity_claytoncyber_mcp",
     "gh/cmgfender_factrack_server",
     "gh/cmgqx478_blastvps_no_kyc_pricing",
@@ -588,6 +592,7 @@
     "gh/techclin_unified_vps_panel_multi_language",
     "gh/techclin_vps_autoscript",
     "gh/teguhrianto_cepot_agent",
+    "gh/terminal_rty_vps_hunter",
     "gh/tghasemi1389_maker_FreeVps",
     "gh/theantipopau_Forgeframe",
     "gh/thekannen_worldmap_mcp",
@@ -1665,6 +1670,12 @@
     "let/https_lowendtalk_com_discussion_225580_cheap_quarterly_vps_1_tb_storage_montreal_u_s_east_coast",
     "let/https_lowendtalk_com_discussion_225581_feedback_wanted_upgrading_our_budget_vps_lineup_to_amd_epyc_enterprise_nvme_los_angeles_expans",
     "let/https_lowendtalk_com_discussion_225582_wanted_vps_with_ipv4_from_46_245_0_0_16_europe_ripe_region",
+    "let/https_lowendtalk_com_discussion_225583_looking_for_a_vps_during_christmas_to_new_years",
+    "let/https_lowendtalk_com_discussion_225584_russian_vps_without_phone_verification",
+    "let/https_lowendtalk_com_discussion_225585_ovhcloud_quietly_removed_human_live_chat_support_after_introducing_their_new_control_panel",
+    "let/https_lowendtalk_com_discussion_225586_vps_tc_istanbul_frankfurt_new_york_nvme_kvm_vps_from_2_79_mo_or_26_78_yr_20tb_traffic",
+    "let/https_lowendtalk_com_discussion_225587_vps_tc_reseller_program_kvm_vps_from_2_25_mo_telegram_shop_whmcs_wisecp_api_ist_fra_nyc",
+    "let/https_lowendtalk_com_discussion_225589_dedi_baremetal_in_amsterdam",
     "stock/vpsfree",
     "x/2085951546618253495",
     "x/2125625627449704898",
@@ -1733,6 +1744,23 @@
         "renewal": "",
         "notes": [
           "invite code",
+          "GitHub account age"
+        ]
+      }
+    },
+    {
+      "id": "gh/terminal_rty_vps_hunter",
+      "date": "2026-12-26",
+      "text": "terminal-rty/vps-hunter Free VPS Hunter — live search and curated directory of free/cheap VPS and cloud providers",
+      "url": "https://github.com/terminal-rty/vps-hunter",
+      "homepage": "https://vps-hunter.ehsanrtyqwer0.workers.dev",
+      "reason": "pre-checked: anchor=free VPS,free vps,Free VPS",
+      "source": "github",
+      "details": {
+        "region": "non-Asia/unknown",
+        "specs": "? RAM ",
+        "renewal": "",
+        "notes": [
           "GitHub account age"
         ]
       }
@@ -2207,35 +2235,35 @@
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-26T17:09:06Z",
+      "checked_utc": "2026-12-26T21:16:18Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-26T17:09:09Z",
-      "posts_seen": 36
+      "checked_utc": "2026-12-26T21:16:21Z",
+      "posts_seen": 34
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-26T17:09:09Z",
+      "checked_utc": "2026-12-26T21:16:21Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-26T17:09:09Z",
+      "checked_utc": "2026-12-26T21:16:21Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-26T17:09:09Z",
+      "checked_utc": "2026-12-26T21:16:21Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-26T17:09:11Z",
+      "checked_utc": "2026-12-26T21:16:23Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-26T17:09:11Z",
-  "new_leads_this_run": 0
+  "last_checked_utc": "2026-12-26T21:16:23Z",
+  "new_leads_this_run": 1
 }
