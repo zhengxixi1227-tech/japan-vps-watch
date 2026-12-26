@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-276ms"
+  - name: "爬节点01-vless-167ms"
     type: vless
     server: aws52-f20e.ir-learn.com
     port: 443
@@ -12,7 +12,7 @@ proxies:
       path: /Cpanel/Api/Logs/key=ia27a37ly3zhw4mimwjrbihd380fq704xnto3kdu6g4xk1d4gm5fe8e82k41me1q
       headers:
         Host: aws52-f20e.ir-learn.com
-  - name: "爬节点02-vless-322ms"
+  - name: "爬节点02-vless-202ms"
     type: vless
     server: aws21-d83b.ir-learn.com
     port: 443
@@ -25,7 +25,33 @@ proxies:
       path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
       headers:
         Host: aws21-d83b.ir-learn.com
-  - name: "爬节点03-vless-385ms"
+  - name: "爬节点03-vless-369ms"
+    type: vless
+    server: www.fiverr.com
+    port: 443
+    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+    udp: true
+    tls: true
+    servername: xx.jimobenpao.com
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: xx.jimobenpao.com
+  - name: "爬节点04-vless-381ms"
+    type: vless
+    server: www.digitalocean.com
+    port: 443
+    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+    udp: true
+    tls: true
+    servername: xx.jimobenpao.com
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: xx.jimobenpao.com
+  - name: "爬节点05-vless-484ms"
     type: vless
     server: www.price.com.hk
     port: 443
@@ -38,7 +64,7 @@ proxies:
       path: /
       headers:
         Host: xx.jimobenpao.com
-  - name: "爬节点04-vless-397ms"
+  - name: "爬节点06-vless-564ms"
     type: vless
     server: www.fiverr.com
     port: 443
@@ -51,59 +77,7 @@ proxies:
       path: /
       headers:
         Host: xx.jimobenpao.com
-  - name: "爬节点05-vless-418ms"
-    type: vless
-    server: www.fiverr.com
-    port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-    udp: true
-    tls: true
-    servername: xx.jimobenpao.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点06-vless-685ms"
-    type: vless
-    server: c3c488t.de27.hopnode.icu
-    port: 443
-    uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-    udp: true
-    tls: true
-    servername: c3c488t.de27.hopnode.icu
-    network: tcp
-    reality-opts:
-      public-key: Zk12GHYB5_2cNFgJuHRQCN_VGIZfO7qhBuPsRlabalg
-      short-id: 755b0495328ac861
-    client-fingerprint: chrome
-  - name: "爬节点07-vless-711ms"
-    type: vless
-    server: c3c488t.de27.hopnode.icu
-    port: 443
-    uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-    udp: true
-    tls: true
-    servername: c3c488t.de27.hopnode.icu
-    network: tcp
-    reality-opts:
-      public-key: Zk12GHYB5_2cNFgJuHRQCN_VGIZfO7qhBuPsRlabalg
-      short-id: 755b0495328ac861
-    client-fingerprint: chrome
-  - name: "爬节点08-vless-719ms"
-    type: vless
-    server: c3c488t.de27.hopnode.icu
-    port: 443
-    uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-    udp: true
-    tls: true
-    servername: c3c488t.de27.hopnode.icu
-    network: tcp
-    reality-opts:
-      public-key: Zk12GHYB5_2cNFgJuHRQCN_VGIZfO7qhBuPsRlabalg
-      short-id: 755b0495328ac861
-    client-fingerprint: chrome
-  - name: "爬节点09-vless-775ms"
+  - name: "爬节点07-vless-597ms"
     type: vless
     server: aws29-7363.ir-learn.com
     port: 443
@@ -116,7 +90,33 @@ proxies:
       path: /Cpanel/Api/Logs/key=a9sfbeve1qauyw5o24ckz57l5yfy7g37fgtyhmr416m7jpuk7154e8759o01elo4
       headers:
         Host: aws29-7363.ir-learn.com
-  - name: "爬节点10-vless-857ms"
+  - name: "爬节点08-vless-605ms"
+    type: vless
+    server: c3c488t.de27.hopnode.icu
+    port: 443
+    uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+    udp: true
+    tls: true
+    servername: c3c488t.de27.hopnode.icu
+    network: tcp
+    reality-opts:
+      public-key: Zk12GHYB5_2cNFgJuHRQCN_VGIZfO7qhBuPsRlabalg
+      short-id: 755b0495328ac861
+    client-fingerprint: chrome
+  - name: "爬节点09-vless-641ms"
+    type: vless
+    server: icook.hk
+    port: 443
+    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+    udp: true
+    tls: true
+    servername: xx.jimobenpao.com
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: xx.jimobenpao.com
+  - name: "爬节点10-vless-693ms"
     type: vless
     server: c3c488t.de27.hopnode.icu
     port: 443
@@ -133,16 +133,16 @@ proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-276ms"
-      - "爬节点02-vless-322ms"
-      - "爬节点03-vless-385ms"
-      - "爬节点04-vless-397ms"
-      - "爬节点05-vless-418ms"
-      - "爬节点06-vless-685ms"
-      - "爬节点07-vless-711ms"
-      - "爬节点08-vless-719ms"
-      - "爬节点09-vless-775ms"
-      - "爬节点10-vless-857ms"
+      - "爬节点01-vless-167ms"
+      - "爬节点02-vless-202ms"
+      - "爬节点03-vless-369ms"
+      - "爬节点04-vless-381ms"
+      - "爬节点05-vless-484ms"
+      - "爬节点06-vless-564ms"
+      - "爬节点07-vless-597ms"
+      - "爬节点08-vless-605ms"
+      - "爬节点09-vless-641ms"
+      - "爬节点10-vless-693ms"
       - DIRECT
 rules:
   - MATCH,PROXY
