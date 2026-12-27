@@ -1,7 +1,6 @@
 {
- "updated_utc": "2026-12-27T21:14:05.618639+00:00",
+ "updated_utc": "2026-12-27T21:40:56.509187+00:00",
  "sub_sources_ok": [
-  "haiwanai",
   "ripaojiedian",
   "DaBao-Lee"
  ],
@@ -58,72 +57,72 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 844,
- "parsed": 76,
- "alive": 52,
- "dropped_not_china_ok": 768,
+ "found": 684,
+ "parsed": 74,
+ "alive": 49,
+ "dropped_not_china_ok": 610,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 17,
+ "real_alive": 14,
  "mihomo_error": null,
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 192,
+   "ms": 160,
+   "proto": "vless",
+   "asia": false,
+   "name": "@ConfigV2RayNG"
+  },
+  {
+   "ms": 173,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 181,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 449,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 295,
+   "ms": 476,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 305,
+   "ms": 477,
    "proto": "vless",
    "asia": false,
-   "name": "🇺🇸 美国 16"
+   "name": "瑞典(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 307,
+   "ms": 491,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 328,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 341,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 344,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 360,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 361,
+   "ms": 512,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 483,
+   "ms": 525,
+   "proto": "vless",
+   "asia": false,
+   "name": "瑞典(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 528,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
