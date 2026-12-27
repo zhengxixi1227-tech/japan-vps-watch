@@ -1,31 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-125ms"
-    type: vless
-    server: web-tomcat.pages.dev
-    port: 443
-    uuid: 2cf94f4d-9d5b-49ca-81a3-ddc0529a2dac
-    udp: true
-    tls: true
-    servername: web-tomcat.pages.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: web-tomcat.pages.dev
-  - name: "爬节点02-vless-137ms"
-    type: vless
-    server: spacex.com
-    port: 443
-    uuid: cced2d3b-9840-4579-a6b3-5de365f3bf50
-    udp: true
-    tls: true
-    servername: wallweb6.pages.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: wallweb6.pages.dev
-  - name: "爬节点03-vless-139ms"
+  - name: "爬节点01-vless-145ms"
     type: vless
     server: nuclear.us.kg
     port: 443
@@ -38,7 +12,20 @@ proxies:
       path: /free/1.226.227.169:50001
       headers:
         Host: nuclear.us.kg
-  - name: "爬节点04-vless-141ms"
+  - name: "爬节点02-vless-156ms"
+    type: vless
+    server: cf.3666888.xyz
+    port: 443
+    uuid: 5e610f80-fc6a-479d-8621-b672355b96a1
+    udp: true
+    tls: true
+    servername: cf-1rm.pages.dev
+    network: ws
+    ws-opts:
+      path: /fp=chrome
+      headers:
+        Host: cf-1rm.pages.dev
+  - name: "爬节点03-vless-163ms"
     type: vless
     server: saas.sin.fan
     port: 443
@@ -51,46 +38,59 @@ proxies:
       path: /playlist
       headers:
         Host: vp22.1145678.xyz
-  - name: "爬节点05-vless-147ms"
+  - name: "爬节点04-vless-168ms"
     type: vless
-    server: saas.sin.fan
+    server: spacex.com
     port: 443
-    uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
+    uuid: cced2d3b-9840-4579-a6b3-5de365f3bf50
     udp: true
     tls: true
-    servername: v1-24z.pages.dev
-    network: ws
-    ws-opts:
-      path: /fp=chrome
-      headers:
-        Host: v1-24z.pages.dev
-  - name: "爬节点06-vless-167ms"
-    type: vless
-    server: spsudu.pages.dev
-    port: 443
-    uuid: 57715fc4-f787-4e90-9eb2-53fa515fbf37
-    udp: true
-    tls: true
-    servername: spsudu.pages.dev
+    servername: wallweb6.pages.dev
     network: ws
     ws-opts:
       path: /
       headers:
-        Host: spsudu.pages.dev
-  - name: "爬节点07-vless-171ms"
+        Host: wallweb6.pages.dev
+  - name: "爬节点05-vless-169ms"
     type: vless
-    server: cf.3666888.xyz
+    server: spacex.com
     port: 443
-    uuid: 5e610f80-fc6a-479d-8621-b672355b96a1
+    uuid: cced2d3b-9840-4579-a6b3-5de365f3bf50
     udp: true
     tls: true
-    servername: cf-1rm.pages.dev
+    servername: wallweb6.pages.dev
     network: ws
     ws-opts:
-      path: /fp=chrome
+      path: /
       headers:
-        Host: cf-1rm.pages.dev
-  - name: "爬节点08-vless-172ms"
+        Host: wallweb6.pages.dev
+  - name: "爬节点06-vless-171ms"
+    type: vless
+    server: epam.com
+    port: 443
+    uuid: cced2d3b-9840-4579-a6b3-5de365f3bf50
+    udp: true
+    tls: true
+    servername: wallweb6.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: wallweb6.pages.dev
+  - name: "爬节点07-vless-197ms"
+    type: vless
+    server: epam.com
+    port: 443
+    uuid: cced2d3b-9840-4579-a6b3-5de365f3bf50
+    udp: true
+    tls: true
+    servername: wallweb6.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: wallweb6.pages.dev
+  - name: "爬节点08-vless-197ms"
     type: vless
     server: saas.sin.fan
     port: 443
@@ -103,7 +103,20 @@ proxies:
       path: /fp=chrome
       headers:
         Host: v1-24z.pages.dev
-  - name: "爬节点09-vless-173ms"
+  - name: "爬节点09-vless-201ms"
+    type: vless
+    server: web-tomcat.pages.dev
+    port: 443
+    uuid: 2cf94f4d-9d5b-49ca-81a3-ddc0529a2dac
+    udp: true
+    tls: true
+    servername: web-tomcat.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: web-tomcat.pages.dev
+  - name: "爬节点10-vless-208ms"
     type: vless
     server: cf.3666888.xyz
     port: 443
@@ -116,33 +129,20 @@ proxies:
       path: /fp=chrome
       headers:
         Host: cf-1rm.pages.dev
-  - name: "爬节点10-vless-179ms"
-    type: vless
-    server: aws52-f20e.ir-learn.com
-    port: 443
-    uuid: 2818bf9f-edde-4fe2-aeb0-dd76ab33abb5
-    udp: true
-    tls: true
-    servername: aws52-f20e.ir-learn.com
-    network: ws
-    ws-opts:
-      path: /Cpanel/Api/Logs/key=ia27a37ly3zhw4mimwjrbihd380fq704xnto3kdu6g4xk1d4gm5fe8e82k41me1q
-      headers:
-        Host: aws52-f20e.ir-learn.com
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-125ms"
-      - "爬节点02-vless-137ms"
-      - "爬节点03-vless-139ms"
-      - "爬节点04-vless-141ms"
-      - "爬节点05-vless-147ms"
-      - "爬节点06-vless-167ms"
-      - "爬节点07-vless-171ms"
-      - "爬节点08-vless-172ms"
-      - "爬节点09-vless-173ms"
-      - "爬节点10-vless-179ms"
+      - "爬节点01-vless-145ms"
+      - "爬节点02-vless-156ms"
+      - "爬节点03-vless-163ms"
+      - "爬节点04-vless-168ms"
+      - "爬节点05-vless-169ms"
+      - "爬节点06-vless-171ms"
+      - "爬节点07-vless-197ms"
+      - "爬节点08-vless-197ms"
+      - "爬节点09-vless-201ms"
+      - "爬节点10-vless-208ms"
       - DIRECT
 rules:
   - MATCH,PROXY
