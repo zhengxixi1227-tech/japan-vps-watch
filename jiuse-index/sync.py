@@ -36,7 +36,8 @@ SRC = "https://jiuse.ai"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 KEYWORDS = [("熟女", "shunu"), ("肥熟", "feishu"),
-            ("坦克", "tanke"), ("熟妇", "shufu")]
+            ("坦克", "tanke"), ("熟妇", "shufu"),
+            ("拳交", "quanjiao")]  # added 2026-12-28, Wang approved
 KEYWORD = KEYWORDS[0][0]
 KW_ROOT = ROOT
 DELAY = float(os.environ.get("JIUSE_DELAY", "2.5"))          # sec/request
@@ -284,7 +285,7 @@ def run_one():
 def main():
     """Round-robin one keyword per run; total budget unchanged.
 
-    Order per cycle: 熟女 (author expansion) -> 肥熟 -> 坦克 -> 熟妇,
+    Order per cycle: 熟女 -> 肥熟 -> 坦克 -> 熟妇 -> 拳交,
     each run <=100 pages at >=2.5s/request, so source load is identical
     to the single-keyword setup. Completed keywords are skipped.
     Legacy root state/index/summary migrate into shunu/ on first run.
