@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-27T02:15:06.291607+00:00",
+ "updated_utc": "2026-12-27T02:41:54.162083+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -64,66 +64,66 @@
  "dropped_not_china_ok": 1019,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 25,
+ "real_alive": 23,
  "mihomo_error": null,
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 92,
+   "ms": 61,
    "proto": "vless",
    "asia": false,
    "name": "美国(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 113,
+   "ms": 119,
    "proto": "vless",
    "asia": false,
    "name": "美国(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 162,
+   "ms": 139,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 165,
+   "ms": 147,
+   "proto": "vless",
+   "asia": false,
+   "name": "✅@vmessprotocol"
+  },
+  {
+   "ms": 179,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 172,
+   "ms": 290,
    "proto": "vless",
    "asia": false,
-   "name": "✅@vmessprotocol"
+   "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 402,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 429,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 494,
+   "ms": 454,
    "proto": "vless",
    "asia": false,
    "name": "美国(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 510,
+   "ms": 469,
    "proto": "vless",
    "asia": false,
-   "name": "荷兰(yudou99.com 玉豆分享)"
+   "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 518,
+   "ms": 563,
+   "proto": "vless",
+   "asia": false,
+   "name": "✅@vmessprotocol"
+  },
+  {
+   "ms": 687,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
