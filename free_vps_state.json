@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(16)",
-      "checked_utc": "2026-12-27T01:13:57Z",
+      "checked_utc": "2026-12-27T08:00:49Z",
       "url": "https://vpsfree.io",
       "slots": 16
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-27T01:13:57Z",
+      "checked_utc": "2026-12-27T08:00:51Z",
       "error": "<urlopen error [Errno -5] No address associated with hostname>"
     }
   },
@@ -39,6 +39,7 @@
     "gh/AnaaySampat_jarvis",
     "gh/AndrewAvery7_promptspend",
     "gh/AndrewGBest_Bilby",
+    "gh/AntonLeon_awesome_free_vibecoding",
     "gh/AppaYiipYiip_encore_public_staging",
     "gh/Aqalaton_kaspa_browser",
     "gh/Aqalaton_kasweave_browser",
@@ -210,6 +211,7 @@
     "gh/WPPlugins_cowboy_mcp",
     "gh/WooodHead_free_llm_api_and_vps_2026_benchmark",
     "gh/XiaoLunTech_Awesome_VPS_CN",
+    "gh/XingMXTeam_geo_citation_xray_mcp",
     "gh/XuLi289_shortvideo_toolkit_mcp",
     "gh/YasharMir_MyFreeWinVPS",
     "gh/ZTKenan_Sim_DCStat",
@@ -234,6 +236,7 @@
     "gh/alaahesham1989_dev_oracle_arm_bot",
     "gh/albertleooonardi_L_E_O",
     "gh/alexmrgit_clipcloud_mcp",
+    "gh/amanuelmr_wickframe",
     "gh/amardeeplakshkar_awesome_free_hosting",
     "gh/amro_alkhatib_shazili_books_stg_1",
     "gh/anabrous1_blockchainiq_mcp",
@@ -268,6 +271,8 @@
     "gh/benjuntilla_freebsd_config",
     "gh/benmaster82_Pithos",
     "gh/bhavishya967_bhavishya_host",
+    "gh/bjdqkn_bjd_7kae",
+    "gh/bjdqkn_bjd_s19b",
     "gh/blackdragoon26_Myprod",
     "gh/bloomgenai11_web_test_free_vps",
     "gh/bomeroianhchi_debug_vps_novnc",
@@ -313,6 +318,7 @@
     "gh/darealKin_roblox_ping_region",
     "gh/darenn46_cloud_AntiBlock_IPv4_VPS_Free",
     "gh/dc_holdings_spa_arena_tunnel",
+    "gh/devfrankduah_winnow",
     "gh/dha798_vmrack_vps_plans",
     "gh/dhaulagani_awesome_free_developer_infra",
     "gh/dingductri_vps_novnc",
@@ -1683,6 +1689,13 @@
     "let/https_lowendtalk_com_discussion_225586_vps_tc_istanbul_frankfurt_new_york_nvme_kvm_vps_from_2_79_mo_or_26_78_yr_20tb_traffic",
     "let/https_lowendtalk_com_discussion_225587_vps_tc_reseller_program_kvm_vps_from_2_25_mo_telegram_shop_whmcs_wisecp_api_ist_fra_nyc",
     "let/https_lowendtalk_com_discussion_225589_dedi_baremetal_in_amsterdam",
+    "let/https_lowendtalk_com_discussion_225591_calibernode_byoh_licences_transfer",
+    "let/https_lowendtalk_com_discussion_225592_wasabi_hosting_unauthorised_access_to_our_game_panel",
+    "let/https_lowendtalk_com_discussion_225593_request_for_ideal_side_projects_vm",
+    "let/https_lowendtalk_com_discussion_225594_transfer_hetzner_legacy_pricing_1_ax41_nvme_43_mo_2_ax101_104_and_110_mo",
+    "let/https_lowendtalk_com_discussion_225595_wireguard_on_a_nat_vps_how_do_you_tell_if_udp_is_getting_through",
+    "let/https_lowendtalk_com_discussion_225596_so_you_got_a_dedi_did_you_actually_get_rid_of_all_your_vpses",
+    "let/https_lowendtalk_com_discussion_225598_wtb_greencloud_vps_in_hanoi_vietnam_location",
     "stock/vpsfree",
     "x/2085951546618253495",
     "x/2125625627449704898",
@@ -2241,36 +2254,36 @@
   ],
   "sources": {
     "x": {
-      "status": "unreachable",
-      "checked_utc": "2026-12-27T01:13:54Z",
+      "status": "no_posts_parsed",
+      "checked_utc": "2026-12-27T08:00:45Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-27T01:13:56Z",
-      "posts_seen": 34
+      "checked_utc": "2026-12-27T08:00:48Z",
+      "posts_seen": 28
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-27T01:13:56Z",
+      "checked_utc": "2026-12-27T08:00:48Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-27T01:13:56Z",
+      "checked_utc": "2026-12-27T08:00:48Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-27T01:13:56Z",
+      "checked_utc": "2026-12-27T08:00:49Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-27T01:13:57Z",
+      "checked_utc": "2026-12-27T08:00:51Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-27T01:13:57Z",
+  "last_checked_utc": "2026-12-27T08:00:51Z",
   "new_leads_this_run": 0
 }
