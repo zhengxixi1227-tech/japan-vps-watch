@@ -1,31 +1,49 @@
 proxies:
-  - name: "爬节点01-vless-147ms"
-    type: vless
-    server: icook.hk
+  - name: "爬节点01-trojan-216ms"
+    type: trojan
+    server: zhilegelian444.bpca2026.top
     port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+    password: "918cca0d-641f-4160-b3d2-1e48c15d1dd0"
+    sni: zhilegelian444.bpca2026.top
+    udp: true
+    skip-cert-verify: true
+  - name: "爬节点02-trojan-217ms"
+    type: trojan
+    server: zhilegelian444.bpca2026.top
+    port: 443
+    password: "918cca0d-641f-4160-b3d2-1e48c15d1dd0"
+    sni: zhilegelian444.bpca2026.top
+    udp: true
+    skip-cert-verify: true
+  - name: "爬节点03-vless-1292ms"
+    type: vless
+    server: specialforces.asia
+    port: 2096
+    uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
     udp: true
     tls: true
-    servername: xx.jimobenpao.com
+    servername: microsoft.com
     network: ws
     ws-opts:
       path: /
       headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点02-vless-157ms"
-    type: vless
-    server: xx.jimobenpao.com
+        Host: specialforces.asia
+  - name: "爬节点04-vmess-6ms"
+    type: vmess
+    server: time.is
     port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+    uuid: b526926d-1474-4f41-985e-8b877cb840cd
+    alterId: 0
+    cipher: auto
     udp: true
     tls: true
-    servername: xx.jimobenpao.com
+    servername: time.is
     network: ws
     ws-opts:
       path: /
       headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点03-vless-160ms"
+        Host: shs111.kejixiaoqi666.store
+  - name: "爬节点05-vless-6ms"
     type: vless
     server: www.fiverr.com
     port: 443
@@ -38,7 +56,7 @@ proxies:
       path: /
       headers:
         Host: xx.jimobenpao.com
-  - name: "爬节点04-vless-164ms"
+  - name: "爬节点06-vless-8ms"
     type: vless
     server: bestcf.030101.xyz
     port: 443
@@ -51,59 +69,33 @@ proxies:
       path: /
       headers:
         Host: xx.jimobenpao.com
-  - name: "爬节点05-vless-368ms"
+  - name: "爬节点07-vless-8ms"
     type: vless
-    server: joyfuller-altruists.quick-cdn.net
+    server: epam.com
     port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    uuid: af51de90-852d-4eb6-a0c3-9ecca170385e
     udp: true
     tls: true
-    servername: joyfuller-altruists.quick-cdn.net
+    servername: wallweb-av6.pages.dev
     network: ws
     ws-opts:
-      path: /ws
+      path: /
       headers:
-        Host: joyfuller-altruists.quick-cdn.net
-  - name: "爬节点06-vless-374ms"
+        Host: epam.com
+  - name: "爬节点08-vless-9ms"
     type: vless
-    server: aws52-f20e.ir-learn.com
-    port: 443
-    uuid: 2818bf9f-edde-4fe2-aeb0-dd76ab33abb5
+    server: news.zoom.us
+    port: 2096
+    uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
     udp: true
     tls: true
-    servername: aws52-f20e.ir-learn.com
+    servername: specialforces.asia
     network: ws
     ws-opts:
-      path: /Cpanel/Api/Logs/key=ia27a37ly3zhw4mimwjrbihd380fq704xnto3kdu6g4xk1d4gm5fe8e82k41me1q
+      path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
       headers:
-        Host: aws52-f20e.ir-learn.com
-  - name: "爬节点07-vless-379ms"
-    type: vless
-    server: imaginary-warren.video-streams.org
-    port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-    udp: true
-    tls: true
-    servername: imaginary-warren.video-streams.org
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: imaginary-warren.video-streams.org
-  - name: "爬节点08-vless-383ms"
-    type: vless
-    server: sparkling-gadabout.quick-cdn.net
-    port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-    udp: true
-    tls: true
-    servername: sparkling-gadabout.quick-cdn.net
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: sparkling-gadabout.quick-cdn.net
-  - name: "爬节点09-vless-389ms"
+        Host: specialforces.asia
+  - name: "爬节点09-vless-9ms"
     type: vless
     server: barbered-mattocks.video-streams.org
     port: 443
@@ -116,33 +108,33 @@ proxies:
       path: /ws
       headers:
         Host: barbered-mattocks.video-streams.org
-  - name: "爬节点10-vless-418ms"
+  - name: "爬节点10-vless-9ms"
     type: vless
-    server: aws21-d83b.ir-learn.com
+    server: web-tomcat.pages.dev
     port: 443
-    uuid: f08dd7d5-13d4-4bfa-9796-248feb4d1796
+    uuid: 2cf94f4d-9d5b-49ca-81a3-ddc0529a2dac
     udp: true
     tls: true
-    servername: aws21-d83b.ir-learn.com
+    servername: web-tomcat.pages.dev
     network: ws
     ws-opts:
-      path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
+      path: /
       headers:
-        Host: aws21-d83b.ir-learn.com
+        Host: web-tomcat.pages.dev
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-147ms"
-      - "爬节点02-vless-157ms"
-      - "爬节点03-vless-160ms"
-      - "爬节点04-vless-164ms"
-      - "爬节点05-vless-368ms"
-      - "爬节点06-vless-374ms"
-      - "爬节点07-vless-379ms"
-      - "爬节点08-vless-383ms"
-      - "爬节点09-vless-389ms"
-      - "爬节点10-vless-418ms"
+      - "爬节点01-trojan-216ms"
+      - "爬节点02-trojan-217ms"
+      - "爬节点03-vless-1292ms"
+      - "爬节点04-vmess-6ms"
+      - "爬节点05-vless-6ms"
+      - "爬节点06-vless-8ms"
+      - "爬节点07-vless-8ms"
+      - "爬节点08-vless-9ms"
+      - "爬节点09-vless-9ms"
+      - "爬节点10-vless-9ms"
       - DIRECT
 rules:
   - MATCH,PROXY
