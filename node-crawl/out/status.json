@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-27T20:21:02.929521+00:00",
+ "updated_utc": "2026-12-27T20:47:48.398238+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -64,69 +64,69 @@
  "dropped_not_china_ok": 768,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 17,
+ "real_alive": 18,
  "mihomo_error": null,
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 284,
+   "ms": 257,
+   "proto": "vless",
+   "asia": false,
+   "name": "@ConfigV2RayNG"
+  },
+  {
+   "ms": 327,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 306,
+   "ms": 359,
+   "proto": "vless",
+   "asia": false,
+   "name": "@ConfigV2RayNG"
+  },
+  {
+   "ms": 364,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 307,
+   "ms": 451,
    "proto": "vless",
    "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
+   "name": "瑞典(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 312,
+   "ms": 469,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 318,
+   "ms": 479,
+   "proto": "vless",
+   "asia": false,
+   "name": "瑞典(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 491,
    "proto": "vless",
    "asia": false,
    "name": "🇺🇸 美国 16"
   },
   {
-   "ms": 326,
+   "ms": 525,
    "proto": "vless",
    "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
+   "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 336,
+   "ms": 526,
    "proto": "vless",
    "asia": false,
-   "name": "瑞典(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 336,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 351,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 646,
-   "proto": "vless",
-   "asia": false,
-   "name": "NL荷兰(mibei77.com 米贝节点分享)"
+   "name": "US美国(mibei77.com 米贝节点分享)"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
