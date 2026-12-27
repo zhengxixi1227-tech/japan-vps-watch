@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-27T20:47:48.398238+00:00",
+ "updated_utc": "2026-12-27T21:14:05.618639+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -64,66 +64,66 @@
  "dropped_not_china_ok": 768,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 18,
+ "real_alive": 17,
  "mihomo_error": null,
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 257,
-   "proto": "vless",
-   "asia": false,
-   "name": "@ConfigV2RayNG"
-  },
-  {
-   "ms": 327,
+   "ms": 192,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 359,
-   "proto": "vless",
-   "asia": false,
-   "name": "@ConfigV2RayNG"
-  },
-  {
-   "ms": 364,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 451,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 469,
+   "ms": 295,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 479,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 491,
+   "ms": 305,
    "proto": "vless",
    "asia": false,
    "name": "🇺🇸 美国 16"
   },
   {
-   "ms": 525,
+   "ms": 307,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 526,
+   "ms": 328,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 341,
+   "proto": "vless",
+   "asia": false,
+   "name": "瑞典(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 344,
+   "proto": "vless",
+   "asia": false,
+   "name": "瑞典(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 360,
+   "proto": "vless",
+   "asia": false,
+   "name": "瑞典(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 361,
+   "proto": "vless",
+   "asia": false,
+   "name": "瑞典(yudou99.com 玉豆分享)"
+  },
+  {
+   "ms": 483,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
