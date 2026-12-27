@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(16)",
-      "checked_utc": "2026-12-27T08:00:49Z",
+      "checked_utc": "2026-12-27T15:03:30Z",
       "url": "https://vpsfree.io",
       "slots": 16
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-27T08:00:51Z",
+      "checked_utc": "2026-12-27T15:03:31Z",
       "error": "<urlopen error [Errno -5] No address associated with hostname>"
     }
   },
@@ -25,6 +25,7 @@
     "gh/1837620622_free_vps",
     "gh/1982savamorozov_Astra_Server",
     "gh/21xthSerenade_lumiaclip",
+    "gh/23f2004548_openui_kit",
     "gh/3bet_crawl_crawlhub_mcp",
     "gh/441777523_softsky_ai_free_radar",
     "gh/666break_vps_unit_cost_calculator",
@@ -103,6 +104,7 @@
     "gh/Huythai311_vps_android",
     "gh/INSANE0777_Awwwards_mcp",
     "gh/ITerydh_gemini_free_vps",
+    "gh/IcodeNet_icode_course_fde_agents",
     "gh/InfraRabbit_mcp",
     "gh/Its2Pawan_minecraft_plugin_discord_bot_auto_agent",
     "gh/JakobThiessen_FreeCad_MCP_Server",
@@ -274,6 +276,7 @@
     "gh/bjdqkn_bjd_7kae",
     "gh/bjdqkn_bjd_s19b",
     "gh/blackdragoon26_Myprod",
+    "gh/blackshrub_jetgate",
     "gh/bloomgenai11_web_test_free_vps",
     "gh/bomeroianhchi_debug_vps_novnc",
     "gh/botikaolife_cubora",
@@ -310,6 +313,7 @@
     "gh/cryptomarkets_cc_crypto_listings_api",
     "gh/cschweda_a11yblick",
     "gh/ctasca_spechatch",
+    "gh/d_kavinraja_openbridge",
     "gh/dalisoft_awesome_hosting",
     "gh/dangvanhai2k222_cpu_magic_realms_server",
     "gh/danialyermekov_careerflow",
@@ -643,6 +647,7 @@
     "gh/vitorferreira9_Muteify",
     "gh/vitorferreira9_Muteify_Desktop",
     "gh/vladyslav_prytula_vladyslav_prytula",
+    "gh/vmogi_vmogi_browser_extension",
     "gh/vpshostreview_vhr_vps_benchmark",
     "gh/vusoloveing_jpg_vps_novnc",
     "gh/vvvlladimir_Encrust",
@@ -1696,6 +1701,16 @@
     "let/https_lowendtalk_com_discussion_225595_wireguard_on_a_nat_vps_how_do_you_tell_if_udp_is_getting_through",
     "let/https_lowendtalk_com_discussion_225596_so_you_got_a_dedi_did_you_actually_get_rid_of_all_your_vpses",
     "let/https_lowendtalk_com_discussion_225598_wtb_greencloud_vps_in_hanoi_vietnam_location",
+    "let/https_lowendtalk_com_discussion_225599_EF_B8_8F_freakhosting_security_breach_notice",
+    "let/https_lowendtalk_com_discussion_225600_moving_from_multiple_vps_instances_to_a_colocated_dell_r740xd_with_dual_xeon_platinum_8268",
+    "let/https_lowendtalk_com_discussion_225602_looking_for_3_budget_vps_in_different_locations_512_mb_ram_under_7_m",
+    "let/https_lowendtalk_com_discussion_225603_wtb_vps_with_a_fully_synced_bitcoin_full_node",
+    "let/https_lowendtalk_com_discussion_225605_help_us_with_domain_registrar_integration_in_whbmp",
+    "let/https_lowendtalk_com_discussion_225606_neep_com_br_whcms_breach",
+    "let/https_lowendtalk_com_discussion_225607_looking_for_3_dedicated_servers_dual_e5_v3_v4_128_gb_ssd_private_vlan_paid_annually",
+    "let/https_lowendtalk_com_discussion_225608_unmetered_sg_jp_vps",
+    "let/https_lowendtalk_com_discussion_225609_yet_another_hostslim_rant",
+    "let/https_lowendtalk_com_discussion_225610_rackoona_nyc_vpss_offline_since_12_46_utc",
     "stock/vpsfree",
     "x/2085951546618253495",
     "x/2125625627449704898",
@@ -2255,35 +2270,35 @@
   "sources": {
     "x": {
       "status": "no_posts_parsed",
-      "checked_utc": "2026-12-27T08:00:45Z",
+      "checked_utc": "2026-12-27T15:03:28Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-27T08:00:48Z",
-      "posts_seen": 28
+      "checked_utc": "2026-12-27T15:03:29Z",
+      "posts_seen": 32
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-27T08:00:48Z",
+      "checked_utc": "2026-12-27T15:03:29Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-27T08:00:48Z",
+      "checked_utc": "2026-12-27T15:03:29Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-27T08:00:49Z",
+      "checked_utc": "2026-12-27T15:03:29Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-27T08:00:51Z",
+      "checked_utc": "2026-12-27T15:03:31Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-27T08:00:51Z",
+  "last_checked_utc": "2026-12-27T15:03:31Z",
   "new_leads_this_run": 0
 }
