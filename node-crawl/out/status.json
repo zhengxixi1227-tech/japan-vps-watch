@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-27T07:59:52.752836+00:00",
+ "updated_utc": "2026-12-27T08:26:18.943923+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -69,64 +69,64 @@
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 134,
+   "ms": 129,
    "proto": "vless",
    "asia": false,
-   "name": "@ConfigV2RayNG"
+   "name": "✅@vmessprotocol"
   },
   {
-   "ms": 136,
+   "ms": 132,
+   "proto": "vless",
+   "asia": false,
+   "name": "✅@vmessprotocol"
+  },
+  {
+   "ms": 223,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 142,
+   "ms": 235,
    "proto": "vless",
    "asia": false,
-   "name": "@ConfigV2RayNG"
+   "name": "瑞典(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 392,
+   "ms": 238,
    "proto": "vless",
    "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
+   "name": "瑞典(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 252,
+   "proto": "vless",
+   "asia": false,
+   "name": "瑞典(yudou99.com 玉豆分享)"
+  },
+  {
+   "ms": 353,
+   "proto": "vless",
+   "asia": false,
+   "name": "瑞典(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 380,
+   "proto": "vless",
+   "asia": false,
+   "name": "瑞典(mibei77.com 米贝节点分享)"
   },
   {
    "ms": 394,
    "proto": "vless",
    "asia": false,
-   "name": "瑞典(yudou99.com 玉豆分享)"
+   "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 404,
+   "ms": 432,
    "proto": "vless",
    "asia": false,
-   "name": "✅@vmessprotocol"
-  },
-  {
-   "ms": 410,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 410,
-   "proto": "vless",
-   "asia": false,
-   "name": "✅@vmessprotocol"
-  },
-  {
-   "ms": 419,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 474,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
+   "name": "🇺🇸@FreakConfig"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
