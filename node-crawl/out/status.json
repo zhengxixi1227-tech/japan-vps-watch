@@ -1,7 +1,6 @@
 {
- "updated_utc": "2026-12-27T14:36:19.804209+00:00",
+ "updated_utc": "2026-12-27T15:02:51.038217+00:00",
  "sub_sources_ok": [
-  "haiwanai",
   "ripaojiedian",
   "DaBao-Lee"
  ],
@@ -58,72 +57,72 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 837,
+ "found": 677,
  "parsed": 72,
  "alive": 51,
- "dropped_not_china_ok": 765,
+ "dropped_not_china_ok": 605,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 16,
+ "real_alive": 15,
  "mihomo_error": null,
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 196,
+   "ms": 151,
+   "proto": "vless",
+   "asia": false,
+   "name": "@ConfigV2RayNG"
+  },
+  {
+   "ms": 156,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 198,
+   "ms": 217,
    "proto": "vless",
    "asia": false,
-   "name": "瑞典(yudou99.com 玉豆分享)"
+   "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 238,
+   "ms": 241,
    "proto": "vless",
    "asia": false,
-   "name": "瑞典(yudou99.com 玉豆分享)"
+   "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 242,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 270,
+   "ms": 336,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 286,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 297,
+   "ms": 380,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 318,
+   "ms": 425,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 337,
+   "ms": 434,
    "proto": "vless",
    "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
+   "name": "瑞典(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 379,
+   "ms": 443,
+   "proto": "vless",
+   "asia": false,
+   "name": "瑞典(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 611,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
