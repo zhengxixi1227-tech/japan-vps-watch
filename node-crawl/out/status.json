@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-27T01:48:41.001150+00:00",
+ "updated_utc": "2026-12-27T02:15:06.291607+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -60,7 +60,7 @@
  ],
  "found": 1129,
  "parsed": 110,
- "alive": 84,
+ "alive": 82,
  "dropped_not_china_ok": 1019,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
@@ -69,64 +69,64 @@
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 121,
+   "ms": 92,
    "proto": "vless",
    "asia": false,
    "name": "美国(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 142,
+   "ms": 113,
    "proto": "vless",
    "asia": false,
    "name": "美国(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 146,
+   "ms": 162,
+   "proto": "vless",
+   "asia": false,
+   "name": "✅@vmessprotocol"
+  },
+  {
+   "ms": 165,
+   "proto": "vless",
+   "asia": false,
+   "name": "@ConfigV2RayNG"
+  },
+  {
+   "ms": 172,
+   "proto": "vless",
+   "asia": false,
+   "name": "✅@vmessprotocol"
+  },
+  {
+   "ms": 402,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 218,
+   "ms": 429,
    "proto": "vless",
    "asia": false,
-   "name": "@ConfigV2RayNG"
+   "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 278,
-   "proto": "vless",
-   "asia": false,
-   "name": "✅@vmessprotocol"
-  },
-  {
-   "ms": 279,
+   "ms": 494,
    "proto": "vless",
    "asia": false,
    "name": "美国(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 325,
+   "ms": 510,
    "proto": "vless",
    "asia": false,
-   "name": "✅@vmessprotocol"
+   "name": "荷兰(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 330,
-   "proto": "vless",
-   "asia": false,
-   "name": "美国(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 692,
+   "ms": 518,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
-  },
-  {
-   "ms": 747,
-   "proto": "vless",
-   "asia": false,
-   "name": "✅@vmessprotocol"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
