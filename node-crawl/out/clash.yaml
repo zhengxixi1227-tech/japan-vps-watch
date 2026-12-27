@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-99ms"
+  - name: "爬节点01-vless-88ms"
     type: vless
     server: saas.sin.fan
     port: 443
@@ -12,7 +12,7 @@ proxies:
       path: /playlist
       headers:
         Host: vp22.1145678.xyz
-  - name: "爬节点02-vless-106ms"
+  - name: "爬节点02-vless-101ms"
     type: vless
     server: nuclear.us.kg
     port: 443
@@ -25,7 +25,7 @@ proxies:
       path: /free/1.226.227.169:50001
       headers:
         Host: nuclear.us.kg
-  - name: "爬节点03-vless-109ms"
+  - name: "爬节点03-vless-120ms"
     type: vless
     server: web-tomcat.pages.dev
     port: 443
@@ -38,7 +38,7 @@ proxies:
       path: /
       headers:
         Host: web-tomcat.pages.dev
-  - name: "爬节点04-vless-156ms"
+  - name: "爬节点04-vless-171ms"
     type: vless
     server: aws21-d83b.ir-learn.com
     port: 443
@@ -51,7 +51,7 @@ proxies:
       path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
       headers:
         Host: aws21-d83b.ir-learn.com
-  - name: "爬节点05-vless-171ms"
+  - name: "爬节点05-vless-205ms"
     type: vless
     server: aws52-f20e.ir-learn.com
     port: 443
@@ -64,33 +64,7 @@ proxies:
       path: /Cpanel/Api/Logs/key=ia27a37ly3zhw4mimwjrbihd380fq704xnto3kdu6g4xk1d4gm5fe8e82k41me1q
       headers:
         Host: aws52-f20e.ir-learn.com
-  - name: "爬节点06-vless-236ms"
-    type: vless
-    server: guessable-turnpikes.cdn-content.com
-    port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-    udp: true
-    tls: true
-    servername: guessable-turnpikes.cdn-content.com
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: guessable-turnpikes.cdn-content.com
-  - name: "爬节点07-vless-243ms"
-    type: vless
-    server: piracy-android.video-streams.org
-    port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-    udp: true
-    tls: true
-    servername: piracy-android.video-streams.org
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: piracy-android.video-streams.org
-  - name: "爬节点08-vless-247ms"
+  - name: "爬节点06-vless-247ms"
     type: vless
     server: barbered-mattocks.video-streams.org
     port: 443
@@ -103,20 +77,7 @@ proxies:
       path: /ws
       headers:
         Host: barbered-mattocks.video-streams.org
-  - name: "爬节点09-vless-256ms"
-    type: vless
-    server: piracy-android.video-streams.org
-    port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-    udp: true
-    tls: true
-    servername: piracy-android.video-streams.org
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: piracy-android.video-streams.org
-  - name: "爬节点10-vless-275ms"
+  - name: "爬节点07-vless-258ms"
     type: vless
     server: joyfuller-altruists.quick-cdn.net
     port: 443
@@ -129,20 +90,59 @@ proxies:
       path: /ws
       headers:
         Host: joyfuller-altruists.quick-cdn.net
+  - name: "爬节点08-vless-270ms"
+    type: vless
+    server: sparkling-gadabout.quick-cdn.net
+    port: 443
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    udp: true
+    tls: true
+    servername: sparkling-gadabout.quick-cdn.net
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: sparkling-gadabout.quick-cdn.net
+  - name: "爬节点09-vless-296ms"
+    type: vless
+    server: imaginary-warren.video-streams.org
+    port: 443
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    udp: true
+    tls: true
+    servername: imaginary-warren.video-streams.org
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: imaginary-warren.video-streams.org
+  - name: "爬节点10-vless-338ms"
+    type: vless
+    server: piracy-android.video-streams.org
+    port: 443
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    udp: true
+    tls: true
+    servername: piracy-android.video-streams.org
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: piracy-android.video-streams.org
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-99ms"
-      - "爬节点02-vless-106ms"
-      - "爬节点03-vless-109ms"
-      - "爬节点04-vless-156ms"
-      - "爬节点05-vless-171ms"
-      - "爬节点06-vless-236ms"
-      - "爬节点07-vless-243ms"
-      - "爬节点08-vless-247ms"
-      - "爬节点09-vless-256ms"
-      - "爬节点10-vless-275ms"
+      - "爬节点01-vless-88ms"
+      - "爬节点02-vless-101ms"
+      - "爬节点03-vless-120ms"
+      - "爬节点04-vless-171ms"
+      - "爬节点05-vless-205ms"
+      - "爬节点06-vless-247ms"
+      - "爬节点07-vless-258ms"
+      - "爬节点08-vless-270ms"
+      - "爬节点09-vless-296ms"
+      - "爬节点10-vless-338ms"
       - DIRECT
 rules:
   - MATCH,PROXY
