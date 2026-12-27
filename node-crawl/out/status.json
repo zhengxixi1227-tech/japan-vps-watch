@@ -1,7 +1,8 @@
 {
- "updated_utc": "2026-12-27T18:34:35.535248+00:00",
+ "updated_utc": "2026-12-27T19:01:22.833478+00:00",
  "sub_sources_ok": [
   "haiwanai",
+  "ripaojiedian",
   "DaBao-Lee"
  ],
  "channels_tried": [
@@ -57,72 +58,72 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 826,
- "parsed": 73,
+ "found": 848,
+ "parsed": 74,
  "alive": 52,
- "dropped_not_china_ok": 753,
+ "dropped_not_china_ok": 774,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
- "tested": "mihomo-real-proxy",
- "real_alive": 17,
- "mihomo_error": null,
+ "tested": "tcp-only-fallback",
+ "real_alive": null,
+ "mihomo_error": "HTTP Error 403: rate limit exceeded",
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 141,
-   "proto": "vless",
-   "asia": false,
-   "name": "@ConfigV2RayNG"
+   "ms": 264,
+   "proto": "trojan",
+   "asia": true,
+   "name": "🇹🇼 台湾 01"
   },
   {
-   "ms": 163,
+   "ms": 265,
+   "proto": "trojan",
+   "asia": true,
+   "name": "台湾1|@ripaojiedian"
+  },
+  {
+   "ms": 270,
+   "proto": "vless",
+   "asia": true,
+   "name": "SG新加坡(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 8,
+   "proto": "vless",
+   "asia": false,
+   "name": "✅🍷@vless_vmess x | همه اپراتورها"
+  },
+  {
+   "ms": 14,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
+  },
+  {
+   "ms": 14,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 191,
+   "ms": 15,
    "proto": "vless",
    "asia": false,
-   "name": "@ConfigV2RayNG"
+   "name": "RU俄罗斯(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 196,
+   "ms": 16,
    "proto": "vless",
    "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
+   "name": "瑞典(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 328,
+   "ms": 18,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 332,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 374,
-   "proto": "vless",
-   "asia": false,
-   "name": "✅@vmessprotocol"
-  },
-  {
-   "ms": 381,
-   "proto": "vless",
-   "asia": false,
-   "name": "✅@vmessprotocol"
-  },
-  {
-   "ms": 592,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 818,
+   "ms": 19,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
