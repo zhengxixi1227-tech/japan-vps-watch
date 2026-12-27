@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-27T16:21:58.400517+00:00",
+ "updated_utc": "2026-12-27T16:48:14.282144+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -58,72 +58,72 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 837,
+ "found": 849,
  "parsed": 74,
  "alive": 53,
- "dropped_not_china_ok": 763,
+ "dropped_not_china_ok": 775,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 14,
+ "real_alive": 16,
  "mihomo_error": null,
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 345,
-   "proto": "vless",
-   "asia": false,
-   "name": "@ConfigV2RayNG"
-  },
-  {
-   "ms": 355,
+   "ms": 168,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 384,
+   "ms": 242,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 481,
+   "ms": 292,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇺🇸 美国 16"
+  },
+  {
+   "ms": 294,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 516,
+   "ms": 298,
+   "proto": "vless",
+   "asia": false,
+   "name": "瑞典(yudou99.com 玉豆分享)"
+  },
+  {
+   "ms": 302,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 315,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 339,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 520,
+   "ms": 342,
    "proto": "vless",
    "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
+   "name": "瑞典(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 777,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇺🇸@FreakConfig"
-  },
-  {
-   "ms": 830,
-   "proto": "vless",
-   "asia": false,
-   "name": "✅@vmessprotocol"
-  },
-  {
-   "ms": 922,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 1003,
+   "ms": 363,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(yudou99.com 玉豆分享)"
