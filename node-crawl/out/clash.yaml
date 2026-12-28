@@ -1,31 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-387ms"
-    type: vless
-    server: sparkling-gadabout.quick-cdn.net
-    port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-    udp: true
-    tls: true
-    servername: sparkling-gadabout.quick-cdn.net
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: sparkling-gadabout.quick-cdn.net
-  - name: "爬节点02-vless-518ms"
-    type: vless
-    server: anecdotal-part.video-streams.org
-    port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-    udp: true
-    tls: true
-    servername: anecdotal-part.video-streams.org
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: anecdotal-part.video-streams.org
-  - name: "爬节点03-vless-564ms"
+  - name: "爬节点01-vless-275ms"
     type: vless
     server: guessable-turnpikes.cdn-content.com
     port: 443
@@ -38,7 +12,20 @@ proxies:
       path: /ws
       headers:
         Host: guessable-turnpikes.cdn-content.com
-  - name: "爬节点04-vless-627ms"
+  - name: "爬节点02-vless-279ms"
+    type: vless
+    server: guessable-turnpikes.cdn-content.com
+    port: 443
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    udp: true
+    tls: true
+    servername: guessable-turnpikes.cdn-content.com
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: guessable-turnpikes.cdn-content.com
+  - name: "爬节点03-vless-291ms"
     type: vless
     server: piracy-android.video-streams.org
     port: 443
@@ -51,7 +38,59 @@ proxies:
       path: /ws
       headers:
         Host: piracy-android.video-streams.org
-  - name: "爬节点05-vless-699ms"
+  - name: "爬节点04-vless-301ms"
+    type: vless
+    server: imaginary-warren.video-streams.org
+    port: 443
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    udp: true
+    tls: true
+    servername: imaginary-warren.video-streams.org
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: imaginary-warren.video-streams.org
+  - name: "爬节点05-vless-307ms"
+    type: vless
+    server: piracy-android.video-streams.org
+    port: 443
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    udp: true
+    tls: true
+    servername: piracy-android.video-streams.org
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: piracy-android.video-streams.org
+  - name: "爬节点06-vless-329ms"
+    type: vless
+    server: anecdotal-part.video-streams.org
+    port: 443
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    udp: true
+    tls: true
+    servername: anecdotal-part.video-streams.org
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: anecdotal-part.video-streams.org
+  - name: "爬节点07-vless-334ms"
+    type: vless
+    server: piracy-android.video-streams.org
+    port: 443
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    udp: true
+    tls: true
+    servername: piracy-android.video-streams.org
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: piracy-android.video-streams.org
+  - name: "爬节点08-vless-387ms"
     type: vless
     server: aws23-5f99.ir-learn.com
     port: 443
@@ -64,20 +103,20 @@ proxies:
       path: /Cpanel/Api/Logs/key=zeycbuposcufu3uki6vctw6uicg7idwpngkik274sbbbs2jbrfsxp5mg3kp4txzu
       headers:
         Host: aws23-5f99.ir-learn.com
-  - name: "爬节点06-vless-1349ms"
+  - name: "爬节点09-vless-798ms"
     type: vless
-    server: cdn.dobrotogether.fun
+    server: leviko-de2771.shopingggg.ir
     port: 443
-    uuid: 00000000-0000-0001-0000-000000000000
+    uuid: 7105fc6b-928b-4526-936b-1ee8eb154796
     udp: true
     tls: true
-    servername: cdn.dobrotogether.fun
+    servername: aws28-0cb6.ir-learn.com
     network: ws
     ws-opts:
-      path: /session-ws
+      path: /Cpanel/Api/Logs/key=m2tf7i63ju60i14jva3f8c2eofa3481j2ai7gpwxx3dihnqrvli1xyrqx181g4u8
       headers:
-        Host: cdn.dobrotogether.fun
-  - name: "爬节点07-vmess-3301ms"
+        Host: leviko-de2771.shopingggg.ir
+  - name: "爬节点10-vmess-1151ms"
     type: vmess
     server: guanwang.awsno.com
     port: 443
@@ -92,31 +131,20 @@ proxies:
       path: /hls/cctv5phd.m3u8
       headers:
         Host: guanwang.awsno.com
-  - name: "爬节点08-vless-3463ms"
-    type: vless
-    server: leviko-de2771.shopingggg.ir
-    port: 443
-    uuid: 7105fc6b-928b-4526-936b-1ee8eb154796
-    udp: true
-    tls: true
-    servername: aws28-0cb6.ir-learn.com
-    network: ws
-    ws-opts:
-      path: /Cpanel/Api/Logs/key=m2tf7i63ju60i14jva3f8c2eofa3481j2ai7gpwxx3dihnqrvli1xyrqx181g4u8
-      headers:
-        Host: leviko-de2771.shopingggg.ir
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-387ms"
-      - "爬节点02-vless-518ms"
-      - "爬节点03-vless-564ms"
-      - "爬节点04-vless-627ms"
-      - "爬节点05-vless-699ms"
-      - "爬节点06-vless-1349ms"
-      - "爬节点07-vmess-3301ms"
-      - "爬节点08-vless-3463ms"
+      - "爬节点01-vless-275ms"
+      - "爬节点02-vless-279ms"
+      - "爬节点03-vless-291ms"
+      - "爬节点04-vless-301ms"
+      - "爬节点05-vless-307ms"
+      - "爬节点06-vless-329ms"
+      - "爬节点07-vless-334ms"
+      - "爬节点08-vless-387ms"
+      - "爬节点09-vless-798ms"
+      - "爬节点10-vmess-1151ms"
       - DIRECT
 rules:
   - MATCH,PROXY
