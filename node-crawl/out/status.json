@@ -1,7 +1,9 @@
 {
- "updated_utc": "2026-12-28T02:39:38.230970+00:00",
+ "updated_utc": "2026-12-28T03:06:32.034449+00:00",
  "sub_sources_ok": [
-  "ripaojiedian"
+  "haiwanai",
+  "ripaojiedian",
+  "DaBao-Lee"
  ],
  "channels_tried": [
   "MsV2ray",
@@ -56,39 +58,75 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 500,
- "parsed": 47,
- "alive": 23,
- "dropped_not_china_ok": 453,
+ "found": 833,
+ "parsed": 75,
+ "alive": 50,
+ "dropped_not_china_ok": 758,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
- "tested": "mihomo-real-proxy",
- "real_alive": 4,
- "mihomo_error": null,
- "kept": 4,
+ "tested": "tcp-only-fallback",
+ "real_alive": null,
+ "mihomo_error": "HTTP Error 403: rate limit exceeded",
+ "kept": 10,
  "kept_detail": [
   {
-   "ms": 145,
+   "ms": 550,
+   "proto": "vless",
+   "asia": true,
+   "name": "香港|@ripaojiedian"
+  },
+  {
+   "ms": 635,
+   "proto": "vless",
+   "asia": true,
+   "name": "HK香港(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 14,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
+  },
+  {
+   "ms": 14,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 16,
+   "proto": "vless",
+   "asia": false,
+   "name": "瑞典(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 21,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 155,
+   "ms": 21,
    "proto": "vless",
    "asia": false,
-   "name": "@ConfigV2RayNG"
+   "name": "DE德国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 429,
+   "ms": 21,
+   "proto": "vless",
+   "asia": false,
+   "name": "DE德国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 23,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 1411,
+   "ms": 23,
    "proto": "vless",
    "asia": false,
-   "name": "✅@vmessprotocol"
+   "name": "✅🍷@vless_vmess x | همه اپراتورها@✅"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
