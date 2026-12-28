@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-550ms"
+  - name: "爬节点01-vless-549ms"
     type: vless
     server: hk-2.fzvip1.com
     port: 24131
@@ -12,7 +12,7 @@ proxies:
       public-key: mZxHSiPzHlbjaams2N3x-R9sEGjsfnQyMpR2XWg2KmU
       short-id: 88112784
     client-fingerprint: chrome
-  - name: "爬节点02-vless-635ms"
+  - name: "爬节点02-vless-562ms"
     type: vless
     server: cf.3666888.xyz
     port: 443
@@ -25,22 +25,7 @@ proxies:
       path: /
       headers:
         Host: cf.3666888.xyz
-  - name: "爬节点03-vmess-14ms"
-    type: vmess
-    server: time.is
-    port: 443
-    uuid: b526926d-1474-4f41-985e-8b877cb840cd
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: time.is
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: shs111.kejixiaoqi666.store
-  - name: "爬节点04-vless-14ms"
+  - name: "爬节点03-vless-12ms"
     type: vless
     server: www.fiverr.com
     port: 443
@@ -53,19 +38,32 @@ proxies:
       path: /
       headers:
         Host: xx.jimobenpao.com
-  - name: "爬节点05-vless-16ms"
+  - name: "爬节点04-vless-14ms"
     type: vless
-    server: joyfuller-altruists.quick-cdn.net
+    server: epam.com
+    port: 443
+    uuid: cced2d3b-9840-4579-a6b3-5de365f3bf50
+    udp: true
+    tls: true
+    servername: wallweb6.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: wallweb6.pages.dev
+  - name: "爬节点05-vless-20ms"
+    type: vless
+    server: sparkling-gadabout.quick-cdn.net
     port: 443
     uuid: d2285863-72f2-4ba5-8046-21f5066877ab
     udp: true
     tls: true
-    servername: joyfuller-altruists.quick-cdn.net
+    servername: sparkling-gadabout.quick-cdn.net
     network: ws
     ws-opts:
       path: /ws
       headers:
-        Host: joyfuller-altruists.quick-cdn.net
+        Host: sparkling-gadabout.quick-cdn.net
   - name: "爬节点06-vless-21ms"
     type: vless
     server: xx.jimobenpao.com
@@ -81,18 +79,31 @@ proxies:
         Host: xx.jimobenpao.com
   - name: "爬节点07-vless-21ms"
     type: vless
-    server: epam.com
-    port: 443
-    uuid: cced2d3b-9840-4579-a6b3-5de365f3bf50
+    server: www.speedtest.net
+    port: 8443
+    uuid: ccbe6b7c-9264-40c4-8bc1-ef8f6205d7a4
     udp: true
     tls: true
-    servername: wallweb6.pages.dev
+    servername: hetzner-4.access.name.ng
     network: ws
     ws-opts:
       path: /
       headers:
-        Host: wallweb6.pages.dev
+        Host: hetzner-4.access.name.ng
   - name: "爬节点08-vless-21ms"
+    type: vless
+    server: spsudu.pages.dev
+    port: 443
+    uuid: 57715fc4-f787-4e90-9eb2-53fa515fbf37
+    udp: true
+    tls: true
+    servername: spsudu.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: spsudu.pages.dev
+  - name: "爬节点09-vless-21ms"
     type: vless
     server: web-tomcat.pages.dev
     port: 443
@@ -105,7 +116,7 @@ proxies:
       path: /
       headers:
         Host: web-tomcat.pages.dev
-  - name: "爬节点09-vless-23ms"
+  - name: "爬节点10-vless-22ms"
     type: vless
     server: news.zoom.us
     port: 2096
@@ -118,33 +129,20 @@ proxies:
       path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
       headers:
         Host: specialforces.asia
-  - name: "爬节点10-vless-23ms"
-    type: vless
-    server: www.visa.com.sg
-    port: 2087
-    uuid: 90c7ad5e-cd15-4314-b39b-aeabd397d592
-    udp: true
-    tls: true
-    servername: vl.hongkong6.qzz.io
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: vl.hongkong6.qzz.io
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-550ms"
-      - "爬节点02-vless-635ms"
-      - "爬节点03-vmess-14ms"
+      - "爬节点01-vless-549ms"
+      - "爬节点02-vless-562ms"
+      - "爬节点03-vless-12ms"
       - "爬节点04-vless-14ms"
-      - "爬节点05-vless-16ms"
+      - "爬节点05-vless-20ms"
       - "爬节点06-vless-21ms"
       - "爬节点07-vless-21ms"
       - "爬节点08-vless-21ms"
-      - "爬节点09-vless-23ms"
-      - "爬节点10-vless-23ms"
+      - "爬节点09-vless-21ms"
+      - "爬节点10-vless-22ms"
       - DIRECT
 rules:
   - MATCH,PROXY

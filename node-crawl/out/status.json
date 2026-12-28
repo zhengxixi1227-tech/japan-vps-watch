@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-28T03:06:32.034449+00:00",
+ "updated_utc": "2026-12-28T03:33:04.535595+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -69,31 +69,31 @@
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 550,
+   "ms": 549,
    "proto": "vless",
    "asia": true,
    "name": "香港|@ripaojiedian"
   },
   {
-   "ms": 635,
+   "ms": 562,
    "proto": "vless",
    "asia": true,
    "name": "HK香港(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 14,
-   "proto": "vmess",
-   "asia": false,
-   "name": ""
-  },
-  {
-   "ms": 14,
+   "ms": 12,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 16,
+   "ms": 14,
+   "proto": "vless",
+   "asia": false,
+   "name": "DE德国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 20,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
@@ -108,7 +108,13 @@
    "ms": 21,
    "proto": "vless",
    "asia": false,
-   "name": "DE德国(mibei77.com 米贝节点分享)"
+   "name": "✅🍷@vless_vmess x | همه اپراتورها"
+  },
+  {
+   "ms": 21,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
    "ms": 21,
@@ -117,16 +123,10 @@
    "name": "DE德国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 23,
+   "ms": 22,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
-  },
-  {
-   "ms": 23,
-   "proto": "vless",
-   "asia": false,
-   "name": "✅🍷@vless_vmess x | همه اپراتورها@✅"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
