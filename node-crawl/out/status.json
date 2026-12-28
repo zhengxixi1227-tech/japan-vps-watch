@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-28T04:25:52.631340+00:00",
+ "updated_utc": "2026-12-28T04:52:10.232138+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -63,70 +63,70 @@
  "alive": 50,
  "dropped_not_china_ok": 758,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
- "tested": "mihomo-real-proxy",
- "real_alive": 13,
- "mihomo_error": null,
+ "tested": "tcp-only-fallback",
+ "real_alive": null,
+ "mihomo_error": "HTTP Error 403: rate limit exceeded",
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 218,
+   "ms": 550,
    "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
+   "asia": true,
+   "name": "HK香港(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 237,
+   "ms": 590,
    "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
+   "asia": true,
+   "name": "香港|@ripaojiedian"
   },
   {
-   "ms": 307,
+   "ms": 7,
    "proto": "vless",
    "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
+   "name": "✅🍷@vless_vmess x | همه اپراتورها"
   },
   {
-   "ms": 314,
+   "ms": 13,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 318,
+   "ms": 13,
+   "proto": "vless",
+   "asia": false,
+   "name": "瑞典(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 14,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
+  },
+  {
+   "ms": 14,
    "proto": "vless",
    "asia": false,
    "name": "🇺🇸 美国 16"
   },
   {
-   "ms": 432,
+   "ms": 14,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 628,
+   "ms": 15,
    "proto": "vless",
    "asia": false,
-   "name": "NL荷兰(mibei77.com 米贝节点分享)"
+   "name": "✅@vmessprotocol"
   },
   {
-   "ms": 865,
+   "ms": 16,
    "proto": "vless",
    "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 904,
-   "proto": "vless",
-   "asia": false,
-   "name": "@ConfigV2RayNG"
-  },
-  {
-   "ms": 1123,
-   "proto": "vless",
-   "asia": false,
-   "name": "@ConfigV2RayNG"
+   "name": "瑞典(mibei77.com 米贝节点分享)"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."

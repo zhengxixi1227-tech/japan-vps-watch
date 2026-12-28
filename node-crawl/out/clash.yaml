@@ -1,5 +1,57 @@
 proxies:
-  - name: "爬节点01-vless-218ms"
+  - name: "爬节点01-vless-550ms"
+    type: vless
+    server: cf.3666888.xyz
+    port: 443
+    uuid: 5e610f80-fc6a-479d-8621-b672355b96a1
+    udp: true
+    tls: true
+    servername: cf-1rm.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: cf.3666888.xyz
+  - name: "爬节点02-vless-590ms"
+    type: vless
+    server: hk-2.fzvip1.com
+    port: 24131
+    uuid: bd596c57-76fe-4da7-8832-4fa46c67d02d
+    udp: true
+    tls: true
+    servername: www.lamer.com.hk
+    network: tcp
+    reality-opts:
+      public-key: mZxHSiPzHlbjaams2N3x-R9sEGjsfnQyMpR2XWg2KmU
+      short-id: 88112784
+    client-fingerprint: chrome
+  - name: "爬节点03-vless-7ms"
+    type: vless
+    server: www.speedtest.net
+    port: 8443
+    uuid: ccbe6b7c-9264-40c4-8bc1-ef8f6205d7a4
+    udp: true
+    tls: true
+    servername: hetzner-4.access.name.ng
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: hetzner-4.access.name.ng
+  - name: "爬节点04-vless-13ms"
+    type: vless
+    server: imaginary-warren.video-streams.org
+    port: 443
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    udp: true
+    tls: true
+    servername: imaginary-warren.video-streams.org
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: imaginary-warren.video-streams.org
+  - name: "爬节点05-vless-13ms"
     type: vless
     server: anecdotal-part.video-streams.org
     port: 443
@@ -12,7 +64,35 @@ proxies:
       path: /ws
       headers:
         Host: anecdotal-part.video-streams.org
-  - name: "爬节点02-vless-237ms"
+  - name: "爬节点06-vmess-14ms"
+    type: vmess
+    server: wwww.speedtest.org
+    port: 443
+    uuid: 80be2deb-3b27-4775-9bd1-7f2a2b9c261b
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: www.windowsmsidownloads.com
+    network: ws
+    ws-opts:
+      path: /truth
+      headers:
+        Host: www.windowsmsidownloads.com
+  - name: "爬节点07-vless-14ms"
+    type: vless
+    server: imaginary-warren.video-streams.org
+    port: 443
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    udp: true
+    tls: true
+    servername: imaginary-warren.video-streams.org
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: imaginary-warren.video-streams.org
+  - name: "爬节点08-vless-14ms"
     type: vless
     server: barbered-mattocks.video-streams.org
     port: 443
@@ -25,124 +105,46 @@ proxies:
       path: /ws
       headers:
         Host: barbered-mattocks.video-streams.org
-  - name: "爬节点03-vless-307ms"
+  - name: "爬节点09-vless-15ms"
     type: vless
-    server: joyfuller-altruists.quick-cdn.net
+    server: news.zoom.us
+    port: 2096
+    uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
+    udp: true
+    tls: true
+    servername: specialforces.asia
+    network: ws
+    ws-opts:
+      path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
+      headers:
+        Host: specialforces.asia
+  - name: "爬节点10-vless-16ms"
+    type: vless
+    server: guessable-turnpikes.cdn-content.com
     port: 443
     uuid: d2285863-72f2-4ba5-8046-21f5066877ab
     udp: true
     tls: true
-    servername: joyfuller-altruists.quick-cdn.net
+    servername: guessable-turnpikes.cdn-content.com
     network: ws
     ws-opts:
       path: /ws
       headers:
-        Host: joyfuller-altruists.quick-cdn.net
-  - name: "爬节点04-vless-314ms"
-    type: vless
-    server: imaginary-warren.video-streams.org
-    port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-    udp: true
-    tls: true
-    servername: imaginary-warren.video-streams.org
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: imaginary-warren.video-streams.org
-  - name: "爬节点05-vless-318ms"
-    type: vless
-    server: imaginary-warren.video-streams.org
-    port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-    udp: true
-    tls: true
-    servername: imaginary-warren.video-streams.org
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: imaginary-warren.video-streams.org
-  - name: "爬节点06-vless-432ms"
-    type: vless
-    server: sparkling-gadabout.quick-cdn.net
-    port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-    udp: true
-    tls: true
-    servername: sparkling-gadabout.quick-cdn.net
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: sparkling-gadabout.quick-cdn.net
-  - name: "爬节点07-vless-628ms"
-    type: vless
-    server: c3c488t.de27.hopnode.icu
-    port: 443
-    uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-    udp: true
-    tls: true
-    servername: c3c488t.de27.hopnode.icu
-    network: tcp
-    reality-opts:
-      public-key: Zk12GHYB5_2cNFgJuHRQCN_VGIZfO7qhBuPsRlabalg
-      short-id: 755b0495328ac861
-    client-fingerprint: chrome
-  - name: "爬节点08-vless-865ms"
-    type: vless
-    server: relieved-alexia-voice-google-7eb68f94.koyeb.app
-    port: 443
-    uuid: 640943ce-18c9-4136-bc26-edd525292e1a
-    udp: true
-    tls: true
-    servername: relieved-alexia-voice-google-7eb68f94.koyeb.app
-    network: ws
-    ws-opts:
-      path: /vless
-      headers:
-        Host: relieved-alexia-voice-google-7eb68f94.koyeb.app
-  - name: "爬节点09-vless-904ms"
-    type: vless
-    server: xx.jimobenpao.com
-    port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-    udp: true
-    tls: true
-    servername: xx.jimobenpao.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点10-vless-1123ms"
-    type: vless
-    server: bestcf.030101.xyz
-    port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-    udp: true
-    tls: true
-    servername: xx.jimobenpao.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: xx.jimobenpao.com
+        Host: guessable-turnpikes.cdn-content.com
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-218ms"
-      - "爬节点02-vless-237ms"
-      - "爬节点03-vless-307ms"
-      - "爬节点04-vless-314ms"
-      - "爬节点05-vless-318ms"
-      - "爬节点06-vless-432ms"
-      - "爬节点07-vless-628ms"
-      - "爬节点08-vless-865ms"
-      - "爬节点09-vless-904ms"
-      - "爬节点10-vless-1123ms"
+      - "爬节点01-vless-550ms"
+      - "爬节点02-vless-590ms"
+      - "爬节点03-vless-7ms"
+      - "爬节点04-vless-13ms"
+      - "爬节点05-vless-13ms"
+      - "爬节点06-vmess-14ms"
+      - "爬节点07-vless-14ms"
+      - "爬节点08-vless-14ms"
+      - "爬节点09-vless-15ms"
+      - "爬节点10-vless-16ms"
       - DIRECT
 rules:
   - MATCH,PROXY
