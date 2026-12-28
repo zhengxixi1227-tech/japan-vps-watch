@@ -1,5 +1,112 @@
 proxies:
-  - name: "爬节点01-vless-328ms"
+  - name: "爬节点01-vless-232ms"
+    type: vless
+    server: guessable-turnpikes.cdn-content.com
+    port: 443
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    udp: true
+    tls: true
+    servername: guessable-turnpikes.cdn-content.com
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: guessable-turnpikes.cdn-content.com
+  - name: "爬节点02-vless-235ms"
+    type: vless
+    server: piracy-android.video-streams.org
+    port: 443
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    udp: true
+    tls: true
+    servername: piracy-android.video-streams.org
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: piracy-android.video-streams.org
+  - name: "爬节点03-vless-236ms"
+    type: vless
+    server: piracy-android.video-streams.org
+    port: 443
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    udp: true
+    tls: true
+    servername: piracy-android.video-streams.org
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: piracy-android.video-streams.org
+  - name: "爬节点04-vless-250ms"
+    type: vless
+    server: piracy-android.video-streams.org
+    port: 443
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    udp: true
+    tls: true
+    servername: piracy-android.video-streams.org
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: piracy-android.video-streams.org
+  - name: "爬节点05-vless-256ms"
+    type: vless
+    server: anecdotal-part.video-streams.org
+    port: 443
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    udp: true
+    tls: true
+    servername: anecdotal-part.video-streams.org
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: anecdotal-part.video-streams.org
+  - name: "爬节点06-vless-270ms"
+    type: vless
+    server: guessable-turnpikes.cdn-content.com
+    port: 443
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    udp: true
+    tls: true
+    servername: guessable-turnpikes.cdn-content.com
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: guessable-turnpikes.cdn-content.com
+  - name: "爬节点07-trojan-375ms"
+    type: trojan
+    server: eu1.px.enzonic.com
+    port: 21402
+    password: "CiK7coMJSTGbfhRFYJGCDJQM"
+    sni: eu1.px.enzonic.com
+    udp: true
+    skip-cert-verify: true
+  - name: "爬节点08-trojan-377ms"
+    type: trojan
+    server: eu1.px.enzonic.com
+    port: 21402
+    password: "CiK7coMJSTGbfhRFYJGCDJQM"
+    sni: eu1.px.enzonic.com
+    udp: true
+    skip-cert-verify: true
+  - name: "爬节点09-vless-400ms"
+    type: vless
+    server: joyfuller-altruists.quick-cdn.net
+    port: 443
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    udp: true
+    tls: true
+    servername: joyfuller-altruists.quick-cdn.net
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: joyfuller-altruists.quick-cdn.net
+  - name: "爬节点10-vless-480ms"
     type: vless
     server: imaginary-warren.video-streams.org
     port: 443
@@ -12,139 +119,20 @@ proxies:
       path: /ws
       headers:
         Host: imaginary-warren.video-streams.org
-  - name: "爬节点02-vless-331ms"
-    type: vless
-    server: bestcf.030101.xyz
-    port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-    udp: true
-    tls: true
-    servername: xx.jimobenpao.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点03-vless-333ms"
-    type: vless
-    server: barbered-mattocks.video-streams.org
-    port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-    udp: true
-    tls: true
-    servername: barbered-mattocks.video-streams.org
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: barbered-mattocks.video-streams.org
-  - name: "爬节点04-vless-341ms"
-    type: vless
-    server: icook.hk
-    port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-    udp: true
-    tls: true
-    servername: xx.jimobenpao.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点05-vless-400ms"
-    type: vless
-    server: www.garmin.com
-    port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-    udp: true
-    tls: true
-    servername: xx.jimobenpao.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点06-vless-943ms"
-    type: vless
-    server: leviko-de2771.shopingggg.ir
-    port: 443
-    uuid: 7105fc6b-928b-4526-936b-1ee8eb154796
-    udp: true
-    tls: true
-    servername: aws28-0cb6.ir-learn.com
-    network: ws
-    ws-opts:
-      path: /Cpanel/Api/Logs/key=m2tf7i63ju60i14jva3f8c2eofa3481j2ai7gpwxx3dihnqrvli1xyrqx181g4u8
-      headers:
-        Host: leviko-de2771.shopingggg.ir
-  - name: "爬节点07-vmess-962ms"
-    type: vmess
-    server: guanwang.awsno.com
-    port: 443
-    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: guanwang.awsno.com
-    network: ws
-    ws-opts:
-      path: /hls/cctv5phd.m3u8
-      headers:
-        Host: guanwang.awsno.com
-  - name: "爬节点08-vless-1093ms"
-    type: vless
-    server: cdn.dobrotogether.fun
-    port: 443
-    uuid: 00000000-0000-0001-0000-000000000000
-    udp: true
-    tls: true
-    servername: cdn.dobrotogether.fun
-    network: ws
-    ws-opts:
-      path: /session-ws
-      headers:
-        Host: cdn.dobrotogether.fun
-  - name: "爬节点09-vless-1163ms"
-    type: vless
-    server: www.digitalocean.com
-    port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-    udp: true
-    tls: true
-    servername: xx.jimobenpao.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点10-vless-1434ms"
-    type: vless
-    server: news.zoom.us
-    port: 2096
-    uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
-    udp: true
-    tls: true
-    servername: specialforces.asia
-    network: ws
-    ws-opts:
-      path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
-      headers:
-        Host: specialforces.asia
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-328ms"
-      - "爬节点02-vless-331ms"
-      - "爬节点03-vless-333ms"
-      - "爬节点04-vless-341ms"
-      - "爬节点05-vless-400ms"
-      - "爬节点06-vless-943ms"
-      - "爬节点07-vmess-962ms"
-      - "爬节点08-vless-1093ms"
-      - "爬节点09-vless-1163ms"
-      - "爬节点10-vless-1434ms"
+      - "爬节点01-vless-232ms"
+      - "爬节点02-vless-235ms"
+      - "爬节点03-vless-236ms"
+      - "爬节点04-vless-250ms"
+      - "爬节点05-vless-256ms"
+      - "爬节点06-vless-270ms"
+      - "爬节点07-trojan-375ms"
+      - "爬节点08-trojan-377ms"
+      - "爬节点09-vless-400ms"
+      - "爬节点10-vless-480ms"
       - DIRECT
 rules:
   - MATCH,PROXY
