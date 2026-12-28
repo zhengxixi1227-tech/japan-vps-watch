@@ -1,18 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-385ms"
-    type: vless
-    server: sparkling-gadabout.quick-cdn.net
-    port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-    udp: true
-    tls: true
-    servername: sparkling-gadabout.quick-cdn.net
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: sparkling-gadabout.quick-cdn.net
-  - name: "爬节点02-vless-403ms"
+  - name: "爬节点01-vless-451ms"
     type: vless
     server: barbered-mattocks.video-streams.org
     port: 443
@@ -25,7 +12,7 @@ proxies:
       path: /ws
       headers:
         Host: barbered-mattocks.video-streams.org
-  - name: "爬节点03-vless-411ms"
+  - name: "爬节点02-vless-452ms"
     type: vless
     server: joyfuller-altruists.quick-cdn.net
     port: 443
@@ -38,7 +25,7 @@ proxies:
       path: /ws
       headers:
         Host: joyfuller-altruists.quick-cdn.net
-  - name: "爬节点04-vless-460ms"
+  - name: "爬节点03-vless-527ms"
     type: vless
     server: imaginary-warren.video-streams.org
     port: 443
@@ -51,7 +38,49 @@ proxies:
       path: /ws
       headers:
         Host: imaginary-warren.video-streams.org
-  - name: "爬节点05-vmess-951ms"
+  - name: "爬节点04-trojan-641ms"
+    type: trojan
+    server: eu1.px.enzonic.com
+    port: 21402
+    password: "CiK7coMJSTGbfhRFYJGCDJQM"
+    sni: eu1.px.enzonic.com
+    udp: true
+    skip-cert-verify: true
+  - name: "爬节点05-vless-659ms"
+    type: vless
+    server: sparkling-gadabout.quick-cdn.net
+    port: 443
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    udp: true
+    tls: true
+    servername: sparkling-gadabout.quick-cdn.net
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: sparkling-gadabout.quick-cdn.net
+  - name: "爬节点06-trojan-693ms"
+    type: trojan
+    server: eu1.px.enzonic.com
+    port: 21402
+    password: "CiK7coMJSTGbfhRFYJGCDJQM"
+    sni: eu1.px.enzonic.com
+    udp: true
+    skip-cert-verify: true
+  - name: "爬节点07-vless-729ms"
+    type: vless
+    server: aws23-5f99.ir-learn.com
+    port: 443
+    uuid: 8ebb90ec-bc3e-4a67-b230-040cb9fd2229
+    udp: true
+    tls: true
+    servername: aws23-5f99.ir-learn.com
+    network: ws
+    ws-opts:
+      path: /Cpanel/Api/Logs/key=zeycbuposcufu3uki6vctw6uicg7idwpngkik274sbbbs2jbrfsxp5mg3kp4txzu
+      headers:
+        Host: aws23-5f99.ir-learn.com
+  - name: "爬节点08-vmess-1003ms"
     type: vmess
     server: guanwang.awsno.com
     port: 443
@@ -66,22 +95,7 @@ proxies:
       path: /hls/cctv5phd.m3u8
       headers:
         Host: guanwang.awsno.com
-  - name: "爬节点06-vmess-1029ms"
-    type: vmess
-    server: guanwang.awsno.com
-    port: 443
-    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: guanwang.awsno.com
-    network: ws
-    ws-opts:
-      path: /hls/cctv5phd.m3u8
-      headers:
-        Host: guanwang.awsno.com
-  - name: "爬节点07-vless-1805ms"
+  - name: "爬节点09-vless-1245ms"
     type: vless
     server: cdn.dobrotogether.fun
     port: 443
@@ -94,45 +108,33 @@ proxies:
       path: /session-ws
       headers:
         Host: cdn.dobrotogether.fun
-  - name: "爬节点08-vless-4235ms"
+  - name: "爬节点10-vless-1562ms"
     type: vless
-    server: news.zoom.us
-    port: 2096
-    uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
+    server: leviko-de2771.shopingggg.ir
+    port: 443
+    uuid: 7105fc6b-928b-4526-936b-1ee8eb154796
     udp: true
     tls: true
-    servername: specialforces.asia
+    servername: aws28-0cb6.ir-learn.com
     network: ws
     ws-opts:
-      path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
+      path: /Cpanel/Api/Logs/key=m2tf7i63ju60i14jva3f8c2eofa3481j2ai7gpwxx3dihnqrvli1xyrqx181g4u8
       headers:
-        Host: specialforces.asia
-  - name: "爬节点09-vless-4962ms"
-    type: vless
-    server: 6d0d3ct.se5.h1clayd.shop
-    port: 443
-    uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
-    udp: true
-    tls: true
-    servername: 6d0d3ct.se5.h1clayd.shop
-    network: tcp
-    reality-opts:
-      public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
-      short-id: 5d790b096b251cd7
-    client-fingerprint: chrome
+        Host: leviko-de2771.shopingggg.ir
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-385ms"
-      - "爬节点02-vless-403ms"
-      - "爬节点03-vless-411ms"
-      - "爬节点04-vless-460ms"
-      - "爬节点05-vmess-951ms"
-      - "爬节点06-vmess-1029ms"
-      - "爬节点07-vless-1805ms"
-      - "爬节点08-vless-4235ms"
-      - "爬节点09-vless-4962ms"
+      - "爬节点01-vless-451ms"
+      - "爬节点02-vless-452ms"
+      - "爬节点03-vless-527ms"
+      - "爬节点04-trojan-641ms"
+      - "爬节点05-vless-659ms"
+      - "爬节点06-trojan-693ms"
+      - "爬节点07-vless-729ms"
+      - "爬节点08-vmess-1003ms"
+      - "爬节点09-vless-1245ms"
+      - "爬节点10-vless-1562ms"
       - DIRECT
 rules:
   - MATCH,PROXY
