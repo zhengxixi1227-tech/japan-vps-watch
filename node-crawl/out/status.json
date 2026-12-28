@@ -1,9 +1,7 @@
 {
- "updated_utc": "2026-12-28T02:11:33.029673+00:00",
+ "updated_utc": "2026-12-28T02:39:38.230970+00:00",
  "sub_sources_ok": [
-  "haiwanai",
-  "ripaojiedian",
-  "DaBao-Lee"
+  "ripaojiedian"
  ],
  "channels_tried": [
   "MsV2ray",
@@ -58,75 +56,39 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 833,
- "parsed": 75,
- "alive": 50,
- "dropped_not_china_ok": 758,
+ "found": 500,
+ "parsed": 47,
+ "alive": 23,
+ "dropped_not_china_ok": 453,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 15,
+ "real_alive": 4,
  "mihomo_error": null,
- "kept": 10,
+ "kept": 4,
  "kept_detail": [
   {
-   "ms": 147,
+   "ms": 145,
    "proto": "vless",
    "asia": false,
-   "name": "DE德国(mibei77.com 米贝节点分享)"
+   "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 190,
+   "ms": 155,
+   "proto": "vless",
+   "asia": false,
+   "name": "@ConfigV2RayNG"
+  },
+  {
+   "ms": 429,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 257,
+   "ms": 1411,
    "proto": "vless",
    "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 264,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 265,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 318,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 328,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 329,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇺🇸 美国 16"
-  },
-  {
-   "ms": 331,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 356,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
+   "name": "✅@vmessprotocol"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
