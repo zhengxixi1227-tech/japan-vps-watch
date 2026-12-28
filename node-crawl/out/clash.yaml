@@ -1,57 +1,70 @@
 proxies:
-  - name: "爬节点01-vless-129ms"
+  - name: "爬节点01-vless-324ms"
     type: vless
-    server: icook.hk
+    server: piracy-android.video-streams.org
     port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
     udp: true
     tls: true
-    servername: xx.jimobenpao.com
+    servername: piracy-android.video-streams.org
     network: ws
     ws-opts:
-      path: /
+      path: /ws
       headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点02-vless-134ms"
+        Host: piracy-android.video-streams.org
+  - name: "爬节点02-vless-343ms"
     type: vless
-    server: bestcf.030101.xyz
+    server: guessable-turnpikes.cdn-content.com
     port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
     udp: true
     tls: true
-    servername: xx.jimobenpao.com
+    servername: guessable-turnpikes.cdn-content.com
     network: ws
     ws-opts:
-      path: /
+      path: /ws
       headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点03-vless-142ms"
+        Host: guessable-turnpikes.cdn-content.com
+  - name: "爬节点03-vless-372ms"
     type: vless
-    server: www.digitalocean.com
+    server: piracy-android.video-streams.org
     port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
     udp: true
     tls: true
-    servername: xx.jimobenpao.com
+    servername: piracy-android.video-streams.org
     network: ws
     ws-opts:
-      path: /
+      path: /ws
       headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点04-vless-156ms"
+        Host: piracy-android.video-streams.org
+  - name: "爬节点04-vless-382ms"
     type: vless
-    server: www.garmin.com
+    server: sparkling-gadabout.quick-cdn.net
     port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
     udp: true
     tls: true
-    servername: xx.jimobenpao.com
+    servername: sparkling-gadabout.quick-cdn.net
     network: ws
     ws-opts:
-      path: /
+      path: /ws
       headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点05-vless-872ms"
+        Host: sparkling-gadabout.quick-cdn.net
+  - name: "爬节点05-vless-405ms"
+    type: vless
+    server: imaginary-warren.video-streams.org
+    port: 443
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    udp: true
+    tls: true
+    servername: imaginary-warren.video-streams.org
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: imaginary-warren.video-streams.org
+  - name: "爬节点06-vless-558ms"
     type: vless
     server: leviko-de2771.shopingggg.ir
     port: 443
@@ -64,7 +77,20 @@ proxies:
       path: /Cpanel/Api/Logs/key=m2tf7i63ju60i14jva3f8c2eofa3481j2ai7gpwxx3dihnqrvli1xyrqx181g4u8
       headers:
         Host: leviko-de2771.shopingggg.ir
-  - name: "爬节点06-vless-1142ms"
+  - name: "爬节点07-vless-871ms"
+    type: vless
+    server: www.garmin.com
+    port: 443
+    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+    udp: true
+    tls: true
+    servername: xx.jimobenpao.com
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: xx.jimobenpao.com
+  - name: "爬节点08-vless-949ms"
     type: vless
     server: cdn.dobrotogether.fun
     port: 443
@@ -77,22 +103,20 @@ proxies:
       path: /session-ws
       headers:
         Host: cdn.dobrotogether.fun
-  - name: "爬节点07-vmess-3125ms"
-    type: vmess
-    server: guanwang.awsno.com
+  - name: "爬节点09-vless-984ms"
+    type: vless
+    server: www.digitalocean.com
     port: 443
-    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-    alterId: 0
-    cipher: auto
+    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
     udp: true
     tls: true
-    servername: guanwang.awsno.com
+    servername: xx.jimobenpao.com
     network: ws
     ws-opts:
-      path: /hls/cctv5phd.m3u8
+      path: /
       headers:
-        Host: guanwang.awsno.com
-  - name: "爬节点08-vmess-3139ms"
+        Host: xx.jimobenpao.com
+  - name: "爬节点10-vmess-1147ms"
     type: vmess
     server: guanwang.awsno.com
     port: 443
@@ -111,14 +135,16 @@ proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-129ms"
-      - "爬节点02-vless-134ms"
-      - "爬节点03-vless-142ms"
-      - "爬节点04-vless-156ms"
-      - "爬节点05-vless-872ms"
-      - "爬节点06-vless-1142ms"
-      - "爬节点07-vmess-3125ms"
-      - "爬节点08-vmess-3139ms"
+      - "爬节点01-vless-324ms"
+      - "爬节点02-vless-343ms"
+      - "爬节点03-vless-372ms"
+      - "爬节点04-vless-382ms"
+      - "爬节点05-vless-405ms"
+      - "爬节点06-vless-558ms"
+      - "爬节点07-vless-871ms"
+      - "爬节点08-vless-949ms"
+      - "爬节点09-vless-984ms"
+      - "爬节点10-vmess-1147ms"
       - DIRECT
 rules:
   - MATCH,PROXY
