@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-28T10:37:57.777800+00:00",
+ "updated_utc": "2026-12-28T11:04:50.544684+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -58,54 +58,42 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 939,
- "parsed": 135,
- "alive": 100,
- "dropped_not_china_ok": 803,
+ "found": 947,
+ "parsed": 136,
+ "alive": 101,
+ "dropped_not_china_ok": 810,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 15,
+ "real_alive": 14,
  "mihomo_error": null,
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 232,
+   "ms": 280,
+   "proto": "vless",
+   "asia": false,
+   "name": "@ConfigV2RayNG"
+  },
+  {
+   "ms": 377,
+   "proto": "vless",
+   "asia": false,
+   "name": "瑞典(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 432,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 232,
-   "proto": "vless",
-   "asia": false,
-   "name": "@ConfigV2RayNG"
-  },
-  {
-   "ms": 234,
+   "ms": 448,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 237,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇺🇸 美国 16"
-  },
-  {
-   "ms": 237,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 246,
-   "proto": "vless",
-   "asia": false,
-   "name": "@ConfigV2RayNG"
-  },
-  {
-   "ms": 248,
+   "ms": 453,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
@@ -114,16 +102,28 @@
    "ms": 460,
    "proto": "vless",
    "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
+   "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 779,
+   "ms": 493,
    "proto": "vless",
    "asia": false,
-   "name": "@ConfigV2RayNG  👑 11"
+   "name": "瑞典(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 1374,
+   "ms": 502,
+   "proto": "vless",
+   "asia": false,
+   "name": "@ConfigV2RayNG"
+  },
+  {
+   "ms": 945,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
+  },
+  {
+   "ms": 1155,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
