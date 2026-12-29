@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-29T09:30:40.915335+00:00",
+ "updated_utc": "2026-12-29T09:57:26.728968+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -58,75 +58,75 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 943,
- "parsed": 89,
- "alive": 63,
- "dropped_not_china_ok": 854,
+ "found": 952,
+ "parsed": 93,
+ "alive": 67,
+ "dropped_not_china_ok": 859,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 16,
+ "real_alive": 17,
  "mihomo_error": null,
  "kept": 10,
  "kept_detail": [
   {
+   "ms": 222,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 225,
+   "proto": "vless",
+   "asia": false,
+   "name": "@ConfigV2RayNG"
+  },
+  {
+   "ms": 242,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇺🇸 美国 17"
+  },
+  {
    "ms": 274,
-   "proto": "vless",
-   "asia": false,
-   "name": "@ConfigV2RayNG"
-  },
-  {
-   "ms": 374,
-   "proto": "vless",
-   "asia": false,
-   "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
-  },
-  {
-   "ms": 393,
-   "proto": "vless",
-   "asia": false,
-   "name": "@ConfigV2RayNG"
-  },
-  {
-   "ms": 493,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 548,
+   "ms": 318,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇸🇪 瑞典 06"
+  },
+  {
+   "ms": 431,
+   "proto": "vless",
+   "asia": false,
+   "name": "✅@vmessprotocol"
+  },
+  {
+   "ms": 495,
    "proto": "vless",
    "asia": false,
    "name": "🇺🇸US_70|2.6MB/s"
   },
   {
-   "ms": 561,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 611,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 824,
+   "ms": 549,
    "proto": "vless",
    "asia": false,
    "name": "🇺🇸US_69|2.7MB/s"
   },
   {
-   "ms": 903,
+   "ms": 576,
    "proto": "vless",
    "asia": false,
-   "name": "俄罗斯(yudou99.com 玉豆分享)"
+   "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 1103,
-   "proto": "vmess",
+   "ms": 1408,
+   "proto": "vless",
    "asia": false,
-   "name": ""
+   "name": "🇸🇪 瑞典 04"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
