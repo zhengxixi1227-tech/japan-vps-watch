@@ -2,13 +2,13 @@
   "pages": {
     "vpsfree": {
       "state": "available(14)",
-      "checked_utc": "2026-12-29T14:14:59Z",
+      "checked_utc": "2026-12-29T22:05:41Z",
       "url": "https://vpsfree.io",
       "slots": 14
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-29T14:15:00Z",
+      "checked_utc": "2026-12-29T22:05:41Z",
       "error": "<urlopen error [Errno -5] No address associated with hostname>"
     }
   },
@@ -127,6 +127,7 @@
     "gh/LingCore_WinShun",
     "gh/Link2theWorld_melorb_app",
     "gh/Lisood_ark_server_hub",
+    "gh/LocBoyOff_crafty_mcp",
     "gh/LodestonePanel_lodestone",
     "gh/LoneDragonII_snowpeak",
     "gh/LunarWerxs_native265",
@@ -194,6 +195,7 @@
     "gh/Synapsr_sondine",
     "gh/Synter_Media_AI_mcp_server",
     "gh/Szmelc_INC_WrAPI",
+    "gh/TEC10101_Basalt_Ada_blood_server",
     "gh/TadeoModder_cocoaflux",
     "gh/TazeTeams2_free_proxy",
     "gh/TeacherPinpoint_LocalSend",
@@ -362,6 +364,7 @@
     "gh/fidemcheck_fidem_mcp",
     "gh/finlynq_finlynq",
     "gh/fivesocket_mt5_rest_api_examples",
+    "gh/flisk_sh_awesome_mcp_servers",
     "gh/florune_anvil_mcp",
     "gh/flovv_visual_storytelling_pptx",
     "gh/flyitalyadsb_adsb_api",
@@ -439,6 +442,7 @@
     "gh/kromatv_kroma",
     "gh/kumar_miskin_tools",
     "gh/kusanagi_ventures_taoswap_sdk",
+    "gh/laaielichter_bouldercat_engine",
     "gh/langtutocdai_botops_lab_lead_magnets",
     "gh/launchwren_launchwren_mcp",
     "gh/laurensiusjonathan_ID_Nara_Clipper",
@@ -1817,6 +1821,19 @@
     "let/https_lowendtalk_com_discussion_225702_orbitscale_easily_run_aofs_agentic_offensive_frameworks_on_your_assets_before_attackers_do",
     "let/https_lowendtalk_com_discussion_225703_building_whmcs_alternative_and_need_your_help_fully_decoded",
     "let/https_lowendtalk_com_discussion_225705_openssh_10_7_was_released_on_2026_12_28",
+    "let/https_lowendtalk_com_discussion_225706_wtb_netcup_rs_2000_g12_iv_pro_nue_adv25_bw25_1_tb_nvme_premium_offered",
+    "let/https_lowendtalk_com_discussion_225707_request_cheap_eu_kvm_storage_vps_2_vcpu_2gb_ram_500gb_1tb",
+    "let/https_lowendtalk_com_discussion_225708_what_operating_systems_do_you_actually_use_on_bare_metal",
+    "let/https_lowendtalk_com_discussion_225709_looking_for_2_4_vcpu_4_8gb_ram_kvm_vps_with_modern_cpu_avx_512_vnni",
+    "let/https_lowendtalk_com_discussion_225710_lanlax_com_would_you_trust_this_domain_for_a_local_home_country_host",
+    "let/https_lowendtalk_com_discussion_225712_i_039_m_looking_for_10_y_vps",
+    "let/https_lowendtalk_com_discussion_225713_wtb_ovh_epyc_server_transfers_ks_le_6_ks_6_or_sys_4_eu_account",
+    "let/https_lowendtalk_com_discussion_225714_wtb_dedicated_server_in_us_canada_250_300_mo",
+    "let/https_lowendtalk_com_discussion_225716_looking_for_a_budget_vps_in_singapore_sea_2_vcpu_2gb_ram",
+    "let/https_lowendtalk_com_discussion_225717_alpine_vs_debian_vs_ubuntu_on_a_512_mib_vps_memory_and_disk_usage_compared",
+    "let/https_lowendtalk_com_discussion_225719_hello_from_romania",
+    "let/https_lowendtalk_com_discussion_225720_worldbus_ge_8_99_com_ge_more_4_49_for_the_first_year_free_dnssec_whois_privacy",
+    "let/https_lowendtalk_com_discussion_225721_vds_dedicated_server_eu",
     "stock/vpsfree",
     "x/2085951546618253495",
     "x/2125625627449704898",
@@ -2375,36 +2392,36 @@
   ],
   "sources": {
     "x": {
-      "status": "no_posts_parsed",
-      "checked_utc": "2026-12-29T14:14:56Z",
+      "status": "unreachable",
+      "checked_utc": "2026-12-29T22:05:38Z",
       "posts_seen": 0
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-29T14:14:57Z",
+      "checked_utc": "2026-12-29T22:05:39Z",
       "posts_seen": 31
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-29T14:14:58Z",
+      "checked_utc": "2026-12-29T22:05:40Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-29T14:14:58Z",
+      "checked_utc": "2026-12-29T22:05:40Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-29T14:14:59Z",
+      "checked_utc": "2026-12-29T22:05:40Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-29T14:15:00Z",
+      "checked_utc": "2026-12-29T22:05:41Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-29T14:15:00Z",
+  "last_checked_utc": "2026-12-29T22:05:41Z",
   "new_leads_this_run": 0
 }
