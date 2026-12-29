@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-29T08:10:41.368722+00:00",
+ "updated_utc": "2026-12-29T08:37:25.312507+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -60,73 +60,73 @@
  ],
  "found": 949,
  "parsed": 89,
- "alive": 61,
+ "alive": 63,
  "dropped_not_china_ok": 860,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 17,
+ "real_alive": 15,
  "mihomo_error": null,
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 187,
+   "ms": 455,
    "proto": "vless",
    "asia": false,
-   "name": "🇺🇸US_20|1.5MB/s"
+   "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 187,
+   "ms": 477,
    "proto": "vless",
    "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
+   "name": "🇺🇸US_70|2.6MB/s"
   },
   {
-   "ms": 193,
+   "ms": 533,
    "proto": "vless",
    "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
+   "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 193,
-   "proto": "vless",
-   "asia": false,
-   "name": "✅@vmessprotocol"
-  },
-  {
-   "ms": 200,
+   "ms": 537,
    "proto": "vless",
    "asia": false,
    "name": "🇺🇸US_69|2.7MB/s"
   },
   {
-   "ms": 201,
+   "ms": 655,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 204,
+   "ms": 767,
    "proto": "vless",
    "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
+   "name": "✅@vmessprotocol"
   },
   {
-   "ms": 233,
+   "ms": 1019,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇺🇸US_20|1.5MB/s"
+  },
+  {
+   "ms": 1117,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 242,
+   "ms": 1494,
    "proto": "vless",
    "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
+   "name": "✅@vmessprotocol"
   },
   {
-   "ms": 248,
+   "ms": 1579,
    "proto": "vless",
    "asia": false,
-   "name": "🇺🇸US_70|2.6MB/s"
+   "name": "@ConfigV2RayNG"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
