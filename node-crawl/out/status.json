@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-29T03:46:41.655641+00:00",
+ "updated_utc": "2026-12-29T04:12:57.474078+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -58,75 +58,75 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 950,
- "parsed": 90,
- "alive": 62,
- "dropped_not_china_ok": 860,
+ "found": 953,
+ "parsed": 91,
+ "alive": 64,
+ "dropped_not_china_ok": 862,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 19,
+ "real_alive": 22,
  "mihomo_error": null,
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 98,
+   "ms": 97,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 125,
+   "ms": 101,
    "proto": "vless",
    "asia": false,
-   "name": "@ConfigV2RayNG"
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 122,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
    "ms": 164,
    "proto": "vless",
    "asia": false,
-   "name": "DE德国(mibei77.com 米贝节点分享)"
+   "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 377,
+   "ms": 365,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 390,
+   "ms": 387,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇺🇸US_20|1.5MB/s"
+  },
+  {
+   "ms": 392,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇺🇸US_70|2.6MB/s"
+  },
+  {
+   "ms": 406,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 413,
+   "ms": 441,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 454,
+   "ms": 460,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
-  },
-  {
-   "ms": 468,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 496,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 609,
-   "proto": "vless",
-   "asia": false,
-   "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."

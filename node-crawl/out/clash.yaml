@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-98ms"
+  - name: "爬节点01-vless-97ms"
     type: vless
     server: fu.baiproxy.us.ci
     port: 2087
@@ -12,20 +12,20 @@ proxies:
       path: /?ed=2560
       headers:
         Host: fu.baiproxy.us.ci
-  - name: "爬节点02-vless-125ms"
+  - name: "爬节点02-vless-101ms"
     type: vless
-    server: saas.sin.fan
-    port: 443
-    uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
+    server: proxy-34l.pages.dev
+    port: 2087
+    uuid: 40af9131-d540-448a-bc56-5bba147a1dc3
     udp: true
     tls: true
-    servername: vp22.1145678.xyz
+    servername: proxy-34l.pages.dev
     network: ws
     ws-opts:
-      path: /playlist
+      path: /
       headers:
-        Host: vp22.1145678.xyz
-  - name: "爬节点03-vless-164ms"
+        Host: proxy-34l.pages.dev
+  - name: "爬节点03-vless-122ms"
     type: vless
     server: web-tomcat.pages.dev
     port: 443
@@ -38,7 +38,20 @@ proxies:
       path: /
       headers:
         Host: web-tomcat.pages.dev
-  - name: "爬节点04-vless-377ms"
+  - name: "爬节点04-vless-164ms"
+    type: vless
+    server: saas.sin.fan
+    port: 443
+    uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
+    udp: true
+    tls: true
+    servername: vp22.1145678.xyz
+    network: ws
+    ws-opts:
+      path: /playlist
+      headers:
+        Host: vp22.1145678.xyz
+  - name: "爬节点05-vless-365ms"
     type: vless
     server: barbered-mattocks.video-streams.org
     port: 443
@@ -51,7 +64,33 @@ proxies:
       path: /ws
       headers:
         Host: barbered-mattocks.video-streams.org
-  - name: "爬节点05-vless-390ms"
+  - name: "爬节点06-vless-387ms"
+    type: vless
+    server: imaginary-warren.video-streams.org
+    port: 443
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    udp: true
+    tls: true
+    servername: imaginary-warren.video-streams.org
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: imaginary-warren.video-streams.org
+  - name: "爬节点07-vless-392ms"
+    type: vless
+    server: piracy-android.video-streams.org
+    port: 443
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    udp: true
+    tls: true
+    servername: piracy-android.video-streams.org
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: piracy-android.video-streams.org
+  - name: "爬节点08-vless-406ms"
     type: vless
     server: guessable-turnpikes.cdn-content.com
     port: 443
@@ -64,7 +103,7 @@ proxies:
       path: /ws
       headers:
         Host: guessable-turnpikes.cdn-content.com
-  - name: "爬节点06-vless-413ms"
+  - name: "爬节点09-vless-441ms"
     type: vless
     server: barbered-mattocks.video-streams.org
     port: 443
@@ -77,7 +116,7 @@ proxies:
       path: /ws
       headers:
         Host: barbered-mattocks.video-streams.org
-  - name: "爬节点07-vless-454ms"
+  - name: "爬节点10-vless-460ms"
     type: vless
     server: joyfuller-altruists.quick-cdn.net
     port: 443
@@ -90,59 +129,20 @@ proxies:
       path: /ws
       headers:
         Host: joyfuller-altruists.quick-cdn.net
-  - name: "爬节点08-vless-468ms"
-    type: vless
-    server: guessable-turnpikes.cdn-content.com
-    port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-    udp: true
-    tls: true
-    servername: guessable-turnpikes.cdn-content.com
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: guessable-turnpikes.cdn-content.com
-  - name: "爬节点09-vless-496ms"
-    type: vless
-    server: anecdotal-part.video-streams.org
-    port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-    udp: true
-    tls: true
-    servername: anecdotal-part.video-streams.org
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: anecdotal-part.video-streams.org
-  - name: "爬节点10-vless-609ms"
-    type: vless
-    server: aws23-5f99.ir-learn.com
-    port: 443
-    uuid: 8ebb90ec-bc3e-4a67-b230-040cb9fd2229
-    udp: true
-    tls: true
-    servername: aws23-5f99.ir-learn.com
-    network: ws
-    ws-opts:
-      path: /Cpanel/Api/Logs/key=zeycbuposcufu3uki6vctw6uicg7idwpngkik274sbbbs2jbrfsxp5mg3kp4txzu
-      headers:
-        Host: aws23-5f99.ir-learn.com
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-98ms"
-      - "爬节点02-vless-125ms"
-      - "爬节点03-vless-164ms"
-      - "爬节点04-vless-377ms"
-      - "爬节点05-vless-390ms"
-      - "爬节点06-vless-413ms"
-      - "爬节点07-vless-454ms"
-      - "爬节点08-vless-468ms"
-      - "爬节点09-vless-496ms"
-      - "爬节点10-vless-609ms"
+      - "爬节点01-vless-97ms"
+      - "爬节点02-vless-101ms"
+      - "爬节点03-vless-122ms"
+      - "爬节点04-vless-164ms"
+      - "爬节点05-vless-365ms"
+      - "爬节点06-vless-387ms"
+      - "爬节点07-vless-392ms"
+      - "爬节点08-vless-406ms"
+      - "爬节点09-vless-441ms"
+      - "爬节点10-vless-460ms"
       - DIRECT
 rules:
   - MATCH,PROXY
