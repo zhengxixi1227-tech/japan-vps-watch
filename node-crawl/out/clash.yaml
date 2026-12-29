@@ -1,83 +1,70 @@
 proxies:
-  - name: "爬节点01-vless-232ms"
+  - name: "爬节点01-vless-121ms"
     type: vless
-    server: guessable-turnpikes.cdn-content.com
+    server: spacex.com
     port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    uuid: cced2d3b-9840-4579-a6b3-5de365f3bf50
     udp: true
     tls: true
-    servername: guessable-turnpikes.cdn-content.com
+    servername: wallweb6.pages.dev
     network: ws
     ws-opts:
-      path: /ws
+      path: /
       headers:
-        Host: guessable-turnpikes.cdn-content.com
-  - name: "爬节点02-vless-245ms"
+        Host: wallweb6.pages.dev
+  - name: "爬节点02-vless-149ms"
     type: vless
-    server: sparkling-gadabout.quick-cdn.net
+    server: web-tomcat.pages.dev
     port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    uuid: 2cf94f4d-9d5b-49ca-81a3-ddc0529a2dac
     udp: true
     tls: true
-    servername: sparkling-gadabout.quick-cdn.net
+    servername: web-tomcat.pages.dev
     network: ws
     ws-opts:
-      path: /ws
+      path: /
       headers:
-        Host: sparkling-gadabout.quick-cdn.net
-  - name: "爬节点03-vless-248ms"
+        Host: web-tomcat.pages.dev
+  - name: "爬节点03-vless-169ms"
     type: vless
-    server: piracy-android.video-streams.org
+    server: epam.com
     port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    uuid: cced2d3b-9840-4579-a6b3-5de365f3bf50
     udp: true
     tls: true
-    servername: piracy-android.video-streams.org
+    servername: wallweb6.pages.dev
     network: ws
     ws-opts:
-      path: /ws
+      path: /
       headers:
-        Host: piracy-android.video-streams.org
-  - name: "爬节点04-vless-248ms"
+        Host: wallweb6.pages.dev
+  - name: "爬节点04-vless-179ms"
     type: vless
-    server: guessable-turnpikes.cdn-content.com
+    server: cf.130519.xyz
     port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    uuid: 5e610f80-fc6a-479d-8621-b672355b96a1
     udp: true
     tls: true
-    servername: guessable-turnpikes.cdn-content.com
+    servername: cf-1rm.pages.dev
     network: ws
     ws-opts:
-      path: /ws
+      path: /
       headers:
-        Host: guessable-turnpikes.cdn-content.com
-  - name: "爬节点05-vless-248ms"
+        Host: cf-1rm.pages.dev
+  - name: "爬节点05-vless-203ms"
     type: vless
-    server: barbered-mattocks.video-streams.org
+    server: saas.sin.fan
     port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
     udp: true
     tls: true
-    servername: barbered-mattocks.video-streams.org
+    servername: vp22.1145678.xyz
     network: ws
     ws-opts:
-      path: /ws
+      path: /playlist
       headers:
-        Host: barbered-mattocks.video-streams.org
-  - name: "爬节点06-vless-254ms"
-    type: vless
-    server: piracy-android.video-streams.org
-    port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-    udp: true
-    tls: true
-    servername: piracy-android.video-streams.org
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: piracy-android.video-streams.org
-  - name: "爬节点07-vless-255ms"
+        Host: vp22.1145678.xyz
+  - name: "爬节点06-vless-239ms"
     type: vless
     server: imaginary-warren.video-streams.org
     port: 443
@@ -90,59 +77,72 @@ proxies:
       path: /ws
       headers:
         Host: imaginary-warren.video-streams.org
-  - name: "爬节点08-vless-279ms"
+  - name: "爬节点07-vless-239ms"
     type: vless
-    server: barbered-mattocks.video-streams.org
+    server: joyfuller-altruists.quick-cdn.net
     port: 443
     uuid: d2285863-72f2-4ba5-8046-21f5066877ab
     udp: true
     tls: true
-    servername: barbered-mattocks.video-streams.org
+    servername: joyfuller-altruists.quick-cdn.net
     network: ws
     ws-opts:
       path: /ws
       headers:
-        Host: barbered-mattocks.video-streams.org
-  - name: "爬节点09-vless-282ms"
+        Host: joyfuller-altruists.quick-cdn.net
+  - name: "爬节点08-vless-242ms"
     type: vless
-    server: anecdotal-part.video-streams.org
+    server: spsudu.pages.dev
+    port: 443
+    uuid: 57715fc4-f787-4e90-9eb2-53fa515fbf37
+    udp: true
+    tls: true
+    servername: spsudu.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: spsudu.pages.dev
+  - name: "爬节点09-vless-243ms"
+    type: vless
+    server: piracy-android.video-streams.org
     port: 443
     uuid: d2285863-72f2-4ba5-8046-21f5066877ab
     udp: true
     tls: true
-    servername: anecdotal-part.video-streams.org
+    servername: piracy-android.video-streams.org
     network: ws
     ws-opts:
       path: /ws
       headers:
-        Host: anecdotal-part.video-streams.org
-  - name: "爬节点10-vless-357ms"
+        Host: piracy-android.video-streams.org
+  - name: "爬节点10-vless-243ms"
     type: vless
-    server: relieved-alexia-voice-google-7eb68f94.koyeb.app
+    server: guessable-turnpikes.cdn-content.com
     port: 443
-    uuid: 640943ce-18c9-4136-bc26-edd525292e1a
+    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
     udp: true
     tls: true
-    servername: relieved-alexia-voice-google-7eb68f94.koyeb.app
+    servername: guessable-turnpikes.cdn-content.com
     network: ws
     ws-opts:
-      path: /vless
+      path: /ws
       headers:
-        Host: relieved-alexia-voice-google-7eb68f94.koyeb.app
+        Host: guessable-turnpikes.cdn-content.com
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-232ms"
-      - "爬节点02-vless-245ms"
-      - "爬节点03-vless-248ms"
-      - "爬节点04-vless-248ms"
-      - "爬节点05-vless-248ms"
-      - "爬节点06-vless-254ms"
-      - "爬节点07-vless-255ms"
-      - "爬节点08-vless-279ms"
-      - "爬节点09-vless-282ms"
-      - "爬节点10-vless-357ms"
+      - "爬节点01-vless-121ms"
+      - "爬节点02-vless-149ms"
+      - "爬节点03-vless-169ms"
+      - "爬节点04-vless-179ms"
+      - "爬节点05-vless-203ms"
+      - "爬节点06-vless-239ms"
+      - "爬节点07-vless-239ms"
+      - "爬节点08-vless-242ms"
+      - "爬节点09-vless-243ms"
+      - "爬节点10-vless-243ms"
       - DIRECT
 rules:
   - MATCH,PROXY
