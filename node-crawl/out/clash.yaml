@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-644ms"
+  - name: "爬节点01-vless-546ms"
     type: vless
     server: aws23-5f99.ir-learn.com
     port: 443
@@ -12,37 +12,7 @@ proxies:
       path: /Cpanel/Api/Logs/key=zeycbuposcufu3uki6vctw6uicg7idwpngkik274sbbbs2jbrfsxp5mg3kp4txzu
       headers:
         Host: aws23-5f99.ir-learn.com
-  - name: "爬节点02-vmess-730ms"
-    type: vmess
-    server: guanwang.awsno.com
-    port: 443
-    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: guanwang.awsno.com
-    network: ws
-    ws-opts:
-      path: /hls/cctv5phd.m3u8
-      headers:
-        Host: guanwang.awsno.com
-  - name: "爬节点03-vmess-789ms"
-    type: vmess
-    server: guanwang.awsno.com
-    port: 443
-    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: guanwang.awsno.com
-    network: ws
-    ws-opts:
-      path: /hls/cctv5phd.m3u8
-      headers:
-        Host: guanwang.awsno.com
-  - name: "爬节点04-vless-1133ms"
+  - name: "爬节点02-vless-1182ms"
     type: vless
     server: cdn.playremote.stream
     port: 443
@@ -55,20 +25,7 @@ proxies:
       path: /session-ws
       headers:
         Host: cdn.playremote.stream
-  - name: "爬节点05-vless-1181ms"
-    type: vless
-    server: news.zoom.us
-    port: 2096
-    uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
-    udp: true
-    tls: true
-    servername: specialforces.asia
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: specialforces.asia
-  - name: "爬节点06-vless-1205ms"
+  - name: "爬节点03-vless-1855ms"
     type: vless
     server: news.zoom.us
     port: 2096
@@ -81,16 +38,27 @@ proxies:
       path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
       headers:
         Host: specialforces.asia
+  - name: "爬节点04-vless-1871ms"
+    type: vless
+    server: news.zoom.us
+    port: 2096
+    uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
+    udp: true
+    tls: true
+    servername: specialforces.asia
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: specialforces.asia
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-644ms"
-      - "爬节点02-vmess-730ms"
-      - "爬节点03-vmess-789ms"
-      - "爬节点04-vless-1133ms"
-      - "爬节点05-vless-1181ms"
-      - "爬节点06-vless-1205ms"
+      - "爬节点01-vless-546ms"
+      - "爬节点02-vless-1182ms"
+      - "爬节点03-vless-1855ms"
+      - "爬节点04-vless-1871ms"
       - DIRECT
 rules:
   - MATCH,PROXY
