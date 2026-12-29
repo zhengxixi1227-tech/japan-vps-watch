@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-29T10:50:15.859530+00:00",
+ "updated_utc": "2026-12-29T11:16:41.632558+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -69,25 +69,25 @@
  "kept": 4,
  "kept_detail": [
   {
-   "ms": 546,
+   "ms": 490,
    "proto": "vless",
    "asia": false,
    "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 1182,
+   "ms": 1104,
    "proto": "vless",
    "asia": false,
    "name": "俄罗斯(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 1855,
+   "ms": 4939,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 1871,
+   "ms": 4978,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
