@@ -1,18 +1,18 @@
 proxies:
-  - name: "爬节点01-vless-653ms"
+  - name: "爬节点01-vless-1093ms"
     type: vless
-    server: aws23-5f99.ir-learn.com
+    server: cdn.playremote.stream
     port: 443
-    uuid: 8ebb90ec-bc3e-4a67-b230-040cb9fd2229
+    uuid: 00000000-0000-0001-0000-000000000000
     udp: true
     tls: true
-    servername: aws23-5f99.ir-learn.com
+    servername: cdn.playremote.stream
     network: ws
     ws-opts:
-      path: /Cpanel/Api/Logs/key=zeycbuposcufu3uki6vctw6uicg7idwpngkik274sbbbs2jbrfsxp5mg3kp4txzu
+      path: /session-ws
       headers:
-        Host: aws23-5f99.ir-learn.com
-  - name: "爬节点02-vmess-872ms"
+        Host: cdn.playremote.stream
+  - name: "爬节点02-vmess-1098ms"
     type: vmess
     server: guanwang.awsno.com
     port: 443
@@ -27,40 +27,12 @@ proxies:
       path: /hls/cctv5phd.m3u8
       headers:
         Host: guanwang.awsno.com
-  - name: "爬节点03-vless-1365ms"
-    type: vless
-    server: news.zoom.us
-    port: 2096
-    uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
-    udp: true
-    tls: true
-    servername: specialforces.asia
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: specialforces.asia
-  - name: "爬节点04-vless-2525ms"
-    type: vless
-    server: cdn.playremote.stream
-    port: 443
-    uuid: 00000000-0000-0001-0000-000000000000
-    udp: true
-    tls: true
-    servername: cdn.playremote.stream
-    network: ws
-    ws-opts:
-      path: /session-ws
-      headers:
-        Host: cdn.playremote.stream
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-653ms"
-      - "爬节点02-vmess-872ms"
-      - "爬节点03-vless-1365ms"
-      - "爬节点04-vless-2525ms"
+      - "爬节点01-vless-1093ms"
+      - "爬节点02-vmess-1098ms"
       - DIRECT
 rules:
   - MATCH,PROXY
