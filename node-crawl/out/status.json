@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-29T09:04:12.205344+00:00",
+ "updated_utc": "2026-12-29T09:30:40.915335+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -60,73 +60,73 @@
  ],
  "found": 943,
  "parsed": 89,
- "alive": 64,
+ "alive": 63,
  "dropped_not_china_ok": 854,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 17,
+ "real_alive": 16,
  "mihomo_error": null,
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 468,
+   "ms": 274,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 489,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 509,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇺🇸US_20|1.5MB/s"
-  },
-  {
-   "ms": 554,
+   "ms": 374,
    "proto": "vless",
    "asia": false,
    "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 555,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 578,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 696,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇺🇸US_69|2.7MB/s"
-  },
-  {
-   "ms": 719,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇺🇸US_70|2.6MB/s"
-  },
-  {
-   "ms": 786,
+   "ms": 393,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 871,
+   "ms": 493,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 548,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇺🇸US_70|2.6MB/s"
+  },
+  {
+   "ms": 561,
+   "proto": "vless",
+   "asia": false,
+   "name": "瑞典(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 611,
+   "proto": "vless",
+   "asia": false,
+   "name": "瑞典(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 824,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇺🇸US_69|2.7MB/s"
+  },
+  {
+   "ms": 903,
+   "proto": "vless",
+   "asia": false,
+   "name": "俄罗斯(yudou99.com 玉豆分享)"
+  },
+  {
+   "ms": 1103,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
