@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-29T13:55:56.369107+00:00",
+ "updated_utc": "2026-12-29T14:22:55.677635+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -58,45 +58,39 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 938,
+ "found": 927,
  "parsed": 91,
- "alive": 66,
- "dropped_not_china_ok": 847,
+ "alive": 67,
+ "dropped_not_china_ok": 836,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 5,
+ "real_alive": 4,
  "mihomo_error": null,
- "kept": 5,
+ "kept": 4,
  "kept_detail": [
   {
-   "ms": 568,
+   "ms": 705,
    "proto": "vless",
    "asia": false,
    "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
   },
   {
-   "ms": 1188,
+   "ms": 831,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
+  },
+  {
+   "ms": 1240,
    "proto": "vless",
    "asia": false,
    "name": "俄罗斯(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 1483,
+   "ms": 2091,
    "proto": "vmess",
    "asia": false,
    "name": ""
-  },
-  {
-   "ms": 1502,
-   "proto": "vmess",
-   "asia": false,
-   "name": ""
-  },
-  {
-   "ms": 4423,
-   "proto": "vless",
-   "asia": false,
-   "name": "@ConfigV2RayNG"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
