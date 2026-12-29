@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-589ms"
+  - name: "爬节点01-vless-401ms"
     type: vless
     server: aws23-5f99.ir-learn.com
     port: 443
@@ -12,7 +12,20 @@ proxies:
       path: /Cpanel/Api/Logs/key=zeycbuposcufu3uki6vctw6uicg7idwpngkik274sbbbs2jbrfsxp5mg3kp4txzu
       headers:
         Host: aws23-5f99.ir-learn.com
-  - name: "爬节点02-vmess-1028ms"
+  - name: "爬节点02-vless-962ms"
+    type: vless
+    server: cdn.playremote.stream
+    port: 443
+    uuid: 00000000-0000-0001-0000-000000000000
+    udp: true
+    tls: true
+    servername: cdn.playremote.stream
+    network: ws
+    ws-opts:
+      path: /session-ws
+      headers:
+        Host: cdn.playremote.stream
+  - name: "爬节点03-vmess-1061ms"
     type: vmess
     server: guanwang.awsno.com
     port: 443
@@ -27,20 +40,7 @@ proxies:
       path: /hls/cctv5phd.m3u8
       headers:
         Host: guanwang.awsno.com
-  - name: "爬节点03-vless-1033ms"
-    type: vless
-    server: cdn.playremote.stream
-    port: 443
-    uuid: 00000000-0000-0001-0000-000000000000
-    udp: true
-    tls: true
-    servername: cdn.playremote.stream
-    network: ws
-    ws-opts:
-      path: /session-ws
-      headers:
-        Host: cdn.playremote.stream
-  - name: "爬节点04-vless-2418ms"
+  - name: "爬节点04-vless-1749ms"
     type: vless
     server: news.zoom.us
     port: 2096
@@ -57,10 +57,10 @@ proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-589ms"
-      - "爬节点02-vmess-1028ms"
-      - "爬节点03-vless-1033ms"
-      - "爬节点04-vless-2418ms"
+      - "爬节点01-vless-401ms"
+      - "爬节点02-vless-962ms"
+      - "爬节点03-vmess-1061ms"
+      - "爬节点04-vless-1749ms"
       - DIRECT
 rules:
   - MATCH,PROXY
