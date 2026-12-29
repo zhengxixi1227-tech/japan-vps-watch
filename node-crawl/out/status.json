@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-29T05:05:55.422916+00:00",
+ "updated_utc": "2026-12-29T05:32:19.738754+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -69,64 +69,64 @@
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 98,
+   "ms": 89,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 226,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇺🇸US_20|1.5MB/s"
-  },
-  {
-   "ms": 226,
-   "proto": "vless",
-   "asia": false,
-   "name": "@ConfigV2RayNG"
-  },
-  {
-   "ms": 229,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇺🇸US_69|2.7MB/s"
-  },
-  {
-   "ms": 276,
-   "proto": "vless",
-   "asia": false,
-   "name": "@ConfigV2RayNG"
-  },
-  {
-   "ms": 327,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇺🇸US_70|2.6MB/s"
-  },
-  {
-   "ms": 523,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 536,
-   "proto": "vless",
-   "asia": false,
-   "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
-  },
-  {
-   "ms": 684,
+   "ms": 335,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 752,
+   "ms": 337,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇺🇸US_70|2.6MB/s"
+  },
+  {
+   "ms": 474,
+   "proto": "vless",
+   "asia": false,
+   "name": "瑞典(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 632,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 682,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
+  },
+  {
+   "ms": 687,
+   "proto": "vless",
+   "asia": false,
+   "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
+  },
+  {
+   "ms": 735,
+   "proto": "vless",
+   "asia": false,
+   "name": "🇺🇸US_69|2.7MB/s"
+  },
+  {
+   "ms": 746,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
+  },
+  {
+   "ms": 770,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
