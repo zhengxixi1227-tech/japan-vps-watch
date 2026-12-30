@@ -1,106 +1,5 @@
 proxies:
-  - name: "爬节点01-trojan-216ms"
-    type: trojan
-    server: zhilegelian444.bpca2026.top
-    port: 443
-    password: "9efd3f19-c7cb-4fa9-8d66-0598043597dc"
-    sni: zhilegelian444.bpca2026.top
-    udp: true
-    skip-cert-verify: true
-  - name: "爬节点02-vless-961ms"
-    type: vless
-    server: cf.3666888.xyz
-    port: 443
-    uuid: 5e610f80-fc6a-479d-8621-b672355b96a1
-    udp: true
-    tls: true
-    servername: cf-1rm.pages.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: cf.3666888.xyz
-  - name: "爬节点03-vless-2ms"
-    type: vless
-    server: guessable-turnpikes.cdn-content.com
-    port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-    udp: true
-    tls: true
-    servername: guessable-turnpikes.cdn-content.com
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: guessable-turnpikes.cdn-content.com
-  - name: "爬节点04-vless-2ms"
-    type: vless
-    server: barbered-mattocks.video-streams.org
-    port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-    udp: true
-    tls: true
-    servername: barbered-mattocks.video-streams.org
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: barbered-mattocks.video-streams.org
-  - name: "爬节点05-vless-5ms"
-    type: vless
-    server: www.fiverr.com
-    port: 443
-    uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-    udp: true
-    tls: true
-    servername: xx.jimobenpao.com
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: xx.jimobenpao.com
-  - name: "爬节点06-vless-6ms"
-    type: vless
-    server: www.speedtest.net
-    port: 8443
-    uuid: ccbe6b7c-9264-40c4-8bc1-ef8f6205d7a4
-    udp: true
-    tls: true
-    servername: hetzner-4.access.name.ng
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: hetzner-4.access.name.ng
-  - name: "爬节点07-vless-6ms"
-    type: vless
-    server: epam.com
-    port: 443
-    uuid: cced2d3b-9840-4579-a6b3-5de365f3bf50
-    udp: true
-    tls: true
-    servername: wallweb6.pages.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: wallweb6.pages.dev
-  - name: "爬节点08-vmess-7ms"
-    type: vmess
-    server: time.is
-    port: 443
-    uuid: b526926d-1474-4f41-985e-8b877cb840cd
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: time.is
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: shs111.kejixiaoqi666.store
-  - name: "爬节点09-vless-10ms"
+  - name: "爬节点01-vless-104ms"
     type: vless
     server: fu.baiproxy.us.ci
     port: 2087
@@ -113,33 +12,97 @@ proxies:
       path: /?ed=2560
       headers:
         Host: fu.baiproxy.us.ci
-  - name: "爬节点10-vless-10ms"
+  - name: "爬节点02-vless-169ms"
     type: vless
-    server: sparkling-gadabout.quick-cdn.net
+    server: web-tomcat.pages.dev
     port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+    uuid: 2cf94f4d-9d5b-49ca-81a3-ddc0529a2dac
     udp: true
     tls: true
-    servername: sparkling-gadabout.quick-cdn.net
+    servername: web-tomcat.pages.dev
     network: ws
     ws-opts:
-      path: /ws
+      path: /
       headers:
-        Host: sparkling-gadabout.quick-cdn.net
+        Host: web-tomcat.pages.dev
+  - name: "爬节点03-vless-242ms"
+    type: vless
+    server: proxy-34l.pages.dev
+    port: 2087
+    uuid: 40af9131-d540-448a-bc56-5bba147a1dc3
+    udp: true
+    tls: true
+    servername: proxy-34l.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: proxy-34l.pages.dev
+  - name: "爬节点04-vless-243ms"
+    type: vless
+    server: saas.sin.fan
+    port: 443
+    uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
+    udp: true
+    tls: true
+    servername: vp22.1145678.xyz
+    network: ws
+    ws-opts:
+      path: /playlist
+      headers:
+        Host: vp22.1145678.xyz
+  - name: "爬节点05-vless-548ms"
+    type: vless
+    server: aws23-5f99.ir-learn.com
+    port: 443
+    uuid: 8ebb90ec-bc3e-4a67-b230-040cb9fd2229
+    udp: true
+    tls: true
+    servername: aws23-5f99.ir-learn.com
+    network: ws
+    ws-opts:
+      path: /Cpanel/Api/Logs/key=zeycbuposcufu3uki6vctw6uicg7idwpngkik274sbbbs2jbrfsxp5mg3kp4txzu
+      headers:
+        Host: aws23-5f99.ir-learn.com
+  - name: "爬节点06-vmess-998ms"
+    type: vmess
+    server: guanwang.awsno.com
+    port: 443
+    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: guanwang.awsno.com
+    network: ws
+    ws-opts:
+      path: /hls/cctv5phd.m3u8
+      headers:
+        Host: guanwang.awsno.com
+  - name: "爬节点07-vless-1076ms"
+    type: vless
+    server: cdn.playremote.stream
+    port: 443
+    uuid: 00000000-0000-0001-0000-000000000000
+    udp: true
+    tls: true
+    servername: cdn.playremote.stream
+    network: ws
+    ws-opts:
+      path: /session-ws
+      headers:
+        Host: cdn.playremote.stream
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-trojan-216ms"
-      - "爬节点02-vless-961ms"
-      - "爬节点03-vless-2ms"
-      - "爬节点04-vless-2ms"
-      - "爬节点05-vless-5ms"
-      - "爬节点06-vless-6ms"
-      - "爬节点07-vless-6ms"
-      - "爬节点08-vmess-7ms"
-      - "爬节点09-vless-10ms"
-      - "爬节点10-vless-10ms"
+      - "爬节点01-vless-104ms"
+      - "爬节点02-vless-169ms"
+      - "爬节点03-vless-242ms"
+      - "爬节点04-vless-243ms"
+      - "爬节点05-vless-548ms"
+      - "爬节点06-vmess-998ms"
+      - "爬节点07-vless-1076ms"
       - DIRECT
 rules:
   - MATCH,PROXY
