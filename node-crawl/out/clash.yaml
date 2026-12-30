@@ -1,18 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-44ms"
-    type: vless
-    server: fu.baiproxy.us.ci
-    port: 2087
-    uuid: 55d9ec38-1b8a-454b-981a-6acfe8f56d8c
-    udp: true
-    tls: true
-    servername: fu.baiproxy.us.ci
-    network: ws
-    ws-opts:
-      path: /?ed=2560
-      headers:
-        Host: fu.baiproxy.us.ci
-  - name: "爬节点02-vless-417ms"
+  - name: "爬节点01-vless-656ms"
     type: vless
     server: aws23-5f99.ir-learn.com
     port: 443
@@ -25,7 +12,7 @@ proxies:
       path: /Cpanel/Api/Logs/key=zeycbuposcufu3uki6vctw6uicg7idwpngkik274sbbbs2jbrfsxp5mg3kp4txzu
       headers:
         Host: aws23-5f99.ir-learn.com
-  - name: "爬节点03-vless-775ms"
+  - name: "爬节点02-vless-919ms"
     type: vless
     server: 04535dt.us8.h1clayd.click
     port: 443
@@ -38,7 +25,7 @@ proxies:
       public-key: UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY
       short-id: ba2a3dce62b99092
     client-fingerprint: firefox
-  - name: "爬节点04-vless-1012ms"
+  - name: "爬节点03-vless-1142ms"
     type: vless
     server: cdn.playremote.stream
     port: 443
@@ -51,14 +38,27 @@ proxies:
       path: /session-ws
       headers:
         Host: cdn.playremote.stream
+  - name: "爬节点04-vless-1981ms"
+    type: vless
+    server: news.zoom.us
+    port: 2096
+    uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
+    udp: true
+    tls: true
+    servername: specialforces.asia
+    network: ws
+    ws-opts:
+      path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+      headers:
+        Host: specialforces.asia
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-44ms"
-      - "爬节点02-vless-417ms"
-      - "爬节点03-vless-775ms"
-      - "爬节点04-vless-1012ms"
+      - "爬节点01-vless-656ms"
+      - "爬节点02-vless-919ms"
+      - "爬节点03-vless-1142ms"
+      - "爬节点04-vless-1981ms"
       - DIRECT
 rules:
   - MATCH,PROXY
