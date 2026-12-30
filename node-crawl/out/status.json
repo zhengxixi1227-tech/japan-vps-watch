@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-30T10:02:58.120789+00:00",
+ "updated_utc": "2026-12-30T10:29:23.737826+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -64,33 +64,27 @@
  "dropped_not_china_ok": 743,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 4,
+ "real_alive": 3,
  "mihomo_error": null,
- "kept": 4,
+ "kept": 3,
  "kept_detail": [
   {
-   "ms": 500,
-   "proto": "vless",
-   "asia": false,
-   "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
-  },
-  {
-   "ms": 858,
+   "ms": 716,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 1120,
+   "ms": 799,
+   "proto": "vless",
+   "asia": false,
+   "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
+  },
+  {
+   "ms": 940,
    "proto": "vless",
    "asia": false,
    "name": "俄罗斯(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 3078,
-   "proto": "vmess",
-   "asia": false,
-   "name": ""
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
