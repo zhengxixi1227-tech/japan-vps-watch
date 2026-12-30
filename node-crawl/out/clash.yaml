@@ -1,5 +1,18 @@
 proxies:
-  - name: "爬节点01-vless-802ms"
+  - name: "爬节点01-vless-275ms"
+    type: vless
+    server: up.code-academy.ir
+    port: 443
+    uuid: 6e60223a-064c-405a-9ed9-f1f4402bcaf5
+    udp: true
+    tls: true
+    servername: up.code-academy.ir
+    network: ws
+    ws-opts:
+      path: /?ed=2048#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+      headers:
+        Host: up.code-academy.ir
+  - name: "爬节点02-vless-939ms"
     type: vless
     server: 04535dt.us8.h1clayd.click
     port: 443
@@ -12,7 +25,35 @@ proxies:
       public-key: UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY
       short-id: ba2a3dce62b99092
     client-fingerprint: firefox
-  - name: "爬节点02-vless-1671ms"
+  - name: "爬节点03-vless-1389ms"
+    type: vless
+    server: relieved-alexia-voice-google-7eb68f94.koyeb.app
+    port: 443
+    uuid: 640943ce-18c9-4136-bc26-edd525292e1a
+    udp: true
+    tls: true
+    servername: relieved-alexia-voice-google-7eb68f94.koyeb.app
+    network: ws
+    ws-opts:
+      path: /vless
+      headers:
+        Host: relieved-alexia-voice-google-7eb68f94.koyeb.app
+  - name: "爬节点04-vmess-1696ms"
+    type: vmess
+    server: jp1.spread-dev.com
+    port: 9443
+    uuid: 67e61483-73a1-404f-b52a-0879985e92a5
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: jp1.spread-dev.com
+    network: ws
+    ws-opts:
+      path: /18dbbfa4a/
+      headers:
+        Host: jp1.spread-dev.com
+  - name: "爬节点05-vless-4626ms"
     type: vless
     server: cdn.playremote.stream
     port: 443
@@ -29,8 +70,11 @@ proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-802ms"
-      - "爬节点02-vless-1671ms"
+      - "爬节点01-vless-275ms"
+      - "爬节点02-vless-939ms"
+      - "爬节点03-vless-1389ms"
+      - "爬节点04-vmess-1696ms"
+      - "爬节点05-vless-4626ms"
       - DIRECT
 rules:
   - MATCH,PROXY
