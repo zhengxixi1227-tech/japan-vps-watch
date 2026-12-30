@@ -1,18 +1,44 @@
 proxies:
-  - name: "爬节点01-vless-690ms"
+  - name: "爬节点01-vless-133ms"
     type: vless
-    server: aws23-5f99.ir-learn.com
+    server: up.code-academy.ir
     port: 443
-    uuid: 8ebb90ec-bc3e-4a67-b230-040cb9fd2229
+    uuid: 6e60223a-064c-405a-9ed9-f1f4402bcaf5
     udp: true
     tls: true
-    servername: aws23-5f99.ir-learn.com
+    servername: up.code-academy.ir
     network: ws
     ws-opts:
-      path: /Cpanel/Api/Logs/key=zeycbuposcufu3uki6vctw6uicg7idwpngkik274sbbbs2jbrfsxp5mg3kp4txzu
+      path: /?ed=2048#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
       headers:
-        Host: aws23-5f99.ir-learn.com
-  - name: "爬节点02-vmess-810ms"
+        Host: up.code-academy.ir
+  - name: "爬节点02-vless-791ms"
+    type: vless
+    server: 04535dt.us8.h1clayd.click
+    port: 443
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+    udp: true
+    tls: true
+    servername: 04535dt.us8.h1clayd.click
+    network: tcp
+    reality-opts:
+      public-key: UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY
+      short-id: ba2a3dce62b99092
+    client-fingerprint: firefox
+  - name: "爬节点03-vless-997ms"
+    type: vless
+    server: relieved-alexia-voice-google-7eb68f94.koyeb.app
+    port: 443
+    uuid: 640943ce-18c9-4136-bc26-edd525292e1a
+    udp: true
+    tls: true
+    servername: relieved-alexia-voice-google-7eb68f94.koyeb.app
+    network: ws
+    ws-opts:
+      path: /vless
+      headers:
+        Host: relieved-alexia-voice-google-7eb68f94.koyeb.app
+  - name: "爬节点04-vmess-1049ms"
     type: vmess
     server: jp1.spread-dev.com
     port: 9443
@@ -27,20 +53,7 @@ proxies:
       path: /18dbbfa4a/
       headers:
         Host: jp1.spread-dev.com
-  - name: "爬节点03-vless-880ms"
-    type: vless
-    server: 04535dt.us8.h1clayd.click
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 04535dt.us8.h1clayd.click
-    network: tcp
-    reality-opts:
-      public-key: UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY
-      short-id: ba2a3dce62b99092
-    client-fingerprint: firefox
-  - name: "爬节点04-vless-1066ms"
+  - name: "爬节点05-vless-1233ms"
     type: vless
     server: cdn.playremote.stream
     port: 443
@@ -53,28 +66,29 @@ proxies:
       path: /session-ws
       headers:
         Host: cdn.playremote.stream
-  - name: "爬节点05-vless-4009ms"
+  - name: "爬节点06-vless-2596ms"
     type: vless
-    server: news.zoom.us
-    port: 2096
-    uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
+    server: aws23-5f99.ir-learn.com
+    port: 443
+    uuid: 8ebb90ec-bc3e-4a67-b230-040cb9fd2229
     udp: true
     tls: true
-    servername: specialforces.asia
+    servername: aws23-5f99.ir-learn.com
     network: ws
     ws-opts:
-      path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+      path: /Cpanel/Api/Logs/key=zeycbuposcufu3uki6vctw6uicg7idwpngkik274sbbbs2jbrfsxp5mg3kp4txzu
       headers:
-        Host: specialforces.asia
+        Host: aws23-5f99.ir-learn.com
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-690ms"
-      - "爬节点02-vmess-810ms"
-      - "爬节点03-vless-880ms"
-      - "爬节点04-vless-1066ms"
-      - "爬节点05-vless-4009ms"
+      - "爬节点01-vless-133ms"
+      - "爬节点02-vless-791ms"
+      - "爬节点03-vless-997ms"
+      - "爬节点04-vmess-1049ms"
+      - "爬节点05-vless-1233ms"
+      - "爬节点06-vless-2596ms"
       - DIRECT
 rules:
   - MATCH,PROXY
