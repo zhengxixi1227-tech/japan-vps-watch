@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-884ms"
+  - name: "爬节点01-vless-857ms"
     type: vless
     server: 04535dt.us8.h1clayd.click
     port: 443
@@ -12,7 +12,22 @@ proxies:
       public-key: UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY
       short-id: ba2a3dce62b99092
     client-fingerprint: firefox
-  - name: "爬节点02-vless-1806ms"
+  - name: "爬节点02-vmess-1660ms"
+    type: vmess
+    server: jp1.spread-dev.com
+    port: 9443
+    uuid: 67e61483-73a1-404f-b52a-0879985e92a5
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: jp1.spread-dev.com
+    network: ws
+    ws-opts:
+      path: /18dbbfa4a/
+      headers:
+        Host: jp1.spread-dev.com
+  - name: "爬节点03-vless-3689ms"
     type: vless
     server: cdn.playremote.stream
     port: 443
@@ -25,7 +40,7 @@ proxies:
       path: /session-ws
       headers:
         Host: cdn.playremote.stream
-  - name: "爬节点03-vless-3328ms"
+  - name: "爬节点04-vless-3955ms"
     type: vless
     server: news.zoom.us
     port: 2096
@@ -42,9 +57,10 @@ proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-884ms"
-      - "爬节点02-vless-1806ms"
-      - "爬节点03-vless-3328ms"
+      - "爬节点01-vless-857ms"
+      - "爬节点02-vmess-1660ms"
+      - "爬节点03-vless-3689ms"
+      - "爬节点04-vless-3955ms"
       - DIRECT
 rules:
   - MATCH,PROXY
