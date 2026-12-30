@@ -1,5 +1,18 @@
 proxies:
-  - name: "爬节点01-vless-804ms"
+  - name: "爬节点01-vless-563ms"
+    type: vless
+    server: relieved-alexia-voice-google-7eb68f94.koyeb.app
+    port: 443
+    uuid: 640943ce-18c9-4136-bc26-edd525292e1a
+    udp: true
+    tls: true
+    servername: relieved-alexia-voice-google-7eb68f94.koyeb.app
+    network: ws
+    ws-opts:
+      path: /vless
+      headers:
+        Host: relieved-alexia-voice-google-7eb68f94.koyeb.app
+  - name: "爬节点02-vless-794ms"
     type: vless
     server: 04535dt.us8.h1clayd.click
     port: 443
@@ -12,11 +25,26 @@ proxies:
       public-key: UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY
       short-id: ba2a3dce62b99092
     client-fingerprint: firefox
+  - name: "爬节点03-vless-955ms"
+    type: vless
+    server: cdn.playremote.stream
+    port: 443
+    uuid: 00000000-0000-0001-0000-000000000000
+    udp: true
+    tls: true
+    servername: cdn.playremote.stream
+    network: ws
+    ws-opts:
+      path: /session-ws
+      headers:
+        Host: cdn.playremote.stream
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-804ms"
+      - "爬节点01-vless-563ms"
+      - "爬节点02-vless-794ms"
+      - "爬节点03-vless-955ms"
       - DIRECT
 rules:
   - MATCH,PROXY
