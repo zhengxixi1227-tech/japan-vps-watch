@@ -1,150 +1,22 @@
 proxies:
-  - name: "爬节点01-vmess-13ms"
-    type: vmess
-    server: time.is
+  - name: "爬节点01-vless-804ms"
+    type: vless
+    server: 04535dt.us8.h1clayd.click
     port: 443
-    uuid: b526926d-1474-4f41-985e-8b877cb840cd
-    alterId: 0
-    cipher: auto
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
     udp: true
     tls: true
-    servername: time.is
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: shs111.kejixiaoqi666.store
-  - name: "爬节点02-vless-14ms"
-    type: vless
-    server: barbered-mattocks.video-streams.org
-    port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-    udp: true
-    tls: true
-    servername: barbered-mattocks.video-streams.org
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: barbered-mattocks.video-streams.org
-  - name: "爬节点03-vless-15ms"
-    type: vless
-    server: anecdotal-part.video-streams.org
-    port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-    udp: true
-    tls: true
-    servername: anecdotal-part.video-streams.org
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: anecdotal-part.video-streams.org
-  - name: "爬节点04-vless-15ms"
-    type: vless
-    server: epam.com
-    port: 443
-    uuid: af51de90-852d-4eb6-a0c3-9ecca170385e
-    udp: true
-    tls: true
-    servername: wallweb-av6.pages.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: epam.com
-  - name: "爬节点05-vless-16ms"
-    type: vless
-    server: fu.baiproxy.us.ci
-    port: 2087
-    uuid: 55d9ec38-1b8a-454b-981a-6acfe8f56d8c
-    udp: true
-    tls: true
-    servername: fu.baiproxy.us.ci
-    network: ws
-    ws-opts:
-      path: /?ed=2560
-      headers:
-        Host: fu.baiproxy.us.ci
-  - name: "爬节点06-vless-18ms"
-    type: vless
-    server: news.zoom.us
-    port: 2096
-    uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
-    udp: true
-    tls: true
-    servername: specialforces.asia
-    network: ws
-    ws-opts:
-      path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-      headers:
-        Host: specialforces.asia
-  - name: "爬节点07-vless-20ms"
-    type: vless
-    server: web-tomcat.pages.dev
-    port: 443
-    uuid: 2cf94f4d-9d5b-49ca-81a3-ddc0529a2dac
-    udp: true
-    tls: true
-    servername: web-tomcat.pages.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: web-tomcat.pages.dev
-  - name: "爬节点08-vless-20ms"
-    type: vless
-    server: proxy-34l.pages.dev
-    port: 2087
-    uuid: 40af9131-d540-448a-bc56-5bba147a1dc3
-    udp: true
-    tls: true
-    servername: proxy-34l.pages.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: proxy-34l.pages.dev
-  - name: "爬节点09-vless-21ms"
-    type: vless
-    server: www.speedtest.net
-    port: 8443
-    uuid: ccbe6b7c-9264-40c4-8bc1-ef8f6205d7a4
-    udp: true
-    tls: true
-    servername: hetzner-4.access.name.ng
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: hetzner-4.access.name.ng
-  - name: "爬节点10-vless-21ms"
-    type: vless
-    server: joyfuller-altruists.quick-cdn.net
-    port: 443
-    uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-    udp: true
-    tls: true
-    servername: joyfuller-altruists.quick-cdn.net
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: joyfuller-altruists.quick-cdn.net
+    servername: 04535dt.us8.h1clayd.click
+    network: tcp
+    reality-opts:
+      public-key: UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY
+      short-id: ba2a3dce62b99092
+    client-fingerprint: firefox
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vmess-13ms"
-      - "爬节点02-vless-14ms"
-      - "爬节点03-vless-15ms"
-      - "爬节点04-vless-15ms"
-      - "爬节点05-vless-16ms"
-      - "爬节点06-vless-18ms"
-      - "爬节点07-vless-20ms"
-      - "爬节点08-vless-20ms"
-      - "爬节点09-vless-21ms"
-      - "爬节点10-vless-21ms"
+      - "爬节点01-vless-804ms"
       - DIRECT
 rules:
   - MATCH,PROXY
