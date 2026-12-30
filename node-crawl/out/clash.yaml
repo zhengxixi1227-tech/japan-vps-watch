@@ -1,31 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-93ms"
-    type: vless
-    server: fu.baiproxy.us.ci
-    port: 2087
-    uuid: 55d9ec38-1b8a-454b-981a-6acfe8f56d8c
-    udp: true
-    tls: true
-    servername: fu.baiproxy.us.ci
-    network: ws
-    ws-opts:
-      path: /?ed=2560
-      headers:
-        Host: fu.baiproxy.us.ci
-  - name: "爬节点02-vless-122ms"
-    type: vless
-    server: proxy-34l.pages.dev
-    port: 2087
-    uuid: 40af9131-d540-448a-bc56-5bba147a1dc3
-    udp: true
-    tls: true
-    servername: proxy-34l.pages.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: proxy-34l.pages.dev
-  - name: "爬节点03-vless-123ms"
+  - name: "爬节点01-vless-105ms"
     type: vless
     server: web-tomcat.pages.dev
     port: 443
@@ -38,46 +12,7 @@ proxies:
       path: /
       headers:
         Host: web-tomcat.pages.dev
-  - name: "爬节点04-vless-150ms"
-    type: vless
-    server: cf.130519.xyz
-    port: 443
-    uuid: 5e610f80-fc6a-479d-8621-b672355b96a1
-    udp: true
-    tls: true
-    servername: cf-1rm.pages.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: cf-1rm.pages.dev
-  - name: "爬节点05-vless-168ms"
-    type: vless
-    server: saas.sin.fan
-    port: 443
-    uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
-    udp: true
-    tls: true
-    servername: vp22.1145678.xyz
-    network: ws
-    ws-opts:
-      path: /playlist
-      headers:
-        Host: vp22.1145678.xyz
-  - name: "爬节点06-vless-211ms"
-    type: vless
-    server: spsudu.pages.dev
-    port: 443
-    uuid: 57715fc4-f787-4e90-9eb2-53fa515fbf37
-    udp: true
-    tls: true
-    servername: spsudu.pages.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: spsudu.pages.dev
-  - name: "爬节点07-vless-289ms"
+  - name: "爬节点02-vless-132ms"
     type: vless
     server: epam.com
     port: 443
@@ -90,7 +25,72 @@ proxies:
       path: /
       headers:
         Host: wallweb6.pages.dev
-  - name: "爬节点08-vless-641ms"
+  - name: "爬节点03-vless-144ms"
+    type: vless
+    server: fu.baiproxy.us.ci
+    port: 2087
+    uuid: 55d9ec38-1b8a-454b-981a-6acfe8f56d8c
+    udp: true
+    tls: true
+    servername: fu.baiproxy.us.ci
+    network: ws
+    ws-opts:
+      path: /?ed=2560
+      headers:
+        Host: fu.baiproxy.us.ci
+  - name: "爬节点04-vless-159ms"
+    type: vless
+    server: spsudu.pages.dev
+    port: 443
+    uuid: 57715fc4-f787-4e90-9eb2-53fa515fbf37
+    udp: true
+    tls: true
+    servername: spsudu.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: spsudu.pages.dev
+  - name: "爬节点05-vless-234ms"
+    type: vless
+    server: saas.sin.fan
+    port: 443
+    uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
+    udp: true
+    tls: true
+    servername: vp22.1145678.xyz
+    network: ws
+    ws-opts:
+      path: /playlist
+      headers:
+        Host: vp22.1145678.xyz
+  - name: "爬节点06-vless-284ms"
+    type: vless
+    server: proxy-34l.pages.dev
+    port: 2087
+    uuid: 40af9131-d540-448a-bc56-5bba147a1dc3
+    udp: true
+    tls: true
+    servername: proxy-34l.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: proxy-34l.pages.dev
+  - name: "爬节点07-vless-316ms"
+    type: vless
+    server: cf.130519.xyz
+    port: 443
+    uuid: 5e610f80-fc6a-479d-8621-b672355b96a1
+    udp: true
+    tls: true
+    servername: cf-1rm.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: cf-1rm.pages.dev
+  - name: "爬节点08-vless-465ms"
     type: vless
     server: aws23-5f99.ir-learn.com
     port: 443
@@ -103,15 +103,20 @@ proxies:
       path: /Cpanel/Api/Logs/key=zeycbuposcufu3uki6vctw6uicg7idwpngkik274sbbbs2jbrfsxp5mg3kp4txzu
       headers:
         Host: aws23-5f99.ir-learn.com
-  - name: "爬节点09-trojan-700ms"
-    type: trojan
-    server: eu1.px.enzonic.com
-    port: 21402
-    password: "CiK7coMJSTGbfhRFYJGCDJQM"
-    sni: eu1.px.enzonic.com
+  - name: "爬节点09-vless-1158ms"
+    type: vless
+    server: cdn.playremote.stream
+    port: 443
+    uuid: 00000000-0000-0001-0000-000000000000
     udp: true
-    skip-cert-verify: true
-  - name: "爬节点10-vmess-858ms"
+    tls: true
+    servername: cdn.playremote.stream
+    network: ws
+    ws-opts:
+      path: /session-ws
+      headers:
+        Host: cdn.playremote.stream
+  - name: "爬节点10-vmess-1171ms"
     type: vmess
     server: guanwang.awsno.com
     port: 443
@@ -130,16 +135,16 @@ proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-93ms"
-      - "爬节点02-vless-122ms"
-      - "爬节点03-vless-123ms"
-      - "爬节点04-vless-150ms"
-      - "爬节点05-vless-168ms"
-      - "爬节点06-vless-211ms"
-      - "爬节点07-vless-289ms"
-      - "爬节点08-vless-641ms"
-      - "爬节点09-trojan-700ms"
-      - "爬节点10-vmess-858ms"
+      - "爬节点01-vless-105ms"
+      - "爬节点02-vless-132ms"
+      - "爬节点03-vless-144ms"
+      - "爬节点04-vless-159ms"
+      - "爬节点05-vless-234ms"
+      - "爬节点06-vless-284ms"
+      - "爬节点07-vless-316ms"
+      - "爬节点08-vless-465ms"
+      - "爬节点09-vless-1158ms"
+      - "爬节点10-vmess-1171ms"
       - DIRECT
 rules:
   - MATCH,PROXY
