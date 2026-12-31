@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-821ms"
+  - name: "爬节点01-vless-764ms"
     type: vless
     server: 04535dt.us8.h1clayd.click
     port: 443
@@ -12,7 +12,7 @@ proxies:
       public-key: UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY
       short-id: ba2a3dce62b99092
     client-fingerprint: firefox
-  - name: "爬节点02-vless-925ms"
+  - name: "爬节点02-vless-1017ms"
     type: vless
     server: cdn.playremote.stream
     port: 443
@@ -25,7 +25,7 @@ proxies:
       path: /session-ws
       headers:
         Host: cdn.playremote.stream
-  - name: "爬节点03-vmess-1341ms"
+  - name: "爬节点03-vmess-1245ms"
     type: vmess
     server: guanwang.awsno.com
     port: 443
@@ -40,7 +40,7 @@ proxies:
       path: /hls/cctv5phd.m3u8
       headers:
         Host: guanwang.awsno.com
-  - name: "爬节点04-vmess-1352ms"
+  - name: "爬节点04-vmess-1277ms"
     type: vmess
     server: guanwang.awsno.com
     port: 443
@@ -55,7 +55,7 @@ proxies:
       path: /hls/cctv5phd.m3u8
       headers:
         Host: guanwang.awsno.com
-  - name: "爬节点05-vmess-1360ms"
+  - name: "爬节点05-vmess-1291ms"
     type: vmess
     server: guanwang.awsno.com
     port: 443
@@ -74,11 +74,11 @@ proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-821ms"
-      - "爬节点02-vless-925ms"
-      - "爬节点03-vmess-1341ms"
-      - "爬节点04-vmess-1352ms"
-      - "爬节点05-vmess-1360ms"
+      - "爬节点01-vless-764ms"
+      - "爬节点02-vless-1017ms"
+      - "爬节点03-vmess-1245ms"
+      - "爬节点04-vmess-1277ms"
+      - "爬节点05-vmess-1291ms"
       - DIRECT
 rules:
   - MATCH,PROXY
