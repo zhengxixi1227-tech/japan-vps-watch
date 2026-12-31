@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-31T22:42:30.888778+00:00",
+ "updated_utc": "2026-12-31T23:07:57.933425+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -58,39 +58,75 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 900,
- "parsed": 88,
- "alive": 61,
- "dropped_not_china_ok": 812,
+ "found": 890,
+ "parsed": 85,
+ "alive": 58,
+ "dropped_not_china_ok": 805,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
- "tested": "mihomo-real-proxy",
- "real_alive": 4,
- "mihomo_error": null,
- "kept": 4,
+ "tested": "tcp-only-fallback",
+ "real_alive": null,
+ "mihomo_error": "HTTP Error 403: rate limit exceeded",
+ "kept": 10,
  "kept_detail": [
   {
-   "ms": 775,
+   "ms": 222,
+   "proto": "trojan",
+   "asia": true,
+   "name": "台湾2|@ripaojiedian"
+  },
+  {
+   "ms": 9,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
+  },
+  {
+   "ms": 37,
    "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 38,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 48,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
+  },
+  {
+   "ms": 48,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 49,
+   "proto": "vless",
+   "asia": false,
+   "name": "美国(yudou99.com 玉豆分享)"
+  },
+  {
+   "ms": 52,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
+  },
+  {
+   "ms": 64,
+   "proto": "trojan",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 1033,
-   "proto": "vmess",
+   "ms": 66,
+   "proto": "vless",
    "asia": false,
-   "name": ""
-  },
-  {
-   "ms": 1151,
-   "proto": "vmess",
-   "asia": false,
-   "name": ""
-  },
-  {
-   "ms": 1152,
-   "proto": "vmess",
-   "asia": false,
-   "name": ""
+   "name": "US美国(mibei77.com 米贝节点分享)"
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
