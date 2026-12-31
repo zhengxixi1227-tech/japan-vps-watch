@@ -45,6 +45,15 @@
 - 注意：GitHub account age
 - 摘要：terminal-rty/vps-hunter Free VPS Hunter — live search and curated directory of free/cheap VPS and cloud providers
 
+## 2026-12-31 — gh/everett7623_vps_recommendations
+
+- 来源：https://github.com/everett7623/vps-recommendations
+- 官网：https://www.vpsknow.com/vps-recommendations
+- 预检：pre-checked: anchor=免费VPS
+- 地区：Asia
+- 配置：2GB RAM CPU 1
+- 摘要：everett7623/vps-recommendations VPS 推荐清单（2027）：96 家服务商、亚洲优化/家宽ISP/低价年付/免费VPS 分类索引与实测入口，数据每日同步自 VPSKnow
+
 ## 已知线索（已报过，不再重复提醒）
 
 - **VPSFree.io** — https://vpsfree.io — 荷兰阿姆斯特丹，1 核 / 192MB，邮箱注册、无 KYC，10 天一续（看广告）。2026-12-01 正在注册。
@@ -60,4 +69,4 @@
 - **skeet.cc.cd** — 免费 VPN 注册站，2026-12-01 仍挂着（Cloudflare 1033），等恢复。
 
 
-更新时间（UTC）：2026-12-26T21:16:23Z
+更新时间（UTC）：2026-12-31T17:40:07Z
