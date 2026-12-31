@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-31T09:20:41.439853+00:00",
+ "updated_utc": "2026-12-31T09:47:27.522288+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -58,10 +58,10 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 910,
+ "found": 884,
  "parsed": 87,
  "alive": 62,
- "dropped_not_china_ok": 823,
+ "dropped_not_china_ok": 797,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
  "real_alive": 4,
@@ -69,28 +69,28 @@
  "kept": 4,
  "kept_detail": [
   {
-   "ms": 914,
+   "ms": 1014,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 1422,
+   "ms": 1230,
    "proto": "vmess",
    "asia": false,
    "name": ""
   },
   {
-   "ms": 1563,
-   "proto": "vmess",
-   "asia": false,
-   "name": ""
-  },
-  {
-   "ms": 2739,
+   "ms": 1492,
    "proto": "vless",
    "asia": false,
    "name": "俄罗斯(yudou99.com 玉豆分享)"
+  },
+  {
+   "ms": 1671,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
