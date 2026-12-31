@@ -1,36 +1,147 @@
 proxies:
-  - name: "爬节点01-vless-932ms"
-    type: vless
-    server: 04535dt.us8.h1clayd.click
+  - name: "爬节点01-trojan-211ms"
+    type: trojan
+    server: zephyr-tw1.bpca2026.top
     port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+    password: "a8a9664f-4d98-49bd-8c61-be1d2af257e1"
+    sni: zephyr-tw1.bpca2026.top
+    udp: true
+    skip-cert-verify: true
+  - name: "爬节点02-vless-2ms"
+    type: vless
+    server: ld.235231.xyz
+    port: 443
+    uuid: 65d3f9b3-d289-4a8e-9c87-90bba156de30
     udp: true
     tls: true
-    servername: 04535dt.us8.h1clayd.click
-    network: tcp
-    reality-opts:
-      public-key: UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY
-      short-id: ba2a3dce62b99092
-    client-fingerprint: firefox
-  - name: "爬节点02-vless-964ms"
-    type: vless
-    server: cdn.playremote.stream
-    port: 443
-    uuid: 00000000-0000-0001-0000-000000000000
-    udp: true
-    tls: true
-    servername: cdn.playremote.stream
+    servername: ld.235231.xyz
     network: ws
     ws-opts:
-      path: /session-ws
+      path: /
       headers:
-        Host: cdn.playremote.stream
+        Host: ld.235231.xyz
+  - name: "爬节点03-vmess-2ms"
+    type: vmess
+    server: guanwang.awsno.com
+    port: 443
+    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: guanwang.awsno.com
+    network: ws
+    ws-opts:
+      path: /hls/cctv5phd.m3u8
+      headers:
+        Host: guanwang.awsno.com
+  - name: "爬节点04-vless-3ms"
+    type: vless
+    server: www.speedtest.net
+    port: 8443
+    uuid: ccbe6b7c-9264-40c4-8bc1-ef8f6205d7a4
+    udp: true
+    tls: true
+    servername: hetzner-4.access.name.ng
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: hetzner-4.access.name.ng
+  - name: "爬节点05-vless-6ms"
+    type: vless
+    server: epam.com
+    port: 443
+    uuid: cced2d3b-9840-4579-a6b3-5de365f3bf50
+    udp: true
+    tls: true
+    servername: wallweb6.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: wallweb6.pages.dev
+  - name: "爬节点06-vless-7ms"
+    type: vless
+    server: bestcf.030101.xyz
+    port: 443
+    uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
+    udp: true
+    tls: true
+    servername: v1n3.11676767.xyz
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: v1n3.11676767.xyz
+  - name: "爬节点07-vmess-8ms"
+    type: vmess
+    server: time.is
+    port: 443
+    uuid: b526926d-1474-4f41-985e-8b877cb840cd
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: time.is
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: shs111.kejixiaoqi666.store
+  - name: "爬节点08-vless-9ms"
+    type: vless
+    server: ld.235231.xyz
+    port: 443
+    uuid: 65d3f9b3-d289-4a8e-9c87-90bba156de30
+    udp: true
+    tls: true
+    servername: ld.235231.xyz
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: ld.235231.xyz
+  - name: "爬节点09-vless-9ms"
+    type: vless
+    server: spsudu.pages.dev
+    port: 443
+    uuid: 57715fc4-f787-4e90-9eb2-53fa515fbf37
+    udp: true
+    tls: true
+    servername: spsudu.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: spsudu.pages.dev
+  - name: "爬节点10-vless-10ms"
+    type: vless
+    server: web-tomcat.pages.dev
+    port: 443
+    uuid: 2cf94f4d-9d5b-49ca-81a3-ddc0529a2dac
+    udp: true
+    tls: true
+    servername: web-tomcat.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: web-tomcat.pages.dev
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-932ms"
-      - "爬节点02-vless-964ms"
+      - "爬节点01-trojan-211ms"
+      - "爬节点02-vless-2ms"
+      - "爬节点03-vmess-2ms"
+      - "爬节点04-vless-3ms"
+      - "爬节点05-vless-6ms"
+      - "爬节点06-vless-7ms"
+      - "爬节点07-vmess-8ms"
+      - "爬节点08-vless-9ms"
+      - "爬节点09-vless-9ms"
+      - "爬节点10-vless-10ms"
       - DIRECT
 rules:
   - MATCH,PROXY
