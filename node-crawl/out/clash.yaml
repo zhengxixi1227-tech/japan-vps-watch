@@ -1,50 +1,5 @@
 proxies:
-  - name: "爬节点01-vmess-658ms"
-    type: vmess
-    server: guanwang.awsno.com
-    port: 443
-    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: guanwang.awsno.com
-    network: ws
-    ws-opts:
-      path: /hls/cctv5phd.m3u8
-      headers:
-        Host: guanwang.awsno.com
-  - name: "爬节点02-vmess-688ms"
-    type: vmess
-    server: guanwang.awsno.com
-    port: 443
-    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: guanwang.awsno.com
-    network: ws
-    ws-opts:
-      path: /hls/cctv5phd.m3u8
-      headers:
-        Host: guanwang.awsno.com
-  - name: "爬节点03-vmess-715ms"
-    type: vmess
-    server: guanwang.awsno.com
-    port: 443
-    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: guanwang.awsno.com
-    network: ws
-    ws-opts:
-      path: /hls/cctv5phd.m3u8
-      headers:
-        Host: guanwang.awsno.com
-  - name: "爬节点04-vless-974ms"
+  - name: "爬节点01-vless-775ms"
     type: vless
     server: 04535dt.us8.h1clayd.click
     port: 443
@@ -57,28 +12,59 @@ proxies:
       public-key: UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY
       short-id: ba2a3dce62b99092
     client-fingerprint: firefox
-  - name: "爬节点05-vless-1160ms"
-    type: vless
-    server: cdn.playremote.stream
+  - name: "爬节点02-vmess-1033ms"
+    type: vmess
+    server: guanwang.awsno.com
     port: 443
-    uuid: 00000000-0000-0001-0000-000000000000
+    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+    alterId: 0
+    cipher: auto
     udp: true
     tls: true
-    servername: cdn.playremote.stream
+    servername: guanwang.awsno.com
     network: ws
     ws-opts:
-      path: /session-ws
+      path: /hls/cctv5phd.m3u8
       headers:
-        Host: cdn.playremote.stream
+        Host: guanwang.awsno.com
+  - name: "爬节点03-vmess-1151ms"
+    type: vmess
+    server: guanwang.awsno.com
+    port: 443
+    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: guanwang.awsno.com
+    network: ws
+    ws-opts:
+      path: /hls/cctv5phd.m3u8
+      headers:
+        Host: guanwang.awsno.com
+  - name: "爬节点04-vmess-1152ms"
+    type: vmess
+    server: guanwang.awsno.com
+    port: 443
+    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: guanwang.awsno.com
+    network: ws
+    ws-opts:
+      path: /hls/cctv5phd.m3u8
+      headers:
+        Host: guanwang.awsno.com
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vmess-658ms"
-      - "爬节点02-vmess-688ms"
-      - "爬节点03-vmess-715ms"
-      - "爬节点04-vless-974ms"
-      - "爬节点05-vless-1160ms"
+      - "爬节点01-vless-775ms"
+      - "爬节点02-vmess-1033ms"
+      - "爬节点03-vmess-1151ms"
+      - "爬节点04-vmess-1152ms"
       - DIRECT
 rules:
   - MATCH,PROXY
