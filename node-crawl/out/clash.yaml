@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-74ms"
+  - name: "爬节点01-vless-55ms"
     type: vless
     server: fu.baiproxy.us.ci
     port: 2087
@@ -12,7 +12,7 @@ proxies:
       path: /?ed=2560
       headers:
         Host: fu.baiproxy.us.ci
-  - name: "爬节点02-vless-817ms"
+  - name: "爬节点02-vless-777ms"
     type: vless
     server: 04535dt.us8.h1clayd.click
     port: 443
@@ -25,7 +25,7 @@ proxies:
       public-key: UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY
       short-id: ba2a3dce62b99092
     client-fingerprint: firefox
-  - name: "爬节点03-vless-1030ms"
+  - name: "爬节点03-vless-1006ms"
     type: vless
     server: cdn.playremote.stream
     port: 443
@@ -38,7 +38,7 @@ proxies:
       path: /session-ws
       headers:
         Host: cdn.playremote.stream
-  - name: "爬节点04-vmess-1144ms"
+  - name: "爬节点04-vmess-1075ms"
     type: vmess
     server: guanwang.awsno.com
     port: 443
@@ -57,10 +57,10 @@ proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-74ms"
-      - "爬节点02-vless-817ms"
-      - "爬节点03-vless-1030ms"
-      - "爬节点04-vmess-1144ms"
+      - "爬节点01-vless-55ms"
+      - "爬节点02-vless-777ms"
+      - "爬节点03-vless-1006ms"
+      - "爬节点04-vmess-1075ms"
       - DIRECT
 rules:
   - MATCH,PROXY
