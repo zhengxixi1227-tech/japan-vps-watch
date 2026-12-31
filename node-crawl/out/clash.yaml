@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-72ms"
+  - name: "爬节点01-vless-96ms"
     type: vless
     server: fu.baiproxy.us.ci
     port: 2087
@@ -12,33 +12,7 @@ proxies:
       path: /?ed=2560
       headers:
         Host: fu.baiproxy.us.ci
-  - name: "爬节点02-vless-97ms"
-    type: vless
-    server: web-tomcat.pages.dev
-    port: 443
-    uuid: 2cf94f4d-9d5b-49ca-81a3-ddc0529a2dac
-    udp: true
-    tls: true
-    servername: web-tomcat.pages.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: web-tomcat.pages.dev
-  - name: "爬节点03-vless-236ms"
-    type: vless
-    server: help1.digikala-aparat-zula.com
-    port: 443
-    uuid: af51de90-852d-4eb6-a0c3-9ecca170385e
-    udp: true
-    tls: true
-    servername: wallweb-av6.pages.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: wallweb-av6.pages.dev
-  - name: "爬节点04-vless-317ms"
+  - name: "爬节点02-vless-126ms"
     type: vless
     server: bestcf.030101.xyz
     port: 443
@@ -51,7 +25,46 @@ proxies:
       path: /
       headers:
         Host: v1n3.11676767.xyz
-  - name: "爬节点05-vmess-776ms"
+  - name: "爬节点03-vless-128ms"
+    type: vless
+    server: web-tomcat.pages.dev
+    port: 443
+    uuid: 2cf94f4d-9d5b-49ca-81a3-ddc0529a2dac
+    udp: true
+    tls: true
+    servername: web-tomcat.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: web-tomcat.pages.dev
+  - name: "爬节点04-vless-262ms"
+    type: vless
+    server: proxy-34l.pages.dev
+    port: 2087
+    uuid: 40af9131-d540-448a-bc56-5bba147a1dc3
+    udp: true
+    tls: true
+    servername: proxy-34l.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: proxy-34l.pages.dev
+  - name: "爬节点05-vless-276ms"
+    type: vless
+    server: help1.digikala-aparat-zula.com
+    port: 443
+    uuid: af51de90-852d-4eb6-a0c3-9ecca170385e
+    udp: true
+    tls: true
+    servername: wallweb-av6.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: wallweb-av6.pages.dev
+  - name: "爬节点06-vmess-954ms"
     type: vmess
     server: guanwang.awsno.com
     port: 443
@@ -66,7 +79,7 @@ proxies:
       path: /hls/cctv5phd.m3u8
       headers:
         Host: guanwang.awsno.com
-  - name: "爬节点06-vless-1012ms"
+  - name: "爬节点07-vless-1022ms"
     type: vless
     server: 04535dt.us8.h1clayd.click
     port: 443
@@ -79,7 +92,7 @@ proxies:
       public-key: UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY
       short-id: ba2a3dce62b99092
     client-fingerprint: firefox
-  - name: "爬节点07-vless-1217ms"
+  - name: "爬节点08-vless-1195ms"
     type: vless
     server: cdn.playremote.stream
     port: 443
@@ -92,7 +105,7 @@ proxies:
       path: /session-ws
       headers:
         Host: cdn.playremote.stream
-  - name: "爬节点08-vless-4461ms"
+  - name: "爬节点09-vless-2718ms"
     type: vless
     server: news.zoom.us
     port: 2096
@@ -109,14 +122,15 @@ proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-72ms"
-      - "爬节点02-vless-97ms"
-      - "爬节点03-vless-236ms"
-      - "爬节点04-vless-317ms"
-      - "爬节点05-vmess-776ms"
-      - "爬节点06-vless-1012ms"
-      - "爬节点07-vless-1217ms"
-      - "爬节点08-vless-4461ms"
+      - "爬节点01-vless-96ms"
+      - "爬节点02-vless-126ms"
+      - "爬节点03-vless-128ms"
+      - "爬节点04-vless-262ms"
+      - "爬节点05-vless-276ms"
+      - "爬节点06-vmess-954ms"
+      - "爬节点07-vless-1022ms"
+      - "爬节点08-vless-1195ms"
+      - "爬节点09-vless-2718ms"
       - DIRECT
 rules:
   - MATCH,PROXY
