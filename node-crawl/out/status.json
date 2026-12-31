@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-31T12:53:33.047869+00:00",
+ "updated_utc": "2026-12-31T13:20:05.312742+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -69,25 +69,25 @@
  "kept": 4,
  "kept_detail": [
   {
-   "ms": 849,
+   "ms": 862,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 982,
-   "proto": "vmess",
-   "asia": false,
-   "name": ""
-  },
-  {
-   "ms": 1098,
+   "ms": 1191,
    "proto": "vless",
    "asia": false,
    "name": "俄罗斯(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 1118,
+   "ms": 4097,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
+  },
+  {
+   "ms": 4114,
    "proto": "vmess",
    "asia": false,
    "name": ""
