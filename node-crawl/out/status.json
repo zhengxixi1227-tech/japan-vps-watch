@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-31T08:01:27.936507+00:00",
+ "updated_utc": "2026-12-31T08:27:36.415775+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -60,7 +60,7 @@
  ],
  "found": 916,
  "parsed": 87,
- "alive": 63,
+ "alive": 62,
  "dropped_not_china_ok": 829,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
@@ -69,25 +69,25 @@
  "kept": 4,
  "kept_detail": [
   {
-   "ms": 794,
+   "ms": 1027,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 890,
-   "proto": "vmess",
-   "asia": false,
-   "name": ""
-  },
-  {
-   "ms": 939,
+   "ms": 1235,
    "proto": "vless",
    "asia": false,
    "name": "俄罗斯(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 1283,
+   "ms": 3833,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
+  },
+  {
+   "ms": 3866,
    "proto": "vmess",
    "asia": false,
    "name": ""
