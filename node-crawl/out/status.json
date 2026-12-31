@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-31T13:20:05.312742+00:00",
+ "updated_utc": "2026-12-31T13:46:58.691141+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -69,28 +69,28 @@
  "kept": 4,
  "kept_detail": [
   {
-   "ms": 862,
+   "ms": 820,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 1191,
+   "ms": 1090,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
+  },
+  {
+   "ms": 1516,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
+  },
+  {
+   "ms": 4244,
    "proto": "vless",
    "asia": false,
    "name": "俄罗斯(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 4097,
-   "proto": "vmess",
-   "asia": false,
-   "name": ""
-  },
-  {
-   "ms": 4114,
-   "proto": "vmess",
-   "asia": false,
-   "name": ""
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
