@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-85ms"
+  - name: "爬节点01-vless-112ms"
     type: vless
     server: fu.baiproxy.us.ci
     port: 2087
@@ -12,7 +12,22 @@ proxies:
       path: /?ed=2560
       headers:
         Host: fu.baiproxy.us.ci
-  - name: "爬节点02-vless-1034ms"
+  - name: "爬节点02-vmess-817ms"
+    type: vmess
+    server: jp1.spread-dev.com
+    port: 9443
+    uuid: 67e61483-73a1-404f-b52a-0879985e92a5
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: jp1.spread-dev.com
+    network: ws
+    ws-opts:
+      path: /18dbbfa4a/
+      headers:
+        Host: jp1.spread-dev.com
+  - name: "爬节点03-vless-898ms"
     type: vless
     server: 04535dt.us8.h1clayd.click
     port: 443
@@ -25,7 +40,20 @@ proxies:
       public-key: UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY
       short-id: ba2a3dce62b99092
     client-fingerprint: firefox
-  - name: "爬节点03-vmess-1409ms"
+  - name: "爬节点04-vless-1064ms"
+    type: vless
+    server: cdn.playremote.stream
+    port: 443
+    uuid: 00000000-0000-0001-0000-000000000000
+    udp: true
+    tls: true
+    servername: cdn.playremote.stream
+    network: ws
+    ws-opts:
+      path: /session-ws
+      headers:
+        Host: cdn.playremote.stream
+  - name: "爬节点05-vmess-2079ms"
     type: vmess
     server: guanwang.awsno.com
     port: 443
@@ -40,27 +68,15 @@ proxies:
       path: /hls/cctv5phd.m3u8
       headers:
         Host: guanwang.awsno.com
-  - name: "爬节点04-vless-1424ms"
-    type: vless
-    server: cdn.playremote.stream
-    port: 443
-    uuid: 00000000-0000-0001-0000-000000000000
-    udp: true
-    tls: true
-    servername: cdn.playremote.stream
-    network: ws
-    ws-opts:
-      path: /session-ws
-      headers:
-        Host: cdn.playremote.stream
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-85ms"
-      - "爬节点02-vless-1034ms"
-      - "爬节点03-vmess-1409ms"
-      - "爬节点04-vless-1424ms"
+      - "爬节点01-vless-112ms"
+      - "爬节点02-vmess-817ms"
+      - "爬节点03-vless-898ms"
+      - "爬节点04-vless-1064ms"
+      - "爬节点05-vmess-2079ms"
       - DIRECT
 rules:
   - MATCH,PROXY
