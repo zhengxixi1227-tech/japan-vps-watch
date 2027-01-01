@@ -1,5 +1,18 @@
 proxies:
-  - name: "爬节点01-vless-1049ms"
+  - name: "爬节点01-vless-630ms"
+    type: vless
+    server: aws20-a6b4.ir-learn.com
+    port: 443
+    uuid: 39934ef3-de9f-479f-870e-17a5bb1d6080
+    udp: true
+    tls: true
+    servername: aws20-a6b4.ir-learn.com
+    network: ws
+    ws-opts:
+      path: /Cpanel/Api/Logs/key=82588yow2evvxufkicgqw2jt2rylkrayw6d8rfn0nec8vl2vorhvhktq750adlqf
+      headers:
+        Host: aws20-a6b4.ir-learn.com
+  - name: "爬节点02-vless-793ms"
     type: vless
     server: 04535dt.us8.h1clayd.click
     port: 443
@@ -12,7 +25,20 @@ proxies:
       public-key: UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY
       short-id: ba2a3dce62b99092
     client-fingerprint: firefox
-  - name: "爬节点02-vmess-1190ms"
+  - name: "爬节点03-vless-1178ms"
+    type: vless
+    server: 3h-kazakhstan1.09vpn.com
+    port: 8443
+    uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
+    udp: true
+    tls: true
+    servername: 3h-kazakhstan1.09vpn.com
+    network: ws
+    ws-opts:
+      path: /vless/
+      headers:
+        Host: 3h-kazakhstan1.09vpn.com
+  - name: "爬节点04-vmess-1197ms"
     type: vmess
     server: guanwang.awsno.com
     port: 443
@@ -27,22 +53,7 @@ proxies:
       path: /hls/cctv5phd.m3u8
       headers:
         Host: guanwang.awsno.com
-  - name: "爬节点03-vmess-1696ms"
-    type: vmess
-    server: guanwang.awsno.com
-    port: 443
-    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: guanwang.awsno.com
-    network: ws
-    ws-opts:
-      path: /hls/cctv5phd.m3u8
-      headers:
-        Host: guanwang.awsno.com
-  - name: "爬节点04-vless-1791ms"
+  - name: "爬节点05-vless-1260ms"
     type: vless
     server: cdn.playremote.stream
     port: 443
@@ -55,30 +66,15 @@ proxies:
       path: /session-ws
       headers:
         Host: cdn.playremote.stream
-  - name: "爬节点05-vmess-2075ms"
-    type: vmess
-    server: guanwang.awsno.com
-    port: 443
-    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: guanwang.awsno.com
-    network: ws
-    ws-opts:
-      path: /hls/cctv5phd.m3u8
-      headers:
-        Host: guanwang.awsno.com
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-1049ms"
-      - "爬节点02-vmess-1190ms"
-      - "爬节点03-vmess-1696ms"
-      - "爬节点04-vless-1791ms"
-      - "爬节点05-vmess-2075ms"
+      - "爬节点01-vless-630ms"
+      - "爬节点02-vless-793ms"
+      - "爬节点03-vless-1178ms"
+      - "爬节点04-vmess-1197ms"
+      - "爬节点05-vless-1260ms"
       - DIRECT
 rules:
   - MATCH,PROXY
