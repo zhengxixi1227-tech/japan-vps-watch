@@ -1,113 +1,57 @@
 proxies:
-  - name: "爬节点01-vmess-5ms"
-    type: vmess
-    server: time.is
-    port: 443
-    uuid: b526926d-1474-4f41-985e-8b877cb840cd
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: time.is
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: shs111.kejixiaoqi666.store
-  - name: "爬节点02-vmess-6ms"
-    type: vmess
-    server: guanwang.awsno.com
-    port: 443
-    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: guanwang.awsno.com
-    network: ws
-    ws-opts:
-      path: /hls/cctv5phd.m3u8
-      headers:
-        Host: guanwang.awsno.com
-  - name: "爬节点03-vless-7ms"
+  - name: "爬节点01-vless-46ms"
     type: vless
-    server: web-tomcat.pages.dev
-    port: 443
-    uuid: 2cf94f4d-9d5b-49ca-81a3-ddc0529a2dac
+    server: fu.baiproxy.us.ci
+    port: 2087
+    uuid: 55d9ec38-1b8a-454b-981a-6acfe8f56d8c
     udp: true
     tls: true
-    servername: web-tomcat.pages.dev
+    servername: fu.baiproxy.us.ci
     network: ws
     ws-opts:
-      path: /
+      path: /?ed=2560
       headers:
-        Host: web-tomcat.pages.dev
-  - name: "爬节点04-vless-8ms"
+        Host: fu.baiproxy.us.ci
+  - name: "爬节点02-vless-774ms"
     type: vless
-    server: ld.235231.xyz
+    server: 04535dt.us8.h1clayd.click
     port: 443
-    uuid: 65d3f9b3-d289-4a8e-9c87-90bba156de30
+    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
     udp: true
     tls: true
-    servername: ld.235231.xyz
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: ld.235231.xyz
-  - name: "爬节点05-vless-8ms"
+    servername: 04535dt.us8.h1clayd.click
+    network: tcp
+    reality-opts:
+      public-key: UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY
+      short-id: ba2a3dce62b99092
+    client-fingerprint: firefox
+  - name: "爬节点03-vless-984ms"
     type: vless
-    server: bestcf.030101.xyz
+    server: cdn.playremote.stream
     port: 443
-    uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
+    uuid: 00000000-0000-0001-0000-000000000000
     udp: true
     tls: true
-    servername: v1n3.11676767.xyz
+    servername: cdn.playremote.stream
     network: ws
     ws-opts:
-      path: /
+      path: /session-ws
       headers:
-        Host: v1n3.11676767.xyz
-  - name: "爬节点06-vless-8ms"
+        Host: cdn.playremote.stream
+  - name: "爬节点04-vless-1165ms"
     type: vless
-    server: epam.com
-    port: 443
-    uuid: cced2d3b-9840-4579-a6b3-5de365f3bf50
-    udp: true
-    tls: true
-    servername: wallweb6.pages.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: wallweb6.pages.dev
-  - name: "爬节点07-vless-9ms"
-    type: vless
-    server: spsudu.pages.dev
-    port: 443
-    uuid: 57715fc4-f787-4e90-9eb2-53fa515fbf37
-    udp: true
-    tls: true
-    servername: spsudu.pages.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: spsudu.pages.dev
-  - name: "爬节点08-vless-12ms"
-    type: vless
-    server: www.speedtest.net
+    server: 3h-kazakhstan1.09vpn.com
     port: 8443
-    uuid: ccbe6b7c-9264-40c4-8bc1-ef8f6205d7a4
+    uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
     udp: true
     tls: true
-    servername: hetzner-4.access.name.ng
+    servername: 3h-kazakhstan1.09vpn.com
     network: ws
     ws-opts:
-      path: /
+      path: /vless/
       headers:
-        Host: hetzner-4.access.name.ng
-  - name: "爬节点09-vmess-16ms"
+        Host: 3h-kazakhstan1.09vpn.com
+  - name: "爬节点05-vmess-1340ms"
     type: vmess
     server: guanwang.awsno.com
     port: 443
@@ -122,7 +66,22 @@ proxies:
       path: /hls/cctv5phd.m3u8
       headers:
         Host: guanwang.awsno.com
-  - name: "爬节点10-vmess-16ms"
+  - name: "爬节点06-vmess-1361ms"
+    type: vmess
+    server: guanwang.awsno.com
+    port: 443
+    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: guanwang.awsno.com
+    network: ws
+    ws-opts:
+      path: /hls/cctv5phd.m3u8
+      headers:
+        Host: guanwang.awsno.com
+  - name: "爬节点07-vmess-2055ms"
     type: vmess
     server: guanwang.awsno.com
     port: 443
@@ -141,16 +100,13 @@ proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vmess-5ms"
-      - "爬节点02-vmess-6ms"
-      - "爬节点03-vless-7ms"
-      - "爬节点04-vless-8ms"
-      - "爬节点05-vless-8ms"
-      - "爬节点06-vless-8ms"
-      - "爬节点07-vless-9ms"
-      - "爬节点08-vless-12ms"
-      - "爬节点09-vmess-16ms"
-      - "爬节点10-vmess-16ms"
+      - "爬节点01-vless-46ms"
+      - "爬节点02-vless-774ms"
+      - "爬节点03-vless-984ms"
+      - "爬节点04-vless-1165ms"
+      - "爬节点05-vmess-1340ms"
+      - "爬节点06-vmess-1361ms"
+      - "爬节点07-vmess-2055ms"
       - DIRECT
 rules:
   - MATCH,PROXY
