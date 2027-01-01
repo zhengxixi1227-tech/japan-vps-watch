@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-01T04:21:24.825039+00:00",
+ "updated_utc": "2027-01-01T04:48:00.571380+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -58,72 +58,72 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 829,
- "parsed": 70,
- "alive": 45,
- "dropped_not_china_ok": 759,
+ "found": 833,
+ "parsed": 73,
+ "alive": 48,
+ "dropped_not_china_ok": 760,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
- "tested": "mihomo-real-proxy",
- "real_alive": 11,
- "mihomo_error": null,
+ "tested": "tcp-only-fallback",
+ "real_alive": null,
+ "mihomo_error": "HTTP Error 403: rate limit exceeded",
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 157,
-   "proto": "vless",
-   "asia": false,
-   "name": "@ConfigV2RayNG"
-  },
-  {
-   "ms": 159,
-   "proto": "vless",
-   "asia": false,
-   "name": "美国(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 169,
-   "proto": "vless",
-   "asia": false,
-   "name": "美国(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 174,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 183,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 193,
-   "proto": "vless",
-   "asia": false,
-   "name": "美国(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 884,
-   "proto": "vless",
-   "asia": false,
-   "name": "@ConfigV2RayNG"
-  },
-  {
-   "ms": 1223,
-   "proto": "vless",
-   "asia": false,
-   "name": "俄罗斯(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 1241,
+   "ms": 8,
    "proto": "vmess",
    "asia": false,
    "name": ""
   },
   {
-   "ms": 2172,
+   "ms": 14,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
+  },
+  {
+   "ms": 19,
+   "proto": "vless",
+   "asia": false,
+   "name": "美国(yudou99.com 玉豆分享)"
+  },
+  {
+   "ms": 20,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 21,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 32,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 36,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
+  },
+  {
+   "ms": 36,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
+  },
+  {
+   "ms": 39,
+   "proto": "vless",
+   "asia": false,
+   "name": "美国(yudou99.com 玉豆分享)"
+  },
+  {
+   "ms": 40,
    "proto": "vmess",
    "asia": false,
    "name": ""
