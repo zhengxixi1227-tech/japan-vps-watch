@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-214ms"
+  - name: "爬节点01-vless-175ms"
     type: vless
     server: uk.soonteam.online
     port: 443
@@ -12,7 +12,7 @@ proxies:
       public-key: sXkN3GZh4w2kdsiTrskKEqvZw-CfSIv8M6XHKBzbYj8
       short-id: 3c139a393c813a
     client-fingerprint: chrome
-  - name: "爬节点02-vless-223ms"
+  - name: "爬节点02-vless-269ms"
     type: vless
     server: cst2423asjhdwgajas.0816bet.top
     port: 443
@@ -25,7 +25,7 @@ proxies:
       public-key: PSZE2TrEOaMG-k4h-Q7k3891yIn0FY8BOedBnscnPC8
       short-id: 0a8659461d
     client-fingerprint: chrome
-  - name: "爬节点03-vless-7ms"
+  - name: "爬节点03-vless-8ms"
     type: vless
     server: www.speedtest.net
     port: 8443
@@ -40,6 +40,19 @@ proxies:
         Host: hetzner-4.access.name.ng
   - name: "爬节点04-vless-13ms"
     type: vless
+    server: imaginary-warren.video-streams.org
+    port: 443
+    uuid: 48826f40-281e-4ccd-a5bb-e5001c2c6f5d
+    udp: true
+    tls: true
+    servername: imaginary-warren.video-streams.org
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: imaginary-warren.video-streams.org
+  - name: "爬节点05-vless-14ms"
+    type: vless
     server: fu.baiproxy.us.ci
     port: 2087
     uuid: 55d9ec38-1b8a-454b-981a-6acfe8f56d8c
@@ -51,46 +64,7 @@ proxies:
       path: /?ed=2560
       headers:
         Host: fu.baiproxy.us.ci
-  - name: "爬节点05-vless-14ms"
-    type: vless
-    server: ghosts-spasm.quick-cdn.net
-    port: 443
-    uuid: 35c9c797-cc6c-42b0-8120-4d29999c51d0
-    udp: true
-    tls: true
-    servername: ghosts-spasm.quick-cdn.net
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: ghosts-spasm.quick-cdn.net
   - name: "爬节点06-vless-14ms"
-    type: vless
-    server: fleetest-surfboard.video-streams.org
-    port: 443
-    uuid: 54c41a92-0570-4b94-a423-c1346d3a7354
-    udp: true
-    tls: true
-    servername: fleetest-surfboard.video-streams.org
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: fleetest-surfboard.video-streams.org
-  - name: "爬节点07-vless-14ms"
-    type: vless
-    server: lassos-valves.cdn-content.com
-    port: 443
-    uuid: d748c258-43ab-4cc4-9b1f-eadec763d87f
-    udp: true
-    tls: true
-    servername: lassos-valves.cdn-content.com
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: lassos-valves.cdn-content.com
-  - name: "爬节点08-vless-14ms"
     type: vless
     server: joyfuller-altruists.quick-cdn.net
     port: 443
@@ -103,46 +77,72 @@ proxies:
       path: /ws
       headers:
         Host: joyfuller-altruists.quick-cdn.net
-  - name: "爬节点09-vless-17ms"
+  - name: "爬节点07-vless-14ms"
     type: vless
-    server: news.zoom.us
-    port: 2096
-    uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
+    server: epam.com
+    port: 443
+    uuid: cced2d3b-9840-4579-a6b3-5de365f3bf50
     udp: true
     tls: true
-    servername: specialforces.asia
+    servername: wallweb6.pages.dev
     network: ws
     ws-opts:
-      path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
+      path: /
       headers:
-        Host: specialforces.asia
-  - name: "爬节点10-vless-18ms"
+        Host: wallweb6.pages.dev
+  - name: "爬节点08-vless-15ms"
     type: vless
-    server: ridding-dreary.video-streams.org
+    server: ghosts-spasm.quick-cdn.net
     port: 443
-    uuid: 709f3411-7ec4-4de0-bbf3-18916787aacc
+    uuid: 35c9c797-cc6c-42b0-8120-4d29999c51d0
     udp: true
     tls: true
-    servername: ridding-dreary.video-streams.org
+    servername: ghosts-spasm.quick-cdn.net
     network: ws
     ws-opts:
       path: /ws
       headers:
-        Host: ridding-dreary.video-streams.org
+        Host: ghosts-spasm.quick-cdn.net
+  - name: "爬节点09-vless-15ms"
+    type: vless
+    server: fleetest-surfboard.video-streams.org
+    port: 443
+    uuid: 54c41a92-0570-4b94-a423-c1346d3a7354
+    udp: true
+    tls: true
+    servername: fleetest-surfboard.video-streams.org
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: fleetest-surfboard.video-streams.org
+  - name: "爬节点10-vless-15ms"
+    type: vless
+    server: lassos-valves.cdn-content.com
+    port: 443
+    uuid: d748c258-43ab-4cc4-9b1f-eadec763d87f
+    udp: true
+    tls: true
+    servername: lassos-valves.cdn-content.com
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: lassos-valves.cdn-content.com
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-214ms"
-      - "爬节点02-vless-223ms"
-      - "爬节点03-vless-7ms"
+      - "爬节点01-vless-175ms"
+      - "爬节点02-vless-269ms"
+      - "爬节点03-vless-8ms"
       - "爬节点04-vless-13ms"
       - "爬节点05-vless-14ms"
       - "爬节点06-vless-14ms"
       - "爬节点07-vless-14ms"
-      - "爬节点08-vless-14ms"
-      - "爬节点09-vless-17ms"
-      - "爬节点10-vless-18ms"
+      - "爬节点08-vless-15ms"
+      - "爬节点09-vless-15ms"
+      - "爬节点10-vless-15ms"
       - DIRECT
 rules:
   - MATCH,PROXY
