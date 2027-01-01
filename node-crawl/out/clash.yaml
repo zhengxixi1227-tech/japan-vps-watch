@@ -1,5 +1,18 @@
 proxies:
-  - name: "爬节点01-vless-603ms"
+  - name: "爬节点01-vless-558ms"
+    type: vless
+    server: relieved-alexia-voice-google-7eb68f94.koyeb.app
+    port: 443
+    uuid: 640943ce-18c9-4136-bc26-edd525292e1a
+    udp: true
+    tls: true
+    servername: relieved-alexia-voice-google-7eb68f94.koyeb.app
+    network: ws
+    ws-opts:
+      path: /vless
+      headers:
+        Host: relieved-alexia-voice-google-7eb68f94.koyeb.app
+  - name: "爬节点02-vless-647ms"
     type: vless
     server: aws20-a6b4.ir-learn.com
     port: 443
@@ -12,50 +25,7 @@ proxies:
       path: /Cpanel/Api/Logs/key=82588yow2evvxufkicgqw2jt2rylkrayw6d8rfn0nec8vl2vorhvhktq750adlqf
       headers:
         Host: aws20-a6b4.ir-learn.com
-  - name: "爬节点02-vmess-1144ms"
-    type: vmess
-    server: guanwang.awsno.com
-    port: 443
-    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: guanwang.awsno.com
-    network: ws
-    ws-opts:
-      path: /hls/cctv5phd.m3u8
-      headers:
-        Host: guanwang.awsno.com
-  - name: "爬节点03-vmess-1248ms"
-    type: vmess
-    server: guanwang.awsno.com
-    port: 443
-    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: guanwang.awsno.com
-    network: ws
-    ws-opts:
-      path: /hls/cctv5phd.m3u8
-      headers:
-        Host: guanwang.awsno.com
-  - name: "爬节点04-vless-1305ms"
-    type: vless
-    server: 3h-kazakhstan1.09vpn.com
-    port: 8443
-    uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
-    udp: true
-    tls: true
-    servername: 3h-kazakhstan1.09vpn.com
-    network: ws
-    ws-opts:
-      path: /vless/
-      headers:
-        Host: 3h-kazakhstan1.09vpn.com
-  - name: "爬节点05-vless-1319ms"
+  - name: "爬节点03-vless-1030ms"
     type: vless
     server: cdn.playremote.stream
     port: 443
@@ -68,7 +38,7 @@ proxies:
       path: /session-ws
       headers:
         Host: cdn.playremote.stream
-  - name: "爬节点06-vmess-1612ms"
+  - name: "爬节点04-vmess-1090ms"
     type: vmess
     server: guanwang.awsno.com
     port: 443
@@ -83,7 +53,7 @@ proxies:
       path: /hls/cctv5phd.m3u8
       headers:
         Host: guanwang.awsno.com
-  - name: "爬节点07-vmess-1750ms"
+  - name: "爬节点05-vmess-1117ms"
     type: vmess
     server: guanwang.awsno.com
     port: 443
@@ -98,7 +68,37 @@ proxies:
       path: /hls/cctv5phd.m3u8
       headers:
         Host: guanwang.awsno.com
-  - name: "爬节点08-vless-3613ms"
+  - name: "爬节点06-vmess-1117ms"
+    type: vmess
+    server: guanwang.awsno.com
+    port: 443
+    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: guanwang.awsno.com
+    network: ws
+    ws-opts:
+      path: /hls/cctv5phd.m3u8
+      headers:
+        Host: guanwang.awsno.com
+  - name: "爬节点07-vmess-1464ms"
+    type: vmess
+    server: guanwang.awsno.com
+    port: 443
+    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: guanwang.awsno.com
+    network: ws
+    ws-opts:
+      path: /hls/cctv5phd.m3u8
+      headers:
+        Host: guanwang.awsno.com
+  - name: "爬节点08-vless-4580ms"
     type: vless
     server: static5.cnavippanel.com
     port: 6655
@@ -115,14 +115,14 @@ proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-603ms"
-      - "爬节点02-vmess-1144ms"
-      - "爬节点03-vmess-1248ms"
-      - "爬节点04-vless-1305ms"
-      - "爬节点05-vless-1319ms"
-      - "爬节点06-vmess-1612ms"
-      - "爬节点07-vmess-1750ms"
-      - "爬节点08-vless-3613ms"
+      - "爬节点01-vless-558ms"
+      - "爬节点02-vless-647ms"
+      - "爬节点03-vless-1030ms"
+      - "爬节点04-vmess-1090ms"
+      - "爬节点05-vmess-1117ms"
+      - "爬节点06-vmess-1117ms"
+      - "爬节点07-vmess-1464ms"
+      - "爬节点08-vless-4580ms"
       - DIRECT
 rules:
   - MATCH,PROXY
