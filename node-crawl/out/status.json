@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-01T20:20:15.583701+00:00",
+ "updated_utc": "2027-01-01T20:47:01.414255+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -60,7 +60,7 @@
  ],
  "found": 776,
  "parsed": 80,
- "alive": 55,
+ "alive": 56,
  "dropped_not_china_ok": 696,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
@@ -69,43 +69,43 @@
  "kept": 7,
  "kept_detail": [
   {
-   "ms": 756,
+   "ms": 772,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 1342,
-   "proto": "vless",
-   "asia": false,
-   "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
-  },
-  {
-   "ms": 1447,
-   "proto": "vless",
-   "asia": false,
-   "name": "俄罗斯(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 4126,
+   "ms": 831,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 4554,
+   "ms": 1072,
    "proto": "vmess",
    "asia": false,
    "name": ""
   },
   {
-   "ms": 4556,
+   "ms": 1085,
    "proto": "vmess",
    "asia": false,
    "name": ""
   },
   {
-   "ms": 4558,
+   "ms": 1097,
+   "proto": "vless",
+   "asia": false,
+   "name": "俄罗斯(yudou99.com 玉豆分享)"
+  },
+  {
+   "ms": 1107,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
+  },
+  {
+   "ms": 1129,
    "proto": "vmess",
    "asia": false,
    "name": ""
