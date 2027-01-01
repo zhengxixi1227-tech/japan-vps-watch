@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-621ms"
+  - name: "爬节点01-vless-925ms"
     type: vless
     server: aws20-a6b4.ir-learn.com
     port: 443
@@ -12,7 +12,7 @@ proxies:
       path: /Cpanel/Api/Logs/key=82588yow2evvxufkicgqw2jt2rylkrayw6d8rfn0nec8vl2vorhvhktq750adlqf
       headers:
         Host: aws20-a6b4.ir-learn.com
-  - name: "爬节点02-vless-777ms"
+  - name: "爬节点02-vless-1004ms"
     type: vless
     server: 04535dt.us8.h1clayd.click
     port: 443
@@ -25,20 +25,37 @@ proxies:
       public-key: UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY
       short-id: ba2a3dce62b99092
     client-fingerprint: firefox
-  - name: "爬节点03-vless-1190ms"
-    type: vless
-    server: 3h-kazakhstan1.09vpn.com
-    port: 8443
-    uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
+  - name: "爬节点03-vmess-1049ms"
+    type: vmess
+    server: guanwang.awsno.com
+    port: 443
+    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+    alterId: 0
+    cipher: auto
     udp: true
     tls: true
-    servername: 3h-kazakhstan1.09vpn.com
+    servername: guanwang.awsno.com
     network: ws
     ws-opts:
-      path: /vless/
+      path: /hls/cctv5phd.m3u8
       headers:
-        Host: 3h-kazakhstan1.09vpn.com
-  - name: "爬节点04-vless-1399ms"
+        Host: guanwang.awsno.com
+  - name: "爬节点04-vmess-1093ms"
+    type: vmess
+    server: guanwang.awsno.com
+    port: 443
+    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: guanwang.awsno.com
+    network: ws
+    ws-opts:
+      path: /hls/cctv5phd.m3u8
+      headers:
+        Host: guanwang.awsno.com
+  - name: "爬节点05-vless-1189ms"
     type: vless
     server: cdn.playremote.stream
     port: 443
@@ -51,7 +68,35 @@ proxies:
       path: /session-ws
       headers:
         Host: cdn.playremote.stream
-  - name: "爬节点05-vmess-4738ms"
+  - name: "爬节点06-vless-1699ms"
+    type: vless
+    server: 3h-kazakhstan1.09vpn.com
+    port: 8443
+    uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
+    udp: true
+    tls: true
+    servername: 3h-kazakhstan1.09vpn.com
+    network: ws
+    ws-opts:
+      path: /vless/
+      headers:
+        Host: 3h-kazakhstan1.09vpn.com
+  - name: "爬节点07-vmess-2862ms"
+    type: vmess
+    server: sg2.spread-dev.com
+    port: 8443
+    uuid: aaaf53ab-27da-4957-b136-ccf2414db0a4
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: sg2.spread-dev.com
+    network: ws
+    ws-opts:
+      path: /a596c1dbbd730/
+      headers:
+        Host: sg2.spread-dev.com
+  - name: "爬节点08-vmess-4706ms"
     type: vmess
     server: guanwang.awsno.com
     port: 443
@@ -70,11 +115,14 @@ proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-621ms"
-      - "爬节点02-vless-777ms"
-      - "爬节点03-vless-1190ms"
-      - "爬节点04-vless-1399ms"
-      - "爬节点05-vmess-4738ms"
+      - "爬节点01-vless-925ms"
+      - "爬节点02-vless-1004ms"
+      - "爬节点03-vmess-1049ms"
+      - "爬节点04-vmess-1093ms"
+      - "爬节点05-vless-1189ms"
+      - "爬节点06-vless-1699ms"
+      - "爬节点07-vmess-2862ms"
+      - "爬节点08-vmess-4706ms"
       - DIRECT
 rules:
   - MATCH,PROXY
