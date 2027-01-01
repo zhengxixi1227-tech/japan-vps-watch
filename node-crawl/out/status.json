@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-01T16:00:13.034932+00:00",
+ "updated_utc": "2027-01-01T16:26:07.091155+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -46,6 +46,7 @@
  "channels_with_nodes": [
   "FreakConfig",
   "proxystore11",
+  "ShadowsocksM",
   "VmessProtocol",
   "Easy_Free_VPN",
   "v2ray_for_free",
@@ -57,54 +58,48 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 768,
- "parsed": 84,
- "alive": 59,
- "dropped_not_china_ok": 684,
+ "found": 799,
+ "parsed": 82,
+ "alive": 58,
+ "dropped_not_china_ok": 717,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 7,
+ "real_alive": 6,
  "mihomo_error": null,
- "kept": 7,
+ "kept": 6,
  "kept_detail": [
   {
-   "ms": 600,
+   "ms": 241,
+   "proto": "vless",
+   "asia": false,
+   "name": "ShadowsocksM9"
+  },
+  {
+   "ms": 633,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 1028,
+   "ms": 1207,
    "proto": "vless",
    "asia": false,
    "name": "俄罗斯(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 1545,
-   "proto": "vless",
-   "asia": false,
-   "name": "🇩🇪 德国 09"
-  },
-  {
-   "ms": 1650,
+   "ms": 1392,
    "proto": "vmess",
    "asia": false,
    "name": ""
   },
   {
-   "ms": 1724,
+   "ms": 1426,
    "proto": "vmess",
    "asia": false,
    "name": ""
   },
   {
-   "ms": 3122,
-   "proto": "vmess",
-   "asia": false,
-   "name": ""
-  },
-  {
-   "ms": 4486,
+   "ms": 1480,
    "proto": "vmess",
    "asia": false,
    "name": ""
