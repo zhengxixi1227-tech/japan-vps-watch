@@ -1,14 +1,14 @@
 {
   "pages": {
     "vpsfree": {
-      "state": "available(24)",
-      "checked_utc": "2026-12-31T22:58:37Z",
+      "state": "available(26)",
+      "checked_utc": "2027-01-01T04:37:37Z",
       "url": "https://vpsfree.io",
-      "slots": 24
+      "slots": 26
     },
     "skeet": {
       "state": "down",
-      "checked_utc": "2026-12-31T22:58:38Z",
+      "checked_utc": "2027-01-01T04:37:38Z",
       "error": "<urlopen error [Errno -5] No address associated with hostname>"
     }
   },
@@ -32,6 +32,7 @@
     "gh/666break_vps_unit_cost_calculator",
     "gh/AIcivilization_dsh_model",
     "gh/Aaron_Lzb_vps_proxy_toolkit",
+    "gh/Aaronpang496_Kiln",
     "gh/Abhirup_Sahoo_youtube_free_tools",
     "gh/Absinthe_007_DK_Research_Bot",
     "gh/AdamBien_airails",
@@ -271,6 +272,7 @@
     "gh/amanuelmr_wickframe",
     "gh/amardeeplakshkar_awesome_free_hosting",
     "gh/amro_alkhatib_shazili_books_stg_1",
+    "gh/amro_alkhatib_shazili_books_stg_2",
     "gh/anabrous1_blockchainiq_mcp",
     "gh/anderson_sousa_oci_free_vps",
     "gh/andrerrp13_animasi_studio",
@@ -396,6 +398,7 @@
     "gh/fmpallini_PartyDisplay",
     "gh/founden_bot_bestaffiliateprograms_mcp",
     "gh/founden_bot_bestprintondemand_mcp",
+    "gh/founden_bot_team_snippet_packs",
     "gh/founden_bot_youtube_transcripts_measured",
     "gh/francescotinti_pascal_server_pages",
     "gh/freeKC_Immuch360",
@@ -408,6 +411,7 @@
     "gh/furkanorbeyi_mcp_apify_n8n_hub",
     "gh/furyteamtop_fury_antidetect_browser",
     "gh/fusedmfg_automaton_freecad",
+    "gh/gabrieldasilvagrd_prog_submission_tracker",
     "gh/geekkkk404_easy2Stirling_PDF",
     "gh/geolibrerian_gismap",
     "gh/getaxtools_StreamLens",
@@ -792,6 +796,7 @@
     "let/https_lowendtalk_com_discussion_201688_alexhost_com_discussion_feedback_updates_news",
     "let/https_lowendtalk_com_discussion_202168_one_thing_to_note_about_purelymail",
     "let/https_lowendtalk_com_discussion_203759_introducing_lex_st_free_150gb_usa_storage_boxes",
+    "let/https_lowendtalk_com_discussion_203985_namecrane_offloaded_sql_is_now_in_public_beta",
     "let/https_lowendtalk_com_discussion_204638_gigahost_chatting_announcements_and_feedback",
     "let/https_lowendtalk_com_discussion_205461_a_dedicated_server_provider_for_vps_hosting",
     "let/https_lowendtalk_com_discussion_207271_summer_sale_vps_9_99_yr_24_99_yr_3vcpu_6gb_100gb_nvme_xeon_gold",
@@ -837,6 +842,7 @@
     "let/https_lowendtalk_com_discussion_219265_wanted_netcup_rs_1000_rs_2000_g12_promotional_server_reasonable_premium_offered",
     "let/https_lowendtalk_com_discussion_219576_smokyhosts_summer_sale_500gb_ssd_cpanel_hosting_unlimited_websites_3_months_free",
     "let/https_lowendtalk_com_discussion_219604_leaseweb_price_increase_regular_occurrence",
+    "let/https_lowendtalk_com_discussion_219871_need_dmca_lenient_vps_location_doesn_039_t_matter",
     "let/https_lowendtalk_com_discussion_219872_nolimithost_thread_news_updates_open_discussion",
     "let/https_lowendtalk_com_discussion_220023_neutralizing_the_security_risk_of_qemu_guest_agent_without_removing_it",
     "let/https_lowendtalk_com_discussion_220032_wtb_hp_dl360_gen9_4lff_dual_e5_2680v4_2690v4_2697av4_256gb_up_to_1500_unit",
@@ -862,6 +868,7 @@
     "let/https_lowendtalk_com_discussion_221564_new_amd_epyc_in_singapore_vault_storage_plans_a_100_cpu_option_and_our_popular_plans_are_back",
     "let/https_lowendtalk_com_discussion_221603_caliber_node_10_year_cloud_apps_dallas_nuremberg_singapore_new_bring_your_own_server",
     "let/https_lowendtalk_com_discussion_221675_dmca_ignore_vps",
+    "let/https_lowendtalk_com_discussion_221698_gateway_sentry_anycast_ddos_protection_in_house_xdp_4_vps_ryzen_epyc",
     "let/https_lowendtalk_com_discussion_221713_bero_host_10th_anniversary_deals_epyc_turin_ryzen_9950x_ipv6_only_vps",
     "let/https_lowendtalk_com_discussion_221781_exit_scam_alert_scam_warning_v4vm_dot_com_avoid_takehost_dot_biz",
     "let/https_lowendtalk_com_discussion_221797_deluxhost_net_vps_restock_improved_storage_servers_z_t_q_highly_ddos_protected_nl",
@@ -1947,6 +1954,8 @@
     "let/https_lowendtalk_com_discussion_225814_ongoing_cyberattacks_the_governor_of_the_state_of_virginia_declared_state_of_emergency",
     "let/https_lowendtalk_com_discussion_225816_wtb_ovh_kimsufi_ks_le_6_2x_1_92_tb_nvme_or_hybrid_any_location_ie_or_ca",
     "let/https_lowendtalk_com_discussion_225819_4chan_bans_porn_wat_do",
+    "let/https_lowendtalk_com_discussion_225820_hostdare_cssd2_60_mbps_throttled_to_10_mbps_at_76_unused_then_0_99_kept_as_processing_fees",
+    "let/https_lowendtalk_com_discussion_225824_looking_for_hybrid_storage_vps_separate_nvme_1_2tb_hdd_40_60_year",
     "stock/vpsfree",
     "x/2085951546618253495",
     "x/2125625627449704898",
@@ -1968,7 +1977,14 @@
     "x/2132845887357423626",
     "x/2132854653281026058",
     "x/2133009763676172396",
-    "x/2133174048645402655"
+    "x/2133174048645402655",
+    "x/2135683085396246603",
+    "x/2135934683032834383",
+    "x/2137072045405970902",
+    "x/2137222160519438366",
+    "x/2137234701840716147",
+    "x/2138522435070869912",
+    "x/2138600722287747187"
   ],
   "leads": [
     {
@@ -2530,40 +2546,56 @@
       "url": "https://github.com/changrichu/muse-free-vps-vpn-node",
       "reason": "paper match but no homepage URL in post",
       "text": "changrichu/muse-free-vps-vpn-node Muse skill：用免费VPS搭自用VPN节点，账号和人机验证用户自己来，建机装节点套隧道生成订阅Muse全程操控"
+    },
+    {
+      "id": "x/2138600722287747187",
+      "date": "2026-12-31",
+      "url": "https://x.com/suancaifish16/status/2138600722287747187",
+      "homepage": "https://t.co/1W5uoi84QX",
+      "reason": "pre-check failed: no free tier found on homepage",
+      "text": "卧槽！！用免费 VPS 搭自用 VPN 节点，Muse 现在能全程操控了？！🤯🔥🚀⚡\n\n以前想自己搭个节点，建机、装节点、套隧道、生成订阅全得一步步手动折腾，卡在任何一步都头大！！现在装上这个 Muse 技能，账号和人机验证你自己来，剩下的搭建流程直接交给 Muse 一路推进，太省事了！！\n\n🔥1 免费 VPS 直接当底座，专为自用 VPN 节点搭建设计，不用再到处拼教程、凑流程！\n\n⚡2 建机、"
+    },
+    {
+      "id": "x/2138522435070869912",
+      "date": "2026-12-31",
+      "url": "https://x.com/skymyksd/status/2138522435070869912",
+      "homepage": "https://t.co/Y7BemW8Xjo",
+      "reason": "pre-check failed: no free tier found on homepage",
+      "text": "🚨不绑卡的免费VPS，又来一家\nSimafri刚开的免费服务器，配置不大，但胜在真免费、没到期日，挂个小网站、跑个机器人完全够了。\n\n✅ 0.5核 / 512MB内存 + 512MB Swap\n✅ 3GB NVMe硬盘，每月100GB流量\n✅ Root权限 + Docker，独立IPv6\n✅ 24小时运行，不休眠、没到期日\n使用教程\n\n1️⃣ 邮箱注册账号，不用绑卡\n2️⃣ 填你自己的付费域名，写"
     }
   ],
   "sources": {
     "x": {
-      "status": "no_posts_parsed",
-      "checked_utc": "2026-12-31T22:58:33Z",
-      "posts_seen": 0
+      "status": "ok",
+      "checked_utc": "2027-01-01T04:37:32Z",
+      "posts_seen": 7
     },
     "github": {
       "status": "ok",
-      "checked_utc": "2026-12-31T22:58:35Z",
-      "posts_seen": 35
+      "checked_utc": "2027-01-01T04:37:35Z",
+      "posts_seen": 30
     },
     "let-rss": {
       "status": "ok",
-      "checked_utc": "2026-12-31T22:58:35Z",
+      "checked_utc": "2027-01-01T04:37:35Z",
       "posts_seen": 100
     },
     "nodeseek": {
       "status": "unreachable",
-      "checked_utc": "2026-12-31T22:58:36Z",
+      "checked_utc": "2027-01-01T04:37:36Z",
       "posts_seen": 0
     },
     "linuxdo": {
       "status": "unreachable",
-      "checked_utc": "2026-12-31T22:58:36Z",
+      "checked_utc": "2027-01-01T04:37:36Z",
       "posts_seen": 0
     },
     "watched-pages": {
       "status": "ok",
-      "checked_utc": "2026-12-31T22:58:38Z",
+      "checked_utc": "2027-01-01T04:37:38Z",
       "posts_seen": 2
     }
   },
-  "last_checked_utc": "2026-12-31T22:58:38Z",
+  "last_checked_utc": "2027-01-01T04:37:38Z",
   "new_leads_this_run": 0
 }
