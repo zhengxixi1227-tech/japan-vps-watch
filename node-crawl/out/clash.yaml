@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-772ms"
+  - name: "爬节点01-vless-593ms"
     type: vless
     server: aws20-a6b4.ir-learn.com
     port: 443
@@ -12,50 +12,7 @@ proxies:
       path: /Cpanel/Api/Logs/key=82588yow2evvxufkicgqw2jt2rylkrayw6d8rfn0nec8vl2vorhvhktq750adlqf
       headers:
         Host: aws20-a6b4.ir-learn.com
-  - name: "爬节点02-vless-831ms"
-    type: vless
-    server: relieved-alexia-voice-google-7eb68f94.koyeb.app
-    port: 443
-    uuid: 640943ce-18c9-4136-bc26-edd525292e1a
-    udp: true
-    tls: true
-    servername: relieved-alexia-voice-google-7eb68f94.koyeb.app
-    network: ws
-    ws-opts:
-      path: /vless
-      headers:
-        Host: relieved-alexia-voice-google-7eb68f94.koyeb.app
-  - name: "爬节点03-vmess-1072ms"
-    type: vmess
-    server: guanwang.awsno.com
-    port: 443
-    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: guanwang.awsno.com
-    network: ws
-    ws-opts:
-      path: /hls/cctv5phd.m3u8
-      headers:
-        Host: guanwang.awsno.com
-  - name: "爬节点04-vmess-1085ms"
-    type: vmess
-    server: guanwang.awsno.com
-    port: 443
-    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: guanwang.awsno.com
-    network: ws
-    ws-opts:
-      path: /hls/cctv5phd.m3u8
-      headers:
-        Host: guanwang.awsno.com
-  - name: "爬节点05-vless-1097ms"
+  - name: "爬节点02-vless-934ms"
     type: vless
     server: cdn.playremote.stream
     port: 443
@@ -68,7 +25,7 @@ proxies:
       path: /session-ws
       headers:
         Host: cdn.playremote.stream
-  - name: "爬节点06-vmess-1107ms"
+  - name: "爬节点03-vmess-1131ms"
     type: vmess
     server: guanwang.awsno.com
     port: 443
@@ -83,7 +40,7 @@ proxies:
       path: /hls/cctv5phd.m3u8
       headers:
         Host: guanwang.awsno.com
-  - name: "爬节点07-vmess-1129ms"
+  - name: "爬节点04-vmess-1228ms"
     type: vmess
     server: sg2.spread-dev.com
     port: 8443
@@ -98,17 +55,60 @@ proxies:
       path: /a596c1dbbd730/
       headers:
         Host: sg2.spread-dev.com
+  - name: "爬节点05-vmess-1245ms"
+    type: vmess
+    server: guanwang.awsno.com
+    port: 443
+    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: guanwang.awsno.com
+    network: ws
+    ws-opts:
+      path: /hls/cctv5phd.m3u8
+      headers:
+        Host: guanwang.awsno.com
+  - name: "爬节点06-vmess-1262ms"
+    type: vmess
+    server: guanwang.awsno.com
+    port: 443
+    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: guanwang.awsno.com
+    network: ws
+    ws-opts:
+      path: /hls/cctv5phd.m3u8
+      headers:
+        Host: guanwang.awsno.com
+  - name: "爬节点07-vless-3093ms"
+    type: vless
+    server: news.zoom.us
+    port: 2096
+    uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
+    udp: true
+    tls: true
+    servername: specialforces.asia
+    network: ws
+    ws-opts:
+      path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
+      headers:
+        Host: specialforces.asia
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-772ms"
-      - "爬节点02-vless-831ms"
-      - "爬节点03-vmess-1072ms"
-      - "爬节点04-vmess-1085ms"
-      - "爬节点05-vless-1097ms"
-      - "爬节点06-vmess-1107ms"
-      - "爬节点07-vmess-1129ms"
+      - "爬节点01-vless-593ms"
+      - "爬节点02-vless-934ms"
+      - "爬节点03-vmess-1131ms"
+      - "爬节点04-vmess-1228ms"
+      - "爬节点05-vmess-1245ms"
+      - "爬节点06-vmess-1262ms"
+      - "爬节点07-vless-3093ms"
       - DIRECT
 rules:
   - MATCH,PROXY
