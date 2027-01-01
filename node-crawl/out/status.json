@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-01T12:34:22.298144+00:00",
+ "updated_utc": "2027-01-01T13:00:00.475850+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -58,60 +58,54 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 808,
+ "found": 794,
  "parsed": 83,
- "alive": 58,
- "dropped_not_china_ok": 725,
+ "alive": 57,
+ "dropped_not_china_ok": 711,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 8,
+ "real_alive": 7,
  "mihomo_error": null,
- "kept": 8,
+ "kept": 7,
  "kept_detail": [
   {
-   "ms": 607,
-   "proto": "vless",
-   "asia": false,
-   "name": "✅@vmessprotocol"
-  },
-  {
-   "ms": 1247,
-   "proto": "vless",
-   "asia": false,
-   "name": "کانال تلگرامی ما 𝙫𝟮𝙧𝙖𝙮𝙉𝙂_𝙈𝙖𝙩𝙨𝙪𝙧𝙞@"
-  },
-  {
-   "ms": 1299,
-   "proto": "vmess",
-   "asia": false,
-   "name": ""
-  },
-  {
-   "ms": 1400,
-   "proto": "vmess",
-   "asia": false,
-   "name": ""
-  },
-  {
-   "ms": 1681,
-   "proto": "vless",
-   "asia": false,
-   "name": "俄罗斯(yudou99.com 玉豆分享)"
-  },
-  {
-   "ms": 2160,
-   "proto": "vmess",
-   "asia": false,
-   "name": ""
-  },
-  {
-   "ms": 2463,
+   "ms": 729,
    "proto": "vless",
    "asia": false,
    "name": "🇩🇪 德国 09"
   },
   {
-   "ms": 2637,
+   "ms": 879,
+   "proto": "vless",
+   "asia": false,
+   "name": "✅@vmessprotocol"
+  },
+  {
+   "ms": 1260,
+   "proto": "vless",
+   "asia": false,
+   "name": "俄罗斯(yudou99.com 玉豆分享)"
+  },
+  {
+   "ms": 1825,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
+  },
+  {
+   "ms": 2020,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
+  },
+  {
+   "ms": 2023,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
+  },
+  {
+   "ms": 2935,
    "proto": "vmess",
    "asia": false,
    "name": ""
