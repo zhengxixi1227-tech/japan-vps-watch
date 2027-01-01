@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-01T16:52:08.674846+00:00",
+ "updated_utc": "2027-01-01T17:17:57.158272+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -58,63 +58,51 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 795,
- "parsed": 79,
+ "found": 784,
+ "parsed": 80,
  "alive": 55,
- "dropped_not_china_ok": 716,
+ "dropped_not_china_ok": 704,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 8,
+ "real_alive": 6,
  "mihomo_error": null,
- "kept": 8,
+ "kept": 6,
  "kept_detail": [
   {
-   "ms": 359,
+   "ms": 245,
    "proto": "vless",
    "asia": false,
    "name": "ShadowsocksM9"
   },
   {
-   "ms": 812,
+   "ms": 593,
    "proto": "vless",
    "asia": false,
    "name": "✅@vmessprotocol"
   },
   {
-   "ms": 914,
-   "proto": "vmess",
-   "asia": false,
-   "name": ""
-  },
-  {
-   "ms": 973,
-   "proto": "vmess",
-   "asia": false,
-   "name": ""
-  },
-  {
-   "ms": 1038,
-   "proto": "vmess",
-   "asia": false,
-   "name": ""
-  },
-  {
-   "ms": 1456,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 2451,
-   "proto": "vmess",
-   "asia": false,
-   "name": ""
-  },
-  {
-   "ms": 3573,
+   "ms": 1995,
    "proto": "vless",
    "asia": false,
    "name": "俄罗斯(yudou99.com 玉豆分享)"
+  },
+  {
+   "ms": 4197,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
+  },
+  {
+   "ms": 4725,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
+  },
+  {
+   "ms": 4788,
+   "proto": "vmess",
+   "asia": false,
+   "name": ""
   }
  ],
  "note": "TCP-alive tested on GitHub Actions datacenter runner; home Telecom Wi-Fi evening performance may differ."
