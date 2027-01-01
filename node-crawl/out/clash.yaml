@@ -1,74 +1,48 @@
 proxies:
-  - name: "爬节点01-vless-175ms"
+  - name: "爬节点01-vless-120ms"
     type: vless
-    server: uk.soonteam.online
+    server: aws21-d83b.ir-learn.com
     port: 443
-    uuid: 84bee45a-6ccc-446b-8bf1-65cbc04bbe77
+    uuid: f08dd7d5-13d4-4bfa-9796-248feb4d1796
     udp: true
     tls: true
-    servername: mongodb.com
-    network: xhttp
-    reality-opts:
-      public-key: sXkN3GZh4w2kdsiTrskKEqvZw-CfSIv8M6XHKBzbYj8
-      short-id: 3c139a393c813a
-    client-fingerprint: chrome
-  - name: "爬节点02-vless-269ms"
-    type: vless
-    server: cst2423asjhdwgajas.0816bet.top
-    port: 443
-    uuid: 0656dfce-6bdc-4dec-8c0b-c4a1291678e6
-    udp: true
-    tls: true
-    servername: e-business.co.jp
-    network: tcp
-    reality-opts:
-      public-key: PSZE2TrEOaMG-k4h-Q7k3891yIn0FY8BOedBnscnPC8
-      short-id: 0a8659461d
-    client-fingerprint: chrome
-  - name: "爬节点03-vless-8ms"
-    type: vless
-    server: www.speedtest.net
-    port: 8443
-    uuid: ccbe6b7c-9264-40c4-8bc1-ef8f6205d7a4
-    udp: true
-    tls: true
-    servername: hetzner-4.access.name.ng
+    servername: aws21-d83b.ir-learn.com
     network: ws
     ws-opts:
-      path: /
+      path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
       headers:
-        Host: hetzner-4.access.name.ng
-  - name: "爬节点04-vless-13ms"
+        Host: aws21-d83b.ir-learn.com
+  - name: "爬节点02-vless-180ms"
     type: vless
-    server: imaginary-warren.video-streams.org
-    port: 443
-    uuid: 48826f40-281e-4ccd-a5bb-e5001c2c6f5d
+    server: x9f2.guiming.net
+    port: 8443
+    uuid: cbf3b4be-b3a8-4f70-bd28-988e72f7d46d
     udp: true
     tls: true
-    servername: imaginary-warren.video-streams.org
+    servername: x9f2.guiming.net
+    network: ws
+    ws-opts:
+      path: /d8f3k2m9
+      headers:
+        Host: x9f2.guiming.net
+  - name: "爬节点03-vless-220ms"
+    type: vless
+    server: adheres-scruple.quick-cdn.net
+    port: 443
+    uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
+    udp: true
+    tls: true
+    servername: adheres-scruple.quick-cdn.net
     network: ws
     ws-opts:
       path: /ws
       headers:
-        Host: imaginary-warren.video-streams.org
-  - name: "爬节点05-vless-14ms"
-    type: vless
-    server: fu.baiproxy.us.ci
-    port: 2087
-    uuid: 55d9ec38-1b8a-454b-981a-6acfe8f56d8c
-    udp: true
-    tls: true
-    servername: fu.baiproxy.us.ci
-    network: ws
-    ws-opts:
-      path: /?ed=2560
-      headers:
-        Host: fu.baiproxy.us.ci
-  - name: "爬节点06-vless-14ms"
+        Host: adheres-scruple.quick-cdn.net
+  - name: "爬节点04-vless-231ms"
     type: vless
     server: joyfuller-altruists.quick-cdn.net
     port: 443
-    uuid: c186f641-08a0-4749-89e8-a7b62c340652
+    uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
     udp: true
     tls: true
     servername: joyfuller-altruists.quick-cdn.net
@@ -77,72 +51,98 @@ proxies:
       path: /ws
       headers:
         Host: joyfuller-altruists.quick-cdn.net
-  - name: "爬节点07-vless-14ms"
+  - name: "爬节点05-vless-403ms"
     type: vless
-    server: epam.com
+    server: aws23-5f99.ir-learn.com
     port: 443
-    uuid: cced2d3b-9840-4579-a6b3-5de365f3bf50
+    uuid: 8ebb90ec-bc3e-4a67-b230-040cb9fd2229
     udp: true
     tls: true
-    servername: wallweb6.pages.dev
+    servername: aws23-5f99.ir-learn.com
     network: ws
     ws-opts:
-      path: /
+      path: /Cpanel/Api/Logs/key=zeycbuposcufu3uki6vctw6uicg7idwpngkik274sbbbs2jbrfsxp5mg3kp4txzu
       headers:
-        Host: wallweb6.pages.dev
-  - name: "爬节点08-vless-15ms"
+        Host: aws23-5f99.ir-learn.com
+  - name: "爬节点06-vless-548ms"
     type: vless
-    server: ghosts-spasm.quick-cdn.net
+    server: aws20-a6b4.ir-learn.com
     port: 443
-    uuid: 35c9c797-cc6c-42b0-8120-4d29999c51d0
+    uuid: 39934ef3-de9f-479f-870e-17a5bb1d6080
     udp: true
     tls: true
-    servername: ghosts-spasm.quick-cdn.net
+    servername: aws20-a6b4.ir-learn.com
     network: ws
     ws-opts:
-      path: /ws
+      path: /Cpanel/Api/Logs/key=82588yow2evvxufkicgqw2jt2rylkrayw6d8rfn0nec8vl2vorhvhktq750adlqf
       headers:
-        Host: ghosts-spasm.quick-cdn.net
-  - name: "爬节点09-vless-15ms"
+        Host: aws20-a6b4.ir-learn.com
+  - name: "爬节点07-vless-573ms"
     type: vless
-    server: fleetest-surfboard.video-streams.org
+    server: cdn.id.supercell.com
     port: 443
-    uuid: 54c41a92-0570-4b94-a423-c1346d3a7354
+    uuid: fd2b9390-a192-416b-a5aa-d36032109cb3
     udp: true
     tls: true
-    servername: fleetest-surfboard.video-streams.org
+    servername: d2h008me94llq4.cloudfront.net
     network: ws
     ws-opts:
-      path: /ws
+      path: /ddeb189f4c124344a2023128
       headers:
-        Host: fleetest-surfboard.video-streams.org
-  - name: "爬节点10-vless-15ms"
+        Host: d2h008me94llq4.cloudfront.net
+  - name: "爬节点08-vless-579ms"
     type: vless
-    server: lassos-valves.cdn-content.com
+    server: lay-prairie-corporation-lines.trycloudflare.com
     port: 443
-    uuid: d748c258-43ab-4cc4-9b1f-eadec763d87f
+    uuid: 73cb2e66-0fe3-463d-96b5-ddc2ffbb7050
     udp: true
     tls: true
-    servername: lassos-valves.cdn-content.com
+    servername: lay-prairie-corporation-lines.trycloudflare.com
     network: ws
     ws-opts:
-      path: /ws
+      path: /AXiiovrXQp
       headers:
-        Host: lassos-valves.cdn-content.com
+        Host: lay-prairie-corporation-lines.trycloudflare.com
+  - name: "爬节点09-vless-579ms"
+    type: vless
+    server: cdn.id.supercell.com
+    port: 443
+    uuid: c77f2931-db22-4823-b9f8-492b2d8b622c
+    udp: true
+    tls: true
+    servername: dm7i0711dbuto.cloudfront.net
+    network: ws
+    ws-opts:
+      path: /f245f1863fca206ceacb5895
+      headers:
+        Host: dm7i0711dbuto.cloudfront.net
+  - name: "爬节点10-vless-582ms"
+    type: vless
+    server: cdn.id.supercell.com
+    port: 443
+    uuid: c77f2931-db22-4823-b9f8-492b2d8b622c
+    udp: true
+    tls: true
+    servername: dm7i0711dbuto.cloudfront.net
+    network: ws
+    ws-opts:
+      path: /f245f1863fca206ceacb5895?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+      headers:
+        Host: dm7i0711dbuto.cloudfront.net
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-175ms"
-      - "爬节点02-vless-269ms"
-      - "爬节点03-vless-8ms"
-      - "爬节点04-vless-13ms"
-      - "爬节点05-vless-14ms"
-      - "爬节点06-vless-14ms"
-      - "爬节点07-vless-14ms"
-      - "爬节点08-vless-15ms"
-      - "爬节点09-vless-15ms"
-      - "爬节点10-vless-15ms"
+      - "爬节点01-vless-120ms"
+      - "爬节点02-vless-180ms"
+      - "爬节点03-vless-220ms"
+      - "爬节点04-vless-231ms"
+      - "爬节点05-vless-403ms"
+      - "爬节点06-vless-548ms"
+      - "爬节点07-vless-573ms"
+      - "爬节点08-vless-579ms"
+      - "爬节点09-vless-579ms"
+      - "爬节点10-vless-582ms"
       - DIRECT
 rules:
   - MATCH,PROXY
