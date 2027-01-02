@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T12:24:58.714355+00:00",
+ "updated_utc": "2027-01-02T12:57:06.473408+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -44,6 +44,7 @@
   "Hy2Config"
  ],
  "channels_with_nodes": [
+  "FreakConfig",
   "proxystore11",
   "ShadowsocksM",
   "VmessProtocol",
@@ -57,72 +58,72 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 677,
- "parsed": 93,
+ "found": 693,
+ "parsed": 94,
  "alive": 70,
- "dropped_not_china_ok": 584,
+ "dropped_not_china_ok": 599,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
- "tested": "mihomo-real-proxy",
- "real_alive": 15,
- "mihomo_error": null,
+ "tested": "tcp-only-fallback",
+ "real_alive": null,
+ "mihomo_error": "HTTP Error 403: rate limit exceeded",
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 187,
+   "ms": 179,
+   "proto": "vless",
+   "asia": true,
+   "name": "HK香港(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 283,
+   "proto": "vless",
+   "asia": true,
+   "name": "JP日本(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 347,
+   "proto": "ss",
+   "asia": true,
+   "name": "HK香港(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 9,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 191,
-   "proto": "vless",
+   "ms": 13,
+   "proto": "vmess",
    "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
+   "name": ""
   },
   {
-   "ms": 194,
-   "proto": "vless",
-   "asia": false,
-   "name": "马来西亚|@ripaojiedian"
-  },
-  {
-   "ms": 196,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 197,
-   "proto": "vless",
-   "asia": false,
-   "name": "加拿大|@ripaojiedian"
-  },
-  {
-   "ms": 198,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 216,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 232,
+   "ms": 13,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 235,
+   "ms": 13,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 244,
+   "ms": 14,
+   "proto": "vless",
+   "asia": false,
+   "name": "瑞典(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 14,
+   "proto": "vless",
+   "asia": false,
+   "name": "瑞典(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 14,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
