@@ -133,7 +133,7 @@ def main():
                 fetch_list('/search?keywords=' + urllib.parse.quote(kw) + f'&sort={sort}&page={pg}')
     print('unique ids', len(ids), flush=True)
     ok = 0
-    for vid in ids:
+    for vid in list(ids)[:250]:
         try:
             h = get('/video/view/' + vid)
             d, ra = parse_avdt(h), detail_author(h)
