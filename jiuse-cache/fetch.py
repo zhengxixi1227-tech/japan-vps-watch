@@ -106,34 +106,62 @@ CATS = {'home': '/', 'hot': '/video/category/hot-list', 'latest': '/video/catego
         'hd': '/video/category/hd', 'ori': '/video/category/ori',
         'long': '/video/category/long-list', 'nonpaid': '/video/category/nonpaid'}
 KEYWORDS = ['熟女', '肥熟', '坦克', '熟妇', '人妻', '少妇']
+# Rotating extras: one per run, slow batching (Wang: never hammer source)
+EXTRA_KEYWORDS = ['熟妻', '妈妈', '阿姨', '大屁股', '肥臀', '巨乳', '丰满', '熟女老师']
 
 def main():
-    lists, details, ids = {}, {}, {}
+    # Reuse old cache: keep lists/details, only fetch missing/new.
+    old_lists, old_details = {}, {}
+    if OUT.exists():
+        try:
+            oc = json.loads(OUT.read_text(encoding='utf-8'))
+            old_lists, old_details = oc.get('lists') or {}, oc.get('details') or {}
+        except Exception:
+            pass
+    slot = int(time.time() // (25 * 60))  # rotates extras each run
+    lists, details, ids = dict(old_lists), dict(old_details), {}
+    fetched = [0]
     def fetch_list(path):
         try:
             h = get(path)
             items = cards(h)[:24]
-            if not items:
-                print(path, 'empty', flush=True)
-            else:
+            if items:
                 lists[path] = {'items': items, 'totalPages': total_pages(h),
                                'totalVideos': total_videos(h), 'totalCapped': total_capped(h)}
                 for it in items:
                     ids.setdefault(it['id'], it)
+                fetched[0] += 1
                 print(path, len(items), flush=True)
+            else:
+                print(path, 'empty keep-old', flush=True)
         except Exception as e:
-            print(path, 'ERR', e, flush=True)
-        time.sleep(0.8)
-    for base in CATS.values():
+            print(path, 'ERR keep-old', e, flush=True)
+        time.sleep(2.5)  # slow, anti rate-limit
+    cat_bases = list(CATS.values())
+    for base in cat_bases:
         for pg in (1, 2):
             fetch_list(base if pg == 1 else ('/video/%d' % pg if base == '/' else f'{base}/{pg}'))
+    # rotating deep pages: one category pages 3-5 per run
+    base = cat_bases[slot % len(cat_bases)]
+    for pg in (3, 4, 5):
+        fetch_list('/video/%d' % pg if base == '/' else f'{base}/{pg}')
     for kw in KEYWORDS:
         for sort in ('hot', 'new'):
             for pg in (1, 2):
                 fetch_list('/search?keywords=' + urllib.parse.quote(kw) + f'&sort={sort}&page={pg}')
-    print('unique ids', len(ids), flush=True)
+    # rotating: one extra keyword + page3 of one core keyword per run
+    ekw = EXTRA_KEYWORDS[slot % len(EXTRA_KEYWORDS)]
+    for sort in ('hot', 'new'):
+        for pg in (1, 2):
+            fetch_list('/search?keywords=' + urllib.parse.quote(ekw) + f'&sort={sort}&page={pg}')
+    kw3 = KEYWORDS[slot % len(KEYWORDS)]
+    for sort in ('hot', 'new'):
+        fetch_list('/search?keywords=' + urllib.parse.quote(kw3) + f'&sort={sort}&page=3')
+    print('unique ids', len(ids), 'old details', len(old_details), flush=True)
+    # Only fetch details we do not already have; cap per run, slow.
+    todo = [v for v in ids if v not in details][:120]
     ok = 0
-    for vid in list(ids)[:250]:
+    for vid in todo:
         try:
             h = get('/video/view/' + vid)
             d, ra = parse_avdt(h), detail_author(h)
@@ -154,10 +182,10 @@ def main():
                 ok += 1
         except Exception as e:
             print('detail', vid, 'ERR', e, flush=True)
-        time.sleep(0.3)
-    print('details ok', ok, 'lists', len(lists), flush=True)
-    if len(lists) < 10 or ok < 20:
-        print('too little data, keep old cache', flush=True)
+        time.sleep(1.5)
+    print('new details', ok, 'lists total', len(lists), 'details total', len(details), flush=True)
+    if fetched[0] < 10:
+        print('too little fresh data, keep old cache', flush=True)
         return 1
     OUT.write_text(json.dumps({'at': int(time.time() * 1000), 'lists': lists, 'details': details},
                               ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
