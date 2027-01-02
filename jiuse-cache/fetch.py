@@ -123,13 +123,13 @@ def main():
                 print(path, len(items), flush=True)
         except Exception as e:
             print(path, 'ERR', e, flush=True)
-        time.sleep(1.2)
+        time.sleep(0.8)
     for base in CATS.values():
-        for pg in (1, 2, 3):
+        for pg in (1, 2):
             fetch_list(base if pg == 1 else ('/video/%d' % pg if base == '/' else f'{base}/{pg}'))
     for kw in KEYWORDS:
         for sort in ('hot', 'new'):
-            for pg in (1, 2, 3):
+            for pg in (1, 2):
                 fetch_list('/search?keywords=' + urllib.parse.quote(kw) + f'&sort={sort}&page={pg}')
     print('unique ids', len(ids), flush=True)
     ok = 0
@@ -145,7 +145,7 @@ def main():
                 ok += 1
         except Exception as e:
             print('detail', vid, 'ERR', e, flush=True)
-        time.sleep(0.5)
+        time.sleep(0.3)
     print('details ok', ok, 'lists', len(lists), flush=True)
     if len(lists) < 10 or ok < 20:
         print('too little data, keep old cache', flush=True)

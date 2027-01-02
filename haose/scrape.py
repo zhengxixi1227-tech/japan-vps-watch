@@ -874,6 +874,6 @@ def _jiuse_cache_hook():
 if __name__ == "__main__":
     _node_crawl_hook()
     _dora_source_check_hook()
-    _jiuse_index_hook()
     _jiuse_cache_hook()
+    _jiuse_index_hook()
     sys.exit(main())
