@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T11:21:59.435339+00:00",
+ "updated_utc": "2027-01-02T11:53:13.162487+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -68,61 +68,61 @@
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 171,
-   "proto": "vless",
-   "asia": false,
-   "name": "@ConfigV2RayNG"
-  },
-  {
-   "ms": 220,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 221,
-   "proto": "vless",
-   "asia": false,
-   "name": "加拿大|@ripaojiedian"
-  },
-  {
-   "ms": 229,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 229,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 230,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 230,
+   "ms": 307,
    "proto": "vless",
    "asia": false,
    "name": "马来西亚|@ripaojiedian"
   },
   {
-   "ms": 238,
+   "ms": 311,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 252,
+   "ms": 312,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 347,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 264,
+   "ms": 349,
+   "proto": "vless",
+   "asia": false,
+   "name": "加拿大|@ripaojiedian"
+  },
+  {
+   "ms": 357,
+   "proto": "vless",
+   "asia": false,
+   "name": "瑞典(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 361,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 373,
+   "proto": "vless",
+   "asia": false,
+   "name": "@ConfigV2RayNG"
+  },
+  {
+   "ms": 406,
+   "proto": "vless",
+   "asia": false,
+   "name": "瑞典(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 416,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
