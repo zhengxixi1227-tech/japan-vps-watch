@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T05:02:09.760045+00:00",
+ "updated_utc": "2027-01-02T05:28:45.671523+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -60,70 +60,70 @@
  ],
  "found": 683,
  "parsed": 122,
- "alive": 93,
+ "alive": 92,
  "dropped_not_china_ok": 561,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 24,
+ "real_alive": 21,
  "mihomo_error": null,
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 140,
+   "ms": 109,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 209,
-   "proto": "vless",
-   "asia": false,
-   "name": "@ConfigV2RayNG"
-  },
-  {
-   "ms": 211,
+   "ms": 201,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 216,
-   "proto": "vless",
-   "asia": false,
-   "name": "马来西亚|@ripaojiedian"
-  },
-  {
-   "ms": 217,
+   "ms": 203,
    "proto": "vless",
    "asia": false,
    "name": "加拿大|@ripaojiedian"
   },
   {
-   "ms": 217,
+   "ms": 205,
+   "proto": "vless",
+   "asia": false,
+   "name": "马来西亚|@ripaojiedian"
+  },
+  {
+   "ms": 207,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 207,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 208,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 221,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 224,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 225,
+   "ms": 211,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 235,
+   "ms": 213,
+   "proto": "vless",
+   "asia": false,
+   "name": "@ConfigV2RayNG"
+  },
+  {
+   "ms": 215,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
