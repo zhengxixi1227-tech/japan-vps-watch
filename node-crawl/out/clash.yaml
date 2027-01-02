@@ -1,18 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-127ms"
-    type: vless
-    server: aws21-d83b.ir-learn.com
-    port: 443
-    uuid: f08dd7d5-13d4-4bfa-9796-248feb4d1796
-    udp: true
-    tls: true
-    servername: aws21-d83b.ir-learn.com
-    network: ws
-    ws-opts:
-      path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
-      headers:
-        Host: aws21-d83b.ir-learn.com
-  - name: "爬节点02-vless-209ms"
+  - name: "爬节点01-vless-300ms"
     type: vless
     server: piracy-android.video-streams.org
     port: 443
@@ -25,20 +12,7 @@ proxies:
       path: /ws
       headers:
         Host: piracy-android.video-streams.org
-  - name: "爬节点03-vless-213ms"
-    type: vless
-    server: barbered-mattocks.video-streams.org
-    port: 443
-    uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
-    udp: true
-    tls: true
-    servername: barbered-mattocks.video-streams.org
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: barbered-mattocks.video-streams.org
-  - name: "爬节点04-vless-216ms"
+  - name: "爬节点02-vless-310ms"
     type: vless
     server: joyfuller-altruists.quick-cdn.net
     port: 443
@@ -51,7 +25,7 @@ proxies:
       path: /ws
       headers:
         Host: joyfuller-altruists.quick-cdn.net
-  - name: "爬节点05-vless-217ms"
+  - name: "爬节点03-vless-356ms"
     type: vless
     server: adheres-scruple.quick-cdn.net
     port: 443
@@ -64,59 +38,33 @@ proxies:
       path: /ws
       headers:
         Host: adheres-scruple.quick-cdn.net
-  - name: "爬节点06-vless-224ms"
+  - name: "爬节点04-vless-359ms"
     type: vless
-    server: barbered-mattocks.video-streams.org
+    server: imaginary-warren.video-streams.org
     port: 443
     uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
     udp: true
     tls: true
-    servername: barbered-mattocks.video-streams.org
+    servername: imaginary-warren.video-streams.org
     network: ws
     ws-opts:
       path: /ws
       headers:
-        Host: barbered-mattocks.video-streams.org
-  - name: "爬节点07-vless-226ms"
+        Host: imaginary-warren.video-streams.org
+  - name: "爬节点05-vless-397ms"
     type: vless
-    server: joyfuller-altruists.quick-cdn.net
+    server: aws21-d83b.ir-learn.com
     port: 443
-    uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
+    uuid: f08dd7d5-13d4-4bfa-9796-248feb4d1796
     udp: true
     tls: true
-    servername: joyfuller-altruists.quick-cdn.net
+    servername: aws21-d83b.ir-learn.com
     network: ws
     ws-opts:
-      path: /ws
+      path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
       headers:
-        Host: joyfuller-altruists.quick-cdn.net
-  - name: "爬节点08-vless-227ms"
-    type: vless
-    server: adheres-scruple.quick-cdn.net
-    port: 443
-    uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
-    udp: true
-    tls: true
-    servername: adheres-scruple.quick-cdn.net
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: adheres-scruple.quick-cdn.net
-  - name: "爬节点09-vless-230ms"
-    type: vless
-    server: anecdotal-part.video-streams.org
-    port: 443
-    uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
-    udp: true
-    tls: true
-    servername: anecdotal-part.video-streams.org
-    network: ws
-    ws-opts:
-      path: /ws
-      headers:
-        Host: anecdotal-part.video-streams.org
-  - name: "爬节点10-vless-238ms"
+        Host: aws21-d83b.ir-learn.com
+  - name: "爬节点06-vless-401ms"
     type: vless
     server: guessable-turnpikes.cdn-content.com
     port: 443
@@ -129,20 +77,72 @@ proxies:
       path: /ws
       headers:
         Host: guessable-turnpikes.cdn-content.com
+  - name: "爬节点07-vless-405ms"
+    type: vless
+    server: adheres-scruple.quick-cdn.net
+    port: 443
+    uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
+    udp: true
+    tls: true
+    servername: adheres-scruple.quick-cdn.net
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: adheres-scruple.quick-cdn.net
+  - name: "爬节点08-vless-406ms"
+    type: vless
+    server: anecdotal-part.video-streams.org
+    port: 443
+    uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
+    udp: true
+    tls: true
+    servername: anecdotal-part.video-streams.org
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: anecdotal-part.video-streams.org
+  - name: "爬节点09-vless-409ms"
+    type: vless
+    server: barbered-mattocks.video-streams.org
+    port: 443
+    uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
+    udp: true
+    tls: true
+    servername: barbered-mattocks.video-streams.org
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: barbered-mattocks.video-streams.org
+  - name: "爬节点10-vless-413ms"
+    type: vless
+    server: anecdotal-part.video-streams.org
+    port: 443
+    uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
+    udp: true
+    tls: true
+    servername: anecdotal-part.video-streams.org
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: anecdotal-part.video-streams.org
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-127ms"
-      - "爬节点02-vless-209ms"
-      - "爬节点03-vless-213ms"
-      - "爬节点04-vless-216ms"
-      - "爬节点05-vless-217ms"
-      - "爬节点06-vless-224ms"
-      - "爬节点07-vless-226ms"
-      - "爬节点08-vless-227ms"
-      - "爬节点09-vless-230ms"
-      - "爬节点10-vless-238ms"
+      - "爬节点01-vless-300ms"
+      - "爬节点02-vless-310ms"
+      - "爬节点03-vless-356ms"
+      - "爬节点04-vless-359ms"
+      - "爬节点05-vless-397ms"
+      - "爬节点06-vless-401ms"
+      - "爬节点07-vless-405ms"
+      - "爬节点08-vless-406ms"
+      - "爬节点09-vless-409ms"
+      - "爬节点10-vless-413ms"
       - DIRECT
 rules:
   - MATCH,PROXY
