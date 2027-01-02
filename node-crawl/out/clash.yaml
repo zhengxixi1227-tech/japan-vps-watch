@@ -1,38 +1,31 @@
 proxies:
-  - name: "爬节点01-vless-99ms"
+  - name: "爬节点01-vless-60ms"
     type: vless
-    server: uk.soonteam.online
-    port: 443
-    uuid: 84bee45a-6ccc-446b-8bf1-65cbc04bbe77
+    server: fu.baiproxy.us.ci
+    port: 2087
+    uuid: 55d9ec38-1b8a-454b-981a-6acfe8f56d8c
     udp: true
     tls: true
-    servername: mongodb.com
-    network: xhttp
-    reality-opts:
-      public-key: sXkN3GZh4w2kdsiTrskKEqvZw-CfSIv8M6XHKBzbYj8
-      short-id: 3c139a393c813a
-    client-fingerprint: chrome
-  - name: "爬节点02-vless-296ms"
+    servername: fu.baiproxy.us.ci
+    network: ws
+    ws-opts:
+      path: /?ed=2560
+      headers:
+        Host: fu.baiproxy.us.ci
+  - name: "爬节点02-vless-160ms"
     type: vless
-    server: cst2423asjhdwgajas.0816bet.top
+    server: aws21-d83b.ir-learn.com
     port: 443
-    uuid: 0656dfce-6bdc-4dec-8c0b-c4a1291678e6
+    uuid: f08dd7d5-13d4-4bfa-9796-248feb4d1796
     udp: true
     tls: true
-    servername: e-business.co.jp
-    network: tcp
-    reality-opts:
-      public-key: PSZE2TrEOaMG-k4h-Q7k3891yIn0FY8BOedBnscnPC8
-      short-id: 0a8659461d
-    client-fingerprint: chrome
-  - name: "爬节点03-ss-393ms"
-    type: ss
-    server: a.6.n.3.d.u.2.9.6.kr01-ae5.entry.v51124-3a.qpon
-    port: 20041
-    cipher: aes-256-gcm
-    password: "85eb68cb-a974-32c3-bf3d-14e43b45f41c"
-    udp: true
-  - name: "爬节点04-vless-1ms"
+    servername: aws21-d83b.ir-learn.com
+    network: ws
+    ws-opts:
+      path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
+      headers:
+        Host: aws21-d83b.ir-learn.com
+  - name: "爬节点03-vless-211ms"
     type: vless
     server: anecdotal-part.video-streams.org
     port: 443
@@ -45,102 +38,111 @@ proxies:
       path: /ws
       headers:
         Host: anecdotal-part.video-streams.org
-  - name: "爬节点05-vless-2ms"
+  - name: "爬节点04-vless-211ms"
     type: vless
-    server: cdn.id.supercell.com
-    port: 443
-    uuid: fd2b9390-a192-416b-a5aa-d36032109cb3
-    udp: true
-    tls: true
-    servername: d2h008me94llq4.cloudfront.net
-    network: ws
-    ws-opts:
-      path: /ddeb189f4c124344a2023128
-      headers:
-        Host: d2h008me94llq4.cloudfront.net
-  - name: "爬节点06-vmess-2ms"
-    type: vmess
-    server: guanwang.awsno.com
-    port: 443
-    uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: guanwang.awsno.com
-    network: ws
-    ws-opts:
-      path: /hls/cctv5phd.m3u8
-      headers:
-        Host: guanwang.awsno.com
-  - name: "爬节点07-vless-2ms"
-    type: vless
-    server: barbered-mattocks.video-streams.org
+    server: piracy-android.video-streams.org
     port: 443
     uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
     udp: true
     tls: true
-    servername: barbered-mattocks.video-streams.org
+    servername: piracy-android.video-streams.org
     network: ws
     ws-opts:
       path: /ws
       headers:
-        Host: barbered-mattocks.video-streams.org
-  - name: "爬节点08-vmess-3ms"
-    type: vmess
-    server: time.is
-    port: 443
-    uuid: b526926d-1474-4f41-985e-8b877cb840cd
-    alterId: 0
-    cipher: auto
-    udp: true
-    tls: true
-    servername: time.is
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: shs111.kejixiaoqi666.store
-  - name: "爬节点09-vless-3ms"
+        Host: piracy-android.video-streams.org
+  - name: "爬节点05-vless-215ms"
     type: vless
-    server: cdn.id.supercell.com
+    server: adheres-scruple.quick-cdn.net
     port: 443
-    uuid: c77f2931-db22-4823-b9f8-492b2d8b622c
+    uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
     udp: true
     tls: true
-    servername: dm7i0711dbuto.cloudfront.net
+    servername: adheres-scruple.quick-cdn.net
     network: ws
     ws-opts:
-      path: /f245f1863fca206ceacb5895
+      path: /ws
       headers:
-        Host: dm7i0711dbuto.cloudfront.net
-  - name: "爬节点10-vless-5ms"
+        Host: adheres-scruple.quick-cdn.net
+  - name: "爬节点06-vless-216ms"
     type: vless
-    server: lay-prairie-corporation-lines.trycloudflare.com
+    server: joyfuller-altruists.quick-cdn.net
     port: 443
-    uuid: 73cb2e66-0fe3-463d-96b5-ddc2ffbb7050
+    uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
     udp: true
     tls: true
-    servername: lay-prairie-corporation-lines.trycloudflare.com
+    servername: joyfuller-altruists.quick-cdn.net
     network: ws
     ws-opts:
-      path: /AXiiovrXQp
+      path: /ws
       headers:
-        Host: lay-prairie-corporation-lines.trycloudflare.com
+        Host: joyfuller-altruists.quick-cdn.net
+  - name: "爬节点07-vless-217ms"
+    type: vless
+    server: imaginary-warren.video-streams.org
+    port: 443
+    uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
+    udp: true
+    tls: true
+    servername: imaginary-warren.video-streams.org
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: imaginary-warren.video-streams.org
+  - name: "爬节点08-vless-218ms"
+    type: vless
+    server: adheres-scruple.quick-cdn.net
+    port: 443
+    uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
+    udp: true
+    tls: true
+    servername: adheres-scruple.quick-cdn.net
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: adheres-scruple.quick-cdn.net
+  - name: "爬节点09-vless-221ms"
+    type: vless
+    server: joyfuller-altruists.quick-cdn.net
+    port: 443
+    uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
+    udp: true
+    tls: true
+    servername: joyfuller-altruists.quick-cdn.net
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: joyfuller-altruists.quick-cdn.net
+  - name: "爬节点10-vless-224ms"
+    type: vless
+    server: anecdotal-part.video-streams.org
+    port: 443
+    uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
+    udp: true
+    tls: true
+    servername: anecdotal-part.video-streams.org
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: anecdotal-part.video-streams.org
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-99ms"
-      - "爬节点02-vless-296ms"
-      - "爬节点03-ss-393ms"
-      - "爬节点04-vless-1ms"
-      - "爬节点05-vless-2ms"
-      - "爬节点06-vmess-2ms"
-      - "爬节点07-vless-2ms"
-      - "爬节点08-vmess-3ms"
-      - "爬节点09-vless-3ms"
-      - "爬节点10-vless-5ms"
+      - "爬节点01-vless-60ms"
+      - "爬节点02-vless-160ms"
+      - "爬节点03-vless-211ms"
+      - "爬节点04-vless-211ms"
+      - "爬节点05-vless-215ms"
+      - "爬节点06-vless-216ms"
+      - "爬节点07-vless-217ms"
+      - "爬节点08-vless-218ms"
+      - "爬节点09-vless-221ms"
+      - "爬节点10-vless-224ms"
       - DIRECT
 rules:
   - MATCH,PROXY
