@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T00:13:58.586116+00:00",
+ "updated_utc": "2027-01-02T00:39:56.708227+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -44,6 +44,7 @@
   "Hy2Config"
  ],
  "channels_with_nodes": [
+  "FreakConfig",
   "proxystore11",
   "ShadowsocksM",
   "VmessProtocol",
@@ -57,72 +58,72 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 800,
- "parsed": 112,
- "alive": 83,
- "dropped_not_china_ok": 688,
+ "found": 791,
+ "parsed": 111,
+ "alive": 84,
+ "dropped_not_china_ok": 680,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
- "real_alive": 23,
+ "real_alive": 24,
  "mihomo_error": null,
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 95,
+   "ms": 77,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 129,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 129,
-   "proto": "vless",
-   "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 134,
+   "ms": 90,
    "proto": "vless",
    "asia": false,
    "name": "美国(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 159,
+   "ms": 99,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 128,
+   "proto": "vless",
+   "asia": false,
+   "name": "美国(yudou99.com 玉豆分享)"
+  },
+  {
+   "ms": 136,
+   "proto": "vless",
+   "asia": false,
+   "name": "US美国(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 164,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 189,
+   "ms": 171,
    "proto": "vless",
    "asia": false,
    "name": "美国(yudou99.com 玉豆分享)"
   },
   {
-   "ms": 204,
+   "ms": 187,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 209,
+   "ms": 215,
    "proto": "vless",
    "asia": false,
-   "name": "美国(yudou99.com 玉豆分享)"
+   "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 214,
-   "proto": "vless",
-   "asia": false,
-   "name": "@ConfigV2RayNG"
-  },
-  {
-   "ms": 234,
+   "ms": 230,
    "proto": "vless",
    "asia": false,
    "name": "@ConfigV2RayNG"
