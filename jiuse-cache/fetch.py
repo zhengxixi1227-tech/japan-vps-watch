@@ -138,7 +138,16 @@ def main():
             h = get('/video/view/' + vid)
             d, ra = parse_avdt(h), detail_author(h)
             if d.get('hls') and d.get('cdns'):
-                details[vid] = {'hls': d['hls'], 'cdns': d['cdns'][:4],
+                ready = False
+                try:
+                    req = urllib.request.Request('https://' + d['cdns'][0] + d['hls'],
+                        headers={'User-Agent': UA, 'Referer': BASE + '/'})
+                    with urllib.request.urlopen(req, timeout=10) as r:
+                        pl = r.read().decode('utf-8', 'ignore')
+                    ready = '#EXTM3U' in pl and '__vnotice' not in pl and len(pl) > 300
+                except Exception:
+                    pass
+                details[vid] = {'hls': d['hls'], 'cdns': d['cdns'][:4], 'ready': ready,
                                 'likes': d.get('likes') or 0, 'favorites': d.get('favorites') or 0,
                                 'author': ra['author'] if ra else '',
                                 'authorName': ra['authorName'] if ra else ''}
