@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T10:19:05.850465+00:00",
+ "updated_utc": "2027-01-02T10:50:13.195567+00:00",
  "sub_sources_ok": [
   "haiwanai",
   "ripaojiedian",
@@ -57,10 +57,10 @@
   "V2rayNG_Matsuri",
   "vless_vmess"
  ],
- "found": 674,
+ "found": 677,
  "parsed": 93,
  "alive": 70,
- "dropped_not_china_ok": 581,
+ "dropped_not_china_ok": 584,
  "rule": "vless/vmess ws+tls CDN, trojan+tls domain, hysteria2; no bare ss/vmess, no direct-IP west nodes; Asia first",
  "tested": "mihomo-real-proxy",
  "real_alive": 17,
@@ -68,61 +68,61 @@
  "kept": 10,
  "kept_detail": [
   {
-   "ms": 202,
+   "ms": 230,
    "proto": "vless",
    "asia": false,
-   "name": "@ConfigV2RayNG"
+   "name": "瑞典(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 218,
+   "ms": 232,
+   "proto": "vless",
+   "asia": false,
+   "name": "瑞典(mibei77.com 米贝节点分享)"
+  },
+  {
+   "ms": 232,
    "proto": "vless",
    "asia": false,
    "name": "加拿大|@ripaojiedian"
   },
   {
-   "ms": 220,
+   "ms": 233,
    "proto": "vless",
    "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
+   "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 227,
+   "ms": 239,
    "proto": "vless",
    "asia": false,
    "name": "马来西亚|@ripaojiedian"
   },
   {
-   "ms": 230,
+   "ms": 242,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 230,
-   "proto": "vless",
-   "asia": false,
-   "name": "瑞典(mibei77.com 米贝节点分享)"
-  },
-  {
-   "ms": 230,
+   "ms": 252,
    "proto": "vless",
    "asia": false,
    "name": "US美国(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 232,
+   "ms": 369,
    "proto": "vless",
    "asia": false,
-   "name": "US美国(mibei77.com 米贝节点分享)"
+   "name": "@ConfigV2RayNG"
   },
   {
-   "ms": 232,
+   "ms": 415,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
   },
   {
-   "ms": 234,
+   "ms": 426,
    "proto": "vless",
    "asia": false,
    "name": "瑞典(mibei77.com 米贝节点分享)"
