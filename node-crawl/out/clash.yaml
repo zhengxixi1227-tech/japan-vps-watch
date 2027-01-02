@@ -1,5 +1,5 @@
 proxies:
-  - name: "爬节点01-vless-77ms"
+  - name: "爬节点01-vless-69ms"
     type: vless
     server: fu.baiproxy.us.ci
     port: 2087
@@ -12,20 +12,7 @@ proxies:
       path: /?ed=2560
       headers:
         Host: fu.baiproxy.us.ci
-  - name: "爬节点02-vless-90ms"
-    type: vless
-    server: cf.090227.xyz
-    port: 8443
-    uuid: 889fa37f-6bce-4674-8a49-1cc435e11de7
-    udp: true
-    tls: true
-    servername: liusuyan.cc.cd
-    network: ws
-    ws-opts:
-      path: /proxyip=ProxyIP.SG.CMLiussss.Net
-      headers:
-        Host: liusuyan.cc.cd
-  - name: "爬节点03-vless-99ms"
+  - name: "爬节点02-vless-82ms"
     type: vless
     server: bestcf.030101.xyz
     port: 443
@@ -38,20 +25,20 @@ proxies:
       path: /
       headers:
         Host: v1n3.11676767.xyz
-  - name: "爬节点04-vless-128ms"
+  - name: "爬节点03-vless-92ms"
     type: vless
-    server: epam.com
-    port: 443
-    uuid: cced2d3b-9840-4579-a6b3-5de365f3bf50
+    server: cf.090227.xyz
+    port: 8443
+    uuid: 889fa37f-6bce-4674-8a49-1cc435e11de7
     udp: true
     tls: true
-    servername: wallweb6.pages.dev
+    servername: liusuyan.cc.cd
     network: ws
     ws-opts:
-      path: /
+      path: /proxyip=ProxyIP.SG.CMLiussss.Net
       headers:
-        Host: wallweb6.pages.dev
-  - name: "爬节点05-vless-136ms"
+        Host: liusuyan.cc.cd
+  - name: "爬节点04-vless-96ms"
     type: vless
     server: ld.235231.xyz
     port: 443
@@ -64,46 +51,7 @@ proxies:
       path: /
       headers:
         Host: ld.235231.xyz
-  - name: "爬节点06-vless-164ms"
-    type: vless
-    server: aws21-d83b.ir-learn.com
-    port: 443
-    uuid: f08dd7d5-13d4-4bfa-9796-248feb4d1796
-    udp: true
-    tls: true
-    servername: aws21-d83b.ir-learn.com
-    network: ws
-    ws-opts:
-      path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
-      headers:
-        Host: aws21-d83b.ir-learn.com
-  - name: "爬节点07-vless-171ms"
-    type: vless
-    server: 10080-64e.pages.dev
-    port: 443
-    uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
-    udp: true
-    tls: true
-    servername: 10080-64e.pages.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: 10080-64e.pages.dev
-  - name: "爬节点08-vless-187ms"
-    type: vless
-    server: help1.digikala-aparat-zula.com
-    port: 443
-    uuid: 20e565e1-3858-40bf-94e8-4ec9624fc985
-    udp: true
-    tls: true
-    servername: wallweb8.pages.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: wallweb8.pages.dev
-  - name: "爬节点09-vless-215ms"
+  - name: "爬节点05-vless-111ms"
     type: vless
     server: spsudu.pages.dev
     port: 443
@@ -116,33 +64,85 @@ proxies:
       path: /
       headers:
         Host: spsudu.pages.dev
-  - name: "爬节点10-vless-230ms"
+  - name: "爬节点06-vless-123ms"
     type: vless
-    server: joyfuller-altruists.quick-cdn.net
+    server: aws21-d83b.ir-learn.com
+    port: 443
+    uuid: f08dd7d5-13d4-4bfa-9796-248feb4d1796
+    udp: true
+    tls: true
+    servername: aws21-d83b.ir-learn.com
+    network: ws
+    ws-opts:
+      path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
+      headers:
+        Host: aws21-d83b.ir-learn.com
+  - name: "爬节点07-vless-144ms"
+    type: vless
+    server: help1.digikala-aparat-zula.com
+    port: 443
+    uuid: 20e565e1-3858-40bf-94e8-4ec9624fc985
+    udp: true
+    tls: true
+    servername: wallweb8.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: wallweb8.pages.dev
+  - name: "爬节点08-vless-155ms"
+    type: vless
+    server: 10080-64e.pages.dev
+    port: 443
+    uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
+    udp: true
+    tls: true
+    servername: 10080-64e.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: 10080-64e.pages.dev
+  - name: "爬节点09-vless-171ms"
+    type: vless
+    server: epam.com
+    port: 443
+    uuid: cced2d3b-9840-4579-a6b3-5de365f3bf50
+    udp: true
+    tls: true
+    servername: wallweb6.pages.dev
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: wallweb6.pages.dev
+  - name: "爬节点10-vless-225ms"
+    type: vless
+    server: barbered-mattocks.video-streams.org
     port: 443
     uuid: 90e2a611-00c9-48b5-b101-7e0fc7a77438
     udp: true
     tls: true
-    servername: joyfuller-altruists.quick-cdn.net
+    servername: barbered-mattocks.video-streams.org
     network: ws
     ws-opts:
       path: /ws
       headers:
-        Host: joyfuller-altruists.quick-cdn.net
+        Host: barbered-mattocks.video-streams.org
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - "爬节点01-vless-77ms"
-      - "爬节点02-vless-90ms"
-      - "爬节点03-vless-99ms"
-      - "爬节点04-vless-128ms"
-      - "爬节点05-vless-136ms"
-      - "爬节点06-vless-164ms"
-      - "爬节点07-vless-171ms"
-      - "爬节点08-vless-187ms"
-      - "爬节点09-vless-215ms"
-      - "爬节点10-vless-230ms"
+      - "爬节点01-vless-69ms"
+      - "爬节点02-vless-82ms"
+      - "爬节点03-vless-92ms"
+      - "爬节点04-vless-96ms"
+      - "爬节点05-vless-111ms"
+      - "爬节点06-vless-123ms"
+      - "爬节点07-vless-144ms"
+      - "爬节点08-vless-155ms"
+      - "爬节点09-vless-171ms"
+      - "爬节点10-vless-225ms"
       - DIRECT
 rules:
   - MATCH,PROXY
