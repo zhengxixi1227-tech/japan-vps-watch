@@ -824,8 +824,56 @@ def _node_crawl_hook():
         print(f"node-crawl hook error (scrape continues): {e}", flush=True)
 
 
+def _jiuse_cache_hook():
+    """Jiuse list/detail cache (Wang 2027-01-02): Cloudflare Worker
+    egress is rate-limited by the source since 2026-12-30, lists and
+    play lines come back empty. Fetch from Actions egress instead,
+    throttled to once per 25 min via jiuse-cache/cache.json at-field,
+    commit jiuse-cache/ back. Test site reads it as fallback.
+    Never blocks the haose scrape."""
+    try:
+        import json as _json
+        import subprocess, time as _time
+        from pathlib import Path
+        root = Path(__file__).resolve().parent.parent
+        cache = root / "jiuse-cache" / "cache.json"
+        if not (root / "jiuse-cache" / "fetch.py").exists():
+            return
+        if cache.exists():
+            try:
+                at = _json.loads(cache.read_text(encoding="utf-8")).get("at", 0)
+                if _time.time() * 1000 - at < 25 * 60 * 1000:
+                    return
+            except Exception:
+                pass
+        print("jiuse-cache fetch", flush=True)
+        r = subprocess.run([sys.executable, str(root / "jiuse-cache" / "fetch.py")], timeout=600)
+        print(f"jiuse-cache exit={r.returncode}", flush=True)
+        if r.returncode != 0:
+            return
+        def git(*args):
+            return subprocess.run(["git", "-C", str(root), *args],
+                                  capture_output=True, text=True, timeout=120)
+        git("config", "user.name", "jiuse-cache-bot")
+        git("config", "user.email", "jiuse-cache-bot@users.noreply.github.com")
+        git("add", "jiuse-cache")
+        if git("diff", "--cached", "--quiet").returncode == 0:
+            print("jiuse-cache: no changes", flush=True)
+            return
+        git("commit", "-m", "jiuse-cache refresh")
+        for _ in range(5):
+            if git("push", "origin", "main").returncode == 0:
+                print("jiuse-cache pushed", flush=True)
+                return
+            git("pull", "--rebase", "origin", "main")
+        print("jiuse-cache push failed after retries", flush=True)
+    except Exception as e:
+        print(f"jiuse-cache hook error (scrape continues): {e}", flush=True)
+
+
 if __name__ == "__main__":
     _node_crawl_hook()
     _dora_source_check_hook()
     _jiuse_index_hook()
+    _jiuse_cache_hook()
     sys.exit(main())
